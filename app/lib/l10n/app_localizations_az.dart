@@ -3220,6 +3220,30 @@ class AppLocalizationsAz extends AppLocalizations {
   String get wn74 => 'Çəkmə cədvəli orijinalın statistika bölmələrini daşıyır: canlı qrafik altında daşıyma zolağı və ünvan ailələri, bölünmüş tətbiqlər sətri, yerli trafik kartı və öz səhifəsi olan xüsusi DNS kartı — hazır seçimlər, əl ilə siyahı və reklam bloklayıcısı.';
 
   @override
+  String get urNotConnectedMap => 'Qoşulu deyil';
+
+  @override
+  String get urNavGlass => 'Şüşə';
+
+  @override
+  String get urNavSliding => 'Sürüşən kapsul';
+
+  @override
+  String get urNavClassic => 'Klassik';
+
+  @override
+  String get urProfile => 'Hesab';
+
+  @override
+  String get urUsageUsed => 'İstifadə olunan';
+
+  @override
+  String get urUsageAvailable => 'Qalan';
+
+  @override
+  String get wn75 => 'Ur dizayn artıq tətbiqin öz üzüdür: üzən şüşə kapsul susmaya görə naviqasiyanı daşıyır, parametrlərdə yanında sürüşən kapsul və klassik zolaq durur; kürə, tunelin durduğu ölkəyə döner; cədvəl hesabı istifadə zolağı ilə geyinir; və hər kartın yazısı tam oxunur — artıq kəsilmiş söz yoxdur.';
+
+  @override
   String get wn72Settings =>
       'Parametrlər səhifəsi indi bütün seçimləri daşıyır: qoruma sətirləri (kill açarı və sistemin daimi rejimi), telefonun açılmasında qoşulma və avtomatik quraşdırma, sürət vahidi, fəaliyyətsizlikdə kəsmə və data limiti, diaqnostika, şəbəkə və keçmə bölmələri, hər tətbiqin istifadəsi və batareya bələdçisi.';
 

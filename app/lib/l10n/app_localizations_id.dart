@@ -3223,6 +3223,30 @@ class AppLocalizationsId extends AppLocalizations {
   String get wn74 => 'Laci membawa bagian statistik milik aslinya: bilah transport dan keluarga alamat di bawah grafik langsung, baris aplikasi terpisah, kartu trafik lokal, dan kartu DNS khusus dengan halamannya sendiri — prasetel, daftar manual, dan pemblokir iklan.';
 
   @override
+  String get urNotConnectedMap => 'Tidak terhubung';
+
+  @override
+  String get urNavGlass => 'Kaca';
+
+  @override
+  String get urNavSliding => 'Kapsul geser';
+
+  @override
+  String get urNavClassic => 'Klasik';
+
+  @override
+  String get urProfile => 'Akun';
+
+  @override
+  String get urUsageUsed => 'Terpakai';
+
+  @override
+  String get urUsageAvailable => 'Tersedia';
+
+  @override
+  String get wn75 => 'Desain ur kini menjadi milik aplikasi: kapsul kaca melayang memandu navigasi secara bawaan, dengan kapsul geser dan bilah klasik di sisinya pada pengaturan; bola berputar ke negara tempat terowongan berdiri; laci mengenakan akun dengan bilah pakainya; dan teks setiap kartu terbaca utuh, tak ada lagi kata terpotong.';
+
+  @override
   String get wn72Settings =>
       'Halaman pengaturan kini memuat semua opsi: baris proteksi (kill switch dan always-on sistem), menyambung saat telepon dinyalakan dan auto-install, satuan kecepatan, putus saat idle dan batas data, diagnostik, bagian jaringan dan bypass, pemakaian per aplikasi, dan panduan baterai.';
 

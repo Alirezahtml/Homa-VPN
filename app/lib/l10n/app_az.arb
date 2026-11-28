@@ -938,5 +938,13 @@
   "urDnsAdguard": "AdGuard (reklam bloklayıcısı)",
   "urDnsBlocker": "Reklam və izləyici bloklayıcısı",
   "urDnsBlockerNote": "Hər adı blok siyahısı ilə yoxlayır, istənilən DNS seçimi ilə birlikdə.",
-  "wn74": "Çəkmə cədvəli orijinalın statistika bölmələrini daşıyır: canlı qrafik altında daşıyma zolağı və ünvan ailələri, bölünmüş tətbiqlər sətri, yerli trafik kartı və öz səhifəsi olan xüsusi DNS kartı — hazır seçimlər, əl ilə siyahı və reklam bloklayıcısı."
+  "wn74": "Çəkmə cədvəli orijinalın statistika bölmələrini daşıyır: canlı qrafik altında daşıyma zolağı və ünvan ailələri, bölünmüş tətbiqlər sətri, yerli trafik kartı və öz səhifəsi olan xüsusi DNS kartı — hazır seçimlər, əl ilə siyahı və reklam bloklayıcısı.",
+  "urNotConnectedMap": "Qoşulu deyil",
+  "urNavGlass": "Şüşə",
+  "urNavSliding": "Sürüşən kapsul",
+  "urNavClassic": "Klassik",
+  "urProfile": "Hesab",
+  "urUsageUsed": "İstifadə olunan",
+  "urUsageAvailable": "Qalan",
+  "wn75": "Ur dizayn artıq tətbiqin öz üzüdür: üzən şüşə kapsul susmaya görə naviqasiyanı daşıyır, parametrlərdə yanında sürüşən kapsul və klassik zolaq durur; kürə, tunelin durduğu ölkəyə döner; cədvəl hesabı istifadə zolağı ilə geyinir; və hər kartın yazısı tam oxunur — artıq kəsilmiş söz yoxdur."
 }

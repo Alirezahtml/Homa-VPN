@@ -3219,6 +3219,30 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wn74 => 'Ngăn kéo mang theo các mục thống kê của bản gốc: thanh giao thức vận chuyển và các họ địa chỉ dưới biểu đồ trực tiếp, hàng ứng dụng tách, thẻ lưu lượng cục bộ, và thẻ DNS tùy chỉnh có trang riêng — cấu hình sẵn, danh sách thủ công và trình chặn quảng cáo.';
 
   @override
+  String get urNotConnectedMap => 'Chưa kết nối';
+
+  @override
+  String get urNavGlass => 'Kính';
+
+  @override
+  String get urNavSliding => 'Viên trượt';
+
+  @override
+  String get urNavClassic => 'Cổ điển';
+
+  @override
+  String get urProfile => 'Tài khoản';
+
+  @override
+  String get urUsageUsed => 'Đã dùng';
+
+  @override
+  String get urUsageAvailable => 'Còn lại';
+
+  @override
+  String get wn75 => 'Thiết kế ur giờ là mặt riêng của ứng dụng: viên kính nổi dẫn đường mặc định, với viên trượt và thanh cổ điển bên cạnh trong cài đặt; quả cầu xoay sang quốc gia nơi đường hầm đứng; ngăn kéo khoác lên tài khoản cùng thanh dùng của nó; và chữ trên mỗi thẻ đọc trọn vẹn, không còn từ bị cắt.';
+
+  @override
   String get wn72Settings =>
       'Trang cài đặt giờ mang đủ mọi tùy chọn: các hàng bảo vệ (công tắc khẩn và always-on của hệ thống), kết nối khi mở máy và tự cài đặt, đơn vị tốc độ, ngắt khi rảnh và giới hạn dữ liệu, chẩn đoán, phần mạng và phần đi vòng, mức dùng từng ứng dụng, và hướng dẫn pin.';
 

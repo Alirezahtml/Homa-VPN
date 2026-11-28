@@ -5556,6 +5556,47 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The drawer carries the original\'s statistics sections: the transports bar and the address families under the live chart, the split apps row, the local traffic card, and the custom DNS card with its own page — presets, the manual list, and the ad blocker.'**
   String get wn74;
+  /// No description provided for @urNotConnectedMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get urNotConnectedMap;
+  /// No description provided for @urNavGlass.
+  ///
+  /// In en, this message translates to:
+  /// **'Glass'**
+  String get urNavGlass;
+  /// No description provided for @urNavSliding.
+  ///
+  /// In en, this message translates to:
+  /// **'Sliding capsule'**
+  String get urNavSliding;
+  /// No description provided for @urNavClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get urNavClassic;
+  /// No description provided for @urProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get urProfile;
+  /// No description provided for @urUsageUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get urUsageUsed;
+  /// No description provided for @urUsageAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get urUsageAvailable;
+  /// No description provided for @wn75.
+  ///
+  /// In en, this message translates to:
+  /// **'The ur design opens as the app\'s own: the floating glass capsule navigates by default, with the sliding capsule and the classic bar beside it in the settings; the globe turns to the country the tunnel stands in; the drawer wears the account with its usage bar; and every card\'s text reads whole, no more cut words.'**
+  String get wn75;
+
 
 
   /// No description provided for @wn72Settings.

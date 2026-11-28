@@ -3243,6 +3243,30 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wn74 => 'Le tiroir porte les sections de statistiques de l\'original : la barre des transports et les familles d\'adresses sous le graphe en direct, la ligne des applis divisées, la carte du trafic local, et la carte DNS personnalisé avec sa propre page — préréglages, liste manuelle et bloqueur de publicités.';
 
   @override
+  String get urNotConnectedMap => 'Non connecté';
+
+  @override
+  String get urNavGlass => 'Verre';
+
+  @override
+  String get urNavSliding => 'Capsule glissante';
+
+  @override
+  String get urNavClassic => 'Classique';
+
+  @override
+  String get urProfile => 'Compte';
+
+  @override
+  String get urUsageUsed => 'Utilisé';
+
+  @override
+  String get urUsageAvailable => 'Disponible';
+
+  @override
+  String get wn75 => 'Le design ur devient celui de l\'app : la capsule de verre flottante conduit la navigation par défaut, avec la capsule glissante et la barre classique à côté dans les réglages ; le globe se tourne vers le pays où se dresse le tunnel ; le tiroir porte le compte avec sa barre d\'usage ; et le texte de chaque carte se lit en entier, plus aucun mot coupé.';
+
+  @override
   String get wn72Settings =>
       'La page des réglages porte maintenant toutes les options : les lignes de protection (le kill switch et l\'always-on du système), la connexion au démarrage du téléphone et l\'auto-installation, l\'unité de vitesse, la coupure en veille et la limite de données, le diagnostic, les sections réseau et contournement, l\'usage par application et le guide batterie.';
 

@@ -3042,6 +3042,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wn74 => '抽屉页带上了原版的统计分区：实时图表下方的传输层与地址族、分流应用行、本地流量卡片，以及带独立页面的自定义 DNS 卡片——预设、手动清单与广告拦截器。';
 
   @override
+  String get urNotConnectedMap => '未连接';
+
+  @override
+  String get urNavGlass => '玻璃';
+
+  @override
+  String get urNavSliding => '滑动胶囊';
+
+  @override
+  String get urNavClassic => '经典';
+
+  @override
+  String get urProfile => '账户';
+
+  @override
+  String get urUsageUsed => '已用';
+
+  @override
+  String get urUsageAvailable => '剩余';
+
+  @override
+  String get wn75 => 'ur 设计成为应用自己的门面：悬浮玻璃胶囊默认担起导航，设置里旁边是滑动胶囊与经典栏；地球转向隧道所立的国家；抽屉穿上带用量条的账户；且每张卡片的文字完整可读，不再有被截断的词。';
+
+  @override
   String get wn72Settings =>
       '设置页现在包含全部选项：保护行（紧急断开开关与系统的始终保持连接）、开机自动连接与自动安装更新、速率单位、闲置断开与流量上限、诊断、网络与分流绕过区块、各应用用量，以及电池指南。';
 
@@ -6050,13 +6074,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       '通知自己的開關也加入了設定：通知中的即時速度，以及名字旁的國旗。';
 
   @override
-  String get urTransports => '传输层';
+  String get urTransports => '傳輸層';
 
   @override
   String get urTransportUnused => '未使用';
 
   @override
-  String get urIpFamilyDual => '双栈';
+  String get urIpFamilyDual => '雙棧';
 
   @override
   String get urIpFamilyV4 => 'IPv4';
@@ -6065,26 +6089,27 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get urIpFamilyV6 => 'IPv6';
 
   @override
-  String get urSplitStarter => '0 个分流应用';
+  String get urSplitStarter => '0 個分流應用';
 
   @override
   String urSplitRulesCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '{count} 条分流规则',
+      other: '{count} 條分流規則',
     );
     return '$_temp0';
   }
 
-  @override
-  String get urStatsLocal => '本地统计';
 
   @override
-  String get urDirectTraffic => '直连流量';
+  String get urStatsLocal => '本機統計';
 
   @override
-  String get urDnsCard => '自定义 DNS';
+  String get urDirectTraffic => '直連流量';
+
+  @override
+  String get urDnsCard => '自訂 DNS';
 
   @override
   String get urDnsRowDoh => 'DNS over HTTPS';
@@ -6096,25 +6121,49 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get urDnsRowPlain => '未加密 DNS';
 
   @override
-  String get urDnsRowLocal => '本地 DNS';
+  String get urDnsRowLocal => '本機 DNS';
 
   @override
-  String get urOn => '开';
+  String get urOn => '開';
 
   @override
-  String get urOff => '关';
+  String get urOff => '關';
 
   @override
-  String get urDnsAdguard => 'AdGuard(广告拦截)';
+  String get urDnsAdguard => 'AdGuard(廣告封鎖)';
 
   @override
-  String get urDnsBlocker => '广告与跟踪拦截器';
+  String get urDnsBlocker => '廣告與追蹤封鎖器';
 
   @override
-  String get urDnsBlockerNote => '在任意 DNS 选择之外，将每个名称与拦截清单比对。';
+  String get urDnsBlockerNote => '在任一 DNS 選擇之外，將每個名稱與封鎖清單比對。';
 
   @override
-  String get wn74 => '抽屉页带上了原版的统计分区：实时图表下方的传输层与地址族、分流应用行、本地流量卡片，以及带独立页面的自定义 DNS 卡片——预设、手动清单与广告拦截器。';
+  String get wn74 => '抽屜頁帶上了原版的統計分區：即時圖表下方的傳輸層與位址族、分流應用行、本機流量卡片，以及帶獨立頁面的自訂 DNS 卡片——預設、手動清單與廣告封鎖器。';
+
+  @override
+  String get urNotConnectedMap => '未連線';
+
+  @override
+  String get urNavGlass => '玻璃';
+
+  @override
+  String get urNavSliding => '滑動膠囊';
+
+  @override
+  String get urNavClassic => '經典';
+
+  @override
+  String get urProfile => '帳戶';
+
+  @override
+  String get urUsageUsed => '已用';
+
+  @override
+  String get urUsageAvailable => '剩餘';
+
+  @override
+  String get wn75 => 'ur 設計成為應用自己的門面：懸浮玻璃膠囊預設擔起導航，設定裡旁邊是滑動膠囊與經典欄；地球轉向隧道所立的國家；抽屜穿上帶用量條的帳戶；且每張卡片的文字完整可讀，不再有被截斷的詞。';
 
   @override
   String get wn72Settings =>

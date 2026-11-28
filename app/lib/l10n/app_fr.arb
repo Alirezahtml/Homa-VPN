@@ -938,5 +938,13 @@
   "urDnsAdguard": "AdGuard (blocage des pubs)",
   "urDnsBlocker": "Bloqueur de publicités et de traqueurs",
   "urDnsBlockerNote": "Vérifie chaque nom dans la liste de blocage, à côté de tout choix de DNS.",
-  "wn74": "Le tiroir porte les sections de statistiques de l'original : la barre des transports et les familles d'adresses sous le graphe en direct, la ligne des applis divisées, la carte du trafic local, et la carte DNS personnalisé avec sa propre page — préréglages, liste manuelle et bloqueur de publicités."
+  "wn74": "Le tiroir porte les sections de statistiques de l'original : la barre des transports et les familles d'adresses sous le graphe en direct, la ligne des applis divisées, la carte du trafic local, et la carte DNS personnalisé avec sa propre page — préréglages, liste manuelle et bloqueur de publicités.",
+  "urNotConnectedMap": "Non connecté",
+  "urNavGlass": "Verre",
+  "urNavSliding": "Capsule glissante",
+  "urNavClassic": "Classique",
+  "urProfile": "Compte",
+  "urUsageUsed": "Utilisé",
+  "urUsageAvailable": "Disponible",
+  "wn75": "Le design ur devient celui de l'app : la capsule de verre flottante conduit la navigation par défaut, avec la capsule glissante et la barre classique à côté dans les réglages ; le globe se tourne vers le pays où se dresse le tunnel ; le tiroir porte le compte avec sa barre d'usage ; et le texte de chaque carte se lit en entier, plus aucun mot coupé."
 }

@@ -3234,6 +3234,30 @@ class AppLocalizationsHu extends AppLocalizations {
   String get wn74 => 'A fiók az eredeti statisztikaszakaszait hozza: a transportsáv és a címcsoportok az élő grafikon alatt, az osztott alkalmazások sora, a helyi forgalom kártyája, és a saját oldalával járó egyéni DNS-kártya — előbeállítások, kézi lista és hirdetésszűrő.';
 
   @override
+  String get urNotConnectedMap => 'Nincs kapcsolat';
+
+  @override
+  String get urNavGlass => 'Üveg';
+
+  @override
+  String get urNavSliding => 'Csúszó kapszula';
+
+  @override
+  String get urNavClassic => 'Klasszikus';
+
+  @override
+  String get urProfile => 'Fiók';
+
+  @override
+  String get urUsageUsed => 'Felhasználva';
+
+  @override
+  String get urUsageAvailable => 'Elérhető';
+
+  @override
+  String get wn75 => 'Az ur dizájn most az app sajátja: a lebegő üvegkapszula viszi alapból a navigációt, a beállításokban mellette a csúszó kapszula és a klasszikus sáv; a gömb arra az országra fordul, ahol az alagút áll; a fiók a használati sávjával jelenik meg a fiókban; és minden kártya szövege egészben olvasható, többé nincs szóvágás.';
+
+  @override
   String get wn72Settings =>
       'A beállítások oldala most mindent hordoz: a védelem sorait (a kill kapcsolót és a rendszer always-on módját), a telefon indításakori csatlakozást és az automatikus telepítést, a sebesség egységét, az üresjárati lekapcsolást és az adatlimitet, a diagnosztikát, a hálózati és kikerülő szakaszokat, az alkalmazásonkénti használatot és az akkumulátor-útmutatót.';
 

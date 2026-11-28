@@ -3225,6 +3225,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wn74 => 'The drawer carries the original\'s statistics sections: the transports bar and the address families under the live chart, the split apps row, the local traffic card, and the custom DNS card with its own page — presets, the manual list, and the ad blocker.';
 
   @override
+  String get urNotConnectedMap => 'Not connected';
+
+  @override
+  String get urNavGlass => 'Glass';
+
+  @override
+  String get urNavSliding => 'Sliding capsule';
+
+  @override
+  String get urNavClassic => 'Classic';
+
+  @override
+  String get urProfile => 'Account';
+
+  @override
+  String get urUsageUsed => 'Used';
+
+  @override
+  String get urUsageAvailable => 'Available';
+
+  @override
+  String get wn75 => 'The ur design opens as the app\'s own: the floating glass capsule navigates by default, with the sliding capsule and the classic bar beside it in the settings; the globe turns to the country the tunnel stands in; the drawer wears the account with its usage bar; and every card\'s text reads whole, no more cut words.';
+
+  @override
   String get wn72Settings =>
       'The settings page carries every option now: the protection rows (the kill switch and the system\'s always-on guard), the boot connect and the auto-install, the rate unit, the idle hang-up and the data limit, the diagnostics, the network and bypass sections, the per-app usage, and the battery guide.';
 

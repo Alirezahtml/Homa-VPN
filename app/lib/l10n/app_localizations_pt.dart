@@ -3227,6 +3227,30 @@ class AppLocalizationsPt extends AppLocalizations {
   String get wn74 => 'A gaveta traz as seções de estatísticas do original: a barra de transportes e as famílias de endereços sob o gráfico ao vivo, a linha de apps divididos, o cartão de tráfego local, e o cartão de DNS personalizado com sua própria página — predefinições, lista manual e bloqueador de anúncios.';
 
   @override
+  String get urNotConnectedMap => 'Não conectado';
+
+  @override
+  String get urNavGlass => 'Vidro';
+
+  @override
+  String get urNavSliding => 'Cápsula deslizante';
+
+  @override
+  String get urNavClassic => 'Clássico';
+
+  @override
+  String get urProfile => 'Conta';
+
+  @override
+  String get urUsageUsed => 'Usado';
+
+  @override
+  String get urUsageAvailable => 'Disponível';
+
+  @override
+  String get wn75 => 'O design ur abre como o próprio do app: a cápsula de vidro flutuante guia a navegação por padrão, com a cápsula deslizante e a barra clássica ao lado nas configurações; o globo gira ao país onde o túnel se ergue; a gaveta veste a conta com sua barra de uso; e o texto de cada cartão se lê inteiro, sem mais palavras cortadas.';
+
+  @override
   String get wn72Settings =>
       'A página de ajustes agora traz todas as opções: as linhas de proteção (o kill switch e o always-on do sistema), a conexão ao ligar o telefone e a autoinstalação, a unidade de velocidade, o corte por inatividade e o limite de dados, o diagnóstico, as seções de rede e de desvio, o uso por aplicativo e o guia de bateria.';
 

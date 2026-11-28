@@ -938,5 +938,13 @@
   "urDnsAdguard": "AdGuard (pemblokir iklan)",
   "urDnsBlocker": "Pemblokir iklan dan pelacak",
   "urDnsBlockerNote": "Memeriksa setiap nama dengan daftar blokir, di samping pilihan DNS apa pun.",
-  "wn74": "Laci membawa bagian statistik milik aslinya: bilah transport dan keluarga alamat di bawah grafik langsung, baris aplikasi terpisah, kartu trafik lokal, dan kartu DNS khusus dengan halamannya sendiri — prasetel, daftar manual, dan pemblokir iklan."
+  "wn74": "Laci membawa bagian statistik milik aslinya: bilah transport dan keluarga alamat di bawah grafik langsung, baris aplikasi terpisah, kartu trafik lokal, dan kartu DNS khusus dengan halamannya sendiri — prasetel, daftar manual, dan pemblokir iklan.",
+  "urNotConnectedMap": "Tidak terhubung",
+  "urNavGlass": "Kaca",
+  "urNavSliding": "Kapsul geser",
+  "urNavClassic": "Klasik",
+  "urProfile": "Akun",
+  "urUsageUsed": "Terpakai",
+  "urUsageAvailable": "Tersedia",
+  "wn75": "Desain ur kini menjadi milik aplikasi: kapsul kaca melayang memandu navigasi secara bawaan, dengan kapsul geser dan bilah klasik di sisinya pada pengaturan; bola berputar ke negara tempat terowongan berdiri; laci mengenakan akun dengan bilah pakainya; dan teks setiap kartu terbaca utuh, tak ada lagi kata terpotong."
 }

@@ -938,5 +938,13 @@
   "urDnsAdguard": "AdGuard (bloqueo de anuncios)",
   "urDnsBlocker": "Bloqueador de anuncios y rastreadores",
   "urDnsBlockerNote": "Comprueba cada nombre contra la lista de bloqueo, junto a cualquier elección de DNS.",
-  "wn74": "El cajón lleva las secciones de estadísticas del original: la barra de transportes y las familias de direcciones bajo la gráfica en vivo, la fila de apps divididas, la tarjeta de tráfico local, y la tarjeta de DNS personalizado con su propia página — preajustes, la lista manual y el bloqueador de anuncios."
+  "wn74": "El cajón lleva las secciones de estadísticas del original: la barra de transportes y las familias de direcciones bajo la gráfica en vivo, la fila de apps divididas, la tarjeta de tráfico local, y la tarjeta de DNS personalizado con su propia página — preajustes, la lista manual y el bloqueador de anuncios.",
+  "urNotConnectedMap": "Sin conexión",
+  "urNavGlass": "Cristal",
+  "urNavSliding": "Cápsula deslizante",
+  "urNavClassic": "Clásico",
+  "urProfile": "Cuenta",
+  "urUsageUsed": "Usado",
+  "urUsageAvailable": "Disponible",
+  "wn75": "El diseño ur abre como el propio de la app: la cápsula de cristal flotante guía la navegación por defecto, con la cápsula deslizante y la barra clásica junto a ella en los ajustes; el globo gira al país donde se para el túnel; el cajón viste la cuenta con su barra de uso; y el texto de cada tarjeta se lee entero, sin más palabras cortadas."
 }

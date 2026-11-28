@@ -938,5 +938,13 @@
   "urDnsAdguard": "AdGuard (chặn quảng cáo)",
   "urDnsBlocker": "Trình chặn quảng cáo và theo dõi",
   "urDnsBlockerNote": "Kiểm tra từng tên với danh sách chặn, bên cạnh bất kỳ lựa chọn DNS nào.",
-  "wn74": "Ngăn kéo mang theo các mục thống kê của bản gốc: thanh giao thức vận chuyển và các họ địa chỉ dưới biểu đồ trực tiếp, hàng ứng dụng tách, thẻ lưu lượng cục bộ, và thẻ DNS tùy chỉnh có trang riêng — cấu hình sẵn, danh sách thủ công và trình chặn quảng cáo."
+  "wn74": "Ngăn kéo mang theo các mục thống kê của bản gốc: thanh giao thức vận chuyển và các họ địa chỉ dưới biểu đồ trực tiếp, hàng ứng dụng tách, thẻ lưu lượng cục bộ, và thẻ DNS tùy chỉnh có trang riêng — cấu hình sẵn, danh sách thủ công và trình chặn quảng cáo.",
+  "urNotConnectedMap": "Chưa kết nối",
+  "urNavGlass": "Kính",
+  "urNavSliding": "Viên trượt",
+  "urNavClassic": "Cổ điển",
+  "urProfile": "Tài khoản",
+  "urUsageUsed": "Đã dùng",
+  "urUsageAvailable": "Còn lại",
+  "wn75": "Thiết kế ur giờ là mặt riêng của ứng dụng: viên kính nổi dẫn đường mặc định, với viên trượt và thanh cổ điển bên cạnh trong cài đặt; quả cầu xoay sang quốc gia nơi đường hầm đứng; ngăn kéo khoác lên tài khoản cùng thanh dùng của nó; và chữ trên mỗi thẻ đọc trọn vẹn, không còn từ bị cắt."
 }

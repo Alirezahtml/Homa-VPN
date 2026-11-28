@@ -938,5 +938,13 @@
   "urDnsAdguard": "AdGuard (reklam engelleme)",
   "urDnsBlocker": "Reklam ve izleyici engelleyici",
   "urDnsBlockerNote": "Her adı engelleme listesiyle kontrol eder, herhangi bir DNS seçimiyle birlikte.",
-  "wn74": "Çekmece, özgünün istatistik bölümlerini taşır: canlı grafik altında taşıma çubuğu ve adres aileleri, bölünmüş uygulamalar satırı, yerel trafik kartı ve kendi sayfasıyla özel DNS kartı — hazır ayarlar, elle liste ve reklam engelleyici."
+  "wn74": "Çekmece, özgünün istatistik bölümlerini taşır: canlı grafik altında taşıma çubuğu ve adres aileleri, bölünmüş uygulamalar satırı, yerel trafik kartı ve kendi sayfasıyla özel DNS kartı — hazır ayarlar, elle liste ve reklam engelleyici.",
+  "urNotConnectedMap": "Bağlı değil",
+  "urNavGlass": "Cam",
+  "urNavSliding": "Kayar kapsül",
+  "urNavClassic": "Klasik",
+  "urProfile": "Hesap",
+  "urUsageUsed": "Kullanılan",
+  "urUsageAvailable": "Kalan",
+  "wn75": "Ur tasarım artık uygulamanın kendisi: yüzen cam kapsül varsayılan olarak gezinmeyi taşır, ayarlarda yanında kayar kapsül ve klasik çubuk durur; küre, tünelin durduğu ülkeye döner; çekmece, kullanım çubuğuyla hesabı taşır; ve her kartın yazısı tam okunur — artık kesik sözcük yok."
 }

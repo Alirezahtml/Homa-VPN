@@ -3218,6 +3218,30 @@ class AppLocalizationsTr extends AppLocalizations {
   String get wn74 => 'Çekmece, özgünün istatistik bölümlerini taşır: canlı grafik altında taşıma çubuğu ve adres aileleri, bölünmüş uygulamalar satırı, yerel trafik kartı ve kendi sayfasıyla özel DNS kartı — hazır ayarlar, elle liste ve reklam engelleyici.';
 
   @override
+  String get urNotConnectedMap => 'Bağlı değil';
+
+  @override
+  String get urNavGlass => 'Cam';
+
+  @override
+  String get urNavSliding => 'Kayar kapsül';
+
+  @override
+  String get urNavClassic => 'Klasik';
+
+  @override
+  String get urProfile => 'Hesap';
+
+  @override
+  String get urUsageUsed => 'Kullanılan';
+
+  @override
+  String get urUsageAvailable => 'Kalan';
+
+  @override
+  String get wn75 => 'Ur tasarım artık uygulamanın kendisi: yüzen cam kapsül varsayılan olarak gezinmeyi taşır, ayarlarda yanında kayar kapsül ve klasik çubuk durur; küre, tünelin durduğu ülkeye döner; çekmece, kullanım çubuğuyla hesabı taşır; ve her kartın yazısı tam okunur — artık kesik sözcük yok.';
+
+  @override
   String get wn72Settings =>
       'Ayarlar sayfası artık tüm seçenekleri taşıyor: koruma satırları (kill anahtarı ve sistemin always-on koruması), telefon açılırken bağlanma ve otomatik kurulum, hız birimi, boşta kesme ve veri limiti, teşhis, ağ ve aşma bölümleri, uygulama başına kullanım ve pil rehberi.';
 

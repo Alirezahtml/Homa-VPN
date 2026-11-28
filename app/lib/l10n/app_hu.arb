@@ -938,5 +938,13 @@
   "urDnsAdguard": "AdGuard (hirdetésszűrés)",
   "urDnsBlocker": "Hirdetés- és követésszűrő",
   "urDnsBlockerNote": "Minden nevet a tiltólistával ellenőriz, bármely DNS-választás mellett.",
-  "wn74": "A fiók az eredeti statisztikaszakaszait hozza: a transportsáv és a címcsoportok az élő grafikon alatt, az osztott alkalmazások sora, a helyi forgalom kártyája, és a saját oldalával járó egyéni DNS-kártya — előbeállítások, kézi lista és hirdetésszűrő."
+  "wn74": "A fiók az eredeti statisztikaszakaszait hozza: a transportsáv és a címcsoportok az élő grafikon alatt, az osztott alkalmazások sora, a helyi forgalom kártyája, és a saját oldalával járó egyéni DNS-kártya — előbeállítások, kézi lista és hirdetésszűrő.",
+  "urNotConnectedMap": "Nincs kapcsolat",
+  "urNavGlass": "Üveg",
+  "urNavSliding": "Csúszó kapszula",
+  "urNavClassic": "Klasszikus",
+  "urProfile": "Fiók",
+  "urUsageUsed": "Felhasználva",
+  "urUsageAvailable": "Elérhető",
+  "wn75": "Az ur dizájn most az app sajátja: a lebegő üvegkapszula viszi alapból a navigációt, a beállításokban mellette a csúszó kapszula és a klasszikus sáv; a gömb arra az országra fordul, ahol az alagút áll; a fiók a használati sávjával jelenik meg a fiókban; és minden kártya szövege egészben olvasható, többé nincs szóvágás."
 }
