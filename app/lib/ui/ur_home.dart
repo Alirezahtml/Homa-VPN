@@ -1241,7 +1241,7 @@ class _ConnectAction extends StatelessWidget {
                         color: Color(0x3D638BFC),
                         blurRadius: 16,
                         offset: Offset(0, 4),
-                        spread: -2,
+                        spreadRadius: -2,
                       ),
                     ],
             ),
