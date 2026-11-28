@@ -130,13 +130,18 @@ void main() {
     expect(on.soundFeedback, true);
   });
 
-  test('the designs that left land their holders on the wheel', () async {
+  test('the designs that left land their holders on the ur', () async {
     File('${dir.path}/app-settings.json')
         .writeAsStringSync('{"home_design": "aurora"}');
     var s = await AppSettings.load(dir.path);
-    expect(s.homeDesign, 'wheel');
+    expect(s.homeDesign, 'ur');
     File('${dir.path}/app-settings.json')
         .writeAsStringSync('{"home_design": "sage"}');
+    s = await AppSettings.load(dir.path);
+    expect(s.homeDesign, 'ur');
+    // A stored wheel stays the wheel: the choice the user made stands.
+    File('${dir.path}/app-settings.json')
+        .writeAsStringSync('{"home_design": "wheel"}');
     s = await AppSettings.load(dir.path);
     expect(s.homeDesign, 'wheel');
     // The looks that left walk their users to the design that wears

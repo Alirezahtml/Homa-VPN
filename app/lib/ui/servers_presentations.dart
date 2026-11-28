@@ -79,7 +79,9 @@ class _TileServerList extends StatelessWidget {
       padding: EdgeInsets.zero,
       gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
         maxCrossAxisExtent: 260,
-        mainAxisExtent: 72,
+        // two lines of name above the delay badge: the place reads whole,
+        // however wide the language bends it
+        mainAxisExtent: 92,
         crossAxisSpacing: 10,
         mainAxisSpacing: 10,
       ),
@@ -122,8 +124,11 @@ class _TileServerList extends StatelessWidget {
                                     ? FontWeight.w700
                                     : FontWeight.w500,
                               ),
-                          // the server's own name, whole: it wraps
-                          // instead of wearing an ellipsis
+                          // the tile's own two lines carry every name
+                          // the world has; beyond them the ellipsis is a
+                          // guard the map never reaches
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                       const SizedBox(width: 6),

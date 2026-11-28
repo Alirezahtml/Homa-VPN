@@ -22,6 +22,9 @@ import 'package:arman_vpn/ui/app.dart';
 import 'package:arman_vpn/ui/settings_page.dart'
     show SettingsGroup, pickProgramFile;
 import 'package:arman_vpn/ui/signin_dialog.dart';
+import 'package:arman_vpn/ui/ur_kit.dart'
+    show UrGlassNav, UrNavBar, UrSlidingCapsuleNav;
+import 'package:arman_vpn/ui/ur_settings.dart' show UrSettingsPage;
 import 'package:arman_vpn/ui/widgets.dart';
 
 Map<String, Object?> _account(
@@ -1281,7 +1284,7 @@ void main() {
       () async => api,
       pollInterval: const Duration(hours: 1),
     );
-    await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()));
+    await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()..homeDesign = 'wheel'));
     core.start();
     await settle(tester);
     await tester.tap(find.text('Settings'));
@@ -1536,7 +1539,7 @@ void main() {
         () async => api,
         pollInterval: const Duration(hours: 1),
       );
-      await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()));
+      await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()..homeDesign = 'wheel'));
       core.start();
       await settle(tester);
       await tester.tap(find.text('Settings'));
@@ -1645,7 +1648,7 @@ void main() {
           () async => api,
           pollInterval: const Duration(hours: 1),
         );
-        await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()));
+        await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()..homeDesign = 'wheel'));
         core.start();
         await settle(tester);
         await tester.tap(find.text('Settings'));
@@ -1759,7 +1762,7 @@ void main() {
         () async => api,
         pollInterval: const Duration(hours: 1),
       );
-      await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()));
+      await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()..homeDesign = 'wheel'));
       core.start();
       await settle(tester);
       await tester.tap(find.text('Settings'));
@@ -1796,7 +1799,7 @@ void main() {
       () async => api,
       pollInterval: const Duration(hours: 1),
     );
-    await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()));
+    await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()..homeDesign = 'wheel'));
     core.start();
     await settle(tester);
     await tester.tap(find.text('Settings'));
@@ -2175,7 +2178,7 @@ void main() {
       () async => api,
       pollInterval: const Duration(hours: 1),
     );
-    await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()));
+    await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()..homeDesign = 'wheel'));
     core.start();
     await settle(tester);
 
@@ -2472,7 +2475,7 @@ void main() {
         () async => api,
         pollInterval: const Duration(hours: 1),
       );
-      await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()));
+      await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()..homeDesign = 'wheel'));
       core.start();
       await settle(tester);
       await tester.tap(find.text('Settings'));
@@ -2548,7 +2551,7 @@ void main() {
       () async => FakeApi(),
       pollInterval: const Duration(hours: 1),
     );
-    await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()));
+    await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()..homeDesign = 'wheel'));
     core.start();
     await settle(tester);
 
@@ -2613,7 +2616,7 @@ void main() {
       pollInterval: const Duration(hours: 1),
     );
     await tester.pumpWidget(
-      VpnApp(core: core, settings: AppSettings()..language = 'fa'),
+      VpnApp(core: core, settings: AppSettings()..homeDesign = 'wheel'..language = 'fa'..language = 'fa'),
     );
     core.start();
     await settle(tester);
@@ -2658,7 +2661,7 @@ void main() {
       pollInterval: const Duration(hours: 1),
       turnOn: (on) async => api.on = on,
     );
-    await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()));
+    await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()..homeDesign = 'wheel'));
     core.start();
     await settle(tester);
 
@@ -2732,7 +2735,7 @@ void main() {
       pollInterval: const Duration(hours: 1),
       turnOn: (on) async => api.on = on,
     );
-    await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()));
+    await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()..homeDesign = 'wheel'));
     core.start();
     await settle(tester);
 
@@ -2784,7 +2787,7 @@ void main() {
         pollInterval: const Duration(hours: 1),
         turnOn: (on) async => api.connectPending = on,
       );
-      await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()));
+      await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()..homeDesign = 'wheel'));
       core.start();
       await settle(tester);
 
@@ -3011,7 +3014,7 @@ void main() {
       () async => api,
       pollInterval: const Duration(hours: 1),
     );
-    await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()));
+    await tester.pumpWidget(VpnApp(core: core, settings: AppSettings()..homeDesign = 'wheel'));
     core.start();
     await settle(tester);
     expect(find.byType(NavigationRail), findsOneWidget);
@@ -3542,6 +3545,62 @@ void main() {
     expect(tun.installed, isTrue);
     expect(tun.serviceVersion, '1.2.3');
     expect(CoreStatus.fromJson({}).tun, isNull);
+  });
+  testWidgets('the ur design opens as its own: the glass capsule navigates, '
+      'the settings slide the bar', (tester) async {
+    stillMotion(tester);
+    tester.view.physicalSize = const Size(400, 860);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final api = FakeApi();
+    final core = CoreController(
+      () async => api,
+      pollInterval: const Duration(hours: 1),
+    );
+    // The default design: the ur — no pick needed.
+    final settings = AppSettings();
+    await tester.pumpWidget(VpnApp(core: core, settings: settings));
+    core.start();
+    await settle(tester);
+
+    final l = await AppLocalizations.delegate.load(const Locale('en'));
+
+    // The floating glass capsule carries the two tabs; the chosen Home
+    // seat wears its name, the Settings seat its icon alone.
+    expect(find.byType(UrGlassNav), findsOneWidget);
+    expect(find.text(l.navOverview), findsOneWidget);
+
+    // A tap on the Settings seat (its icon) opens the ur settings page.
+    await tester.tap(find.byIcon(Icons.settings_rounded));
+    await settle(tester);
+    expect(find.byType(UrSettingsPage), findsOneWidget);
+
+    // The appearance card's navigation row picks the sliding capsule:
+    // the bar at the foot changes its seat without leaving the page.
+    final styleRow = find.text(l.urNavStyle);
+    await tester.ensureVisible(styleRow);
+    await settle(tester);
+    await tester.tap(styleRow);
+    await settle(tester);
+    await tester.tap(find.text(l.urNavSliding).last);
+    await settle(tester);
+    expect(settings.urNavStyle, 'capsule');
+    expect(find.byType(UrSlidingCapsuleNav), findsOneWidget);
+    expect(find.byType(UrGlassNav), findsNothing);
+
+    // The classic bar stands behind the same row.
+    await tester.ensureVisible(styleRow);
+    await settle(tester);
+    await tester.tap(styleRow);
+    await settle(tester);
+    await tester.tap(find.text(l.urNavClassic).last);
+    await settle(tester);
+    expect(settings.urNavStyle, 'classic');
+    expect(find.byType(UrNavBar), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    core.dispose();
   });
 }
 

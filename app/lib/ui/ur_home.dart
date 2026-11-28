@@ -296,10 +296,11 @@ class _UrHomeState extends State<UrHome> {
                       (_peekDp / height).clamp(0.12, 0.42).toDouble();
                   final double sheetPx = peek * height;
                   // The face's room: what the peek leaves, less the page's
-                  // own spacing (the top breath, the gap to the status line
-                  // and the line's seat).
+                  // own spacing — the top breath, the gap to the status
+                  // line, and the line's own seat: two lines of it, so a
+                  // wrapped status never pushes the face past its page.
                   final double room =
-                      (height - sheetPx - 16 - 32 - 24 - 12)
+                      (height - sheetPx - 16 - 32 - 44 - 12)
                           .clamp(48.0, 256.0)
                           .toDouble();
                   return Stack(

@@ -25,7 +25,7 @@ void main() {
       () async => api,
       pollInterval: const Duration(hours: 1),
     );
-    final settings = AppSettings();
+    final settings = AppSettings()..homeDesign = 'wheel';
     await tester.pumpWidget(VpnApp(core: core, settings: settings));
     core.start();
     await settle(tester);
