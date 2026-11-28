@@ -1189,7 +1189,10 @@ class _LocationRow extends StatelessWidget {
 
 /// The Connect button, the original's URButton: the blue fill for the
 /// connect, the hairline outline for the disconnect, the spinner while
-/// the walk is busy.
+/// the walk is busy. The shape and the words stay the original's; the
+/// details sit on top — the fill carries a breath of light at its top
+/// edge and a soft glow under it, the states cross-fade instead of
+/// swapping, the connected row wears its own live green dot.
 class _ConnectAction extends StatelessWidget {
   const _ConnectAction({
     required this.on,
@@ -1212,13 +1215,35 @@ class _ConnectAction extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: busy ? null : onPress,
-          child: Container(
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
             height: 48,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: on ? Colors.transparent : _Ur.blueMedium,
+              color: on ? Colors.transparent : null,
+              gradient: on
+                  ? null
+                  : const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Color(0xFF7AA0FD), _Ur.blueMedium],
+                    ),
               borderRadius: BorderRadius.circular(12),
-              border: on ? Border.all(color: _Ur.faint) : null,
+              border: on
+                  ? Border.all(color: _Ur.faint)
+                  : Border.all(color: Colors.white.withValues(alpha: 0.16)),
+              boxShadow: on
+                  ? null
+                  : const [
+                      // the fill's own glow: the button lifts off the card
+                      BoxShadow(
+                        color: Color(0x3D638BFC),
+                        blurRadius: 16,
+                        offset: Offset(0, 4),
+                        spread: -2,
+                      ),
+                    ],
             ),
             child: busy
                 ? SizedBox.square(
@@ -1228,17 +1253,45 @@ class _ConnectAction extends StatelessWidget {
                       color: on ? _Ur.muted : Colors.white,
                     ),
                   )
-                : Text(
-                    on ? l.urDisconnect : l.urConnect,
-                    maxLines: 1,
-                    style: TextStyle(
-                      fontSize: 22,
-                      height: 1.0,
-                      fontWeight: FontWeight.w700,
-                      color: on ? _Ur.muted : Colors.white,
-                      fontFamily: typefaces.display,
-                      fontFamilyFallback: typefaces.displayFallback,
-                    ),
+                : Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // the live dot: the session's own small pulse of
+                      // green, beside the word
+                      if (on) ...[
+                        Container(
+                          width: 7,
+                          height: 7,
+                          decoration: const BoxDecoration(
+                            color: _Ur.green500,
+                            shape: BoxShape.circle,
+                            boxShadow: [
+                              BoxShadow(
+                                color: Color(0x5231D70B),
+                                blurRadius: 6,
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 9),
+                      ],
+                      Flexible(
+                        child: Text(
+                          on ? l.urDisconnect : l.urConnect,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 22,
+                            height: 1.0,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.3,
+                            color: on ? _Ur.muted : Colors.white,
+                            fontFamily: typefaces.display,
+                            fontFamilyFallback: typefaces.displayFallback,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
           ),
         ),

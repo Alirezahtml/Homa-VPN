@@ -3031,29 +3031,11 @@ class AppLocalizationsAz extends AppLocalizations {
   String get urSectionAbout =>
       'Haqqında';
 
-  @override
-  String get urNavStyle =>
-      'Naviqasiya üslubu';
 
-  @override
-  String get urNavStyleNote =>
-      'Ekranın altındakı zolağın görünüşünü dəyişir.';
 
-  @override
-  String get urNavMorphing =>
-      'Morfing';
 
-  @override
-  String get urNavNeon =>
-      'Neon parıltı';
 
-  @override
-  String get urNavBubble =>
-      'Qabarcıq';
 
-  @override
-  String get urNavCapsule =>
-      'Kapsul';
 
   @override
   String get urBatterySaverNote =>
@@ -3222,14 +3204,8 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get urNotConnectedMap => 'Qoşulu deyil';
 
-  @override
-  String get urNavGlass => 'Şüşə';
 
-  @override
-  String get urNavSliding => 'Sürüşən kapsul';
 
-  @override
-  String get urNavClassic => 'Klassik';
 
   @override
   String get urProfile => 'Hesab';
@@ -3242,6 +3218,12 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get wn75 => 'Ur dizayn artıq tətbiqin öz üzüdür: üzən şüşə kapsul susmaya görə naviqasiyanı daşıyır, parametrlərdə yanında sürüşən kapsul və klassik zolaq durur; kürə, tunelin durduğu ölkəyə döner; cədvəl hesabı istifadə zolağı ilə geyinir; və hər kartın yazısı tam oxunur — artıq kəsilmiş söz yoxdur.';
+  @override
+  String get wn76Mark => 'Tətbiqin yeni nişanı: piksel kürə — ur dizaynının dünyanı çəkdiyi kvadrat şəbəkə üstündə, tunelin dayandığı yerdə bir mavi piksel — başladıcı ikonunda, masaüstü ikonlarında və «Haqqında» səhifəsində.';
+  @override
+  String get wn76Nav => 'Naviqasiya klassik zolağa qayıdır, əvvəldən təmiz: zolağın üst kənarının altında incə çəhrayı xal seçilmiş vərəqə sürüşür. Üzən görüntülər gedib, öz ayarlar sırası ilə birlikdə.';
+  @override
+  String get wn76Button => 'Qoşulma düyməsi formasını saxlayır və təfərrüatlarını qazanır: dolğun üst kənarında bir qıraş işıq, altında yumşaq halə, vəziyyətlər arasında hamar keçid, və tunel dayanarkən sözün yanında canlı yaşıl nöqtə.';
 
   @override
   String get wn72Settings =>

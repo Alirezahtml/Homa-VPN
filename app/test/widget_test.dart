@@ -22,8 +22,7 @@ import 'package:arman_vpn/ui/app.dart';
 import 'package:arman_vpn/ui/settings_page.dart'
     show SettingsGroup, pickProgramFile;
 import 'package:arman_vpn/ui/signin_dialog.dart';
-import 'package:arman_vpn/ui/ur_kit.dart'
-    show UrGlassNav, UrNavBar, UrSlidingCapsuleNav;
+import 'package:arman_vpn/ui/ur_kit.dart' show UrNavBar;
 import 'package:arman_vpn/ui/ur_settings.dart' show UrSettingsPage;
 import 'package:arman_vpn/ui/widgets.dart';
 
@@ -3546,8 +3545,8 @@ void main() {
     expect(tun.serviceVersion, '1.2.3');
     expect(CoreStatus.fromJson({}).tun, isNull);
   });
-  testWidgets('the ur design opens as its own: the glass capsule navigates, '
-      'the settings slide the bar', (tester) async {
+  testWidgets('the ur design opens as its own: the classic bar navigates, '
+      'no bar style to pick', (tester) async {
     stillMotion(tester);
     tester.view.physicalSize = const Size(400, 860);
     tester.view.devicePixelRatio = 1;
@@ -3566,9 +3565,9 @@ void main() {
 
     final l = await AppLocalizations.delegate.load(const Locale('en'));
 
-    // The floating glass capsule carries the two tabs; the chosen Home
-    // seat wears its name, the Settings seat its icon alone.
-    expect(find.byType(UrGlassNav), findsOneWidget);
+    // The classic bar carries the two tabs; the chosen Home seat wears its
+    // name, the Settings seat its icon alone.
+    expect(find.byType(UrNavBar), findsOneWidget);
     expect(find.text(l.navOverview), findsOneWidget);
 
     // A tap on the Settings seat (its icon) opens the ur settings page.
@@ -3576,33 +3575,10 @@ void main() {
     await settle(tester);
     expect(find.byType(UrSettingsPage), findsOneWidget);
 
-    // The appearance card's navigation row picks the sliding capsule:
-    // the bar at the foot changes its seat without leaving the page.
-    // The page builds its sections as they walk into view, so the row
-    // is dragged in before the tap.
-    final styleRow = find.text(l.urNavStyle);
-    await tester.scrollUntilVisible(
-      styleRow,
-      200.0,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await settle(tester);
-    await tester.tap(styleRow);
-    await settle(tester);
-    await tester.tap(find.text(l.urNavSliding).last);
-    await settle(tester);
-    expect(settings.urNavStyle, 'capsule');
-    expect(find.byType(UrSlidingCapsuleNav), findsOneWidget);
-    expect(find.byType(UrGlassNav), findsNothing);
-
-    // The classic bar stands behind the same row.
-    await tester.ensureVisible(styleRow);
-    await settle(tester);
-    await tester.tap(styleRow);
-    await settle(tester);
-    await tester.tap(find.text(l.urNavClassic).last);
-    await settle(tester);
-    expect(settings.urNavStyle, 'classic');
+    // The appearance card has no navigation-style row to pick from: the
+    // classic bar is the design's only navigation now, and it stands at
+    // the foot under the page.
+    expect(find.byIcon(Icons.dock_rounded), findsNothing);
     expect(find.byType(UrNavBar), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());

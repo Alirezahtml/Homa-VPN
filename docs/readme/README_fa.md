@@ -55,7 +55,17 @@
 
 🌙 پوسته روشن و تیره
 
-🎨 هشت طرح صفحهٔ اصلی — چرخ شیشه‌ای، جعبهٔ بنتو، روزنامه، iOS، پیکسل Material You، زد، اثیر و جی‌تی‌ای خودِ بازی — هر کدام یک پوشش کامل از خودش: کارت‌ها، ناوبری، نقشهٔ جهان، حرکت‌ها، و شکل خودش برای نشان دادن کشورها (چرخ، تختهٔ کاشی‌ها، نمایهٔ چاپی روزنامه، دستهٔ مدال‌ها، تراشه‌های فیلتر، کپسول‌های گزینه‌ای، تختهٔ صفحه‌صفحه‌ای، چرخ اسلحه)
+🧊 خانهٔ URnetwork (پیش‌فرض): حساب و مصرفش در یک کارت، و کرهٔ زنده‌ای که به کشوری می‌چرخد که تونل در آن ایستاده است
+
+🏠 ویجت‌های صفحهٔ اصلی: اتصال و حالتش روی صفحهٔ اصلی گوشی، بدون باز کردن برنامه
+
+🩺 اجرای عیب‌یابی: اتصال، DNS و تونل با یک لمس بررسی می‌شوند
+
+📶 اشتراک هات‌اسپات: دستگاه‌های روی هات‌اسپات گوشی می‌توانند از VPN استفاده کنند
+
+⚪ نشان پیکسلی کرهٔ زمین: جهان روی شبکهٔ مربعی، همان‌طور که طرح URnetwork می‌کشد
+
+🎨 شش طرح صفحهٔ اصلی — URnetwork (پیش‌فرض)، چرخ، جعبهٔ بنتو، روزنامه، iOS و پیکسل Material You — هر کدام یک پوشش کامل از خودش: کارت‌ها، ناوبری، نقشهٔ جهان و حرکت‌های خودش
 
 🛡 اپن سورس، کاملا امن و کامیونیتی محور
 
@@ -64,19 +74,15 @@
 ## 📸 تصاویر
 
 <p align="center" dir="ltr">
-<img src="../screenshots/design_wheel.webp" width="180" alt="Wheel design">&nbsp;&nbsp;
 <img src="../screenshots/design_bento.webp" width="180" alt="Bento design">&nbsp;&nbsp;
-<img src="../screenshots/design_gazette.webp" width="180" alt="Gazette design"><br>
-<img src="../screenshots/design_ios.webp" width="180" alt="iOS design">&nbsp;&nbsp;
+<img src="../screenshots/design_gazette.webp" width="180" alt="Gazette design">&nbsp;&nbsp;
+<img src="../screenshots/design_ios.webp" width="180" alt="iOS design"><br>
 <img src="../screenshots/design_pixel.webp" width="180" alt="Pixel design">&nbsp;&nbsp;
-<img src="../screenshots/design_zed.webp" width="180" alt="Zed design"><br>
-<img src="../screenshots/design_aether.webp" width="180" alt="Aether design">&nbsp;&nbsp;
-<img src="../screenshots/design_gta.webp" width="180" alt="GTA design">&nbsp;&nbsp;
-<img src="../screenshots/design_servers.webp" width="180" alt="Servers"><br>
+<img src="../screenshots/design_servers.webp" width="180" alt="Servers">&nbsp;&nbsp;
 <img src="../screenshots/design_settings.webp" width="180" alt="Settings">
 </p>
 
-*طرح‌های صفحهٔ اصلی — چرخ، جعبهٔ بنتو، روزنامه، iOS، پیکسل، زد، اثیر و جی‌تی‌ای — هر کدام پوشش کامل خودش و شکل خودش برای پرچم‌ها: چرخ، تختهٔ کاشی‌ها، نمایهٔ مقصدهای روزنامه، مدال‌ها، تراشه‌ها، کپسول‌ها، تختهٔ صفحه‌صفحه‌ای و چرخ اسلحه. دو تصویر آخر: سرورها و تنظیمات.*
+*برخی از طرح‌های صفحهٔ اصلی — جعبهٔ بنتو، روزنامه، iOS و پیکسل Material You — و صفحه‌های سرورها و تنظیمات. خانهٔ URnetwork (پیش‌فرض برنامه) و چرخ، شش طرح را کامل می‌کنند.*
 
 ## 📥 دانلود مستقیم
 

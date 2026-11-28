@@ -3045,29 +3045,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get urSectionAbout =>
       'Névjegy';
 
-  @override
-  String get urNavStyle =>
-      'Navigációs stílus';
 
-  @override
-  String get urNavStyleNote =>
-      'Megváltoztatja a képernyő alján lévő sáv külsejét.';
 
-  @override
-  String get urNavMorphing =>
-      'Morphing';
 
-  @override
-  String get urNavNeon =>
-      'Neon ragyogás';
 
-  @override
-  String get urNavBubble =>
-      'Buborék';
 
-  @override
-  String get urNavCapsule =>
-      'Kapszula';
 
   @override
   String get urBatterySaverNote =>
@@ -3236,14 +3218,8 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get urNotConnectedMap => 'Nincs kapcsolat';
 
-  @override
-  String get urNavGlass => 'Üveg';
 
-  @override
-  String get urNavSliding => 'Csúszó kapszula';
 
-  @override
-  String get urNavClassic => 'Klasszikus';
 
   @override
   String get urProfile => 'Fiók';
@@ -3256,6 +3232,12 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get wn75 => 'Az ur dizájn most az app sajátja: a lebegő üvegkapszula viszi alapból a navigációt, a beállításokban mellette a csúszó kapszula és a klasszikus sáv; a gömb arra az országra fordul, ahol az alagút áll; a fiók a használati sávjával jelenik meg a fiókban; és minden kártya szövege egészben olvasható, többé nincs szóvágás.';
+  @override
+  String get wn76Mark => 'Az alkalmazás új jele: a pixelgömb — a világ a négyszögrácson, ahogy az ur dizájn rajzolja, egy kék pixellel ott, ahol az alagút áll — a launcher ikonján, az asztali ikonokon és a Névjegy oldalon.';
+  @override
+  String get wn76Nav => 'A navigáció visszatér a klasszikus sávra, tisztábban mint korábban: a sáv felső élének alatt vékony rózsaszín sáv csúszik a választott fülre. A lebegő kinézetek eltűntek, a beállítások sorukkal együtt.';
+  @override
+  String get wn76Button => 'A csatlakozás gombja megtartja alakját és részleteket kap: egy fénysugár a kitöltés felső szélén, puha ragyogás alatta, sima átmenet az állapotok közt, és élő zöld pont a szó mellett, amíg az alagút áll.';
 
   @override
   String get wn72Settings =>

@@ -3038,29 +3038,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get urSectionAbout =>
       'Acerca';
 
-  @override
-  String get urNavStyle =>
-      'Estilo de navegação';
 
-  @override
-  String get urNavStyleNote =>
-      'Muda o aspeto da barra no fundo do ecrã.';
 
-  @override
-  String get urNavMorphing =>
-      'Morfing';
 
-  @override
-  String get urNavNeon =>
-      'Brilho néon';
 
-  @override
-  String get urNavBubble =>
-      'Bolha';
 
-  @override
-  String get urNavCapsule =>
-      'Cápsula';
 
   @override
   String get urBatterySaverNote =>
@@ -3229,14 +3211,8 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get urNotConnectedMap => 'Não conectado';
 
-  @override
-  String get urNavGlass => 'Vidro';
 
-  @override
-  String get urNavSliding => 'Cápsula deslizante';
 
-  @override
-  String get urNavClassic => 'Clássico';
 
   @override
   String get urProfile => 'Conta';
@@ -3249,6 +3225,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get wn75 => 'O design ur abre como o próprio do app: a cápsula de vidro flutuante guia a navegação por padrão, com a cápsula deslizante e a barra clássica ao lado nas configurações; o globo gira ao país onde o túnel se ergue; a gaveta veste a conta com sua barra de uso; e o texto de cada cartão se lê inteiro, sem mais palavras cortadas.';
+  @override
+  String get wn76Mark => 'Um novo símbolo: o globo de pixels — o mundo na malha quadrada, como o traça o desenho ur, com um pixel azul onde o túnel se ergue — no ícone da app, nos ícones de desktop e na página «Sobre».';
+  @override
+  String get wn76Nav => 'A navegação volta à barra clássica, mais limpa que antes: um fio rosa fino desliza sob a borda superior da barra até ao separador escolhido. As aparências flutuantes partiram, com a sua fila de definições.';
+  @override
+  String get wn76Button => 'O botão de ligação mantém a forma e ganha detalhes: um sopro de luz no topo do preenchimento, um brilho suave por baixo, uma transição suave entre estados e um ponto verde vivo junto à palavra enquanto o túnel se mantém.';
 
   @override
   String get wn72Settings =>

@@ -121,12 +121,6 @@ class AppSettings extends ChangeNotifier {
   /// lands in the file — the looks that left among them — reads as the ur.
   String homeDesign = 'ur';
 
-  /// The ur design's bottom bar: 'glass' (the floating glass capsule, the
-  /// design's own default), 'capsule' (the sliding capsule — the solid
-  /// blue seat gliding between the tabs) or 'classic' (the original's
-  /// own black bar). Whatever else lands in the file reads as the glass.
-  String urNavStyle = 'glass';
-
   /// The countries the user pinned in the flag wheel: they lead the wheel
   /// (after the recommended places), and the launcher's long-press menu
   /// carries the first four as "connect here" shortcuts. Saved order.
@@ -308,14 +302,6 @@ class AppSettings extends ChangeNotifier {
     _ => 'ur',
   };
 
-  /// The ur bar's style a stored key asks for. Only the three that stand
-  /// are kept; anything else reads as the glass.
-  static String urNavStyleFor(String? key) => switch (key) {
-    'capsule' => 'capsule',
-    'classic' => 'classic',
-    _ => 'glass',
-  };
-
   Locale? get locale => language.isEmpty ? null : localeOf(language);
 
   /// The routing region most users of [language] want: Persian is Iran,
@@ -410,9 +396,6 @@ class AppSettings extends ChangeNotifier {
         if (j['home_design'] case final String d) {
           s.homeDesign = homeDesignFor(d);
         }
-        if (j['ur_nav_style'] case final String n) {
-          s.urNavStyle = urNavStyleFor(n);
-        }
         if (j['favorite_countries'] case final List<Object?> codes) {
           s.favoriteCountries = [
             for (final code in codes) if (code is String) code,
@@ -491,7 +474,6 @@ class AppSettings extends ChangeNotifier {
     int? customAccent,
     List<String>? favoriteCountries,
     String? homeDesign,
-    String? urNavStyle,
     String? speedTestSize,
     String? mapStyle,
     String? mapKind,
@@ -531,9 +513,6 @@ class AppSettings extends ChangeNotifier {
     this.customAccent = customAccent ?? this.customAccent;
     if (homeDesign != null) {
       this.homeDesign = homeDesignFor(homeDesign);
-    }
-    if (urNavStyle != null) {
-      this.urNavStyle = urNavStyleFor(urNavStyle);
     }
     if (speedTestSize != null) {
       this.speedTestSize = switch (speedTestSize) {
@@ -634,7 +613,6 @@ class AppSettings extends ChangeNotifier {
           'accent': accentKey,
           'custom_accent': customAccent,
           'home_design': homeDesign,
-          'ur_nav_style': urNavStyle,
           'speed_test_size': speedTestSize,
           'favorite_countries': favoriteCountries,
           'map_style': mapStyle,

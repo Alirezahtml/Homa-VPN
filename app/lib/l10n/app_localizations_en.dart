@@ -3036,29 +3036,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get urSectionAbout =>
       'About';
 
-  @override
-  String get urNavStyle =>
-      'Navigation style';
 
-  @override
-  String get urNavStyleNote =>
-      'The look of the bar at the screen\'s foot.';
 
-  @override
-  String get urNavMorphing =>
-      'Morphing';
 
-  @override
-  String get urNavNeon =>
-      'Neon glow';
 
-  @override
-  String get urNavBubble =>
-      'Bubble';
 
-  @override
-  String get urNavCapsule =>
-      'Capsule';
 
   @override
   String get urBatterySaverNote =>
@@ -3227,14 +3209,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get urNotConnectedMap => 'Not connected';
 
-  @override
-  String get urNavGlass => 'Glass';
 
-  @override
-  String get urNavSliding => 'Sliding capsule';
 
-  @override
-  String get urNavClassic => 'Classic';
 
   @override
   String get urProfile => 'Account';
@@ -3247,6 +3223,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wn75 => 'The ur design opens as the app\'s own: the floating glass capsule navigates by default, with the sliding capsule and the classic bar beside it in the settings; the globe turns to the country the tunnel stands in; the drawer wears the account with its usage bar; and every card\'s text reads whole, no more cut words.';
+  @override
+  String get wn76Mark => 'A new mark: the pixel globe — the world on the square grid, the way the ur design draws it, with one blue pixel where the tunnel stands — on the launcher, the desktop icons and the about page.';
+  @override
+  String get wn76Nav => 'The navigation returns to the classic bar, cleaner than before: a slim pink hair glides under the bar\'s top edge to the chosen tab. The floating looks left, and their settings row with them.';
+  @override
+  String get wn76Button => 'The connect button keeps its shape and gains its details: a breath of light along the fill\'s top edge, a soft glow under it, a smooth cross-fade between the states, and a live green dot beside the word while the tunnel stands.';
 
   @override
   String get wn72Settings =>

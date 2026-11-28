@@ -2854,29 +2854,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get urSectionAbout =>
       '关于';
 
-  @override
-  String get urNavStyle =>
-      '导航样式';
 
-  @override
-  String get urNavStyleNote =>
-      '改变屏幕底部导航栏的样子。';
 
-  @override
-  String get urNavMorphing =>
-      '形变';
 
-  @override
-  String get urNavNeon =>
-      '霓虹辉光';
 
-  @override
-  String get urNavBubble =>
-      '气泡';
 
-  @override
-  String get urNavCapsule =>
-      '胶囊';
 
   @override
   String get urBatterySaverNote =>
@@ -3044,14 +3026,8 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get urNotConnectedMap => '未连接';
 
-  @override
-  String get urNavGlass => '玻璃';
 
-  @override
-  String get urNavSliding => '滑动胶囊';
 
-  @override
-  String get urNavClassic => '经典';
 
   @override
   String get urProfile => '账户';
@@ -3064,6 +3040,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get wn75 => 'ur 设计成为应用自己的门面：悬浮玻璃胶囊默认担起导航，设置里旁边是滑动胶囊与经典栏；地球转向隧道所立的国家；抽屉穿上带用量条的账户；且每张卡片的文字完整可读，不再有被截断的词。';
+  @override
+  String get wn76Mark => '应用的新标识：像素地球——世界落在方格网格上，正是 ur 设计画它的方式，隧道所立之处有一枚蓝色像素——出现在启动图标、桌面图标与关于页。';
+  @override
+  String get wn76Nav => '导航回归经典栏，比以前更干净：一条纤细的粉色横线沿栏顶边缘滑向所选标签。悬浮样式已离去，连同它们的设置行。';
+  @override
+  String get wn76Button => '连接按钮保持原形，细节更足：填充上缘一线微光、下方一圈柔光、状态间的平滑过渡，以及隧道在线时字旁的绿色活点。';
 
   @override
   String get wn72Settings =>
@@ -5953,29 +5935,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get urSectionAbout =>
       '關於';
 
-  @override
-  String get urNavStyle =>
-      '導覽樣式';
 
-  @override
-  String get urNavStyleNote =>
-      '改變螢幕底部導覽列的樣子。';
 
-  @override
-  String get urNavMorphing =>
-      '形變';
 
-  @override
-  String get urNavNeon =>
-      '霓虹光暈';
 
-  @override
-  String get urNavBubble =>
-      '氣泡';
 
-  @override
-  String get urNavCapsule =>
-      '膠囊';
 
   @override
   String get urBatterySaverNote =>
@@ -6144,14 +6108,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get urNotConnectedMap => '未連線';
 
-  @override
-  String get urNavGlass => '玻璃';
 
-  @override
-  String get urNavSliding => '滑動膠囊';
 
-  @override
-  String get urNavClassic => '經典';
 
   @override
   String get urProfile => '帳戶';
@@ -6164,6 +6122,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get wn75 => 'ur 設計成為應用自己的門面：懸浮玻璃膠囊預設擔起導航，設定裡旁邊是滑動膠囊與經典欄；地球轉向隧道所立的國家；抽屜穿上帶用量條的帳戶；且每張卡片的文字完整可讀，不再有被截斷的詞。';
+  @override
+  String get wn76Mark => '应用的新标识：像素地球——世界落在方格网格上，正是 ur 设计画它的方式，隧道所立之处有一枚蓝色像素——出现在启动图标、桌面图标与关于页。';
+  @override
+  String get wn76Nav => '导航回归经典栏，比以前更干净：一条纤细的粉色横线沿栏顶边缘滑向所选标签。悬浮样式已离去，连同它们的设置行。';
+  @override
+  String get wn76Button => '连接按钮保持原形，细节更足：填充上缘一线微光、下方一圈柔光、状态间的平滑过渡，以及隧道在线时字旁的绿色活点。';
 
   @override
   String get wn72Settings =>

@@ -3034,29 +3034,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get urSectionAbout =>
       'حول';
 
-  @override
-  String get urNavStyle =>
-      'نمط التنقل';
 
-  @override
-  String get urNavStyleNote =>
-      'يغيّر شكل الشريط أسفل الشاشة.';
 
-  @override
-  String get urNavMorphing =>
-      'متحوّل';
 
-  @override
-  String get urNavNeon =>
-      'توهّج نيون';
 
-  @override
-  String get urNavBubble =>
-      'فقاعات';
 
-  @override
-  String get urNavCapsule =>
-      'كبسولة';
 
   @override
   String get urBatterySaverNote =>
@@ -3225,14 +3207,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get urNotConnectedMap => 'غير متصل';
 
-  @override
-  String get urNavGlass => 'زجاجي';
 
-  @override
-  String get urNavSliding => 'كبسولة منزلقة';
 
-  @override
-  String get urNavClassic => 'كلاسيكي';
 
   @override
   String get urProfile => 'الحساب';
@@ -3245,6 +3221,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wn75 => 'يصبح تصميم ur واجهة التطبيق نفسها: الكبسولة الزجاجية العائمة تقود التنقل افتراضيًا، وفي الإعدادات بجانبها الكبسولة المنزلقة والشريط الكلاسيكي؛ الكرة تدور إلى البلد الذي يقف فيه النفق؛ ويلبس الدرج الحساب بشريط استخدامه؛ ويُقرأ نص كل بطاقة كاملًا، لا كلمات مقطوعة بعد اليوم.';
+  @override
+  String get wn76Mark => 'شعار جديد للتطبيق: الكرة البكسلية — العالم على شبكة مربّعة كما يرسمه تصميم ur، مع بكسل أزرق حيث يقف النفق — على أيقونة المشغّل والأيقونات المكتبية وصفحة «حول».';
+  @override
+  String get wn76Nav => 'يعود التنقّل إلى الشريط الكلاسيكي، أنظف من قبل: خصلة وردية رقيقة تنزلق تحت الحافة العليا للشريط نحو التبويب المختار. رحلت المظاهر العائمة، ومعها صفّ الإعدادات.';
+  @override
+  String get wn76Button => 'يحتفظ زر الاتصال بشكله ويكسب تفاصيله: خيالٌ من النور على حافته العليا، وهالة ناعمة تحته، وانتقال سلس بين الحالات، ونقطة خضراء حيّة بجانب الكلمة ما دام النفق قائماً.';
 
   @override
   String get wn72Settings =>

@@ -53,7 +53,17 @@
 
 🌙 Светлая и тёмная темы
 
-🎨 Восемь дизайнов главной — стеклянное колесо, коробка бенто, газета Gazette, iOS, Material You в Pixel, Zed, Aether и GTA самой игры — каждый со своим полным обликом: карточки, навигация, карта мира, движение и свой способ показывать страны (колесо, доска плиток, печатный указатель газеты, колода медалей, фильтр-чипы, капсульные варианты, постраничная доска, колесо оружия)
+🧊 Главная URnetwork (по умолчанию): аккаунт и его расход на одной карточке, и живой глобус, который поворачивается к стране, где стоит туннель
+
+🏠 Виджеты домашнего экрана: подключение и его состояние прямо на домашнем экране телефона, без открытия приложения
+
+🩺 Запуск диагностики: подключение, DNS и туннель — проверка в одно касание
+
+📶 Раздача через хот-спот: устройства в хот-споте телефона могут пользоваться VPN через него
+
+⚪ Пиксельный глобус — знак приложения: мир на квадратной сетке, как рисует его стиль URnetwork
+
+🎨 Шесть дизайнов главной — URnetwork (по умолчанию), колесо, коробка бенто, газета Gazette, iOS и Material You в Pixel — каждый со своим полным обликом: свои карточки, своя навигация, своя карта мира и своё движение
 
 🛡 Открытый исходный код, безопасность и развитие сообществом
 
@@ -62,19 +72,15 @@
 ## 📸 Скриншоты
 
 <p align="center">
-<img src="../screenshots/design_wheel.webp" width="180" alt="Wheel design">&nbsp;&nbsp;
 <img src="../screenshots/design_bento.webp" width="180" alt="Bento design">&nbsp;&nbsp;
-<img src="../screenshots/design_gazette.webp" width="180" alt="Gazette design"><br>
-<img src="../screenshots/design_ios.webp" width="180" alt="iOS design">&nbsp;&nbsp;
+<img src="../screenshots/design_gazette.webp" width="180" alt="Gazette design">&nbsp;&nbsp;
+<img src="../screenshots/design_ios.webp" width="180" alt="iOS design"><br>
 <img src="../screenshots/design_pixel.webp" width="180" alt="Pixel design">&nbsp;&nbsp;
-<img src="../screenshots/design_zed.webp" width="180" alt="Zed design"><br>
-<img src="../screenshots/design_aether.webp" width="180" alt="Aether design">&nbsp;&nbsp;
-<img src="../screenshots/design_gta.webp" width="180" alt="GTA design">&nbsp;&nbsp;
-<img src="../screenshots/design_servers.webp" width="180" alt="Servers"><br>
+<img src="../screenshots/design_servers.webp" width="180" alt="Servers">&nbsp;&nbsp;
 <img src="../screenshots/design_settings.webp" width="180" alt="Settings">
 </p>
 
-*Дизайны главной — колесо, коробка бенто, Gazette, iOS, Pixel, Zed, Aether и GTA — каждый со своим обликом и своим способом показывать флаги: колесо, доска плиток, печатный указатель направлений, медали, чипы, капсулы, постраничная доска. Последние два: серверы и настройки.*
+*Некоторые дизайны главной — коробка бенто, газета Gazette, iOS и Material You в Pixel — а также страницы серверов и настроек. Главная URnetwork (по умолчанию) и колесо завершают шесть.*
 
 ## 📥 Скачать
 

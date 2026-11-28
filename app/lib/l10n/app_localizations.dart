@@ -5277,41 +5277,11 @@ abstract class AppLocalizations {
   /// **'About'**
   String get urSectionAbout;
 
-  /// No description provided for @urNavStyle.
-  ///
-  /// In en, this message translates to:
-  /// **'Navigation style'**
-  String get urNavStyle;
 
-  /// No description provided for @urNavStyleNote.
-  ///
-  /// In en, this message translates to:
-  /// **'The look of the bar at the screen\'s foot.'**
-  String get urNavStyleNote;
 
-  /// No description provided for @urNavMorphing.
-  ///
-  /// In en, this message translates to:
-  /// **'Morphing'**
-  String get urNavMorphing;
 
-  /// No description provided for @urNavNeon.
-  ///
-  /// In en, this message translates to:
-  /// **'Neon glow'**
-  String get urNavNeon;
 
-  /// No description provided for @urNavBubble.
-  ///
-  /// In en, this message translates to:
-  /// **'Bubble'**
-  String get urNavBubble;
 
-  /// No description provided for @urNavCapsule.
-  ///
-  /// In en, this message translates to:
-  /// **'Capsule'**
-  String get urNavCapsule;
 
   /// No description provided for @urBatterySaverNote.
   ///
@@ -5561,21 +5531,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not connected'**
   String get urNotConnectedMap;
-  /// No description provided for @urNavGlass.
-  ///
-  /// In en, this message translates to:
-  /// **'Glass'**
-  String get urNavGlass;
-  /// No description provided for @urNavSliding.
-  ///
-  /// In en, this message translates to:
-  /// **'Sliding capsule'**
-  String get urNavSliding;
-  /// No description provided for @urNavClassic.
-  ///
-  /// In en, this message translates to:
-  /// **'Classic'**
-  String get urNavClassic;
   /// No description provided for @urProfile.
   ///
   /// In en, this message translates to:
@@ -5596,6 +5551,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The ur design opens as the app\'s own: the floating glass capsule navigates by default, with the sliding capsule and the classic bar beside it in the settings; the globe turns to the country the tunnel stands in; the drawer wears the account with its usage bar; and every card\'s text reads whole, no more cut words.'**
   String get wn75;
+  /// No description provided for @wn76Mark.
+  String get wn76Mark;
+  /// No description provided for @wn76Nav.
+  String get wn76Nav;
+  /// No description provided for @wn76Button.
+  String get wn76Button;
 
 
 

@@ -3045,29 +3045,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get urSectionAbout =>
       'О программе';
 
-  @override
-  String get urNavStyle =>
-      'Стиль навигации';
 
-  @override
-  String get urNavStyleNote =>
-      'Меняет вид панели внизу экрана.';
 
-  @override
-  String get urNavMorphing =>
-      'Морфинг';
 
-  @override
-  String get urNavNeon =>
-      'Неоновое свечение';
 
-  @override
-  String get urNavBubble =>
-      'Пузыри';
 
-  @override
-  String get urNavCapsule =>
-      'Капсула';
 
   @override
   String get urBatterySaverNote =>
@@ -3236,14 +3218,8 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get urNotConnectedMap => 'Нет подключения';
 
-  @override
-  String get urNavGlass => 'Стекло';
 
-  @override
-  String get urNavSliding => 'Скользящая капсула';
 
-  @override
-  String get urNavClassic => 'Классика';
 
   @override
   String get urProfile => 'Аккаунт';
@@ -3256,6 +3232,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get wn75 => 'Дизайн ur становится собственным лицом приложения: плавающая стеклянная капсула ведёт навигацию по умолчанию, рядом в настройках — скользящая капсула и классическая панель; глобус поворачивается к стране, где стоит туннель; ящик носит аккаунт с его шкалой расхода; и текст каждой карточки читается целиком — больше никаких обрезанных слов.';
+  @override
+  String get wn76Mark => 'Новый знак приложения: пиксельный глобус — мир на квадратной сетке, как рисует его стиль ur, с синим пикселем там, где стоит туннель — на иконке запуска, значках рабочего стола и странице «О программе».';
+  @override
+  String get wn76Nav => 'Навигация возвращается к классической панели, чище прежнего: тонкая розовая чёрточка скользит под верхним краем панели к выбранной вкладке. Плавающие виды ушли — вместе со своей строкой настроек.';
+  @override
+  String get wn76Button => 'Кнопка подключения сохраняет форму и получает детали: проблеск света по верхнему краю заливки, мягкое свечение под ней, плавный переход между состояниями и живая зелёная точка у слова, пока туннель стоит.';
 
   @override
   String get wn72Settings =>

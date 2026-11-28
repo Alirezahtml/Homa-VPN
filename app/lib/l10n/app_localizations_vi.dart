@@ -3030,29 +3030,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get urSectionAbout =>
       'Giới thiệu';
 
-  @override
-  String get urNavStyle =>
-      'Kiểu điều hướng';
 
-  @override
-  String get urNavStyleNote =>
-      'Đổi diện mạo thanh ở chân màn hình.';
 
-  @override
-  String get urNavMorphing =>
-      'Biến hình';
 
-  @override
-  String get urNavNeon =>
-      'Quang neb';
 
-  @override
-  String get urNavBubble =>
-      'Bong bóng';
 
-  @override
-  String get urNavCapsule =>
-      'Viên nang';
 
   @override
   String get urBatterySaverNote =>
@@ -3221,14 +3203,8 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get urNotConnectedMap => 'Chưa kết nối';
 
-  @override
-  String get urNavGlass => 'Kính';
 
-  @override
-  String get urNavSliding => 'Viên trượt';
 
-  @override
-  String get urNavClassic => 'Cổ điển';
 
   @override
   String get urProfile => 'Tài khoản';
@@ -3241,6 +3217,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get wn75 => 'Thiết kế ur giờ là mặt riêng của ứng dụng: viên kính nổi dẫn đường mặc định, với viên trượt và thanh cổ điển bên cạnh trong cài đặt; quả cầu xoay sang quốc gia nơi đường hầm đứng; ngăn kéo khoác lên tài khoản cùng thanh dùng của nó; và chữ trên mỗi thẻ đọc trọn vẹn, không còn từ bị cắt.';
+  @override
+  String get wn76Mark => 'Dấu hiệu mới của ứng dụng: quả cầu pixel — thế giới trên lưới vuông, như thiết kế ur vẽ, với một pixel xanh ở nơi đường hầm đứng — trên biểu tượng launcher, các biểu tượng desktop và trang Giới thiệu.';
+  @override
+  String get wn76Nav => 'Điều hướng trở lại thanh cổ điển, sạch sẽ hơn trước: một vệt hồng mảnh trượt dưới mép trên của thanh tới tab đã chọn. Các vẻ ngoài nổi đã ra đi, cùng hàng cài đặt của chúng.';
+  @override
+  String get wn76Button => 'Nút kết nối giữ nguyên dáng và có thêm chi tiết: một vệt sáng trên mép trên của nền, quầng sáng mềm phía dưới, chuyển mượt giữa các trạng thái, và chấm xanh sống động bên cạnh chữ khi đường hầm còn đứng.';
 
   @override
   String get wn72Settings =>

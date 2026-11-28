@@ -53,7 +53,17 @@
 
 🌙 浅色和深色主题
 
-🎨 八种主页设计 — 玻璃转轮、便当盒、报纸 Gazette、iOS、Material You 的 Pixel、Zed、Aether 与游戏本色的 GTA — 每种都是完整的外观：自己的卡片、导航、世界地图、动效，以及各自展示国家的方式（转轮、拼块板、报纸的印刷索引、奖牌卡组、筛选芯片、胶囊选项、分页板、武器轮盘）
+🧊 URnetwork 主页（默认）：账户与用量在一张卡片里，地球实时转向隧道所立的国家
+
+🏠 主屏幕小组件：无需打开应用，连接与状态就在手机主屏上
+
+🩺 运行诊断：连接、DNS 与隧道，一键检查
+
+📶 热点共享：手机热点上的设备可以通过它使用 VPN
+
+⚪ 像素地球标识：世界落在方格网格上，正是 URnetwork 设计画它的方式
+
+🎨 六种主页设计 — URnetwork（默认）、转轮、便当盒、Gazette、iOS 与 Material You 的 Pixel — 每种都是完整的外观：自己的卡片、导航、世界地图与动效
 
 🛡 开源、安全、社区驱动
 
@@ -62,19 +72,15 @@
 ## 📸 截图
 
 <p align="center">
-<img src="../screenshots/design_wheel.webp" width="180" alt="Wheel design">&nbsp;&nbsp;
 <img src="../screenshots/design_bento.webp" width="180" alt="Bento design">&nbsp;&nbsp;
-<img src="../screenshots/design_gazette.webp" width="180" alt="Gazette design"><br>
-<img src="../screenshots/design_ios.webp" width="180" alt="iOS design">&nbsp;&nbsp;
+<img src="../screenshots/design_gazette.webp" width="180" alt="Gazette design">&nbsp;&nbsp;
+<img src="../screenshots/design_ios.webp" width="180" alt="iOS design"><br>
 <img src="../screenshots/design_pixel.webp" width="180" alt="Pixel design">&nbsp;&nbsp;
-<img src="../screenshots/design_zed.webp" width="180" alt="Zed design"><br>
-<img src="../screenshots/design_aether.webp" width="180" alt="Aether design">&nbsp;&nbsp;
-<img src="../screenshots/design_gta.webp" width="180" alt="GTA design">&nbsp;&nbsp;
-<img src="../screenshots/design_servers.webp" width="180" alt="Servers"><br>
+<img src="../screenshots/design_servers.webp" width="180" alt="Servers">&nbsp;&nbsp;
 <img src="../screenshots/design_settings.webp" width="180" alt="Settings">
 </p>
 
-*主页设计 — 转轮、便当盒、Gazette、iOS、Pixel、Zed、Aether 与 GTA — 每种拥有自己的完整外观，也用自己的方式展示旗帜：转轮、拼块板、报纸的目的地索引、奖牌、芯片、胶囊与分页板。最后两张：服务器与设置。*
+*部分主页设计 — 便当盒、Gazette、iOS 与 Material You 的 Pixel — 以及服务器与设置页。URnetwork 主页（应用默认）与转轮补齐六种。*
 
 ## 📥 下载
 

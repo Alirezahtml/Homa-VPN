@@ -1482,12 +1482,6 @@
   "urSectionConnections": "Connections",
   "urSectionAppearance": "Appearance",
   "urSectionAbout": "About",
-  "urNavStyle": "Navigation style",
-  "urNavStyleNote": "The look of the bar at the screen's foot.",
-  "urNavMorphing": "Morphing",
-  "urNavNeon": "Neon glow",
-  "urNavBubble": "Bubble",
-  "urNavCapsule": "Capsule",
   "urBatterySaverNote": "Rests the home's motion while connected.",
   "urUsageTitle": "Session usage",
   "urUsageTotal": "Total",
@@ -1534,11 +1528,11 @@
   "urDnsBlockerNote": "Checks every name against the block list, beside any DNS choice.",
   "wn74": "The drawer carries the original's statistics sections: the transports bar and the address families under the live chart, the split apps row, the local traffic card, and the custom DNS card with its own page — presets, the manual list, and the ad blocker.",
   "urNotConnectedMap": "Not connected",
-  "urNavGlass": "Glass",
-  "urNavSliding": "Sliding capsule",
-  "urNavClassic": "Classic",
   "urProfile": "Account",
   "urUsageUsed": "Used",
   "urUsageAvailable": "Available",
-  "wn75": "The ur design opens as the app's own: the floating glass capsule navigates by default, with the sliding capsule and the classic bar beside it in the settings; the globe turns to the country the tunnel stands in; the drawer wears the account with its usage bar; and every card's text reads whole, no more cut words."
+  "wn75": "The ur design opens as the app's own: the floating glass capsule navigates by default, with the sliding capsule and the classic bar beside it in the settings; the globe turns to the country the tunnel stands in; the drawer wears the account with its usage bar; and every card's text reads whole, no more cut words.",
+  "wn76Mark": "A new mark: the pixel globe — the world on the square grid, the way the ur design draws it, with one blue pixel where the tunnel stands — on the launcher, the desktop icons and the about page.",
+  "wn76Nav": "The navigation returns to the classic bar, cleaner than before: a slim pink hair glides under the bar's top edge to the chosen tab. The floating looks left, and their settings row with them.",
+  "wn76Button": "The connect button keeps its shape and gains its details: a breath of light along the fill's top edge, a soft glow under it, a smooth cross-fade between the states, and a live green dot beside the word while the tunnel stands."
 }

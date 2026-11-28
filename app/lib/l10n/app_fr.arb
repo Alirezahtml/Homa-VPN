@@ -888,12 +888,6 @@
   "urSectionConnections": "Connexions",
   "urSectionAppearance": "Apparence",
   "urSectionAbout": "À propos",
-  "urNavStyle": "Style de navigation",
-  "urNavStyleNote": "Change l'apparence de la barre du bas de l'écran.",
-  "urNavMorphing": "Morphing",
-  "urNavNeon": "Lueur néon",
-  "urNavBubble": "Bulle",
-  "urNavCapsule": "Capsule",
   "urBatterySaverNote": "Met au repos le mouvement de la page d'accueil pendant la connexion.",
   "urUsageTitle": "Utilisation de la session",
   "urUsageTotal": "Total",
@@ -940,11 +934,11 @@
   "urDnsBlockerNote": "Vérifie chaque nom dans la liste de blocage, à côté de tout choix de DNS.",
   "wn74": "Le tiroir porte les sections de statistiques de l'original : la barre des transports et les familles d'adresses sous le graphe en direct, la ligne des applis divisées, la carte du trafic local, et la carte DNS personnalisé avec sa propre page — préréglages, liste manuelle et bloqueur de publicités.",
   "urNotConnectedMap": "Non connecté",
-  "urNavGlass": "Verre",
-  "urNavSliding": "Capsule glissante",
-  "urNavClassic": "Classique",
   "urProfile": "Compte",
   "urUsageUsed": "Utilisé",
   "urUsageAvailable": "Disponible",
-  "wn75": "Le design ur devient celui de l'app : la capsule de verre flottante conduit la navigation par défaut, avec la capsule glissante et la barre classique à côté dans les réglages ; le globe se tourne vers le pays où se dresse le tunnel ; le tiroir porte le compte avec sa barre d'usage ; et le texte de chaque carte se lit en entier, plus aucun mot coupé."
+  "wn75": "Le design ur devient celui de l'app : la capsule de verre flottante conduit la navigation par défaut, avec la capsule glissante et la barre classique à côté dans les réglages ; le globe se tourne vers le pays où se dresse le tunnel ; le tiroir porte le compte avec sa barre d'usage ; et le texte de chaque carte se lit en entier, plus aucun mot coupé.",
+  "wn76Mark": "Un nouveau symbole : le globe en pixels — le monde sur la grille carrée, comme le dessine le style ur, avec un pixel bleu là où le tunnel se tient — sur l'icône de l'app, les icônes de bureau et la page « À propos ».",
+  "wn76Nav": "La navigation revient à la barre classique, plus nette qu'avant : un fin liseré rose glisse sous le bord supérieur de la barre vers l'onglet choisi. Les apparences flottantes sont parties, avec leur rangée de réglages.",
+  "wn76Button": "Le bouton de connexion garde sa forme et gagne ses détails : un souffle de lumière sur le bord supérieur du remplissage, une lueur douce dessous, une transition souple entre les états, et un point vert vivant à côté du mot tant que le tunnel tient."
 }

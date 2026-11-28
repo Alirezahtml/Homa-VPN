@@ -3050,29 +3050,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get urSectionAbout =>
       'Acerca de';
 
-  @override
-  String get urNavStyle =>
-      'Estilo de navegación';
 
-  @override
-  String get urNavStyleNote =>
-      'Cambia el aspecto de la barra inferior.';
 
-  @override
-  String get urNavMorphing =>
-      'Morfing';
 
-  @override
-  String get urNavNeon =>
-      'Resplandor neón';
 
-  @override
-  String get urNavBubble =>
-      'Burbuja';
 
-  @override
-  String get urNavCapsule =>
-      'Cápsula';
 
   @override
   String get urBatterySaverNote =>
@@ -3241,14 +3223,8 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get urNotConnectedMap => 'Sin conexión';
 
-  @override
-  String get urNavGlass => 'Cristal';
 
-  @override
-  String get urNavSliding => 'Cápsula deslizante';
 
-  @override
-  String get urNavClassic => 'Clásico';
 
   @override
   String get urProfile => 'Cuenta';
@@ -3261,6 +3237,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get wn75 => 'El diseño ur abre como el propio de la app: la cápsula de cristal flotante guía la navegación por defecto, con la cápsula deslizante y la barra clásica junto a ella en los ajustes; el globo gira al país donde se para el túnel; el cajón viste la cuenta con su barra de uso; y el texto de cada tarjeta se lee entero, sin más palabras cortadas.';
+  @override
+  String get wn76Mark => 'Un nuevo emblema: el globo de píxeles — el mundo en la cuadrícula cuadrada, como lo dibuja el diseño ur, con un píxel azul donde está el túnel — en el icono de la app, los iconos de escritorio y la página «Acerca de».';
+  @override
+  String get wn76Nav => 'La navegación vuelve a la barra clásica, más limpia que antes: una fina línea rosa se desliza bajo el borde superior de la barra hacia la pestaña elegida. Los aspectos flotantes se fueron, con su fila de ajustes.';
+  @override
+  String get wn76Button => 'El botón de conexión conserva su forma y gana detalles: un toque de luz en el borde superior del relleno, un brillo suave debajo, una transición suave entre estados y un punto verde vivo junto a la palabra mientras el túnel sigue en pie.';
 
   @override
   String get wn72Settings =>

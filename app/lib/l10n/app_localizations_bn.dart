@@ -3023,29 +3023,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get urSectionAbout =>
       'সম্পর্কে';
 
-  @override
-  String get urNavStyle =>
-      'নেভিগেশন স্টাইল';
 
-  @override
-  String get urNavStyleNote =>
-      'স্ক্রিনের নিচের বারের চেহারা বদলায়।';
 
-  @override
-  String get urNavMorphing =>
-      'মর্ফিং';
 
-  @override
-  String get urNavNeon =>
-      'নিয়ন আভা';
 
-  @override
-  String get urNavBubble =>
-      'বাবল';
 
-  @override
-  String get urNavCapsule =>
-      'ক্যাপসুল';
 
   @override
   String get urBatterySaverNote =>
@@ -3214,14 +3196,8 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get urNotConnectedMap => 'সংযুক্ত নয়';
 
-  @override
-  String get urNavGlass => 'কাচ';
 
-  @override
-  String get urNavSliding => 'স্লাইডিং ক্যাপসুল';
 
-  @override
-  String get urNavClassic => 'ক্লাসিক';
 
   @override
   String get urProfile => 'অ্যাকাউন্ট';
@@ -3234,6 +3210,12 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get wn75 => 'ur ডিজাইন এখন অ্যাপের নিজের চেহারা: ভাসমান কাচের ক্যাপসুল স্বতঃসিদ্ধভাবে নেভিগেশন বইয়ে যায়, সেটিংসে পাশে স্লাইডিং ক্যাপসুল ও ক্লাসিক বার; গ্লোব ঘুরে যায় সেই দেশে যেখানে টানেল দাঁড়িয়ে; ড্রয়ার ব্যবহারের বারসহ অ্যাকাউন্টকে পরিয়ে ধরে; আর প্রতিটি কার্ডের লেখা সম্পূর্ণ পড়া যায়, আর কোনো কাটা শব্দ নেই।';
+  @override
+  String get wn76Mark => 'অ্যাপের নতুন চিহ্ন: পিক্সেল গ্লোব — ur ডিজাইন যেভাবে পৃথিবী আঁকে, সেই বর্গাকার গ্রিডে, যেখানে টানেল দাঁড়িয়ে সেখানে একটি নীল পিক্সেল — লঞ্চার আইকনে, ডেস্কটপ আইকনে এবং সম্পর্কে পাতায়।';
+  @override
+  String get wn76Nav => 'নেভিগেশন ক্লাসিক বারে ফিরে যায়, আগের চেয়ে পরিষ্কার: বারের উপরের কিনারার নিচে সরু গোলাপি রেখাটি নির্বাচিত ট্যাবে স্লাইড করে। ভাসমান চেহারাগুলি চলে গেছে, তাদের সেটিংস সারিসহ।';
+  @override
+  String get wn76Button => 'সংযোগ বোতাম তার আকৃতি ধরে রাখে এবং খুঁটিনাটি পায়: ভরাটের উপরের কিনারায় এক ফোঁটা আলো, নিচে নরম আভা, অবস্থার মাঝে মসৃণ রূপান্তর, এবং টানেল দাঁড়িয়ে থাকলে শব্দের পাশে জীবন্ত সবুজ বিন্দু।';
 
   @override
   String get wn72Settings =>

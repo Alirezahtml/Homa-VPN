@@ -888,12 +888,6 @@
   "urSectionConnections": "Conexiones",
   "urSectionAppearance": "Apariencia",
   "urSectionAbout": "Acerca de",
-  "urNavStyle": "Estilo de navegación",
-  "urNavStyleNote": "Cambia el aspecto de la barra inferior.",
-  "urNavMorphing": "Morfing",
-  "urNavNeon": "Resplandor neón",
-  "urNavBubble": "Burbuja",
-  "urNavCapsule": "Cápsula",
   "urBatterySaverNote": "Calma el movimiento de la página de inicio mientras estás conectado.",
   "urUsageTitle": "Uso de la sesión",
   "urUsageTotal": "Total",
@@ -940,11 +934,11 @@
   "urDnsBlockerNote": "Comprueba cada nombre contra la lista de bloqueo, junto a cualquier elección de DNS.",
   "wn74": "El cajón lleva las secciones de estadísticas del original: la barra de transportes y las familias de direcciones bajo la gráfica en vivo, la fila de apps divididas, la tarjeta de tráfico local, y la tarjeta de DNS personalizado con su propia página — preajustes, la lista manual y el bloqueador de anuncios.",
   "urNotConnectedMap": "Sin conexión",
-  "urNavGlass": "Cristal",
-  "urNavSliding": "Cápsula deslizante",
-  "urNavClassic": "Clásico",
   "urProfile": "Cuenta",
   "urUsageUsed": "Usado",
   "urUsageAvailable": "Disponible",
-  "wn75": "El diseño ur abre como el propio de la app: la cápsula de cristal flotante guía la navegación por defecto, con la cápsula deslizante y la barra clásica junto a ella en los ajustes; el globo gira al país donde se para el túnel; el cajón viste la cuenta con su barra de uso; y el texto de cada tarjeta se lee entero, sin más palabras cortadas."
+  "wn75": "El diseño ur abre como el propio de la app: la cápsula de cristal flotante guía la navegación por defecto, con la cápsula deslizante y la barra clásica junto a ella en los ajustes; el globo gira al país donde se para el túnel; el cajón viste la cuenta con su barra de uso; y el texto de cada tarjeta se lee entero, sin más palabras cortadas.",
+  "wn76Mark": "Un nuevo emblema: el globo de píxeles — el mundo en la cuadrícula cuadrada, como lo dibuja el diseño ur, con un píxel azul donde está el túnel — en el icono de la app, los iconos de escritorio y la página «Acerca de».",
+  "wn76Nav": "La navegación vuelve a la barra clásica, más limpia que antes: una fina línea rosa se desliza bajo el borde superior de la barra hacia la pestaña elegida. Los aspectos flotantes se fueron, con su fila de ajustes.",
+  "wn76Button": "El botón de conexión conserva su forma y gana detalles: un toque de luz en el borde superior del relleno, un brillo suave debajo, una transición suave entre estados y un punto verde vivo junto a la palabra mientras el túnel sigue en pie."
 }

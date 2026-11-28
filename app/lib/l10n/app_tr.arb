@@ -888,12 +888,6 @@
   "urSectionConnections": "Bağlantılar",
   "urSectionAppearance": "Görünüm",
   "urSectionAbout": "Hakkında",
-  "urNavStyle": "Gezinme stili",
-  "urNavStyleNote": "Ekranın altındaki çubuğun görünümünü değiştirir.",
-  "urNavMorphing": "Dönüşüm",
-  "urNavNeon": "Neon parıltı",
-  "urNavBubble": "Baloncuk",
-  "urNavCapsule": "Kapsül",
   "urBatterySaverNote": "Bağlıyken ana sayfanın hareketini yavaşlatır.",
   "urUsageTitle": "Oturum kullanımı",
   "urUsageTotal": "Toplam",
@@ -940,11 +934,11 @@
   "urDnsBlockerNote": "Her adı engelleme listesiyle kontrol eder, herhangi bir DNS seçimiyle birlikte.",
   "wn74": "Çekmece, özgünün istatistik bölümlerini taşır: canlı grafik altında taşıma çubuğu ve adres aileleri, bölünmüş uygulamalar satırı, yerel trafik kartı ve kendi sayfasıyla özel DNS kartı — hazır ayarlar, elle liste ve reklam engelleyici.",
   "urNotConnectedMap": "Bağlı değil",
-  "urNavGlass": "Cam",
-  "urNavSliding": "Kayar kapsül",
-  "urNavClassic": "Klasik",
   "urProfile": "Hesap",
   "urUsageUsed": "Kullanılan",
   "urUsageAvailable": "Kalan",
-  "wn75": "Ur tasarım artık uygulamanın kendisi: yüzen cam kapsül varsayılan olarak gezinmeyi taşır, ayarlarda yanında kayar kapsül ve klasik çubuk durur; küre, tünelin durduğu ülkeye döner; çekmece, kullanım çubuğuyla hesabı taşır; ve her kartın yazısı tam okunur — artık kesik sözcük yok."
+  "wn75": "Ur tasarım artık uygulamanın kendisi: yüzen cam kapsül varsayılan olarak gezinmeyi taşır, ayarlarda yanında kayar kapsül ve klasik çubuk durur; küre, tünelin durduğu ülkeye döner; çekmece, kullanım çubuğuyla hesabı taşır; ve her kartın yazısı tam okunur — artık kesik sözcük yok.",
+  "wn76Mark": "Uygulamanın yeni simgesi: piksel küre — ur tasarımının çizdiği gibi dünyanın kare ızgarası üstünde, tünelin durduğu yerde bir mavi piksel — başlatıcı simgesinde, masaüstü simgelerinde ve Hakkında sayfasında.",
+  "wn76Nav": "Gezinme klasik çubuğa geri döner, eskisinden daha temiz: çubuğun üst kenarının altında ince bir pembe çizgi seçili sekmeye kayar. Yüzen görünümler gitti, ayarlar satırlarıyla beraber.",
+  "wn76Button": "Bağlan düğmesi biçimini korur ve ayrıntılarını kazanır: dolgunun üst kenarında bir ışık nefesi, altında yumuşak bir parlama, durumlar arasında yumuşak geçiş ve tünel ayaktayken sözün yanında canlı yeşil bir nokta."
 }

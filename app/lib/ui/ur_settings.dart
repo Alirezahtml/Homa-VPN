@@ -352,18 +352,6 @@ class UrSettingsPage extends StatelessWidget {
                   onTap: () => showDesignPicker(context, settings),
                 ),
                 _HairLine(),
-                _ChoiceRow<String>(
-                  icon: Icons.dock_rounded,
-                  title: l.urNavStyle,
-                  value: settings.urNavStyle,
-                  options: [
-                    ('glass', l.urNavGlass),
-                    ('capsule', l.urNavSliding),
-                    ('classic', l.urNavClassic),
-                  ],
-                  onChanged: (v) => settings.update(urNavStyle: v),
-                ),
-                _HairLine(),
                 _ChoiceRow<ThemeMode>(
                   icon: Icons.brightness_6_outlined,
                   title: l.theme,

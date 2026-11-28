@@ -22,6 +22,7 @@ rounded square), and the tray icons:
 - The web dashboard (core/internal/service/web/icon.png): the tile, for
   the page icon and the logo.
 - The app's logo (assets/logo.png): the tile, beside its name.
+- The docs (docs/images/logo.png): the tile, the README's mark.
 - The tray icons: the symbol on a dark tile, plain while off; while
   connecting, one ring after the other along the path is filled (four
   frames); otherwise a dot of the state's color sits on the last bar,
@@ -32,9 +33,13 @@ rounded square), and the tray icons:
   proxy points at it, faded while asleep, red on an error; the first frame
   while waiting.
 
-The fox shield of the documentation is docs/images/logo.png, kept as is.
+The tile's mark is the pixel globe (pixel_globe()): the world on a square
+grid, the way the ur design draws it — a ball in the off-white ink, its
+meridians and parallels cut out of it, and one blue pixel (with a cut
+ring around it) where the tunnel stands. The HOMA brand art stays in
+tool/brand_*.png, out of every icon.
 
-Run from app/ after changing the symbol or the colors (needs Pillow):
+Run from app/ after changing the mark or the colors (needs Pillow):
 
     python tool/app_icons.py
 """
@@ -51,6 +56,7 @@ RES = os.path.join(APP, 'android', 'app', 'src', 'main', 'res')
 # the middle 72 dp (67%), so 0.46 makes it about 70% of the tile.
 ART = 0.46
 BLACK = (0, 0, 0, 255)
+NIGHT = (16, 16, 16, 255)  # the ur design's own Black, the tile
 DENSITY = {'mdpi': 1, 'hdpi': 1.5, 'xhdpi': 2, 'xxhdpi': 3, 'xxxhdpi': 4}
 WINDOWS_SIZES = [16, 20, 24, 32, 40, 48, 64, 128, 256]
 
@@ -99,6 +105,56 @@ def symbol(size, filled=None):
         x, y = NODES[n][0] * s, NODES[n][1] * s
         d.ellipse([x - r, y - r, x + r, y + r], fill=color)
     return img.resize((size, size), Image.LANCZOS)
+
+
+# --- The pixel globe, the app's own mark, drawn on the square grid the
+# --- way the ur design draws the world: the sphere in the off-white ink,
+# --- its meridians (the middle and the two at ±39°) and parallels (the
+# --- equator and the two at ±30°) cut out of it, and one blue pixel —
+# --- the connected place, ringed by a cut of its own — standing on the
+# --- upper-right of the ball.
+
+PIXEL_INK = (248, 248, 248, 255)   # OffWhite, the ball
+PIXEL_BLUE = (99, 139, 252, 255)   # Blue400, the connected pixel
+PIXEL_GRID = 17                    # cells across; the center at 8
+PIXEL_DOT = (12, 4)                # the connected cell
+
+
+def pixel_globe(ink):
+    """The globe's art: a 17x17 pixel sphere on transparent, drawn at 48
+    px a cell, [ink] for the ball. The graticule's cells and the ring
+    around the dot stay empty — whatever the tile is shows through."""
+    n, cell, k = PIXEL_GRID, 48, 4
+    px = cell * k
+    c = n // 2
+    dot_i, dot_j = PIXEL_DOT
+    img = Image.new('RGBA', (n * px, n * px), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for i in range(n):
+        for j in range(n):
+            dx, dy = (i - c) / c, (j - c) / c
+            if dx * dx + dy * dy > 1.0:
+                continue
+            on_meridian = i in (c, 3, n - 4)
+            on_parallel = j in (c, 4, n - 5)
+            if (i, j) == (dot_i, dot_j):
+                color = PIXEL_BLUE
+            elif (on_meridian or on_parallel
+                  or (max(abs(i - dot_i), abs(j - dot_j)) == 1)):
+                continue  # the cut: the tile shows through
+            else:
+                color = ink
+            d.rectangle([i * px, j * px, (i + 1) * px - 1, (j + 1) * px - 1],
+                        fill=color)
+    return img.resize((n * cell, n * cell), Image.LANCZOS)
+
+
+def pixel_globes():
+    """The mark in both faces: the off-white ball (for the dark tiles)
+    and the near-black one (for the light tile of the in-app logo)."""
+    white = pixel_globe(PIXEL_INK)
+    black = pixel_globe((10, 10, 10, 255))
+    return white, black
 
 
 # --- The official brand mark (HOMA, the eagle head), the source of every
@@ -188,14 +244,14 @@ def tile(glyph, size):
     return out
 
 
-def android(glyph):
+def android(glyph, bg=BLACK):
     for dpi, k in DENSITY.items():
         folder = os.path.join(RES, 'mipmap-' + dpi)
         os.makedirs(folder, exist_ok=True)
         px = round(108 * k)
         art_layer(glyph, px, 0.56).save(os.path.join(folder, 'ic_launcher_foreground.png'), optimize=True)
-        Image.new('RGBA', (px, px), BLACK).save(os.path.join(folder, 'ic_launcher_background.png'), optimize=True)
-        official_tile(glyph, BLACK, round(48 * k)).save(os.path.join(folder, 'ic_launcher.png'), optimize=True)
+        Image.new('RGBA', (px, px), bg).save(os.path.join(folder, 'ic_launcher_background.png'), optimize=True)
+        official_tile(glyph, bg, round(48 * k)).save(os.path.join(folder, 'ic_launcher.png'), optimize=True)
     folder = os.path.join(RES, 'mipmap-anydpi-v26')
     os.makedirs(folder, exist_ok=True)
     with open(os.path.join(folder, 'ic_launcher.xml'), 'w', newline='\n') as f:
@@ -249,8 +305,8 @@ def write_ico(path, art):
 MACOS_SIZES = [16, 32, 64, 128, 256, 512, 1024]
 
 
-def macos_icon(glyph):
-    """The 1024 px macOS icon: the black tile, 824 px with rounded corners,
+def macos_icon(glyph, bg=BLACK):
+    """The 1024 px macOS icon: the tile, 824 px with rounded corners,
     over a soft shadow, the brand art in its middle."""
     size, body = 1024, 824
     off = (size - body) // 2
@@ -259,27 +315,35 @@ def macos_icon(glyph):
     shadow = Image.new('RGBA', (size, size), (0, 0, 0, 0))
     shadow.paste((0, 0, 0, 90), (off, off + 12), mask)
     out = shadow.filter(ImageFilter.GaussianBlur(14))
-    face = Image.new('RGBA', (body, body), BLACK)
+    face = Image.new('RGBA', (body, body), bg)
     face.alpha_composite(art_layer(glyph, body, 0.62))
     out.paste(face, (off, off), mask)
     return out
 
 
-def macos(glyph):
+def macos(glyph, bg=BLACK):
     folder = os.path.join(APP, 'macos', 'Runner', 'Assets.xcassets', 'AppIcon.appiconset')
-    big = macos_icon(glyph)
+    big = macos_icon(glyph, bg)
     for n in MACOS_SIZES:
         big.resize((n, n), Image.LANCZOS).save(os.path.join(folder, 'app_icon_%d.png' % n), optimize=True)
 
 
 def app_logo(white_glyph, black_glyph):
     """The in-app logo, in both of the brand's faces: a white tile with
-    the black art for the light theme (assets/logo.png), a black tile with
-    the white art for the dark one (assets/logo_dark.png)."""
+    the black art for the light theme (assets/logo.png), a night tile
+    with the white art for the dark one (assets/logo_dark.png)."""
     official_tile(black_glyph, (255, 255, 255, 255), 256).save(
         os.path.join(APP, 'assets', 'logo.png'), optimize=True)
-    official_tile(white_glyph, (10, 10, 10, 255), 256).save(
+    official_tile(white_glyph, NIGHT, 256).save(
         os.path.join(APP, 'assets', 'logo_dark.png'), optimize=True)
+
+
+def docs_logo(square):
+    """The README's mark: the tile, 256 px."""
+    folder = os.path.join(APP, '..', 'docs', 'images')
+    os.makedirs(folder, exist_ok=True)
+    square.resize((256, 256), Image.LANCZOS).save(
+        os.path.join(folder, 'logo.png'), optimize=True)
 
 
 def windows(tile_art):
@@ -370,15 +434,16 @@ def tray():
 
 
 def main():
-    glyph_white, glyph_black = load_glyphs()
-    square = official_tile(glyph_white, BLACK, 512)
-    android(glyph_white)
+    glyph_white, glyph_black = pixel_globes()
+    square = official_tile(glyph_white, NIGHT, 512)
+    android(glyph_white, NIGHT)
     tv_banner(glyph_white)
-    macos(glyph_white)
+    macos(glyph_white, NIGHT)
     windows(square)
     core(square)
     app_logo(glyph_white, glyph_black)
     tray()
+    docs_logo(square)
 
 
 if __name__ == '__main__':

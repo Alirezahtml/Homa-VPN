@@ -59,7 +59,17 @@ For **Android, Windows, macOS, and Linux**; completely free, with no ads.
 
 🌙 Light and dark themes
 
-🎨 Eight home designs — the glass wheel, the Bento box, the newspaper Gazette, iOS, Material You's Pixel, Zed, the Aether and the game's own GTA — each a complete look of its own: cards, navigation, the world map, the motion, and its own way of showing the countries (the wheel, the board of tiles, the printed region index, the medals' deck, the filter chips, the capsule options, the paged board, the weapon wheel)
+🧊 The URnetwork home (the default): the account and its usage in one card, and the live globe that turns to the country the tunnel stands in
+
+🏠 Home-screen widgets: the connection and its state on the phone's home screen, without opening the app
+
+🩺 Run diagnostics: the connection, the DNS and the tunnel, checked in one tap
+
+📶 Hotspot sharing: the devices on the phone's hotspot can use the VPN through it
+
+⚪ The pixel globe, the app's own mark: the world on the square grid, drawn the way the URnetwork design draws it
+
+🎨 Six home designs — URnetwork (the default), the Wheel, the Bento box, the newspaper Gazette, iOS and Material You's Pixel — each a complete look of its own: its cards, its navigation, its world map and its motion
 
 🛡 Open source, secure, and community-driven
 
@@ -68,19 +78,15 @@ For **Android, Windows, macOS, and Linux**; completely free, with no ads.
 ## 📸 Screenshots
 
 <p align="center">
-<img src="docs/screenshots/design_wheel.webp" width="180" alt="Wheel design">&nbsp;&nbsp;
 <img src="docs/screenshots/design_bento.webp" width="180" alt="Bento design">&nbsp;&nbsp;
-<img src="docs/screenshots/design_gazette.webp" width="180" alt="Gazette design"><br>
-<img src="docs/screenshots/design_ios.webp" width="180" alt="iOS design">&nbsp;&nbsp;
+<img src="docs/screenshots/design_gazette.webp" width="180" alt="Gazette design">&nbsp;&nbsp;
+<img src="docs/screenshots/design_ios.webp" width="180" alt="iOS design"><br>
 <img src="docs/screenshots/design_pixel.webp" width="180" alt="Pixel design">&nbsp;&nbsp;
-<img src="docs/screenshots/design_zed.webp" width="180" alt="Zed design"><br>
-<img src="docs/screenshots/design_aether.webp" width="180" alt="Aether design">&nbsp;&nbsp;
-<img src="docs/screenshots/design_gta.webp" width="180" alt="GTA design">&nbsp;&nbsp;
-<img src="docs/screenshots/design_servers.webp" width="180" alt="Servers"><br>
+<img src="docs/screenshots/design_servers.webp" width="180" alt="Servers">&nbsp;&nbsp;
 <img src="docs/screenshots/design_settings.webp" width="180" alt="Settings">
 </p>
 
-*The home designs — the wheel, the Bento box, the Gazette, iOS, Pixel, Zed, the Aether and the GTA — each a complete look of its own, and each its own way of showing the countries: the wheel, the tiles' board, the paper's region index, the medals, the chips, the capsules, the paged board, the weapon wheel. The last two: the servers and the settings.*
+*Some of the home designs — the Bento box, the newspaper Gazette, iOS and Material You's Pixel — and the servers and the settings pages. The URnetwork home, the app's default, and the Wheel complete the six.*
 
 ## 📥 Download
 

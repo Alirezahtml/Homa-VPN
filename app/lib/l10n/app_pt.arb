@@ -888,12 +888,6 @@
   "urSectionConnections": "Ligações",
   "urSectionAppearance": "Aparência",
   "urSectionAbout": "Acerca",
-  "urNavStyle": "Estilo de navegação",
-  "urNavStyleNote": "Muda o aspeto da barra no fundo do ecrã.",
-  "urNavMorphing": "Morfing",
-  "urNavNeon": "Brilho néon",
-  "urNavBubble": "Bolha",
-  "urNavCapsule": "Cápsula",
   "urBatterySaverNote": "Acalma o movimento da página inicial enquanto ligado.",
   "urUsageTitle": "Utilização da sessão",
   "urUsageTotal": "Total",
@@ -940,11 +934,11 @@
   "urDnsBlockerNote": "Verifica cada nome na lista de bloqueio, junto a qualquer escolha de DNS.",
   "wn74": "A gaveta traz as seções de estatísticas do original: a barra de transportes e as famílias de endereços sob o gráfico ao vivo, a linha de apps divididos, o cartão de tráfego local, e o cartão de DNS personalizado com sua própria página — predefinições, lista manual e bloqueador de anúncios.",
   "urNotConnectedMap": "Não conectado",
-  "urNavGlass": "Vidro",
-  "urNavSliding": "Cápsula deslizante",
-  "urNavClassic": "Clássico",
   "urProfile": "Conta",
   "urUsageUsed": "Usado",
   "urUsageAvailable": "Disponível",
-  "wn75": "O design ur abre como o próprio do app: a cápsula de vidro flutuante guia a navegação por padrão, com a cápsula deslizante e a barra clássica ao lado nas configurações; o globo gira ao país onde o túnel se ergue; a gaveta veste a conta com sua barra de uso; e o texto de cada cartão se lê inteiro, sem mais palavras cortadas."
+  "wn75": "O design ur abre como o próprio do app: a cápsula de vidro flutuante guia a navegação por padrão, com a cápsula deslizante e a barra clássica ao lado nas configurações; o globo gira ao país onde o túnel se ergue; a gaveta veste a conta com sua barra de uso; e o texto de cada cartão se lê inteiro, sem mais palavras cortadas.",
+  "wn76Mark": "Um novo símbolo: o globo de pixels — o mundo na malha quadrada, como o traça o desenho ur, com um pixel azul onde o túnel se ergue — no ícone da app, nos ícones de desktop e na página «Sobre».",
+  "wn76Nav": "A navegação volta à barra clássica, mais limpa que antes: um fio rosa fino desliza sob a borda superior da barra até ao separador escolhido. As aparências flutuantes partiram, com a sua fila de definições.",
+  "wn76Button": "O botão de ligação mantém a forma e ganha detalhes: um sopro de luz no topo do preenchimento, um brilho suave por baixo, uma transição suave entre estados e um ponto verde vivo junto à palavra enquanto o túnel se mantém."
 }

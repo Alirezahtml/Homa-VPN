@@ -3034,29 +3034,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get urSectionAbout =>
       'Tentang';
 
-  @override
-  String get urNavStyle =>
-      'Gaya navigasi';
 
-  @override
-  String get urNavStyleNote =>
-      'Mengubah tampilan bilah di kaki layar.';
 
-  @override
-  String get urNavMorphing =>
-      'Morphing';
 
-  @override
-  String get urNavNeon =>
-      'Cahaya neon';
 
-  @override
-  String get urNavBubble =>
-      'Gelembung';
 
-  @override
-  String get urNavCapsule =>
-      'Kapsul';
 
   @override
   String get urBatterySaverNote =>
@@ -3225,14 +3207,8 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get urNotConnectedMap => 'Tidak terhubung';
 
-  @override
-  String get urNavGlass => 'Kaca';
 
-  @override
-  String get urNavSliding => 'Kapsul geser';
 
-  @override
-  String get urNavClassic => 'Klasik';
 
   @override
   String get urProfile => 'Akun';
@@ -3245,6 +3221,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get wn75 => 'Desain ur kini menjadi milik aplikasi: kapsul kaca melayang memandu navigasi secara bawaan, dengan kapsul geser dan bilah klasik di sisinya pada pengaturan; bola berputar ke negara tempat terowongan berdiri; laci mengenakan akun dengan bilah pakainya; dan teks setiap kartu terbaca utuh, tak ada lagi kata terpotong.';
+  @override
+  String get wn76Mark => 'Tanda baru aplikasi: bola dunia piksel — dunia pada kisi persegi, seperti yang digambar desain ur, dengan satu piksel biru tempat terowongan berdiri — pada ikon launcher, ikon desktop, dan halaman Tentang.';
+  @override
+  String get wn76Nav => 'Navigasi kembali ke bilah klasik, lebih bersih dari sebelumnya: garis merah muda ramping meluncur di bawah tepi atas bilah ke tab yang dipilih. Tampilan melayang pergi, bersama baris pengaturannya.';
+  @override
+  String get wn76Button => 'Tombol sambungkan mempertahankan bentuknya dan mendapat detail: seulas cahaya di tepi atas isian, cahaya lembut di bawahnya, peralihan halus antara keadaan, dan titik hijau hidup di samping kata selagi terowongan berdiri.';
 
   @override
   String get wn72Settings =>

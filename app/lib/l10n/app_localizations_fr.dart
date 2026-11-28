@@ -3054,29 +3054,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get urSectionAbout =>
       'À propos';
 
-  @override
-  String get urNavStyle =>
-      'Style de navigation';
 
-  @override
-  String get urNavStyleNote =>
-      'Change l\'apparence de la barre du bas de l\'écran.';
 
-  @override
-  String get urNavMorphing =>
-      'Morphing';
 
-  @override
-  String get urNavNeon =>
-      'Lueur néon';
 
-  @override
-  String get urNavBubble =>
-      'Bulle';
 
-  @override
-  String get urNavCapsule =>
-      'Capsule';
 
   @override
   String get urBatterySaverNote =>
@@ -3245,14 +3227,8 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get urNotConnectedMap => 'Non connecté';
 
-  @override
-  String get urNavGlass => 'Verre';
 
-  @override
-  String get urNavSliding => 'Capsule glissante';
 
-  @override
-  String get urNavClassic => 'Classique';
 
   @override
   String get urProfile => 'Compte';
@@ -3265,6 +3241,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get wn75 => 'Le design ur devient celui de l\'app : la capsule de verre flottante conduit la navigation par défaut, avec la capsule glissante et la barre classique à côté dans les réglages ; le globe se tourne vers le pays où se dresse le tunnel ; le tiroir porte le compte avec sa barre d\'usage ; et le texte de chaque carte se lit en entier, plus aucun mot coupé.';
+  @override
+  String get wn76Mark => 'Un nouveau symbole : le globe en pixels — le monde sur la grille carrée, comme le dessine le style ur, avec un pixel bleu là où le tunnel se tient — sur l\'icône de l\'app, les icônes de bureau et la page « À propos ».';
+  @override
+  String get wn76Nav => 'La navigation revient à la barre classique, plus nette qu\'avant : un fin liseré rose glisse sous le bord supérieur de la barre vers l\'onglet choisi. Les apparences flottantes sont parties, avec leur rangée de réglages.';
+  @override
+  String get wn76Button => 'Le bouton de connexion garde sa forme et gagne ses détails : un souffle de lumière sur le bord supérieur du remplissage, une lueur douce dessous, une transition souple entre les états, et un point vert vivant à côté du mot tant que le tunnel tient.';
 
   @override
   String get wn72Settings =>

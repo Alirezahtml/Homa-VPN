@@ -888,12 +888,6 @@
   "urSectionConnections": "Kapcsolatok",
   "urSectionAppearance": "Megjelenés",
   "urSectionAbout": "Névjegy",
-  "urNavStyle": "Navigációs stílus",
-  "urNavStyleNote": "Megváltoztatja a képernyő alján lévő sáv külsejét.",
-  "urNavMorphing": "Morphing",
-  "urNavNeon": "Neon ragyogás",
-  "urNavBubble": "Buborék",
-  "urNavCapsule": "Kapszula",
   "urBatterySaverNote": "Kapcsolódás közben lecsendesíti a kezdőlap mozgását.",
   "urUsageTitle": "Munkamenet használata",
   "urUsageTotal": "Összesen",
@@ -940,11 +934,11 @@
   "urDnsBlockerNote": "Minden nevet a tiltólistával ellenőriz, bármely DNS-választás mellett.",
   "wn74": "A fiók az eredeti statisztikaszakaszait hozza: a transportsáv és a címcsoportok az élő grafikon alatt, az osztott alkalmazások sora, a helyi forgalom kártyája, és a saját oldalával járó egyéni DNS-kártya — előbeállítások, kézi lista és hirdetésszűrő.",
   "urNotConnectedMap": "Nincs kapcsolat",
-  "urNavGlass": "Üveg",
-  "urNavSliding": "Csúszó kapszula",
-  "urNavClassic": "Klasszikus",
   "urProfile": "Fiók",
   "urUsageUsed": "Felhasználva",
   "urUsageAvailable": "Elérhető",
-  "wn75": "Az ur dizájn most az app sajátja: a lebegő üvegkapszula viszi alapból a navigációt, a beállításokban mellette a csúszó kapszula és a klasszikus sáv; a gömb arra az országra fordul, ahol az alagút áll; a fiók a használati sávjával jelenik meg a fiókban; és minden kártya szövege egészben olvasható, többé nincs szóvágás."
+  "wn75": "Az ur dizájn most az app sajátja: a lebegő üvegkapszula viszi alapból a navigációt, a beállításokban mellette a csúszó kapszula és a klasszikus sáv; a gömb arra az országra fordul, ahol az alagút áll; a fiók a használati sávjával jelenik meg a fiókban; és minden kártya szövege egészben olvasható, többé nincs szóvágás.",
+  "wn76Mark": "Az alkalmazás új jele: a pixelgömb — a világ a négyszögrácson, ahogy az ur dizájn rajzolja, egy kék pixellel ott, ahol az alagút áll — a launcher ikonján, az asztali ikonokon és a Névjegy oldalon.",
+  "wn76Nav": "A navigáció visszatér a klasszikus sávra, tisztábban mint korábban: a sáv felső élének alatt vékony rózsaszín sáv csúszik a választott fülre. A lebegő kinézetek eltűntek, a beállítások sorukkal együtt.",
+  "wn76Button": "A csatlakozás gombja megtartja alakját és részleteket kap: egy fénysugár a kitöltés felső szélén, puha ragyogás alatta, sima átmenet az állapotok közt, és élő zöld pont a szó mellett, amíg az alagút áll."
 }

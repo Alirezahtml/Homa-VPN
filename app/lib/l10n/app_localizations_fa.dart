@@ -3016,29 +3016,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get urSectionAbout =>
       'درباره';
 
-  @override
-  String get urNavStyle =>
-      'سبک ناوبری';
 
-  @override
-  String get urNavStyleNote =>
-      'شکل نوار پایین صفحه را تغییر می‌دهد.';
 
-  @override
-  String get urNavMorphing =>
-      'مورفینگ';
 
-  @override
-  String get urNavNeon =>
-      'درخشش نئون';
 
-  @override
-  String get urNavBubble =>
-      'حبابی';
 
-  @override
-  String get urNavCapsule =>
-      'کپسولی';
 
   @override
   String get urBatterySaverNote =>
@@ -3207,14 +3189,8 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get urNotConnectedMap => 'متصل نیست';
 
-  @override
-  String get urNavGlass => 'شیشه‌ای';
 
-  @override
-  String get urNavSliding => 'کپسول لغزان';
 
-  @override
-  String get urNavClassic => 'کلاسیک';
 
   @override
   String get urProfile => 'حساب';
@@ -3227,6 +3203,12 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn75 => 'طرح ur خانهٔ خودِ برنامه می‌شود: کپسول شیشه‌ای شناور به‌صورت پیش‌فرض ناوبری را می‌برد، با کپسول لغزان و نوار کلاسیک در کنارش در تنظیمات؛ کرهٔ زمین به کشوری می‌چرخد که تونل در آن ایستاده؛ کشوی صفحه، حساب را با نوار مصرفش نشان می‌دهد؛ و متن هر کارت کامل خوانده می‌شود، دیگر کلمه‌ای بریده نمی‌ماند.';
+  @override
+  String get wn76Mark => 'نشان تازهٔ برنامه: کرهٔ پیکسلی — جهان روی شبکهٔ مربعی، همان‌طور که طرح ur می‌کشد، با یک پیکسل آبی در جایی که تونل ایستاده — روی آیکون لانچر، آیکون‌های رومیزی و صفحهٔ درباره.';
+  @override
+  String get wn76Nav => 'ناوبری به نوار کلاسیک برمی‌گردد، تمیزتر از پیش: مویی صورتیِ باریک زیر لبهٔ بالای نوار به زبانهٔ انتخاب‌شده می‌لغزد. نمای‌های شناور رفته‌اند، با سطر تنظیماتشان.';
+  @override
+  String get wn76Button => 'دکمهٔ اتصال شکل خود را نگه می‌دارد و جزئیات می‌گیرد: شاخه‌ای نور روی لبهٔ بالای دکمه، هاله‌ای نرم زیرش، گذاری نرم میان حالت‌ها، و نقطهٔ سبز زندهٔ کنار واژه وقتی تونل برپاست.';
 
   @override
   String get wn72Settings =>

@@ -888,12 +888,6 @@
   "urSectionConnections": "Koneksi",
   "urSectionAppearance": "Tampilan",
   "urSectionAbout": "Tentang",
-  "urNavStyle": "Gaya navigasi",
-  "urNavStyleNote": "Mengubah tampilan bilah di kaki layar.",
-  "urNavMorphing": "Morphing",
-  "urNavNeon": "Cahaya neon",
-  "urNavBubble": "Gelembung",
-  "urNavCapsule": "Kapsul",
   "urBatterySaverNote": "Menenangkan gerakan halaman beranda selagi terhubung.",
   "urUsageTitle": "Pemakaian sesi",
   "urUsageTotal": "Total",
@@ -940,11 +934,11 @@
   "urDnsBlockerNote": "Memeriksa setiap nama dengan daftar blokir, di samping pilihan DNS apa pun.",
   "wn74": "Laci membawa bagian statistik milik aslinya: bilah transport dan keluarga alamat di bawah grafik langsung, baris aplikasi terpisah, kartu trafik lokal, dan kartu DNS khusus dengan halamannya sendiri — prasetel, daftar manual, dan pemblokir iklan.",
   "urNotConnectedMap": "Tidak terhubung",
-  "urNavGlass": "Kaca",
-  "urNavSliding": "Kapsul geser",
-  "urNavClassic": "Klasik",
   "urProfile": "Akun",
   "urUsageUsed": "Terpakai",
   "urUsageAvailable": "Tersedia",
-  "wn75": "Desain ur kini menjadi milik aplikasi: kapsul kaca melayang memandu navigasi secara bawaan, dengan kapsul geser dan bilah klasik di sisinya pada pengaturan; bola berputar ke negara tempat terowongan berdiri; laci mengenakan akun dengan bilah pakainya; dan teks setiap kartu terbaca utuh, tak ada lagi kata terpotong."
+  "wn75": "Desain ur kini menjadi milik aplikasi: kapsul kaca melayang memandu navigasi secara bawaan, dengan kapsul geser dan bilah klasik di sisinya pada pengaturan; bola berputar ke negara tempat terowongan berdiri; laci mengenakan akun dengan bilah pakainya; dan teks setiap kartu terbaca utuh, tak ada lagi kata terpotong.",
+  "wn76Mark": "Tanda baru aplikasi: bola dunia piksel — dunia pada kisi persegi, seperti yang digambar desain ur, dengan satu piksel biru tempat terowongan berdiri — pada ikon launcher, ikon desktop, dan halaman Tentang.",
+  "wn76Nav": "Navigasi kembali ke bilah klasik, lebih bersih dari sebelumnya: garis merah muda ramping meluncur di bawah tepi atas bilah ke tab yang dipilih. Tampilan melayang pergi, bersama baris pengaturannya.",
+  "wn76Button": "Tombol sambungkan mempertahankan bentuknya dan mendapat detail: seulas cahaya di tepi atas isian, cahaya lembut di bawahnya, peralihan halus antara keadaan, dan titik hijau hidup di samping kata selagi terowongan berdiri."
 }
