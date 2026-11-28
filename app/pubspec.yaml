@@ -2,7 +2,7 @@ name: arman_vpn
 description: "Cross-platform shell for the Go VPN core"
 publish_to: 'none'
 
-version: 1.0.74+195
+version: 1.0.75+196
 environment:
   sdk: ^3.13.5
 
@@ -66,6 +66,10 @@ flutter:
     # vector file (ZedSecure's world.bin — the same license, NOTICE),
     # drawn live in the theme's ink with the chosen country lit.
     - assets/map/world.bin
+    # The UR globe's world: the same quantized TopoJSON the original
+    # ships in its assets (world-110m.json, Natural Earth 110m —
+    # iso-industrial data, the same file the original's globe reads).
+    - assets/world-110m.json
 
   fonts:
     - family: Inter

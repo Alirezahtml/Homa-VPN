@@ -7,11 +7,13 @@ import '../app_settings.dart';
 import '../core/android_core.dart';
 import '../core/core_controller.dart';
 import '../core/diagnostics.dart' show showDiagnostics;
+import '../core/models.dart';
 import '../l10n/app_localizations.dart';
 import 'about_page.dart';
 import 'accounts_page.dart';
+import 'app_lock.dart' show AccountAvatar;
 import 'app_usage_page.dart' show AppUsagePage;
-import 'format.dart' show formatBytes;
+import 'format.dart' show formatBytes, formatDate, ltr;
 import 'logs_page.dart' show LogsPage;
 import 'servers_page.dart';
 import 'settings_page.dart'
@@ -348,6 +350,18 @@ class UrSettingsPage extends StatelessWidget {
                   label: l.designTitle,
                   value: designName(l, settings),
                   onTap: () => showDesignPicker(context, settings),
+                ),
+                _HairLine(),
+                _ChoiceRow<String>(
+                  icon: Icons.dock_rounded,
+                  title: l.urNavStyle,
+                  value: settings.urNavStyle,
+                  options: [
+                    ('glass', l.urNavGlass),
+                    ('capsule', l.urNavSliding),
+                    ('classic', l.urNavClassic),
+                  ],
+                  onChanged: (v) => settings.update(urNavStyle: v),
                 ),
                 _HairLine(),
                 _ChoiceRow<ThemeMode>(
@@ -731,8 +745,8 @@ class _NavRow extends StatelessWidget {
               Flexible(
                 child: Text(
                   value!,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  // the value reads whole: a wide language or a long
+                  // address bends to its own lines, never an ellipsis
                   style: const TextStyle(
                       fontSize: 13.5, color: UrTokens.muted),
                 ),
@@ -1115,26 +1129,32 @@ class _PillButton extends StatelessWidget {
   }
 }
 
-/// The session's traffic as the original's usage bar: one twelve-point bar
-/// at six points of radius, the send in the blue and the receive in the
-/// faint ink, each share never smaller than one and a half percent so a
-/// one-sided session still reads.
-class UrUsageCard extends StatelessWidget {
-  const UrUsageCard({super.key, required this.up, required this.down});
+/// The drawer's profile and usage card, the original's ConnectPlanCard
+/// read for this app: the active account with its avatar and its email
+/// under the name (the original's plan and account line), and under them
+/// the original's own usage bar — the used share in the blue, the
+/// remaining in the faint ink, each share never smaller than one and a
+/// half percent so a near-empty bar still reads. An account without a
+/// quota, or no account at all, wears the session's own traffic in the
+/// bar instead — the send in the blue, the receive in the faint ink.
+class UrPlanCard extends StatelessWidget {
+  const UrPlanCard({
+    super.key,
+    required this.status,
+    required this.settings,
+  });
 
-  final int up;
-  final int down;
+  final CoreStatus status;
+  final AppSettings settings;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final total = up + down;
-    // the 1.5 percent floor the original inflates a small share with
-    double share(int bytes) =>
-        total <= 0 ? 0 : (bytes / total).clamp(0.015, 1.0).toDouble();
-    final upShare = share(up);
-    final downShare = share(down);
-    final sum = upShare + downShare;
+    final account = status.activeAccount;
+    final usage = account?.usage;
+    final name = account == null
+        ? ''
+        : (settings.accountNames[account.id] ?? account.name);
 
     return Container(
       decoration: BoxDecoration(
@@ -1146,7 +1166,7 @@ class UrUsageCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            l.urUsageTitle,
+            l.urProfile,
             style: const TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
@@ -1154,54 +1174,238 @@ class UrUsageCard extends StatelessWidget {
               color: UrTokens.muted,
             ),
           ),
-          const SizedBox(height: 12),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(6),
-            child: SizedBox(
-              height: 12,
-              child: Row(
-                children: [
-                  Expanded(
-                    flex: (upShare / sum * 1000).round().clamp(1, 1000).toInt(),
-                    child: ColoredBox(color: UrTokens.blue),
+          if (account != null) ...[
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                AccountAvatar(
+                  name: name,
+                  avatarKey: settings.accountAvatars[account.id] ?? '',
+                  active: true,
+                  size: 40,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        name.isEmpty ? l.urNoData : name,
+                        maxLines: 2,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          height: 1.2,
+                          color: UrTokens.ink,
+                        ),
+                      ),
+                      if (account.email.isNotEmpty)
+                        Text(
+                          account.email,
+                          maxLines: 2,
+                          style: const TextStyle(
+                            fontSize: 13,
+                            height: 1.3,
+                            color: UrTokens.muted,
+                          ),
+                        ),
+                    ],
                   ),
-                  Expanded(
-                    flex: (downShare / sum * 1000).round().clamp(1, 1000).toInt(),
-                    child:
-                        ColoredBox(color: UrTokens.faint.withValues(alpha: 0.55)),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              _legendDot(UrTokens.blue),
-              const SizedBox(width: 6),
-              Text('${l.urSpeedUp} ${formatBytes(up)}',
+          ],
+          const SizedBox(height: 14),
+          if (usage != null &&
+              !usage.unlimited &&
+              usage.limitBytes > 0)
+            _QuotaBar(usage: usage)
+          else ...[
+            _SessionBar(up: status.traffic?.up ?? 0, down: status.traffic?.down ?? 0),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Text(
+                  usage == null
+                      ? l.urUsageTotal
+                      : (usage.unlimited || usage.limitBytes == 0
+                          ? l.unlimitedQuota
+                          : l.usedOf(
+                              ltr(formatBytes(usage.usedBytes)),
+                              ltr(formatBytes(usage.limitBytes)),
+                            )),
                   style: const TextStyle(
-                      fontSize: 12.5, color: UrTokens.muted)),
-              const SizedBox(width: 14),
-              _legendDot(UrTokens.faint),
-              const SizedBox(width: 6),
-              Text('${l.urSpeedDown} ${formatBytes(down)}',
-                  style: const TextStyle(
-                      fontSize: 12.5, color: UrTokens.muted)),
-              const Spacer(),
-              Text(l.urUsageTotal,
-                  style: const TextStyle(
-                      fontSize: 12.5, color: UrTokens.faint)),
-            ],
-          ),
+                    fontSize: 12.5,
+                    height: 1.3,
+                    color: UrTokens.muted,
+                  ),
+                ),
+                const Spacer(),
+                if (usage != null && usage.resetAt != null)
+                  Flexible(
+                    child: Text(
+                      l.resets(formatDate(l, usage.resetAt!)),
+                      textAlign: TextAlign.end,
+                      style: const TextStyle(
+                        fontSize: 12.5,
+                        height: 1.3,
+                        color: UrTokens.faint,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ],
         ],
       ),
     );
   }
-
-  Widget _legendDot(Color color) => Container(
-        width: 8,
-        height: 8,
-        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-      );
 }
+
+/// The quota's own bar, the original's UsageBar: the used share in the
+/// blue, the remaining in the faint ink, the used share never smaller
+/// than one and a half percent of the whole so a light month still reads.
+class _QuotaBar extends StatelessWidget {
+  const _QuotaBar({required this.usage});
+
+  final Usage usage;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final total = usage.limitBytes;
+    final used = usage.usedBytes.clamp(0, total);
+    final remaining = total - used;
+    // the 1.5 percent floor the original inflates a small share with
+    double share(int bytes) =>
+        total <= 0 ? 0 : (bytes / total).clamp(0.015, 1.0).toDouble();
+    final usedShare = share(used);
+    final restShare = share(remaining);
+    final sum = usedShare + restShare;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(6),
+          child: SizedBox(
+            height: 12,
+            child: Row(
+              children: [
+                Expanded(
+                  flex:
+                      (usedShare / sum * 1000).round().clamp(1, 1000).toInt(),
+                  child: ColoredBox(color: UrTokens.blue),
+                ),
+                Expanded(
+                  flex:
+                      (restShare / sum * 1000).round().clamp(1, 1000).toInt(),
+                  child: ColoredBox(
+                      color: UrTokens.faint.withValues(alpha: 0.55)),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            _legendDot(UrTokens.blue),
+            const SizedBox(width: 6),
+            Text(l.urUsageUsed,
+                style:
+                    const TextStyle(fontSize: 12.5, color: UrTokens.muted)),
+            const SizedBox(width: 14),
+            _legendDot(UrTokens.faint),
+            const SizedBox(width: 6),
+            Text(l.urUsageAvailable,
+                style:
+                    const TextStyle(fontSize: 12.5, color: UrTokens.muted)),
+            const Spacer(),
+            Text(
+              '${ltr(formatBytes(used))} / ${ltr(formatBytes(total))}',
+              style: const TextStyle(
+                  fontSize: 12.5, color: UrTokens.faint),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// The session's own traffic in the original's bar shape: the send in
+/// the blue, the receive in the faint ink.
+class _SessionBar extends StatelessWidget {
+  const _SessionBar({required this.up, required this.down});
+
+  final int up;
+  final int down;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final total = up + down;
+    double share(int bytes) =>
+        total <= 0 ? 0 : (bytes / total).clamp(0.015, 1.0).toDouble();
+    final upShare = share(up);
+    final downShare = share(down);
+    final sum = upShare + downShare;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(6),
+          child: SizedBox(
+            height: 12,
+            child: total <= 0
+                ? ColoredBox(
+                    color: UrTokens.faint.withValues(alpha: 0.3))
+                : Row(
+                    children: [
+                      Expanded(
+                        flex: (upShare / sum * 1000)
+                            .round()
+                            .clamp(1, 1000)
+                            .toInt(),
+                        child: ColoredBox(color: UrTokens.blue),
+                      ),
+                      Expanded(
+                        flex: (downShare / sum * 1000)
+                            .round()
+                            .clamp(1, 1000)
+                            .toInt(),
+                        child: ColoredBox(
+                            color: UrTokens.faint.withValues(alpha: 0.55)),
+                      ),
+                    ],
+                  ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            _legendDot(UrTokens.blue),
+            const SizedBox(width: 6),
+            Text('${l.urSpeedUp} ${ltr(formatBytes(up))}',
+                style:
+                    const TextStyle(fontSize: 12.5, color: UrTokens.muted)),
+            const SizedBox(width: 14),
+            _legendDot(UrTokens.faint),
+            const SizedBox(width: 6),
+            Text('${l.urSpeedDown} ${ltr(formatBytes(down))}',
+                style:
+                    const TextStyle(fontSize: 12.5, color: UrTokens.muted)),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+Widget _legendDot(Color color) => Container(
+      width: 8,
+      height: 8,
+      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+    );

@@ -302,19 +302,34 @@ class _MobileShellState extends State<MobileShell> {
     );
   }
 
-  /// The bar at the foot: the ur design carries the classic bar — the
-  /// only navigation the design has now; the other designs keep theirs.
+  /// The bar at the foot: the ur design carries its three bars — the
+  /// floating glass capsule (the design's own default), the sliding
+  /// capsule, and the original's classic bar — picked from the settings'
+  /// appearance row; the other designs keep theirs.
   Widget _nav(BuildContext context, AppSettings settings) {
     if (AppDesign.current.key == 'ur') {
       final l = AppLocalizations.of(context);
-      return UrNavBar(
-        items: [
-          UrNavItem(Icons.home_rounded, l.navOverview),
-          UrNavItem(Icons.settings_rounded, l.navSettings),
-        ],
-        index: _tab,
-        onSelect: (i) => setState(() => _tab = i),
-      );
+      final items = [
+        UrNavItem(Icons.home_rounded, l.navOverview),
+        UrNavItem(Icons.settings_rounded, l.navSettings),
+      ];
+      return switch (settings.urNavStyle) {
+        'capsule' => UrSlidingCapsuleNav(
+          items: items,
+          index: _tab,
+          onSelect: (i) => setState(() => _tab = i),
+        ),
+        'classic' => UrNavBar(
+          items: items,
+          index: _tab,
+          onSelect: (i) => setState(() => _tab = i),
+        ),
+        _ => UrGlassNav(
+          items: items,
+          index: _tab,
+          onSelect: (i) => setState(() => _tab = i),
+        ),
+      };
     }
     return switch (DesignStyle.of(context).nav) {
       NavVariant.bentoDock => BentoDockNav(
@@ -542,9 +557,8 @@ class _FloatingPillNav extends StatelessWidget {
                         ?.fontFamily,
                   ),
                   child: Text(
+                    // the row's own label, whole: it wraps
                     label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ],

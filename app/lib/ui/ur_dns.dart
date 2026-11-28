@@ -415,9 +415,9 @@ class _UrDnsPageState extends State<UrDnsPage> {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
+              // the server reads whole: a long host bends to its own
+              // lines instead of wearing an ellipsis
               server,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
               style: const TextStyle(fontSize: 13, color: UrTokens.ink),
             ),
           ),
@@ -588,8 +588,6 @@ class _NavRow extends StatelessWidget {
                 Flexible(
                   child: Text(
                     value!,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.end,
                     style: const TextStyle(
                         fontSize: 12.5, color: UrTokens.muted),

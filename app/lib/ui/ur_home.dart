@@ -12,8 +12,9 @@ import '../core/models.dart';
 import '../l10n/app_localizations.dart';
 import 'format.dart';
 import 'motion.dart';
+import 'ur_globe.dart' show UrGlobeCard;
 import 'ur_kit.dart' show UrPressable, UrSwitch, UrTokens;
-import 'ur_settings.dart' show UrUsageCard;
+import 'ur_settings.dart' show UrPlanCard;
 import 'ur_stats.dart' show
     UrBlockerPanel,
     UrDnsCard,
@@ -347,6 +348,7 @@ class _UrHomeState extends State<UrHome> {
                               place: place,
                               sessionStart: _sessionStart,
                               samples: _samples,
+                              still: still,
                               onPress: () => _press(context),
                               onOpenServers: widget.onOpenServers,
                               onOpenRouting: widget.onOpenRouting,
@@ -914,9 +916,10 @@ class _StatusLine extends StatelessWidget {
         Flexible(
           child: Text(
             text,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            // The status reads whole: a failed tunnel's reason wraps to
+            // its own lines instead of wearing an ellipsis.
             style: const TextStyle(fontSize: 15.5, color: _Ur.ink),
+            textAlign: TextAlign.center,
           ),
         ),
       ],
@@ -942,6 +945,7 @@ class _UrDrawer extends StatelessWidget {
     required this.place,
     required this.sessionStart,
     required this.samples,
+    required this.still,
     required this.onPress,
     this.onOpenServers,
     this.onOpenRouting,
@@ -958,11 +962,34 @@ class _UrDrawer extends StatelessWidget {
   final HomePlace place;
   final DateTime? sessionStart;
   final List<List<double>> samples;
+
+  /// The battery saver's own quiet: the globe settles without its spring.
+  final bool still;
+
   final VoidCallback onPress;
   final VoidCallback? onOpenServers;
   final VoidCallback? onOpenRouting;
   final VoidCallback? onOpenShare;
   final void Function(String title, Widget page)? push;
+
+  /// The country the tunnel stands in, for the globe: the core's own IP
+  /// check answers first; the chosen country stands in until it does.
+  String get _mapCountryCode {
+    final exit = status.exit;
+    if (exit != null && exit.countryCode.isNotEmpty) return exit.countryCode;
+    return status.selection;
+  }
+
+  String get _mapCity {
+    final exit = status.exit;
+    return exit == null ? '' : exit.city;
+  }
+
+  String get _mapCountryName {
+    final exit = status.exit;
+    if (exit == null || exit.countryName.isEmpty) return '';
+    return exit.countryName;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1006,6 +1033,18 @@ class _UrDrawer extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
+          // The globe, the original's own, in the drawer's seat: the sphere
+          // with the connected country under its ringed dot — the answer
+          // to "which country is the tunnel in", from the core's own IP
+          // check, dragged free and tapped back home.
+          UrGlobeCard(
+            exitCountryCode: _mapCountryCode,
+            exitCity: _mapCity,
+            exitCountryName: _mapCountryName,
+            connected: phase == _Phase.connected,
+            still: still,
+          ),
+          const SizedBox(height: 16),
           // The connection's own options, the original's ConnectOptions
           // below the fold: the carrier the tunnel rides (the segmented
           // row) and the switches that shape the walk — all settings the
@@ -1020,13 +1059,12 @@ class _UrDrawer extends StatelessWidget {
             samples: samples,
           ),
           const SizedBox(height: 16),
-          // The session's usage as the original's usage bar: the send in
-          // the blue, the receive in the faint ink.
-          if (status.traffic != null)
-            UrUsageCard(
-              up: status.traffic!.up,
-              down: status.traffic!.down,
-            ),
+          // The drawer's plan card, the original's ConnectPlanCard: the
+          // active account with its avatar and its email, and under it the
+          // original's usage bar — the account's own quota when it has one,
+          // the session's traffic when it does not.
+          UrPlanCard(status: status, settings: settings),
+          const SizedBox(height: 16),
           // The original's statistics sections under the stats: the
           // transports and the address families inside the card, then the
           // split apps row, the local statistics, the custom DNS summary
@@ -1102,8 +1140,8 @@ class _LocationRow extends StatelessWidget {
                         children: [
                           Text(
                             place.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                            // the place's own name, whole: a long country
+                            // bends to its own line, never an ellipsis
                             style: const TextStyle(
                               fontSize: 16,
                               height: 1.2,
@@ -1113,8 +1151,6 @@ class _LocationRow extends StatelessWidget {
                           const SizedBox(height: 1),
                           Text(
                             place.caption,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
                               fontSize: 13.5,
                               height: 1.2,
@@ -1249,8 +1285,8 @@ class _StatsCard extends StatelessWidget {
             child: Text(
               value,
               textAlign: TextAlign.end,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+              // the value reads whole: a long place or a wide session
+              // bends to its own lines instead of wearing an ellipsis
               style: const TextStyle(
                 color: _Ur.ink,
                 fontSize: 13.5,
@@ -1644,8 +1680,6 @@ class _QuickCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       subtitle,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                           fontSize: 12, color: _Ur.muted),
                     ),
@@ -1942,8 +1976,6 @@ class _ConnectOptionsState extends State<_ConnectOptions> {
                     const SizedBox(height: 2),
                     Text(
                       subtitle,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontSize: 12,
                         color: UrTokens.muted,

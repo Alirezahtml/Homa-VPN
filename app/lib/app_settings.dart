@@ -114,11 +114,18 @@ class AppSettings extends ChangeNotifier {
   /// the accent sheet asks for; the full Custom color page is gone).
   int customAccent = 0xFF60A5FA;
 
-  /// The home page's design: 'wheel' (the flags in their wheel), 'bento'
-  /// (the tiles), 'pixel' (the compact card), 'ios' (the system's look)
-  /// and 'gazette' (the paper). Whatever else lands in the file — the
-  /// looks that left among them — reads as the wheel.
-  String homeDesign = 'wheel';
+  /// The home page's design: 'ur' (the URnetwork screen), 'wheel' (the
+  /// flags in their wheel), 'bento' (the tiles), 'pixel' (the compact
+  /// card), 'ios' (the system's look) and 'gazette' (the paper). The ur
+  /// carries the default: the design the app opens with. Whatever else
+  /// lands in the file — the looks that left among them — reads as the ur.
+  String homeDesign = 'ur';
+
+  /// The ur design's bottom bar: 'glass' (the floating glass capsule, the
+  /// design's own default), 'capsule' (the sliding capsule — the solid
+  /// blue seat gliding between the tabs) or 'classic' (the original's
+  /// own black bar). Whatever else lands in the file reads as the glass.
+  String urNavStyle = 'glass';
 
   /// The countries the user pinned in the flag wheel: they lead the wheel
   /// (after the recommended places), and the launcher's long-press menu
@@ -283,22 +290,30 @@ class AppSettings extends ChangeNotifier {
   }
 
   /// The home design a stored key asks for. The keys the app carries
-  /// stand (the wheel, the bento, the pixel, the ios, and the gazette);
-  /// anything else — the looks that left, or a value a newer
-  /// or older build wrote — lands on the wheel: the app's own home,
+  /// stand (the ur, the wheel, the bento, the pixel, the ios, and the
+  /// gazette); anything else — the looks that left, or a value a newer
+  /// or older build wrote — lands on the ur: the app's own home now,
   /// until the user picks one of the looks that stand. The two looks
   /// that retired (the aether's iOS look, the zed's bento look) walk
   /// their users to the design that wears the same structure: the aether
   /// to the ios, the zed to the bento.
   static String homeDesignFor(String? key) => switch (key) {
+    'wheel' => 'wheel',
     'bento' => 'bento',
     'pixel' => 'pixel',
     'ios' => 'ios',
     'aether' => 'ios',
     'zed' => 'bento',
     'gazette' => 'gazette',
-    'ur' => 'ur',
-    _ => 'wheel',
+    _ => 'ur',
+  };
+
+  /// The ur bar's style a stored key asks for. Only the three that stand
+  /// are kept; anything else reads as the glass.
+  static String urNavStyleFor(String? key) => switch (key) {
+    'capsule' => 'capsule',
+    'classic' => 'classic',
+    _ => 'glass',
   };
 
   Locale? get locale => language.isEmpty ? null : localeOf(language);
@@ -395,6 +410,9 @@ class AppSettings extends ChangeNotifier {
         if (j['home_design'] case final String d) {
           s.homeDesign = homeDesignFor(d);
         }
+        if (j['ur_nav_style'] case final String n) {
+          s.urNavStyle = urNavStyleFor(n);
+        }
         if (j['favorite_countries'] case final List<Object?> codes) {
           s.favoriteCountries = [
             for (final code in codes) if (code is String) code,
@@ -473,6 +491,7 @@ class AppSettings extends ChangeNotifier {
     int? customAccent,
     List<String>? favoriteCountries,
     String? homeDesign,
+    String? urNavStyle,
     String? speedTestSize,
     String? mapStyle,
     String? mapKind,
@@ -512,6 +531,9 @@ class AppSettings extends ChangeNotifier {
     this.customAccent = customAccent ?? this.customAccent;
     if (homeDesign != null) {
       this.homeDesign = homeDesignFor(homeDesign);
+    }
+    if (urNavStyle != null) {
+      this.urNavStyle = urNavStyleFor(urNavStyle);
     }
     if (speedTestSize != null) {
       this.speedTestSize = switch (speedTestSize) {
@@ -612,6 +634,7 @@ class AppSettings extends ChangeNotifier {
           'accent': accentKey,
           'custom_accent': customAccent,
           'home_design': homeDesign,
+          'ur_nav_style': urNavStyle,
           'speed_test_size': speedTestSize,
           'favorite_countries': favoriteCountries,
           'map_style': mapStyle,

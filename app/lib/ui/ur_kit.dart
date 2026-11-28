@@ -1,3 +1,5 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -272,6 +274,271 @@ class UrNavItem {
   const UrNavItem(this.icon, this.label);
   final IconData icon;
   final String label;
+}
+
+/// The bar's own tokens, the screenshot's measures: the pill floats 20
+/// from the page's sides and 14 from the foot, 380 wide at most and 64
+/// tall, its corners a full round, the seats inset 6.
+abstract final class UrNavMetrics {
+  static const margin = EdgeInsets.fromLTRB(20, 0, 20, 14);
+  static const maxWidth = 380.0;
+  static const height = 64.0;
+  static const seatInset = 6.0;
+}
+
+/// The floating glass capsule, the UR design's own navigation: a dark
+/// frosted pill over the page, each tab its own seat, the chosen one a
+/// lighter glass capsule — the icon and its name inside, a hair of light
+/// around them — the others their icon alone in the muted ink.
+class UrGlassNav extends StatelessWidget {
+  const UrGlassNav({
+    super.key,
+    required this.items,
+    required this.index,
+    required this.onSelect,
+  });
+
+  final List<UrNavItem> items;
+  final int index;
+  final ValueChanged<int> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: UrNavMetrics.margin,
+        child: Align(
+          heightFactor: 1,
+          alignment: Alignment.bottomCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: UrNavMetrics.maxWidth),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(
+                UrNavMetrics.height / 2,
+              ),
+              child: BackdropFilter(
+                // the frosted glass: the page scrolls on behind
+                filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+                child: Container(
+                  height: UrNavMetrics.height,
+                  decoration: BoxDecoration(
+                    color: UrTokens.bgTinted.withValues(alpha: 0.88),
+                    borderRadius: BorderRadius.circular(
+                      UrNavMetrics.height / 2,
+                    ),
+                    border: Border.all(color: UrTokens.border),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x66000000),
+                        blurRadius: 28,
+                        offset: Offset(0, 10),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    children: [
+                      for (var i = 0; i < items.length; i++)
+                        Expanded(child: _seat(context, i)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _seat(BuildContext context, int i) {
+    final selected = i == index;
+    final item = items[i];
+    final child = selected
+        ? Container(
+            margin: const EdgeInsets.all(UrNavMetrics.seatInset),
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            decoration: BoxDecoration(
+              // the glass capsule: a touch of the page's own light over
+              // the pill, a hair of white around it, the soft glow under
+              color: Colors.white.withValues(alpha: 0.10),
+              borderRadius: BorderRadius.circular(
+                (UrNavMetrics.height - UrNavMetrics.seatInset * 2) / 2,
+              ),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.white.withValues(alpha: 0.06),
+                  blurRadius: 12,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(item.icon, size: 20, color: UrTokens.ink),
+                const SizedBox(width: 7),
+                Flexible(
+                  child: Text(
+                    item.label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w700,
+                      color: UrTokens.ink,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          )
+        : Icon(item.icon, size: 22, color: UrTokens.muted);
+    return UrPressable(
+      scaleDown: 0.94,
+      haptic: true,
+      onTap: () => onSelect(i),
+      child: Center(child: child),
+    );
+  }
+}
+
+/// The sliding capsule: the same floating pill, but the chosen seat is a
+/// solid blue capsule that slides to it — the icon riding inside in the
+/// background's own ink, the name beside it, the other seats their icon
+/// alone. The capsule glides on the soft bounce, the way a thumb expects
+/// a picker to answer.
+class UrSlidingCapsuleNav extends StatelessWidget {
+  const UrSlidingCapsuleNav({
+    super.key,
+    required this.items,
+    required this.index,
+    required this.onSelect,
+  });
+
+  final List<UrNavItem> items;
+  final int index;
+  final ValueChanged<int> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    // Alignment is not direction-aware: in the right-to-left languages the
+    // first tab stands at the right, so the capsule's x mirrors too.
+    final x = (items.length <= 1
+            ? 0
+            : (index / (items.length - 1)) * 2 - 1) *
+        (rtl ? -1 : 1);
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: UrNavMetrics.margin,
+        child: Align(
+          heightFactor: 1,
+          alignment: Alignment.bottomCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: UrNavMetrics.maxWidth),
+            child: Container(
+              height: UrNavMetrics.height,
+              decoration: BoxDecoration(
+                color: UrTokens.bgTinted.withValues(alpha: 0.88),
+                borderRadius: BorderRadius.circular(UrNavMetrics.height / 2),
+                border: Border.all(color: UrTokens.border),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x66000000),
+                    blurRadius: 28,
+                    offset: Offset(0, 10),
+                  ),
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius:
+                    BorderRadius.circular(UrNavMetrics.height / 2),
+                child: Stack(
+                  children: [
+                    // the capsule, sliding on the spring to the chosen seat
+                    Positioned.fill(
+                      child: AnimatedAlign(
+                        duration: const Duration(milliseconds: 340),
+                        curve: Curves.easeOutBack,
+                        alignment: Alignment(x, 0),
+                        child: FractionallySizedBox(
+                          widthFactor: 1 / items.length,
+                          heightFactor: 1,
+                          child: Padding(
+                            padding:
+                                const EdgeInsets.all(UrNavMetrics.seatInset),
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: UrTokens.blue,
+                                borderRadius: BorderRadius.circular(
+                                  (UrNavMetrics.height -
+                                          UrNavMetrics.seatInset * 2) /
+                                      2,
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: UrTokens.blue
+                                        .withValues(alpha: 0.35),
+                                    blurRadius: 14,
+                                    offset: const Offset(0, 3),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Row(
+                      children: [
+                        for (var i = 0; i < items.length; i++)
+                          Expanded(child: _seat(context, i)),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _seat(BuildContext context, int i) {
+    final selected = i == index;
+    final item = items[i];
+    final child = selected
+        ? Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(item.icon, size: 20, color: UrTokens.bg),
+              const SizedBox(width: 7),
+              Flexible(
+                child: Text(
+                  item.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                    color: UrTokens.bg,
+                  ),
+                ),
+              ),
+            ],
+          )
+        : Icon(item.icon, size: 22, color: UrTokens.muted);
+    return UrPressable(
+      scaleDown: 0.94,
+      haptic: true,
+      onTap: () => onSelect(i),
+      child: Center(child: child),
+    );
+  }
 }
 
 /// The classic bottom bar: a full-width bar at the screen's foot, each tab
