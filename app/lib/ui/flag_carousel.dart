@@ -694,8 +694,7 @@ class _FlagCarouselState extends State<FlagCarousel>
               ? (_selection == 'fastest' ? l.modeFastest : '')
               : locationName(l, centered.code, centered.name),
           key: ValueKey(centered?.code ?? _selection),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+          // the place's own name, whole: it wraps
           textAlign: TextAlign.center,
           style: TextStyle(
             color: dark ? Colors.white : widget.text,
@@ -1490,8 +1489,6 @@ class _FlagStripState extends State<FlagStrip> {
                     ? (_selection == 'fastest' ? l.modeFastest : '')
                     : locationName(l, centered.code, centered.name),
                 key: ValueKey(centered?.code ?? _selection),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: dark ? Colors.white : widget.text,

@@ -431,8 +431,6 @@ class _BoardTile extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 10.5,
@@ -592,8 +590,6 @@ class _FlagChipsState extends State<FlagChips> with FlagChoices {
                     const SizedBox(width: 6),
                     Text(
                       locationName(l, loc.code, loc.name),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 12.5,
                         fontWeight: chosen ? FontWeight.w700 : FontWeight.w600,
@@ -798,8 +794,6 @@ class _FlagMedalDeckState extends State<FlagMedalDeck> with FlagChoices {
                       const SizedBox(height: 6),
                       Text(
                         locationName(l, loc.code, loc.name),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 11,
@@ -1180,8 +1174,6 @@ class _RegionRow extends StatelessWidget {
               flex: 5,
               child: Text(
                 name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 13.5,
                   height: 1.1,

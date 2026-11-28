@@ -422,7 +422,6 @@ class _SpeedTestDialogState extends State<_SpeedTestDialog> {
             child: Text(
               label,
               style: theme.textTheme.bodySmall,
-              overflow: TextOverflow.ellipsis,
             ),
           ),
           Text(

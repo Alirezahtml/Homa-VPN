@@ -70,14 +70,11 @@ class _AppUsagePageState extends State<AppUsagePage> {
                     child: Icon(Icons.apps_rounded, size: 20),
                   ),
                   title: Text(
+                    // the app's own name and package read whole
                     app.label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                   ),
                   subtitle: Text(
                     app.pkg,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodySmall,
                   ),
                   trailing: Text(

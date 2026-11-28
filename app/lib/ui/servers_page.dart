@@ -538,8 +538,8 @@ class _SmartPickCard extends StatelessWidget {
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: scheme.onSurfaceVariant,
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  // the place and its delay read whole
+
                 ),
               ],
             ),
@@ -675,8 +675,7 @@ class _AutoTile extends StatelessWidget {
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                 ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                // the place's own name, whole: it wraps
               ),
             ],
           ),

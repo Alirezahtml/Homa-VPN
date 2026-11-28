@@ -122,8 +122,8 @@ class _TileServerList extends StatelessWidget {
                                     ? FontWeight.w700
                                     : FontWeight.w500,
                               ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                          // the server's own name, whole: it wraps
+                          // instead of wearing an ellipsis
                         ),
                       ),
                       const SizedBox(width: 6),
@@ -220,9 +220,8 @@ class _IosServerList extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
+                  // the server's own name, whole: it wraps
                   row.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.bodyLarge?.copyWith(
                     fontWeight: row.selected ? FontWeight.w700 : FontWeight.w500,
                     color: look.ink,
@@ -331,9 +330,8 @@ class _GazetteServerList extends StatelessWidget {
               Expanded(
                 flex: 5,
                 child: Text(
+                  // the server's own name, whole: it wraps
                   row.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 13.5,
                     height: 1.1,
@@ -452,9 +450,8 @@ class _PixelServerList extends StatelessWidget {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
+                          // the server's own name, whole: it wraps
                           rows[i].name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
                           style: Theme.of(context).textTheme.titleMedium
                               ?.copyWith(
                                 fontWeight: rows[i].selected
@@ -582,9 +579,8 @@ class _BentoServerList extends StatelessWidget {
                     ],
                   ),
                   Text(
+                    // the server's own name, whole: it wraps
                     row.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w700,
                       color: row.selected ? tangerine : look.ink,

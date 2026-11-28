@@ -1025,7 +1025,8 @@ class _PlaceCard extends StatelessWidget {
                             color: place.auto ? accent : p.muted,
                             fontWeight: place.auto ? FontWeight.w600 : null,
                           ),
-                          overflow: TextOverflow.ellipsis,
+                          // the caption reads whole, however wide the
+                          // language bends it
                         ),
                       ),
                     ],
@@ -1041,8 +1042,8 @@ class _PlaceCard extends StatelessWidget {
                               fontWeight: FontWeight.w700,
                               color: p.text,
                             ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
+                    // the country's own name, whole: it wraps instead of
+                    // wearing an ellipsis
                   ),
                 ],
               ),
@@ -2745,8 +2746,6 @@ class _SpeedGraphState extends State<_SpeedGraph> {
                   Flexible(
                     child: Text(
                       AppLocalizations.of(context).speedGraphHint,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.labelSmall?.copyWith(
                         color: p.muted,
                       ),
@@ -2896,8 +2895,6 @@ class _StatCard extends StatelessWidget {
               Flexible(
                 child: Text(
                   label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.labelSmall?.copyWith(color: p.muted),
                 ),
               ),
@@ -3071,8 +3068,6 @@ class _HomeRow extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
               style: theme.textTheme.bodySmall?.copyWith(color: p.muted),
             ),
           ),
@@ -3080,8 +3075,7 @@ class _HomeRow extends StatelessWidget {
           Flexible(
             child: Text(
               value,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.end,
               style: theme.textTheme.labelLarge?.copyWith(
                 fontWeight: FontWeight.w700,
                 fontFeatures: const [FontFeature.tabularFigures()],
@@ -4288,8 +4282,6 @@ class _BentoConnectBar extends StatelessWidget {
                   children: [
                     Text(
                       label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.headlineSmall?.copyWith(
                         fontWeight: FontWeight.w800,
                         color: on ? accent : p.text,
@@ -4298,8 +4290,6 @@ class _BentoConnectBar extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       hint,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: p.muted,
                       ),
@@ -4372,8 +4362,6 @@ class _PixelHomeCard extends StatelessWidget {
                       Flexible(
                         child: Text(
                           place.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w700,
                             color: p.text,
@@ -4647,8 +4635,6 @@ class _FlatRow extends StatelessWidget {
             Expanded(
               child: Text(
                 label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.bodySmall?.copyWith(color: p.muted),
               ),
             ),
@@ -4859,8 +4845,8 @@ class _IosStatusCard extends StatelessWidget {
                       Expanded(
                         child: Text(
                           label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                          // the state reads whole, however wide the
+                          // language bends it
                           style: theme.textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w800,
                             fontSize: 17,
@@ -4900,8 +4886,8 @@ class _IosStatusCard extends StatelessWidget {
                           Expanded(
                             child: Text(
                               place.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                              // the place's own name, whole: it wraps
+                              // instead of wearing an ellipsis
                               style: theme.textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.w700,
                                 color: p.text,

@@ -774,18 +774,15 @@ class _AccountCardState extends State<_AccountCard> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
+                            // the account's own name, whole: it wraps
                             displayName,
                             style: theme.textTheme.titleMedium,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
                           ),
                           if (a.name != a.email && a.email.isNotEmpty) ...[
                             const SizedBox(height: 2),
                             Text(
                               a.email,
                               style: muted,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
                             ),
                           ],
                         ],
@@ -815,8 +812,6 @@ class _AccountCardState extends State<_AccountCard> {
                       child: Text(
                         share,
                         style: muted,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.end,
                       ),
                     ),

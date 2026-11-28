@@ -207,7 +207,6 @@ class _BypassAppsPageState extends State<BypassAppsPage> {
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: onList ? theme.colorScheme.primary : null,
                       ),
-                      overflow: TextOverflow.ellipsis,
                     ),
                   );
                 },

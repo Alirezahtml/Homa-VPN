@@ -1202,9 +1202,8 @@ class _FloatingCard extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
+                  // the place's own name, whole: it wraps
                   label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: dark ? Colors.white : scheme.onSurface,
                     fontWeight: FontWeight.w700,
