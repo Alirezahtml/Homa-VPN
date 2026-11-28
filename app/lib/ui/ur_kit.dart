@@ -427,7 +427,7 @@ class UrSlidingCapsuleNav extends StatelessWidget {
     // Alignment is not direction-aware: in the right-to-left languages the
     // first tab stands at the right, so the capsule's x mirrors too.
     final x = (items.length <= 1
-            ? 0
+            ? 0.0
             : (index / (items.length - 1)) * 2 - 1) *
         (rtl ? -1 : 1);
     return SafeArea(
