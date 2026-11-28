@@ -3578,8 +3578,14 @@ void main() {
 
     // The appearance card's navigation row picks the sliding capsule:
     // the bar at the foot changes its seat without leaving the page.
+    // The page builds its sections as they walk into view, so the row
+    // is dragged in before the tap.
     final styleRow = find.text(l.urNavStyle);
-    await tester.ensureVisible(styleRow);
+    await tester.scrollUntilVisible(
+      styleRow,
+      200.0,
+      scrollable: find.byType(Scrollable).first,
+    );
     await settle(tester);
     await tester.tap(styleRow);
     await settle(tester);
