@@ -169,7 +169,10 @@ void main() {
     await tester.pumpWidget(VpnApp(core: core, settings: settings));
     core.start();
     await settle(tester);
-    await tester.tap(find.text('تنظیمات').last);
+    // The ur bar's Settings seat wears its icon alone until it is the
+    // chosen one — the tap goes through the icon, and the page it opens
+    // is the ur settings' own.
+    await tester.tap(find.byIcon(Icons.settings_rounded));
     await settle(tester);
     await expectLater(
       find.byType(VpnApp),
@@ -196,8 +199,9 @@ void main() {
     await tester.pumpWidget(VpnApp(core: core, settings: settings));
     core.start();
     await settle(tester);
-    // The home's place card opens the server list.
-    await tester.tap(find.byIcon(Icons.chevron_right_rounded).first);
+    // The ur drawer's location row — its globe, while no country stands
+    // chosen — opens the server list.
+    await tester.tap(find.byIcon(Icons.public_rounded).first);
     await settle(tester);
     await expectLater(
       find.byType(VpnApp),
