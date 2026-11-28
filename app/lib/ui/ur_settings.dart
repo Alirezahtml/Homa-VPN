@@ -1274,7 +1274,8 @@ class _QuotaBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final total = usage.limitBytes;
-    final used = usage.usedBytes.clamp(0, total);
+    // the used share stays inside the quota, whatever the core says back
+    final used = usage.usedBytes.clamp(0, total).toInt();
     final remaining = total - used;
     // the 1.5 percent floor the original inflates a small share with
     double share(int bytes) =>
