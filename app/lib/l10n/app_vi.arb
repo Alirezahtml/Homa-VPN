@@ -940,5 +940,10 @@
   "wn75": "Thiết kế ur giờ là mặt riêng của ứng dụng: viên kính nổi dẫn đường mặc định, với viên trượt và thanh cổ điển bên cạnh trong cài đặt; quả cầu xoay sang quốc gia nơi đường hầm đứng; ngăn kéo khoác lên tài khoản cùng thanh dùng của nó; và chữ trên mỗi thẻ đọc trọn vẹn, không còn từ bị cắt.",
   "wn76Mark": "Dấu hiệu mới của ứng dụng: quả cầu pixel — thế giới trên lưới vuông, như thiết kế ur vẽ, với một pixel xanh ở nơi đường hầm đứng — trên biểu tượng launcher, các biểu tượng desktop và trang Giới thiệu.",
   "wn76Nav": "Điều hướng trở lại thanh cổ điển, sạch sẽ hơn trước: một vệt hồng mảnh trượt dưới mép trên của thanh tới tab đã chọn. Các vẻ ngoài nổi đã ra đi, cùng hàng cài đặt của chúng.",
-  "wn76Button": "Nút kết nối giữ nguyên dáng và có thêm chi tiết: một vệt sáng trên mép trên của nền, quầng sáng mềm phía dưới, chuyển mượt giữa các trạng thái, và chấm xanh sống động bên cạnh chữ khi đường hầm còn đứng."
+  "wn76Button": "Nút kết nối giữ nguyên dáng và có thêm chi tiết: một vệt sáng trên mép trên của nền, quầng sáng mềm phía dưới, chuyển mượt giữa các trạng thái, và chấm xanh sống động bên cạnh chữ khi đường hầm còn đứng.",
+  "wn77Mark": "Biểu tượng chính thức của ứng dụng trở về: chữ hiệu trên viên gạch đêm của nó, nơi quả cầu pixel đã đứng một phiên — trên trình khởi chạy, các biểu tượng máy tính và tài liệu.",
+  "wn77Notes": "Các ghi chú của ứng dụng lại đọc như ghi chú: dấu nằm trong đĩa êm của mình, chữ ở giữa bằng phông riêng của ứng dụng, không còn gạch chân hay phông lạ nào rò từ trang bên dưới.",
+  "wn77Button": "Nút kết nối đáp lại ngay lúc đường hầm đứng vững: không còn chờ sau bài kiểm tra xác nhận. Đường về bị chặn vẫn nói đang kết nối.",
+  "wn77Globe": "Quả cầu nay đưa máy ảnh đến quốc gia của đường hầm: nước nhỏ lại gần sâu, nước rộng ở nguyên chỗ, và camera lùi lại khi đường hầm ngủ.",
+  "wn77Bar": "Ánh sáng của thanh cổ điển đi theo tab được chọn: một vầng sáng êm trượt sau biểu tượng, và biểu tượng nâng mình trong quang lưu của nó."
 }

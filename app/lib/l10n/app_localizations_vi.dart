@@ -3223,6 +3223,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wn76Nav => 'Điều hướng trở lại thanh cổ điển, sạch sẽ hơn trước: một vệt hồng mảnh trượt dưới mép trên của thanh tới tab đã chọn. Các vẻ ngoài nổi đã ra đi, cùng hàng cài đặt của chúng.';
   @override
   String get wn76Button => 'Nút kết nối giữ nguyên dáng và có thêm chi tiết: một vệt sáng trên mép trên của nền, quầng sáng mềm phía dưới, chuyển mượt giữa các trạng thái, và chấm xanh sống động bên cạnh chữ khi đường hầm còn đứng.';
+  @override
+  String get wn77Mark => 'Biểu tượng chính thức của ứng dụng trở về: chữ hiệu trên viên gạch đêm của nó, nơi quả cầu pixel đã đứng một phiên — trên trình khởi chạy, các biểu tượng máy tính và tài liệu.';
+  @override
+  String get wn77Notes => 'Các ghi chú của ứng dụng lại đọc như ghi chú: dấu nằm trong đĩa êm của mình, chữ ở giữa bằng phông riêng của ứng dụng, không còn gạch chân hay phông lạ nào rò từ trang bên dưới.';
+  @override
+  String get wn77Button => 'Nút kết nối đáp lại ngay lúc đường hầm đứng vững: không còn chờ sau bài kiểm tra xác nhận. Đường về bị chặn vẫn nói đang kết nối.';
+  @override
+  String get wn77Globe => 'Quả cầu nay đưa máy ảnh đến quốc gia của đường hầm: nước nhỏ lại gần sâu, nước rộng ở nguyên chỗ, và camera lùi lại khi đường hầm ngủ.';
+  @override
+  String get wn77Bar => 'Ánh sáng của thanh cổ điển đi theo tab được chọn: một vầng sáng êm trượt sau biểu tượng, và biểu tượng nâng mình trong quang lưu của nó.';
 
   @override
   String get wn72Settings =>

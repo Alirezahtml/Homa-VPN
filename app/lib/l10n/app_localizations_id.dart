@@ -3227,6 +3227,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get wn76Nav => 'Navigasi kembali ke bilah klasik, lebih bersih dari sebelumnya: garis merah muda ramping meluncur di bawah tepi atas bilah ke tab yang dipilih. Tampilan melayang pergi, bersama baris pengaturannya.';
   @override
   String get wn76Button => 'Tombol sambungkan mempertahankan bentuknya dan mendapat detail: seulas cahaya di tepi atas isian, cahaya lembut di bawahnya, peralihan halus antara keadaan, dan titik hijau hidup di samping kata selagi terowongan berdiri.';
+  @override
+  String get wn77Mark => 'Ikon resmi aplikasi kembali: wordmark di atas ubin malamnya, tempat bola piksel berdiri satu versi — di launcher, ikon desktop, dan dokumen.';
+  @override
+  String get wn77Notes => 'Catatan aplikasi terbaca seperti catatan lagi: tanda di piringan tenangnya, kata di tengah dengan huruf aplikasi sendiri, tanpa garis bawah atau huruf asing yang menyala dari halaman di bawah.';
+  @override
+  String get wn77Button => 'Tombol sambung menjawab begitu terowongan berdiri: tak lagi menunggu di belakang uji konfirmasi. Jalan yang kembali terblokir tetap berkata \'menyambung\'.';
+  @override
+  String get wn77Globe => 'Bola kini menggiring kameranya ke negara tempat terowongan: yang kecil mendekat dalam, yang lebar tinggal di tempat, dan kamera mundur saat terowongan tidur.';
+  @override
+  String get wn77Bar => 'Cahaya bilah klasik mengikuti tab yang dipilih: cahaya lembut meluncur di belakang ikon, dan ikon naik dalam cahayanya sendiri.';
 
   @override
   String get wn72Settings =>

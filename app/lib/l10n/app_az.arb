@@ -940,5 +940,10 @@
   "wn75": "Ur dizayn artıq tətbiqin öz üzüdür: üzən şüşə kapsul susmaya görə naviqasiyanı daşıyır, parametrlərdə yanında sürüşən kapsul və klassik zolaq durur; kürə, tunelin durduğu ölkəyə döner; cədvəl hesabı istifadə zolağı ilə geyinir; və hər kartın yazısı tam oxunur — artıq kəsilmiş söz yoxdur.",
   "wn76Mark": "Tətbiqin yeni nişanı: piksel kürə — ur dizaynının dünyanı çəkdiyi kvadrat şəbəkə üstündə, tunelin dayandığı yerdə bir mavi piksel — başladıcı ikonunda, masaüstü ikonlarında və «Haqqında» səhifəsində.",
   "wn76Nav": "Naviqasiya klassik zolağa qayıdır, əvvəldən təmiz: zolağın üst kənarının altında incə çəhrayı xal seçilmiş vərəqə sürüşür. Üzən görüntülər gedib, öz ayarlar sırası ilə birlikdə.",
-  "wn76Button": "Qoşulma düyməsi formasını saxlayır və təfərrüatlarını qazanır: dolğun üst kənarında bir qıraş işıq, altında yumşaq halə, vəziyyətlər arasında hamar keçid, və tunel dayanarkən sözün yanında canlı yaşıl nöqtə."
+  "wn76Button": "Qoşulma düyməsi formasını saxlayır və təfərrüatlarını qazanır: dolğun üst kənarında bir qıraş işıq, altında yumşaq halə, vəziyyətlər arasında hamar keçid, və tunel dayanarkən sözün yanında canlı yaşıl nöqtə.",
+  "wn77Mark": "Tətbiqin öz rəsmi nişanı qayıtdı: bir buraxılış piksel kürə onun yerində durmuşdu, yenidən yazı işarəsi gecə daşının üstündə — başladıcıda, masaüstü ikonalarında və sənədlərdə.",
+  "wn77Notes": "Tətbiqin bildirişləri yenə bildiriş kimi oxunur: nişan öz sakit dairəsində, sözlər tətbiqin öz şriftində mərkəzdə, altdan nə altxəttir nə yad üslub sızır.",
+  "wn77Button": "Qoşma düyməsi tunel qalxdığı anda cavab verir: artıq təsdiq testinin arxasında gözləmir. Bloklanıb qayıdan yol yenə «qoşulur» deyir.",
+  "wn77Globe": "Kürə indi kamerasını tunelin ölkəsinə aparır: kiçik ölkə dərin yaxınlaşır, geniş ölkə yerində qalır, tunel sönəndə kamera geri çəkilir.",
+  "wn77Bar": "Klassik panelin işığı seçilmiş vərəqin arxasınca gedir: ikonanın arxasında yumşaq bir işığ sürüşür, ikona öz haləsində qalxır."
 }

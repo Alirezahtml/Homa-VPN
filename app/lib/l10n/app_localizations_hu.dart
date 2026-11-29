@@ -3238,6 +3238,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get wn76Nav => 'A navigáció visszatér a klasszikus sávra, tisztábban mint korábban: a sáv felső élének alatt vékony rózsaszín sáv csúszik a választott fülre. A lebegő kinézetek eltűntek, a beállítások sorukkal együtt.';
   @override
   String get wn76Button => 'A csatlakozás gombja megtartja alakját és részleteket kap: egy fénysugár a kitöltés felső szélén, puha ragyogás alatta, sima átmenet az állapotok közt, és élő zöld pont a szó mellett, amíg az alagút áll.';
+  @override
+  String get wn77Mark => 'Visszatért az app saját ikonja: a szójel a hajnali csempéjén, ahol egy kiadásig a pixelgömb állt — a launcherben, az asztali ikonokon és a dokumentációban.';
+  @override
+  String get wn77Notes => 'Az app jegyzetei megint jegyzetként olvasnak: a jel a saját csendes korongjában, a szavak az app saját betűjén középen, és az alatta lévő oldalról sem aláhúzás, sem idegen betű nem szivárog át.';
+  @override
+  String get wn77Button => 'A kapcsolás gombja abban a pillanatban válaszol, amikor az alagút áll: nem vár többé a megerősítő teszt mögött. Az elakadva visszatérő út továbbra is azt mondja: csatlakozás.';
+  @override
+  String get wn77Globe => 'A gömb most az alagút országára viszi kameráját: a kicsi mélyre közelít, a széles a helyén marad, és kikapcsoláskor a kamera kihátrál.';
+  @override
+  String get wn77Bar => 'A klasszikus sáv fénye a kiválasztott fülre úszik: puha fény csúszik az ikon mögé, és az ikon saját fényébe emelkedik.';
 
   @override
   String get wn72Settings =>

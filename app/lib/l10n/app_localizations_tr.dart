@@ -3222,6 +3222,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get wn76Nav => 'Gezinme klasik çubuğa geri döner, eskisinden daha temiz: çubuğun üst kenarının altında ince bir pembe çizgi seçili sekmeye kayar. Yüzen görünümler gitti, ayarlar satırlarıyla beraber.';
   @override
   String get wn76Button => 'Bağlan düğmesi biçimini korur ve ayrıntılarını kazanır: dolgunun üst kenarında bir ışık nefesi, altında yumuşak bir parlama, durumlar arasında yumuşak geçiş ve tünel ayaktayken sözün yanında canlı yeşil bir nokta.';
+  @override
+  String get wn77Mark => 'Uygulamanın kendi resmi simgesi geri döndü: bir sürüm piksel küre durmuştu, yeniden yazı markası gece döşemesinin üstünde — başlatıcıda, masaüstü simgelerinde ve belgelerde.';
+  @override
+  String get wn77Notes => 'Uygulamanın notları yeniden not gibi okunuyor: işaret kendi sessiz diskinde, sözler uygulamanın kendi yazı tipiyle ortada, altındaki sayfadan ne alt çizgi ne yabancı yüz sızıyor.';
+  @override
+  String get wn77Button => 'Bağlan düğmesi tünel ayağa kalkar kalkmaz yanıt veriyor: artık onay testinin arkasında beklemiyor. Engellenip dönen yol hâlâ \'bağlanıyor\' diyor.';
+  @override
+  String get wn77Globe => 'Küre artık kamerasını tünelin ülkesine götürüyor: küçüğü derine yaklaşır, genişi yerinde kalır, tünel uyuyunca kamera geri çekilir.';
+  @override
+  String get wn77Bar => 'Klasik çubuğun ışığı seçili sekmeyi izliyor: yumuşak bir ışık simgenin ardında kayar, simge kendi ışığıyla yükselir.';
 
   @override
   String get wn72Settings =>

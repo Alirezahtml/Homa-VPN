@@ -940,5 +940,10 @@
   "wn75": "O design ur abre como o próprio do app: a cápsula de vidro flutuante guia a navegação por padrão, com a cápsula deslizante e a barra clássica ao lado nas configurações; o globo gira ao país onde o túnel se ergue; a gaveta veste a conta com sua barra de uso; e o texto de cada cartão se lê inteiro, sem mais palavras cortadas.",
   "wn76Mark": "Um novo símbolo: o globo de pixels — o mundo na malha quadrada, como o traça o desenho ur, com um pixel azul onde o túnel se ergue — no ícone da app, nos ícones de desktop e na página «Sobre».",
   "wn76Nav": "A navegação volta à barra clássica, mais limpa que antes: um fio rosa fino desliza sob a borda superior da barra até ao separador escolhido. As aparências flutuantes partiram, com a sua fila de definições.",
-  "wn76Button": "O botão de ligação mantém a forma e ganha detalhes: um sopro de luz no topo do preenchimento, um brilho suave por baixo, uma transição suave entre estados e um ponto verde vivo junto à palavra enquanto o túnel se mantém."
+  "wn76Button": "O botão de ligação mantém a forma e ganha detalhes: um sopro de luz no topo do preenchimento, um brilho suave por baixo, uma transição suave entre estados e um ponto verde vivo junto à palavra enquanto o túnel se mantém.",
+  "wn77Mark": "O ícone oficial da app volta: o logótipo sobre seu azulejo noturno, onde o globo de píxeis esteve parado uma versão — no lançador, nos ícones de secretária e na documentação.",
+  "wn77Notes": "As notas da app voltam a ler-se como notas: a marca no seu disco calmo, as palavras centradas na letra própria da app, sem sublinhado nem letra alheia que venha da página por baixo.",
+  "wn77Button": "O botão de ligação responde no momento em que o túnel se sustenta: já não espera atrás do teste de confirmação. Um caminho que volta bloqueado continua a dizer 'a ligar'.",
+  "wn77Globe": "O globo leva agora a sua câmara até ao país do túnel: o pequeno aproxima-se a fundo, o largo fica onde está, e a câmara recua quando o túnel dorme.",
+  "wn77Bar": "A luz da barra clássica segue o separador escolhido: uma luz suave desliza atrás do ícone, e o ícone ergue-se no seu próprio brilho."
 }

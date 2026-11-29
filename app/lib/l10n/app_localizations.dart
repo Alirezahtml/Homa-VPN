@@ -5557,6 +5557,16 @@ abstract class AppLocalizations {
   String get wn76Nav;
   /// No description provided for @wn76Button.
   String get wn76Button;
+  /// No description provided for @wn77Mark.
+  String get wn77Mark;
+  /// No description provided for @wn77Notes.
+  String get wn77Notes;
+  /// No description provided for @wn77Button.
+  String get wn77Button;
+  /// No description provided for @wn77Globe.
+  String get wn77Globe;
+  /// No description provided for @wn77Bar.
+  String get wn77Bar;
 
 
 

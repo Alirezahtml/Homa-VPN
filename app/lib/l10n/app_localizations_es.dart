@@ -3243,6 +3243,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get wn76Nav => 'La navegación vuelve a la barra clásica, más limpia que antes: una fina línea rosa se desliza bajo el borde superior de la barra hacia la pestaña elegida. Los aspectos flotantes se fueron, con su fila de ajustes.';
   @override
   String get wn76Button => 'El botón de conexión conserva su forma y gana detalles: un toque de luz en el borde superior del relleno, un brillo suave debajo, una transición suave entre estados y un punto verde vivo junto a la palabra mientras el túnel sigue en pie.';
+  @override
+  String get wn77Mark => 'El icono propio de la app vuelve: la marca sobre su tesela nocturna, donde el globo de píxeles estuvo parado una versión — en el lanzador, los iconos de escritorio y la documentación.';
+  @override
+  String get wn77Notes => 'Las notas de la app vuelven a leerse como notas: la marca en su disco sereno, las palabras centradas en la letra propia de la app, sin subrayado ni letra ajena que se cuele de la página de abajo.';
+  @override
+  String get wn77Button => 'El botón de conexión responde en el momento en que el túnel se sostiene: ya no espera tras la prueba de confirmación. Un camino que vuelve bloqueado sigue diciendo «conectando».';
+  @override
+  String get wn77Globe => 'El globo lleva ahora su cámara hasta el país del túnel: el pequeño se acerca a lo hondo, el ancho se queda donde está, y la cámara retrocede cuando el túnel duerme.';
+  @override
+  String get wn77Bar => 'La luz de la barra clásica sigue a la pestaña elegida: una luz suave se desliza tras el icono, y el icono se alza en su propio brillo.';
 
   @override
   String get wn72Settings =>

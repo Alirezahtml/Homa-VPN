@@ -3046,6 +3046,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wn76Nav => '导航回归经典栏，比以前更干净：一条纤细的粉色横线沿栏顶边缘滑向所选标签。悬浮样式已离去，连同它们的设置行。';
   @override
   String get wn76Button => '连接按钮保持原形，细节更足：填充上缘一线微光、下方一圈柔光、状态间的平滑过渡，以及隧道在线时字旁的绿色活点。';
+  @override
+  String get wn77Mark => '应用自己的图标回来了：一个版本里像素地球站在那里的地方，重新是字标与它的夜色底砖——在启动器、桌面图标与文档上。';
+  @override
+  String get wn77Notes => '应用的提示重新读起来像提示：标志坐在自己安静的圆片里，文字用应用自己的字体居中，不再有下划线或陌生的字形从下方的页面渗进来。';
+  @override
+  String get wn77Button => '连接按钮在隧道立起的那一刻就回应：不再等在确认测试后面。被阻断而回的路仍然说「正在连接」。';
+  @override
+  String get wn77Globe => '地球现在把镜头走向隧道所在的国家：小的走得更深，宽的留在原地，隧道睡下时镜头再退出来。';
+  @override
+  String get wn77Bar => '经典栏的光跟着选中的标签走：一道柔光滑到图标背后，图标在自己的光晕里升起。';
 
   @override
   String get wn72Settings =>
@@ -6128,6 +6138,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get wn76Nav => '导航回归经典栏，比以前更干净：一条纤细的粉色横线沿栏顶边缘滑向所选标签。悬浮样式已离去，连同它们的设置行。';
   @override
   String get wn76Button => '连接按钮保持原形，细节更足：填充上缘一线微光、下方一圈柔光、状态间的平滑过渡，以及隧道在线时字旁的绿色活点。';
+  @override
+  String get wn77Mark => '应用自己的图标回来了：一个版本里像素地球站在那里的地方，重新是字标与它的夜色底砖——在启动器、桌面图标与文档上。';
+  @override
+  String get wn77Notes => '应用的提示重新读起来像提示：标志坐在自己安静的圆片里，文字用应用自己的字体居中，不再有下划线或陌生的字形从下方的页面渗进来。';
+  @override
+  String get wn77Button => '连接按钮在隧道立起的那一刻就回应：不再等在确认测试后面。被阻断而回的路仍然说「正在连接」。';
+  @override
+  String get wn77Globe => '地球现在把镜头走向隧道所在的国家：小的走得更深，宽的留在原地，隧道睡下时镜头再退出来。';
+  @override
+  String get wn77Bar => '经典栏的光跟着选中的标签走：一道柔光滑到图标背后，图标在自己的光晕里升起。';
 
   @override
   String get wn72Settings =>

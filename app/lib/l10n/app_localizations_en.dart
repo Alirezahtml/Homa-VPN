@@ -3229,6 +3229,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wn76Nav => 'The navigation returns to the classic bar, cleaner than before: a slim pink hair glides under the bar\'s top edge to the chosen tab. The floating looks left, and their settings row with them.';
   @override
   String get wn76Button => 'The connect button keeps its shape and gains its details: a breath of light along the fill\'s top edge, a soft glow under it, a smooth cross-fade between the states, and a live green dot beside the word while the tunnel stands.';
+  @override
+  String get wn77Mark => 'The app\'s own icon came back: the wordmark on its night tile again, where the pixel globe had stood for one release — on the launcher, the desktop icons and the docs.';
+  @override
+  String get wn77Notes => 'The app\'s notes read like notes again: the mark sits in its own quiet disc, the words center in the app\'s own type, and no underline or foreign face leaks in from the page beneath.';
+  @override
+  String get wn77Button => 'The connect button answers the moment the tunnel holds: it no longer waits behind the confirming test. A walk that comes back blocked still says connecting.';
+  @override
+  String get wn77Globe => 'The globe walks its camera onto the tunnel\'s country now: a small one steps deep, a wide one stays where it is, and the camera steps back out when the tunnel rests.';
+  @override
+  String get wn77Bar => 'The classic bar\'s light follows the chosen tab: a soft stage light glides behind the icon, and the icon lifts into its own glow.';
 
   @override
   String get wn72Settings =>
