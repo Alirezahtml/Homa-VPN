@@ -7,11 +7,13 @@ import '../core/core_api.dart';
 import '../core/core_controller.dart';
 import '../core/models.dart';
 import '../l10n/app_localizations.dart';
+import 'design.dart';
 import 'design_style.dart';
 import 'format.dart';
 import 'browser_signin.dart';
 import 'motion.dart';
 import 'servers_presentations.dart';
+import 'ur_kit.dart' show UrAutoMark, UrTokens;
 import 'widgets.dart';
 
 /// The server list: the two automatic choices in one strip, then the
@@ -199,7 +201,7 @@ class _ServersPageState extends State<ServersPage> {
         showToast(
           context,
           l.serversUpdated(result.locations.length),
-          mark: ToastMark.info,
+          mark: ToastMark.sync,
         );
       }
     } on CoreApiException {
@@ -251,6 +253,23 @@ class _ServersPageState extends State<ServersPage> {
       ).compareTo(nameSortKey(l.localeName, locationName(l, b.code, b.name)));
     });
     return list;
+  }
+
+  /// The ur's own page furniture; the other designs keep theirs.
+  bool get _ur => AppDesign.current.key == 'ur';
+
+  /// The two automatic choices' marks: the ur draws its own clean
+  /// vectors in the flag's seat; the other designs keep theirs.
+  Widget _autoMark(BuildContext context, {required bool fastest}) {
+    if (_ur) {
+      final selected = fastest
+          ? _country.toLowerCase() == 'fastest'
+          : _country.isEmpty;
+      return UrAutoMark(fastest: fastest, selected: selected);
+    }
+    return fastest
+        ? const _IconBadge(icon: Icons.bolt_rounded)
+        : const CountryFlag(code: 'REC', width: 34);
   }
 
   @override
@@ -311,7 +330,7 @@ class _ServersPageState extends State<ServersPage> {
               children: [
                 Expanded(
                   child: _AutoTile(
-                    icon: const CountryFlag(code: 'REC', width: 34),
+                    icon: _autoMark(context, fastest: false),
                     label: l.modeRecommended,
                     selected: chosen == '',
                     busy: _busy == '',
@@ -324,7 +343,7 @@ class _ServersPageState extends State<ServersPage> {
                 const SizedBox(width: 10),
                 Expanded(
                   child: _AutoTile(
-                    icon: const _IconBadge(icon: Icons.bolt_rounded),
+                    icon: _autoMark(context, fastest: true),
                     label: l.modeFastest,
                     selected: chosen == 'fastest',
                     busy: _busy == 'fastest',
@@ -507,6 +526,68 @@ class _SmartPickCard extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    // The ur's own card: the near-black tile with the accent's frame —
+    // the gaming profile's lift wears it at full strength.
+    if (AppDesign.current.key == 'ur') {
+      final accent = UrTokens.pink.withValues(alpha: lifted ? 0.75 : 0.45);
+      return Container(
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 8, 10),
+        decoration: BoxDecoration(
+          color: UrTokens.pink.withValues(alpha: lifted ? 0.10 : 0.06),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: accent),
+        ),
+        child: Row(
+          children: [
+            CountryFlag(code: location.code, width: 36),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l.smartPickTitle,
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      height: 1.15,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.3,
+                      color: UrTokens.pink,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '${locationName(l, location.code, location.name)}'
+                    '  ·  ${l.milliseconds(location.pingMs)}',
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      height: 1.2,
+                      color: UrTokens.muted,
+                    ),
+                    // the place and its delay read whole
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            FilledButton.tonal(
+              onPressed: busy ? null : onUse,
+              style: FilledButton.styleFrom(
+                backgroundColor: UrTokens.pink.withValues(alpha: 0.14),
+                foregroundColor: UrTokens.pink,
+                textStyle: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              child: busy
+                  ? const SizedBox.square(
+                      dimension: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Text(l.smartPickUse),
+            ),
+          ],
+        ),
+      );
+    }
     return Container(
       padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 8, 10),
       decoration: BoxDecoration(
@@ -578,6 +659,36 @@ class _SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // The ur's own section name: the pink tick before the ink — the
+    // design's one accent marking where a section starts.
+    if (AppDesign.current.key == 'ur') {
+      return Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 0, 10),
+        child: Row(
+          children: [
+            Container(
+              width: 3,
+              height: 14,
+              decoration: BoxDecoration(
+                color: UrTokens.pink,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              title,
+              style: const TextStyle(
+                fontSize: 13,
+                height: 1.1,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.4,
+                color: UrTokens.muted,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 0, 10),
       child: Text(
@@ -623,6 +734,76 @@ class _AutoTile extends StatelessWidget {
     // the pixel's big tonal round) — the strip belongs to the page's
     // design, not to one shape.
     final round = DesignStyle.of(context).listRadius;
+    // The ur's own tile: the near-black card, the hairline that turns
+    // the chosen seat's pink ring.
+    if (AppDesign.current.key == 'ur') {
+      final selected = this.selected;
+      return Material(
+        color: selected
+            ? UrTokens.pink.withValues(alpha: 0.08)
+            : UrTokens.bgTinted,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(round),
+          side: BorderSide(
+            color: selected
+                ? UrTokens.pink.withValues(alpha: 0.75)
+                : UrTokens.border,
+            width: selected ? 1.4 : 1,
+          ),
+        ),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(round),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    icon,
+                    const Spacer(),
+                    if (busy)
+                      const SizedBox.square(
+                        dimension: 18,
+                        child: Padding(
+                          padding: EdgeInsets.all(2),
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: UrTokens.muted,
+                          ),
+                        ),
+                      )
+                    else ...[
+                      ?delay,
+                      if (delay != null) const SizedBox(width: 8),
+                      if (selected)
+                        const Icon(
+                          Icons.check_circle_rounded,
+                          size: 20,
+                          color: UrTokens.pink,
+                        ),
+                    ],
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 15,
+                    height: 1.2,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                    color: selected ? UrTokens.ink : UrTokens.muted,
+                  ),
+                  // the place's own name, whole: it wraps
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
     return Material(
       color: selected
           ? scheme.primary.withValues(alpha: 0.08)

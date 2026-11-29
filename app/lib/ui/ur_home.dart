@@ -13,7 +13,7 @@ import '../l10n/app_localizations.dart';
 import 'format.dart';
 import 'motion.dart';
 import 'ur_globe.dart' show UrGlobeCard;
-import 'ur_kit.dart' show UrPressable, UrSwitch, UrTokens;
+import 'ur_kit.dart' show UrEntrance, UrPressable, UrSwitch, UrTokens;
 import 'ur_settings.dart' show UrPlanCard;
 import 'ur_stats.dart' show
     UrBlockerPanel,
@@ -1026,22 +1026,28 @@ class _UrDrawer extends StatelessWidget {
               ),
             ),
           ),
-          Container(
-            decoration: BoxDecoration(
-              color: _Ur.bgTinted,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 2),
-            child: Column(
-              children: [
-                _LocationRow(place: place, onOpen: onOpenServers),
-                const SizedBox(height: 8),
-                _ConnectAction(
-                  on: phase == _Phase.connected || phase == _Phase.connecting,
-                  busy: busy,
-                  onPress: onPress,
-                ),
-              ],
+          // The drawer's own card (indices 0..n): the peek's card lands
+          // first, the fold's sections follow one beat after another —
+          // the walk the settings page takes.
+          UrEntrance(
+            index: 0,
+            child: Container(
+              decoration: BoxDecoration(
+                color: _Ur.bgTinted,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 2),
+              child: Column(
+                children: [
+                  _LocationRow(place: place, onOpen: onOpenServers),
+                  const SizedBox(height: 8),
+                  _ConnectAction(
+                    on: phase == _Phase.connected || phase == _Phase.connecting,
+                    busy: busy,
+                    onPress: onPress,
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 16),
@@ -1049,55 +1055,67 @@ class _UrDrawer extends StatelessWidget {
           // with the connected country under its ringed dot — the answer
           // to "which country is the tunnel in", from the core's own IP
           // check, dragged free and tapped back home.
-          UrGlobeCard(
-            exitCountryCode: _mapCountryCode,
-            exitCity: _mapCity,
-            exitCountryName: _mapCountryName,
-            connected: phase == _Phase.connected,
-            still: still,
+          UrEntrance(
+            index: 1,
+            child: UrGlobeCard(
+              exitCountryCode: _mapCountryCode,
+              exitCity: _mapCity,
+              exitCountryName: _mapCountryName,
+              connected: phase == _Phase.connected,
+              still: still,
+            ),
           ),
           const SizedBox(height: 16),
           // The connection's own options, the original's ConnectOptions
           // below the fold: the carrier the tunnel rides (the segmented
           // row) and the switches that shape the walk — all settings the
           // core keeps.
-          _ConnectOptions(core: core),
+          UrEntrance(index: 2, child: _ConnectOptions(core: core)),
           const SizedBox(height: 16),
-          _StatsCard(
-            status: status,
-            connected: phase == _Phase.connected,
-            confirming: phase == _Phase.connecting,
-            sessionStart: sessionStart,
-            samples: samples,
+          UrEntrance(
+            index: 3,
+            child: _StatsCard(
+              status: status,
+              connected: phase == _Phase.connected,
+              confirming: phase == _Phase.connecting,
+              sessionStart: sessionStart,
+              samples: samples,
+            ),
           ),
           const SizedBox(height: 16),
           // The drawer's plan card, the original's ConnectPlanCard: the
           // active account with its avatar and its email, and under it the
           // original's usage bar — the account's own quota when it has one,
           // the session's traffic when it does not.
-          UrPlanCard(status: status, settings: settings),
+          UrEntrance(
+            index: 4,
+            child: UrPlanCard(status: status, settings: settings),
+          ),
           const SizedBox(height: 16),
           // The original's statistics sections under the stats: the
           // transports and the address families inside the card, then the
           // split apps row, the local statistics, the custom DNS summary
           // and the blocker's own panel.
-          _TransportsSection(core: core, exit: status.exit),
+          UrEntrance(index: 5, child: _TransportsSection(core: core, exit: status.exit)),
           const SizedBox(height: 16),
-          UrSplitPanel(push: push),
+          UrEntrance(index: 6, child: UrSplitPanel(push: push)),
           const SizedBox(height: 16),
-          UrLocalStatsCard(core: core, push: push),
+          UrEntrance(index: 7, child: UrLocalStatsCard(core: core, push: push)),
           const SizedBox(height: 16),
-          UrDnsCard(core: core, settings: settings, push: push),
+          UrEntrance(
+            index: 8,
+            child: UrDnsCard(core: core, settings: settings, push: push),
+          ),
           const SizedBox(height: 16),
-          UrBlockerPanel(core: core),
+          UrEntrance(index: 9, child: UrBlockerPanel(core: core)),
           // The quick options and the hotspot share: the phone's own
           // settings, one card of switches and one row that opens the
           // share page.
           if (Platform.isAndroid) ...[
             const SizedBox(height: 16),
-            _QuickCard(onOpenRouting: onOpenRouting),
+            UrEntrance(index: 10, child: _QuickCard(onOpenRouting: onOpenRouting)),
             const SizedBox(height: 16),
-            _ShareCard(onOpen: onOpenShare),
+            UrEntrance(index: 11, child: _ShareCard(onOpen: onOpenShare)),
           ],
           const SizedBox(height: 16),
         ],

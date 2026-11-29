@@ -113,8 +113,10 @@ class _UrPressableState extends State<UrPressable>
 }
 
 /// The entrance every section and card walks in with: it starts a touch
-/// below its place and settles up into it, later siblings a beat later,
-/// the stagger capped so long lists never queue behind their delays.
+/// below its place and a touch small, settles up into its seat while it
+/// fills in, later siblings a beat later, the stagger capped so long
+/// lists never queue behind their delays. The system's reduce-motion
+/// asks for quiet: the entrance lands without its walk.
 class UrEntrance extends StatefulWidget {
   const UrEntrance({super.key, required this.index, required this.child});
 
@@ -129,16 +131,25 @@ class _UrEntranceState extends State<UrEntrance>
     with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 340),
+    duration: const Duration(milliseconds: 380),
   );
   late final Animation<double> _a = CurvedAnimation(
     parent: _c,
-    curve: Curves.fastOutSlowIn,
+    curve: Curves.easeOutCubic,
   );
 
   @override
   void initState() {
     super.initState();
+    // The system's reduce-motion: the section lands whole, no walk.
+    if (WidgetsBinding
+        .instance
+        .platformDispatcher
+        .accessibilityFeatures
+        .disableAnimations) {
+      _c.value = 1;
+      return;
+    }
     Future.delayed(
       Duration(milliseconds: (widget.index * 45).clamp(0, 360).toInt()),
       () {
@@ -160,8 +171,11 @@ class _UrEntranceState extends State<UrEntrance>
       builder: (context, child) => Opacity(
         opacity: _a.value.clamp(0.0, 1.0).toDouble(),
         child: Transform.translate(
-          offset: Offset(0, 14 * (1 - _a.value)),
-          child: child,
+          offset: Offset(0, 16 * (1 - _a.value)),
+          child: Transform.scale(
+            scale: 0.985 + 0.015 * _a.value,
+            child: child,
+          ),
         ),
       ),
       child: widget.child,
@@ -264,24 +278,127 @@ class _UrSwitchPainter extends CustomPainter {
 }
 
 // ---------------------------------------------------------------------------
+// The automatic choices' own marks (the servers strip).
+// ---------------------------------------------------------------------------
+
+/// The two automatic choices' marks, drawn as clean vectors in the flag's
+/// own seat: the recommended seat's sparkle and the fastest seat's bolt —
+/// the same standard shapes at any size, centered in their plate, nothing
+/// borrowed and nothing cramped. [selected] turns the mark the chosen
+/// seat's pink, the way the tile's ring does.
+class UrAutoMark extends StatelessWidget {
+  const UrAutoMark({super.key, required this.fastest, this.selected = false});
+
+  /// True for the fastest seat's bolt, false for the recommended seat's
+  /// sparkle.
+  final bool fastest;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final ink = selected ? UrTokens.pink : UrTokens.ink;
+    return Container(
+      width: 34,
+      height: 26,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: (selected ? UrTokens.pink : Colors.white)
+            .withValues(alpha: selected ? 0.16 : 0.08),
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(
+          color: (selected ? UrTokens.pink : Colors.white)
+              .withValues(alpha: selected ? 0.30 : 0.10),
+        ),
+      ),
+      child: CustomPaint(
+        size: const Size(16, 16),
+        painter: _UrAutoMarkPainter(fastest: fastest, color: ink),
+      ),
+    );
+  }
+}
+
+class _UrAutoMarkPainter extends CustomPainter {
+  const _UrAutoMarkPainter({required this.fastest, required this.color});
+
+  final bool fastest;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    if (fastest) {
+      // The bolt: one filled shape, round joins, the classic read.
+      final paint = Paint()
+        ..color = color
+        ..style = PaintingStyle.fill
+        ..strokeJoin = StrokeJoin.round
+        ..isAntiAlias = true;
+      canvas.drawPath(
+        Path()
+          ..moveTo(w * 0.62, h * 0.06)
+          ..lineTo(w * 0.28, h * 0.56)
+          ..lineTo(w * 0.47, h * 0.56)
+          ..lineTo(w * 0.38, h * 0.94)
+          ..lineTo(w * 0.72, h * 0.44)
+          ..lineTo(w * 0.53, h * 0.44)
+          ..close(),
+        paint,
+      );
+      return;
+    }
+    // The sparkle: four points drawn with quadratic curves, so the
+    // sides bow in the way a star's do — the recommendation's own read.
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = true;
+    final cx = w / 2;
+    final cy = h / 2;
+    final r = w * 0.46;
+    final waist = w * 0.10;
+    canvas.drawPath(
+      Path()
+        ..moveTo(cx, cy - r)
+        ..quadraticBezierTo(cx + waist * 0.6, cy - waist * 0.6, cx + r, cy)
+        ..quadraticBezierTo(cx + waist * 0.6, cy + waist * 0.6, cx, cy + r)
+        ..quadraticBezierTo(cx - waist * 0.6, cy + waist * 0.6, cx - r, cy)
+        ..quadraticBezierTo(cx - waist * 0.6, cy - waist * 0.6, cx, cy - r)
+        ..close(),
+      paint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_UrAutoMarkPainter old) =>
+      old.fastest != fastest || old.color != color;
+}
+
+// ---------------------------------------------------------------------------
 // The navigation.
 // ---------------------------------------------------------------------------
 
-/// One bar tab: the icon and its label.
+/// One bar tab: the icon and its label. The icon can carry its outline
+/// twin, which the idle seat wears while the chosen one fills in.
 class UrNavItem {
-  const UrNavItem(this.icon, this.label);
+  const UrNavItem(this.icon, this.label, {this.outlineIcon});
   final IconData icon;
   final String label;
+
+  /// The idle seat's own outline cut of the same glyph; null keeps the
+  /// one icon at both states.
+  final IconData? outlineIcon;
 }
 
 /// The classic bottom bar: a full-width bar at the screen's foot, each tab
-/// an icon over its name. Plain and quiet — the bar never floats, never
-/// morphs; the page's content reads over it nowhere. Its one idea is that
-/// the light follows the chosen seat: a slim pink hair under the top edge,
-/// a soft stage light behind the icon, and the icon itself lifting into
-/// its own glow — all three gliding to the chosen tab on the soft ease,
-/// mirroring in the right-to-left languages.
-class UrNavBar extends StatelessWidget {
+/// an icon over its name. The bar never floats, never morphs; the page's
+/// content reads over it nowhere. Its ideas, all of them about the light:
+/// the chosen tab's stage light behind the icon breathes, slow and quiet;
+/// the icon swaps its outline for its fill and lifts into its own glow;
+/// the slim pink hair under the top edge glides seat to seat on the soft
+/// bounce, mirroring in the right-to-left languages.
+class UrNavBar extends StatefulWidget {
   const UrNavBar({
     super.key,
     required this.items,
@@ -294,8 +411,43 @@ class UrNavBar extends StatelessWidget {
   final ValueChanged<int> onSelect;
 
   @override
+  State<UrNavBar> createState() => _UrNavBarState();
+}
+
+class _UrNavBarState extends State<UrNavBar> with TickerProviderStateMixin {
+  /// The chosen seat's slow breath: the stage light swells and settles,
+  /// the bar alive without ever asking for attention. The system's
+  /// reduce-motion (and every test's still world) holds the breath: the
+  /// light stands at its mid strength and no frame is scheduled.
+  late final AnimationController _breath = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1600),
+    value: 0.5,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    if (!WidgetsBinding
+        .instance
+        .platformDispatcher
+        .accessibilityFeatures
+        .disableAnimations) {
+      _breath.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _breath.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final rtl = Directionality.of(context) == TextDirection.rtl;
+    final items = widget.items;
+    final index = widget.index;
     // Alignment is not direction-aware: in the right-to-left languages the
     // first tab stands at the right, so the gliding lights mirror too.
     final x = (items.length <= 1
@@ -303,8 +455,10 @@ class UrNavBar extends StatelessWidget {
             : (index / (items.length - 1)) * 2 - 1) *
         (rtl ? -1 : 1);
     Widget seat(Widget child) => AnimatedAlign(
-      duration: const Duration(milliseconds: 260),
-      curve: Curves.easeOutCubic,
+      duration: const Duration(milliseconds: 340),
+      // The soft bounce: the light overshoots its seat by a hair and
+      // settles back — a walk with a spring in it.
+      curve: Curves.easeOutBack,
       alignment: Alignment(x, 0),
       child: FractionallySizedBox(
         widthFactor: 1 / items.length,
@@ -346,24 +500,34 @@ class UrNavBar extends StatelessWidget {
             ),
             Stack(
               children: [
-                // The stage light: the chosen seat's own soft glow, riding
-                // behind the icon so the eye lands where the tunnel's
-                // doors live.
+                // The stage light: the chosen seat's own soft glow,
+                // breathing while it stands — the eye lands where the
+                // tunnel's doors live. The system's reduce-motion holds
+                // the breath and keeps the light.
                 Positioned.fill(
-                  child: seat(
-                    Container(
-                      width: 64,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                        gradient: RadialGradient(
-                          colors: [
-                            UrTokens.pink.withValues(alpha: 0.14),
-                            UrTokens.pink.withValues(alpha: 0.0),
-                          ],
+                  child: AnimatedBuilder(
+                    animation: _breath,
+                    builder: (context, _) {
+                      final t = MediaQuery.of(context).disableAnimations
+                          ? 0.5
+                          : Curves.easeInOut.transform(_breath.value);
+                      return seat(
+                        Container(
+                          width: 64,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(20),
+                            gradient: RadialGradient(
+                              colors: [
+                                UrTokens.pink
+                                    .withValues(alpha: 0.10 + 0.08 * t),
+                                UrTokens.pink.withValues(alpha: 0.0),
+                              ],
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
+                      );
+                    },
                   ),
                 ),
                 Row(
@@ -381,43 +545,63 @@ class UrNavBar extends StatelessWidget {
   }
 
   Widget _tab(BuildContext context, int i) {
-    final selected = i == index;
+    final selected = i == widget.index;
+    final item = widget.items[i];
     return UrPressable(
       scaleDown: 0.94,
       haptic: true,
-      onTap: () => onSelect(i),
+      onTap: () => widget.onSelect(i),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             // The chosen icon lifts into its own glow and eases back to
-            // its seat when another tab takes the light.
+            // its seat when another tab takes the light; the outline
+            // twin hands the seat to its fill as the light arrives —
+            // both cuts stay in the tree, one handing over by opacity.
             TweenAnimationBuilder<double>(
               tween: Tween(end: selected ? 1.0 : 0.0),
-              duration: const Duration(milliseconds: 260),
+              duration: const Duration(milliseconds: 280),
               curve: Curves.easeOutBack,
               builder: (context, raw, _) {
                 final t = raw.clamp(0.0, 1.0).toDouble();
+                final outline = item.outlineIcon;
+                Widget glyph(IconData g) => Icon(
+                  g,
+                  size: 24,
+                  color: Color.lerp(UrTokens.muted, UrTokens.pink, t),
+                  shadows: [
+                    Shadow(
+                      color: UrTokens.pink.withValues(alpha: 0.40 * t),
+                      blurRadius: 10 * t,
+                    ),
+                  ],
+                );
                 return Transform.translate(
                   offset: Offset(0, -2 * raw.clamp(0.0, 1.2).toDouble()),
-                  child: Icon(
-                    items[i].icon,
-                    size: 24,
-                    color: Color.lerp(UrTokens.muted, UrTokens.pink, t),
-                    shadows: [
-                      Shadow(
-                        color: UrTokens.pink.withValues(alpha: 0.40 * t),
-                        blurRadius: 10 * t,
-                      ),
-                    ],
-                  ),
+                  child: outline == null
+                      ? glyph(item.icon)
+                      : SizedBox(
+                          width: 24,
+                          height: 24,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              Opacity(opacity: t, child: glyph(item.icon)),
+                              Opacity(
+                                opacity: (1 - t).clamp(0.0, 1.0).toDouble(),
+                                child: glyph(outline),
+                              ),
+                            ],
+                          ),
+                        ),
                 );
               },
             ),
             const SizedBox(height: 4),
             Text(
-              items[i].label,
+              item.label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(

@@ -3248,6 +3248,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get wn77Globe => 'A gömb most az alagút országára viszi kameráját: a kicsi mélyre közelít, a széles a helyén marad, és kikapcsoláskor a kamera kihátrál.';
   @override
   String get wn77Bar => 'A klasszikus sáv fénye a kiválasztott fülre úszik: puha fény csúszik az ikon mögé, és az ikon saját fényébe emelkedik.';
+  @override
+  String get wn78Globe => 'A földgömb megint önmaga: az egész gömb, az alagút országa a gyűrűs pöttye alatt — elment a mély nagyítás, ami térképpé lapította.';
+  @override
+  String get wn78Sections => 'A kezdőlap fiók minden szekciója saját járásával érkezik: minden kártya egy ütemmel a felette lévő után ül a helyére.';
+  @override
+  String get wn78Servers => 'A szerverek oldal a dizájn saját kártyáit viseli: majdnem fekete csempék szőrszál éllel, a kiválasztott ország rózsaszín gyűrűben, a két automatikus választás tiszta vektorjelekkel.';
+  @override
+  String get wn78Notes => 'A lebegő értesítések két újabb, önmagát rajzoló jelet kaptak: a frissítés egymást kergető nyilai és a mentés tálcáján landoló nyíl.';
+  @override
+  String get wn78Nav => 'A sáv fénye lélegzik: a kiválasztott hely halója kiemelkedik és leül, az ikon a vonalát a kitöltésére bízza, a rózsaszín szál puha rugón csúszik.';
 
   @override
   String get wn72Settings =>

@@ -22,6 +22,7 @@ import '../l10n/app_localizations.dart';
 import 'design.dart';
 import 'design_style.dart';
 import 'flag_modes.dart' show flagArt;
+import 'ur_kit.dart' show UrEntrance, UrTokens;
 import 'widgets.dart'
     show CountryFlag, HomaTypefaces, delayColor, typefacesOf;
 
@@ -52,12 +53,166 @@ Widget serversListFor(
 }) {
   final key = AppDesign.current.key;
   return switch (key) {
+    'ur' => _UrServerList(rows: rows, onChoose: onChoose),
     'ios' => _IosServerList(rows: rows, onChoose: onChoose),
     'gazette' => _GazetteServerList(rows: rows, onChoose: onChoose),
     'pixel' => _PixelServerList(rows: rows, onChoose: onChoose),
     'bento' => _BentoServerList(rows: rows, onChoose: onChoose),
     _ => _TileServerList(rows: rows, onChoose: onChoose),
   };
+}
+
+// ---------------------------------------------------------------------------
+// The ur's own tiles — the near-black cards with the hairline edge, the
+// chosen seat ringed in the pink.
+// ---------------------------------------------------------------------------
+
+class _UrServerList extends StatelessWidget {
+  const _UrServerList({required this.rows, required this.onChoose});
+
+  final List<ServerRow> rows;
+  final ValueChanged<Location> onChoose;
+
+  @override
+  Widget build(BuildContext context) {
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      padding: EdgeInsets.zero,
+      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 260,
+        mainAxisExtent: 92,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+      ),
+      itemCount: rows.length,
+      itemBuilder: (context, i) {
+        final row = rows[i];
+        return UrEntrance(
+          index: i.clamp(0, 10),
+          child: _UrServerTile(row: row, onChoose: () => onChoose(row.location)),
+        );
+      },
+    );
+  }
+}
+
+class _UrServerTile extends StatelessWidget {
+  const _UrServerTile({required this.row, required this.onChoose});
+
+  final ServerRow row;
+  final VoidCallback onChoose;
+
+  @override
+  Widget build(BuildContext context) {
+    final selected = row.selected;
+    return Material(
+      color: selected
+          ? UrTokens.pink.withValues(alpha: 0.08)
+          : UrTokens.bgTinted,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(
+          color: selected
+              ? UrTokens.pink.withValues(alpha: 0.75)
+              : UrTokens.border,
+          width: selected ? 1.4 : 1,
+        ),
+      ),
+      child: InkWell(
+        onTap: onChoose,
+        borderRadius: BorderRadius.circular(12),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 12, 10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  CountryFlag(code: row.location.code, width: 34),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      row.name,
+                      style: const TextStyle(
+                        fontSize: 14.5,
+                        height: 1.25,
+                        fontWeight: FontWeight.w600,
+                        color: UrTokens.ink,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  // The state's seat is the busy row's spinner or the
+                  // chosen row's check — an idle row gives the name its
+                  // room, so a short name never breaks mid-word.
+                  if (row.busy)
+                    const SizedBox.square(
+                      dimension: 20,
+                      child: Padding(
+                        padding: EdgeInsets.all(3),
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: UrTokens.muted,
+                        ),
+                      ),
+                    )
+                  else if (selected) ...[
+                    const SizedBox(width: 6),
+                    const Icon(
+                      Icons.check_circle_rounded,
+                      size: 20,
+                      color: UrTokens.pink,
+                    ),
+                  ],
+                ],
+              ),
+              const Spacer(),
+              _UrDelayBadge(location: row.location, selected: selected),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The delay's badge, the ur's own: the measured figure in its own
+/// color over a pill of the same ink, the unanswered rows' dash quiet.
+class _UrDelayBadge extends StatelessWidget {
+  const _UrDelayBadge({required this.location, this.selected = false});
+
+  final Location location;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final loc = location;
+    final (text, color) = loc.answered
+        ? (l.milliseconds(loc.pingMs), delayColor(loc.pingMs))
+        : loc.pingError.isNotEmpty
+        ? (l.noAnswer, UrTokens.muted)
+        : ('—', UrTokens.muted);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: selected ? 0.16 : 0.12),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 12.5,
+          height: 1.15,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 0.2,
+          color: color,
+        ),
+      ),
+    );
+  }
 }
 
 // ---------------------------------------------------------------------------

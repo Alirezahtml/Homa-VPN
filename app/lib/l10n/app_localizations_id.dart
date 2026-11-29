@@ -3237,6 +3237,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get wn77Globe => 'Bola kini menggiring kameranya ke negara tempat terowongan: yang kecil mendekat dalam, yang lebar tinggal di tempat, dan kamera mundur saat terowongan tidur.';
   @override
   String get wn77Bar => 'Cahaya bilah klasik mengikuti tab yang dipilih: cahaya lembut meluncur di belakang ikon, dan ikon naik dalam cahayanya sendiri.';
+  @override
+  String get wn78Globe => 'Glob kembali menjadi dirinya: bola utuh dengan negara terowongan di bawah titik bercincinnya — zum dalam yang mengatakannya jadi peta datar sudah pergi.';
+  @override
+  String get wn78Sections => 'Setiap bagian laci utama datang dengan langkahnya sendiri: setiap kartu naik ke tempatnya satu ketukan setelah kartu di atasnya.';
+  @override
+  String get wn78Servers => 'Halaman server memakai kartu desain sendiri: ubin nyaris hitam bertepi rambut, negara pilihan dilingkari pink, dan dua pilihan otomatis sebagai tanda vektor yang bersih.';
+  @override
+  String get wn78Notes => 'Notifikasi mengambang mendapat dua tanda baru yang menggambar dirinya: panah penyegaran yang saling mengejar dan panah yang mendarat di baki simpan.';
+  @override
+  String get wn78Nav => 'Cahaya bilah bernapas: aura kursi terpilih mengembang dan tenang, ikon menyerahkan garisnya ke isian, dan helai pink meluncur dengan pegas lembut.';
 
   @override
   String get wn72Settings =>

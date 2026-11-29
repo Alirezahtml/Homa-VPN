@@ -3233,6 +3233,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wn77Globe => 'Quả cầu nay đưa máy ảnh đến quốc gia của đường hầm: nước nhỏ lại gần sâu, nước rộng ở nguyên chỗ, và camera lùi lại khi đường hầm ngủ.';
   @override
   String get wn77Bar => 'Ánh sáng của thanh cổ điển đi theo tab được chọn: một vầng sáng êm trượt sau biểu tượng, và biểu tượng nâng mình trong quang lưu của nó.';
+  @override
+  String get wn78Globe => 'Quả cầu lại là chính nó: cả quả cầu, với quốc gia của đường hầm dưới chấm có vòng của nó — cú phóng to sâu từng ép nó thành tấm bản đồ đã đi rồi.';
+  @override
+  String get wn78Sections => 'Mỗi mục trong ngăn chính về với bước riêng của mình: mỗi tấm thẻ nâng vào chỗ của nó một nhịp sau tấm phía trên.';
+  @override
+  String get wn78Servers => 'Trang máy chủ khoác những thẻ của thiết kế riêng: ô gần đen với viền như sợi tóc, quốc gia được chọn khoanh bằng hồng, và hai lựa chọn tự động bằng dấu vectơ sạch sẽ.';
+  @override
+  String get wn78Notes => 'Những ghi chú nổi thêm hai dấu tự vẽ mới: những mũi tên làm mới đuổi nhau và mũi tên đáp vào khay lưu.';
+  @override
+  String get wn78Nav => 'Ánh sáng của thanh thở: quầng của chỗ được chọn phồng lên rồi lắng xuống, biểu tượng trao đường viền của nó cho phần tô, và sợi hồng trượt bằng lò xo êm.';
 
   @override
   String get wn72Settings =>

@@ -505,7 +505,6 @@ class _UrGlobePainter extends CustomPainter {
     required this.exitLon,
     required this.exitLat,
     required this.exitColor,
-    required this.zoom,
   });
 
   final WorldTopology? topology;
@@ -515,21 +514,14 @@ class _UrGlobePainter extends CustomPainter {
   final double? exitLat;
   final Color exitColor;
 
-  /// The camera's own step toward the exit's country: 1 the whole
-  /// sphere, deeper when the country is small. The dot and its ring
-  /// keep the screen's own size; the sphere and its land grow past the
-  /// frame, the way a closer camera leaves the limb outside it.
-  final double zoom;
-
   @override
   void paint(Canvas canvas, Size size) {
     final unit = GlobeGeometry.unitFor(size.width, size.height);
-    final scale = _globeScale * zoom;
 
     // the sphere
     canvas.drawCircle(
       Offset(size.width / 2, size.height / 2),
-      scale * unit,
+      _globeScale * unit,
       Paint()..color = const Color(0xFF101010),
     );
 
@@ -554,7 +546,7 @@ class _UrGlobePainter extends CustomPainter {
               anyVisible = true;
             }
             final point = GlobeGeometry.projectClamped(
-                lon, lat, lambda, phi, scale);
+                lon, lat, lambda, phi, _globeScale);
             final mapped =
                 GlobeGeometry.toCanvas(point, size.width, size.height);
             if (started) {
@@ -589,7 +581,7 @@ class _UrGlobePainter extends CustomPainter {
           line[i + 1].toDouble(),
           lambda,
           phi,
-          scale,
+          _globeScale,
         );
         if (point == null) {
           if (path != null) canvas.drawPath(path, grate);
@@ -612,7 +604,7 @@ class _UrGlobePainter extends CustomPainter {
     final lon = exitLon;
     final lat = exitLat;
     if (lon != null && lat != null) {
-      final point = GlobeGeometry.project(lon, lat, lambda, phi, scale);
+      final point = GlobeGeometry.project(lon, lat, lambda, phi, _globeScale);
       if (point != null) {
         final c = GlobeGeometry.toCanvas(point, size.width, size.height);
         canvas.drawCircle(
@@ -639,7 +631,6 @@ class _UrGlobePainter extends CustomPainter {
       old.exitLon != exitLon ||
       old.exitLat != exitLat ||
       old.exitColor != exitColor ||
-      old.zoom != zoom ||
       old.topology != topology;
 }
 
@@ -677,27 +668,11 @@ class _UrGlobeState extends State<UrGlobe> with TickerProviderStateMixin {
   double _dragLambda = 0;
   double _dragPhi = 0;
 
-  /// The camera's own distance: 1 the whole sphere, deeper over the
-  /// small countries. The same critically damped spring drives it.
-  late final AnimationController _zoomC =
-      AnimationController.unbounded(vsync: this);
-
-  /// The recentering and the zoom ride one spring: the original's own,
-  /// critically damped at the low stiffness — the ~450 ms settle, no
-  /// swing past.
-  static final SpringDescription _globeSpring =
-      SpringDescription.withDampingRatio(mass: 1, stiffness: 200, ratio: 1.0);
-
   @override
   void initState() {
     super.initState();
-    _zoomC.value = 1;
     WorldTopology.load().then((t) {
-      if (mounted) {
-        setState(() => _topology = t);
-        // the country's own span walks the zoom once the map is in hand
-        _zoomTo(_zoomTarget());
-      }
+      if (mounted) setState(() => _topology = t);
     });
     _setExitTarget();
   }
@@ -721,91 +696,6 @@ class _UrGlobeState extends State<UrGlobe> with TickerProviderStateMixin {
       _exitLat = c?.$2;
     });
     if (c != null) _recenter(c.$1, c.$2);
-    _zoomTo(_zoomTarget());
-  }
-
-  /// Where the camera stands: the whole sphere while the tunnel rests,
-  /// and over the exit's country a step the country's own span asks
-  /// for — the country reads about a third of the visible half, so a
-  /// small one steps deep and a wide one stays where it is. No shape
-  /// in hand yet (the map still walks in) takes the plain step-in.
-  double _zoomTarget() {
-    final code = widget.exitCountryCode.toLowerCase();
-    if (code.isEmpty || _exitLon == null || _exitLat == null) return 1;
-    final topo = _topology;
-    final radius = topo == null ? null : _countrySpanDeg(topo, code);
-    if (radius == null || radius <= 0) return 2.4;
-    // the visible half-span is asin(1 / zoom): solve for the zoom that
-    // makes the country a third of it
-    final half = (radius / 0.34).clamp(1.0, 80.0) * math.pi / 180.0;
-    final zoom = 1.0 / math.sin(half);
-    return zoom.clamp(1.0, 8.0).toDouble();
-  }
-
-  /// The country's own span in degrees: the farthest shape point from
-  /// its centroid, the territories an ocean away left out of the fit.
-  double? _countrySpanDeg(WorldTopology topo, String code) {
-    final lower = code.toLowerCase();
-    String? numeric;
-    for (final entry in urIsoNumericToAlpha2.entries) {
-      if (entry.value == lower) {
-        numeric = entry.key;
-        break;
-      }
-    }
-    if (numeric == null) return null;
-    WorldCountryShape? shape;
-    for (final country in topo.countries) {
-      if (country.isoNumeric == numeric) {
-        shape = country;
-        break;
-      }
-    }
-    final lon = _exitLon;
-    final lat = _exitLat;
-    if (shape == null || lon == null || lat == null) return null;
-    var far = 0.0;
-    for (final ring in shape.rings) {
-      var i = 0;
-      while (i + 1 < ring.length) {
-        final d = _angleBetween(
-          lon,
-          lat,
-          ring[i].toDouble(),
-          ring[i + 1].toDouble(),
-        );
-        if (d > far && d < 30) far = d;
-        i += 2;
-      }
-    }
-    return far;
-  }
-
-  /// The great-circle angle between two lon/lat points, in degrees.
-  static double _angleBetween(
-    double lon1,
-    double lat1,
-    double lon2,
-    double lat2,
-  ) {
-    final p1 = lat1 * math.pi / 180.0;
-    final p2 = lat2 * math.pi / 180.0;
-    final dl = (lon2 - lon1) * math.pi / 180.0;
-    final c = math.sin(p1) * math.sin(p2) +
-        math.cos(p1) * math.cos(p2) * math.cos(dl);
-    return math.acos(c.clamp(-1.0, 1.0)) * 180.0 / math.pi;
-  }
-
-  /// The camera's walk: the same critically damped spring, no swing
-  /// past, snapping when the battery saver holds the motion still.
-  void _zoomTo(double target) {
-    _zoomC.stop();
-    final from = _zoomC.value;
-    if (widget.still) {
-      _zoomC.value = target;
-      return;
-    }
-    _zoomC.animateWith(SpringSimulation(_globeSpring, from, target, 0));
   }
 
   /// The recentering: fold the drag into the animated rotation, resolve the
@@ -833,7 +723,11 @@ class _UrGlobeState extends State<UrGlobe> with TickerProviderStateMixin {
     // the same spring the original recenters with: StiffnessLow (200), the
     // critically damped NoBouncy curve — omega ~14 rad/s, the ~450 ms
     // settle, and the globe lands on its country without swinging past.
-    final spring = _globeSpring;
+    final spring = SpringDescription.withDampingRatio(
+      mass: 1,
+      stiffness: 200,
+      ratio: 1.0,
+    );
     // the longitude walks the short way: the target resolved to its
     // nearest equivalent angle from where the globe stands now
     final targetLambda = _nearestAngle(fromLambda, toLambda);
@@ -865,7 +759,6 @@ class _UrGlobeState extends State<UrGlobe> with TickerProviderStateMixin {
   void dispose() {
     _lambdaC.dispose();
     _phiC.dispose();
-    _zoomC.dispose();
     super.dispose();
   }
 
@@ -881,10 +774,7 @@ class _UrGlobeState extends State<UrGlobe> with TickerProviderStateMixin {
           onPanUpdate: (d) {
             final box = context.findRenderObject() as RenderBox;
             final unit = GlobeGeometry.unitFor(box.size.width, box.size.height);
-            // the deeper the camera stands, the less a hand's span turns
-            final k = GlobeGeometry.dragDegreesPerVirtualPx(
-              _globeScale * _zoomC.value,
-            );
+            final k = GlobeGeometry.dragDegreesPerVirtualPx(_globeScale);
             setState(() {
               _dragLambda += d.delta.dx / unit * k;
               _dragPhi = (_dragPhi - d.delta.dy / unit * k)
@@ -899,7 +789,7 @@ class _UrGlobeState extends State<UrGlobe> with TickerProviderStateMixin {
             if (lon != null && lat != null) _recenter(lon, lat);
           },
           child: AnimatedBuilder(
-            animation: Listenable.merge([_lambdaC, _phiC, _zoomC]),
+            animation: Listenable.merge([_lambdaC, _phiC]),
             builder: (context, _) {
               final (lambda, phi) = _rotation;
               return CustomPaint(
@@ -910,7 +800,6 @@ class _UrGlobeState extends State<UrGlobe> with TickerProviderStateMixin {
                   exitLon: _exitLon,
                   exitLat: _exitLat,
                   exitColor: color,
-                  zoom: _zoomC.value,
                 ),
               );
             },

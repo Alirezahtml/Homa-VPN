@@ -3232,6 +3232,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get wn77Globe => 'Küre artık kamerasını tünelin ülkesine götürüyor: küçüğü derine yaklaşır, genişi yerinde kalır, tünel uyuyunca kamera geri çekilir.';
   @override
   String get wn77Bar => 'Klasik çubuğun ışığı seçili sekmeyi izliyor: yumuşak bir ışık simgenin ardında kayar, simge kendi ışığıyla yükselir.';
+  @override
+  String get wn78Globe => 'Küre yeniden kendisi: bütünüyle küre, tünelin ülkesi halkalı noktasının altında — onu düz bir haritaya yassılaştıran derin yakınlaşma gitti.';
+  @override
+  String get wn78Sections => 'Ana çekmecenin her bölümü kendi yürüyüşüyle gelir: her kart, üstündekinden bir vuruş sonra yerine oturur.';
+  @override
+  String get wn78Servers => 'Sunucular sayfası tasarımın kendi kartlarını giyer: kıl inceliğinde kenarlı neredeyse siyah döşemeler, seçili ülke çevresinde pembe halka, ve iki otomatik seçim temiz vektör işaretleriyle.';
+  @override
+  String get wn78Notes => 'Yüzen bildirimler kendini çizen iki yeni işaret aldı: yenilemenin birbirini kovalayan okları ve kaydetme tepsisine inen ok.';
+  @override
+  String get wn78Nav => 'Çubuğun ışığı nefes alır: seçili koltuğun halesi şişip yatışır, simge çizgisini dolgusuna devreder, pembe kıl yumuşak yayla kayar.';
 
   @override
   String get wn72Settings =>

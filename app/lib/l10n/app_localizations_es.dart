@@ -3253,6 +3253,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get wn77Globe => 'El globo lleva ahora su cámara hasta el país del túnel: el pequeño se acerca a lo hondo, el ancho se queda donde está, y la cámara retrocede cuando el túnel duerme.';
   @override
   String get wn77Bar => 'La luz de la barra clásica sigue a la pestaña elegida: una luz suave se desliza tras el icono, y el icono se alza en su propio brillo.';
+  @override
+  String get wn78Globe => 'El globo vuelve a ser él mismo: la esfera entera, con el país del túnel bajo su punto anillado — se fue el zoom profundo que lo aplanaba en un mapa.';
+  @override
+  String get wn78Sections => 'Cada sección del cajón principal llega con su propio paso: cada tarjeta sube a su sitio un compás después de la anterior.';
+  @override
+  String get wn78Servers => 'La página de servidores viste las tarjetas del propio diseño: teselas casi negras de borde filiforme, el país elegido aro en rosa, y las dos elecciones automáticas como marcas vectoriales limpias.';
+  @override
+  String get wn78Notes => 'Las notas flotantes ganaron dos marcas más que se dibujan solas: las flechas del refresco persiguiéndose y la flecha que aterriza en la bandeja de guardar.';
+  @override
+  String get wn78Nav => 'La luz de la barra respira: la aureola del asiento elegido se hincha y se posa, el icono entrega su contorno a su relleno, y el hilo rosa se desliza con un muelle suave.';
 
   @override
   String get wn72Settings =>

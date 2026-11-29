@@ -3056,6 +3056,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wn77Globe => '地球现在把镜头走向隧道所在的国家：小的走得更深，宽的留在原地，隧道睡下时镜头再退出来。';
   @override
   String get wn77Bar => '经典栏的光跟着选中的标签走：一道柔光滑到图标背后，图标在自己的光晕里升起。';
+  @override
+  String get wn78Globe => '地球重新是它自己：完整的球体，隧道所在的国家就在带环点的下方——把它压扁成地图的深缩放已经离去。';
+  @override
+  String get wn78Sections => '主页抽屉的每个段落带着自己的步伐到来：每张卡片在上一张之后一拍，落进自己的座位。';
+  @override
+  String get wn78Servers => '服务器页面穿上设计自己的卡片：近黑而带发丝边缘的方块、选中国家的粉色环，以及用干净矢量记号画出的两个自动选项。';
+  @override
+  String get wn78Notes => '浮动提示多了两个会自己画出的新记号：刷新时相互追逐的箭，以及落进保存托盘的箭。';
+  @override
+  String get wn78Nav => '栏的光开始呼吸：选中座位的晕升起又落下，图标把自己的描线交给填充，粉色的丝线以柔韧的弹簧滑动。';
 
   @override
   String get wn72Settings =>
@@ -6139,15 +6149,25 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get wn76Button => '连接按钮保持原形，细节更足：填充上缘一线微光、下方一圈柔光、状态间的平滑过渡，以及隧道在线时字旁的绿色活点。';
   @override
-  String get wn77Mark => '应用自己的图标回来了：一个版本里像素地球站在那里的地方，重新是字标与它的夜色底砖——在启动器、桌面图标与文档上。';
+  String get wn77Mark => '應用自己的圖示回來了：一個版本裡像素地球站在那裡的地方，重新是字標與它的夜色底磚——在啟動器、桌面圖示與文件上。';
   @override
-  String get wn77Notes => '应用的提示重新读起来像提示：标志坐在自己安静的圆片里，文字用应用自己的字体居中，不再有下划线或陌生的字形从下方的页面渗进来。';
+  String get wn77Notes => '應用的提示重新讀起來像提示：標誌坐在自己安靜的圓片裡，文字用應用自己的字體置中，不再有底線或陌生的字形從下方的頁面滲進來。';
   @override
-  String get wn77Button => '连接按钮在隧道立起的那一刻就回应：不再等在确认测试后面。被阻断而回的路仍然说「正在连接」。';
+  String get wn77Button => '連接按鈕在隧道立起的那一刻就回應：不再等在確認測試後面。被封鎖而回的路仍然說「正在連線」。';
   @override
-  String get wn77Globe => '地球现在把镜头走向隧道所在的国家：小的走得更深，宽的留在原地，隧道睡下时镜头再退出来。';
+  String get wn77Globe => '地球現在把鏡頭走向隧道所在的國家：小的走得更深，寬的留在原地，隧道睡下時鏡頭再退出來。';
   @override
-  String get wn77Bar => '经典栏的光跟着选中的标签走：一道柔光滑到图标背后，图标在自己的光晕里升起。';
+  String get wn77Bar => '經典欄的光跟著選中的分頁走：一道柔光滑到圖示背後，圖示在自己的光暈裡升起。';
+  @override
+  String get wn78Globe => '地球重新是它自己：完整的球體，隧道所在的國家就在帶環點的下方——把它壓扁成地圖的深縮放已經離去。';
+  @override
+  String get wn78Sections => '主頁抽屜的每個段落帶著自己的步伐到來：每張卡片在上一張之後一拍，落進自己的座位。';
+  @override
+  String get wn78Servers => '伺服器頁面穿上設計自己的卡片：近黑而帶髮絲邊緣的方塊、選中國家的粉色環，以及用乾淨向量記號畫出的兩個自動選項。';
+  @override
+  String get wn78Notes => '浮動提示多了兩個會自己畫出的新記號：重新整理時相互追逐的箭，以及落進儲存托盤的箭。';
+  @override
+  String get wn78Nav => '欄的光開始呼吸：選中座位的暈升起又落下，圖示把自己的描線交給填色，粉色的絲線以柔韌的彈簧滑動。';
 
   @override
   String get wn72Settings =>

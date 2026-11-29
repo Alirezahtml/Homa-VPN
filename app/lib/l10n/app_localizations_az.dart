@@ -3234,6 +3234,16 @@ class AppLocalizationsAz extends AppLocalizations {
   String get wn77Globe => 'Kürə indi kamerasını tunelin ölkəsinə aparır: kiçik ölkə dərin yaxınlaşır, geniş ölkə yerində qalır, tunel sönəndə kamera geri çəkilir.';
   @override
   String get wn77Bar => 'Klassik panelin işığı seçilmiş vərəqin arxasınca gedir: ikonanın arxasında yumşaq bir işığ sürüşür, ikona öz haləsində qalxır.';
+  @override
+  String get wn78Globe => 'Kürə yenə özüdür: tam kürə, tunelın ölkəsi üzükli nöqtəsinin altında — onu düz xəritəyə çevirən dərin yaxınlaşma getdi.';
+  @override
+  String get wn78Sections => 'Ana çekmecenin hər bölməsi öz gedişi ilə gəlir: hər kart üstündəkindən bir vuruş sonra öz yerinə oturur.';
+  @override
+  String get wn78Servers => 'Serverlər səhifəsi dizaynın öz kartlarını geyir: saç xətti kənarlı yaxın-qara plitələr, seçilmiş ölkə ətrafında çəhrayı üzük, iki avtomatik seçim isə təmiz vektor işarələri ilə.';
+  @override
+  String get wn78Notes => 'Üzən bildirişlər özünü çəkən iki yeni işarə aldı: yeniləmənin bir-birini qovan oxları və yadda saxlama səbətinə enən ox.';
+  @override
+  String get wn78Nav => 'Panelin işığı nəfəs alır: seçilmiş yerin haləsi şişib sakinləşir, ikona xəttini dolmasına təhvil verir, çəhrayı saç yumşaq yayla sürüşür.';
 
   @override
   String get wn72Settings =>

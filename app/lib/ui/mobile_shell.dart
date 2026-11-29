@@ -309,8 +309,16 @@ class _MobileShellState extends State<MobileShell> {
       final l = AppLocalizations.of(context);
       return UrNavBar(
         items: [
-          UrNavItem(Icons.home_rounded, l.navOverview),
-          UrNavItem(Icons.settings_rounded, l.navSettings),
+          UrNavItem(
+            Icons.home_rounded,
+            l.navOverview,
+            outlineIcon: Icons.home_outlined,
+          ),
+          UrNavItem(
+            Icons.settings_rounded,
+            l.navSettings,
+            outlineIcon: Icons.settings_outlined,
+          ),
         ],
         index: _tab,
         onSelect: (i) => setState(() => _tab = i),

@@ -47,7 +47,7 @@ class BackupMenuButton extends StatelessWidget {
       showToast(
         context,
         l.backupSaved(saved!),
-        mark: ToastMark.check,
+        mark: ToastMark.save,
       );
     }
   }

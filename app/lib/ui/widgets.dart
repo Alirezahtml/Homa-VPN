@@ -1203,6 +1203,15 @@ enum ToastMark {
 
   /// An exclamation: something went wrong, in the state's own red.
   alert,
+
+  /// Two arrows chasing each other around a circle: the list was
+  /// fetched again, the measure ran again — a refresh, said the way
+  /// the system's own sync glyph says it.
+  sync,
+
+  /// An arrow landing in a tray: the file was written where the user
+  /// picked — the download's own shape, read at a glance.
+  save,
 }
 
 /// One toast: its entrance (rise, fade, spring to size), its mark
@@ -1530,7 +1539,82 @@ class _ToastMarkPainter extends CustomPainter {
             paint..style = PaintingStyle.fill,
           );
         }
+      case ToastMark.sync:
+        // Two arcs chase each other around the circle: the top one
+        // sweeps first, the bottom one closes the ring, then the two
+        // arrowheads land with the stroke's end.
+        final sweep = Rect.fromCircle(center: c, radius: radius * 0.82);
+        _arc(canvas, paint, sweep, -math.pi * 0.95, math.pi * 0.62, draw);
+        _arc(canvas, paint, sweep, math.pi * 0.05, math.pi * 0.62,
+            ((draw - 0.25) / 0.75).clamp(0.0, 1.0));
+      case ToastMark.save:
+        // The tray draws first, the arrow drops into it after.
+        _stroke(
+          canvas,
+          paint,
+          Path()
+            ..moveTo(size.width * 0.26, size.height * 0.62)
+            ..lineTo(size.width * 0.26, size.height * 0.74)
+            ..lineTo(size.width * 0.74, size.height * 0.74)
+            ..lineTo(size.width * 0.74, size.height * 0.62),
+          ((draw - 0.15) / 0.85).clamp(0.0, 1.0),
+        );
+        _stroke(
+          canvas,
+          paint,
+          Path()
+            ..moveTo(size.width * 0.5, size.height * 0.22)
+            ..lineTo(size.width * 0.5, size.height * 0.58),
+          ((draw - 0.35) / 0.65).clamp(0.0, 1.0),
+        );
+        final head = ((draw - 0.55) / 0.45).clamp(0.0, 1.0);
+        if (head > 0) {
+          _stroke(
+            canvas,
+            paint,
+            Path()
+              ..moveTo(size.width * 0.40, size.height * 0.48)
+              ..lineTo(size.width * 0.5, size.height * 0.58)
+              ..lineTo(size.width * 0.60, size.height * 0.48),
+            head,
+          );
+        }
     }
+  }
+
+  /// One arc of [start] sweeping [sweep] radians, up to [draw] of it.
+  void _arc(
+    Canvas canvas,
+    Paint paint,
+    Rect ring,
+    double start,
+    double sweep,
+    double draw,
+  ) {
+    if (draw <= 0) return;
+    canvas.drawArc(ring, start, sweep * draw, false, paint);
+    // The arrowhead at the arc's own end, riding the same draw: it
+    // grows in as the stroke arrives, the way a refresh glyph closes.
+    if (draw < 0.85) return;
+    final t = ((draw - 0.85) / 0.15).clamp(0.0, 1.0);
+    final endAngle = start + sweep * draw;
+    final tip = Offset(
+      ring.center.dx + ring.width / 2 * math.cos(endAngle),
+      ring.center.dy + ring.height / 2 * math.sin(endAngle),
+    );
+    final tangent = endAngle + math.pi / 2;
+    final wing = radius * 0.34 * t;
+    final path = Path()
+      ..moveTo(
+        tip.dx + wing * math.cos(tangent - 2.4),
+        tip.dy + wing * math.sin(tangent - 2.4),
+      )
+      ..lineTo(tip.dx, tip.dy)
+      ..lineTo(
+        tip.dx + wing * math.cos(tangent + 0.9),
+        tip.dy + wing * math.sin(tangent + 0.9),
+      );
+    canvas.drawPath(path, paint);
   }
 
   /// Draws [path] up to [draw] of its own length.
