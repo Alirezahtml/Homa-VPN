@@ -637,7 +637,7 @@ class _UrNavBarState extends State<UrNavBar>
                     alignment: Alignment.center,
                     children: [
                       icon,
-                      Positioned(
+                      PositionedDirectional(
                         top: -4,
                         end: -7,
                         child: AnimatedBuilder(
