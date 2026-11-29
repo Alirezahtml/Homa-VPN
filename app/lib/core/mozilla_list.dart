@@ -59,14 +59,16 @@ class MozillaServerList {
           "Mozilla's server list answered HTTP ${response.statusCode}",
         );
       }
-      final body = BytesBuilder(copy: false);
+      final chunks = <int>[];
+      var length = 0;
       await for (final chunk in response) {
-        body.add(chunk);
-        if (body.length > 4 << 20) {
+        chunks.addAll(chunk);
+        length += chunk.length;
+        if (length > 4 << 20) {
           throw HttpException("Mozilla's server list answer is too large");
         }
       }
-      final decoded = json.decode(utf8.decode(body.takeBytes()));
+      final decoded = json.decode(utf8.decode(chunks));
       if (decoded is! Map) {
         throw const FormatException(
           "Mozilla's server list answer is not an object",
