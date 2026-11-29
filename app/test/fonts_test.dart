@@ -22,6 +22,7 @@ void main() {
     const expected = [
       // The body: the languages' own faces.
       'Inter',
+      'Rubik',
       'Vazirmatn',
       'NotoSansSC',
       'NotoSansTC',
@@ -29,6 +30,7 @@ void main() {
       // The display: the titles', the state word's and the stat values'
       // own voice.
       'SpaceGrotesk',
+      'Lalezar',
     ];
     for (final face in expected) {
       expect(families, contains(face), reason: '$face must be bundled');
@@ -48,6 +50,8 @@ void main() {
       expect(
         const [
           'SpaceGrotesk',
+          'Rubik',
+          'Lalezar',
           'Vazirmatn',
           'NotoSansSC',
           'NotoSansTC',

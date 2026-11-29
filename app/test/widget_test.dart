@@ -2517,7 +2517,7 @@ void main() {
           await settle(tester);
           final rail = find.byType(NavigationRail);
           final theme = Theme.of(tester.element(rail));
-          final expected = language == 'en' ? 'Inter' : 'Vazirmatn';
+          final expected = language == 'en' ? 'Rubik' : 'Vazirmatn';
           expect(theme.textTheme.labelLarge!.fontFamily, expected);
           for (final label
               in language == 'en'
