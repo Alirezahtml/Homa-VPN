@@ -8,7 +8,6 @@ import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.VpnService
 import android.net.wifi.WifiManager
-import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
@@ -72,7 +71,7 @@ object WifiGuard {
         val caps = activeCaps(context)
         val onWifi = caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
         val onCell = caps?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) == true
-        val ssid = if (onWifi) currentSsid(context, caps) else null
+        val ssid = if (onWifi) currentSsid(context) else null
         val p = prefs(context)
         val location = runCatching {
             context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) ==
@@ -128,7 +127,7 @@ object WifiGuard {
     fun suppress(context: Context) {
         val caps = activeCaps(context)
         val ssid = if (caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true) {
-            currentSsid(context, caps) ?: ""
+            currentSsid(context) ?: ""
         } else {
             ""
         }
@@ -174,7 +173,7 @@ object WifiGuard {
                 ) "w" else "c"
             )
             append(':')
-            append(if (onWifi) currentSsid(context, activeCaps(context)) ?: "" else "")
+            append(if (onWifi) currentSsid(context) ?: "" else "")
         }
         if (!force && key == lastKey) return
         lastKey = key
@@ -192,7 +191,7 @@ object WifiGuard {
             val onWifi = caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
             val onCell = caps?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) == true
             val p = prefs(app)
-            val ssid = if (onWifi) currentSsid(app, caps) else null
+            val ssid = if (onWifi) currentSsid(app) else null
             val trusted = ssid != null && ssid in trusted(app)
 
             // Home is home: a trusted network stands the tunnel down when
@@ -239,24 +238,20 @@ object WifiGuard {
      * The Wi-Fi's own name. Android hides it until the location permission
      * stands — the answer then is the system's "<unknown ssid>", which
      * reads as no name here, and the page carries the button that asks.
+     * The Wi-Fi manager answers on every version (deprecated on the newer
+     * ones, and still the one public door to the name).
      */
-    fun currentSsid(context: Context, caps: NetworkCapabilities?): String? {
+    fun currentSsid(context: Context): String? {
         val allowed = runCatching {
             context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) ==
                 android.content.pm.PackageManager.PERMISSION_GRANTED
         }.getOrDefault(false)
         if (!allowed) return null
-        // Android 11 and later: the capabilities carry the SSID themselves.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && caps != null) {
-            val s = caps.ssid ?: return null
-            if (s.isNotEmpty() && s != "<unknown ssid>") return s.removeSurrounding("\"")
-            return null
-        }
-        // Older phones read the Wi-Fi manager directly.
         return runCatching {
             @Suppress("DEPRECATION")
-            val s = (context.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager)
-                .connectionInfo?.ssid ?: return null
+            val info = (context.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager)
+                .connectionInfo ?: return null
+            val s = info.ssid ?: return null
             if (s.isNotEmpty() && s != "<unknown ssid>") s.removeSurrounding("\"") else null
         }.getOrNull()
     }
