@@ -3247,6 +3247,60 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wn78Notes => 'الإشعارات العائمة نالت علامتين جديدتين ترسمان نفسيهما: أسهم التحديث المتتبعة، والسهم الذي يهبط في صينية الحفظ.';
   @override
   String get wn78Nav => 'نور الشريط يتنفس: هالة الموقع المختار تنتفخ ثم تهدأ، والأيقونة تُسلّم خطّها إلى امتلائها، والشعرة الوردية تنزلق بنطّة ناعمة.';
+  @override
+  String get urWifiGuard => 'حارس واي فاي';
+  @override
+  String get urWifiGuardDesc => 'النفق يتبع شبكات الهاتف نفسها: يتصل وحده حيث أذنتَ، وينسحب على الشبكات التي تثق بها.';
+  @override
+  String get urWifiGuardNow => 'الشبكة الآن';
+  @override
+  String get urWifiGuardNetCell => 'بيانات الجوال';
+  @override
+  String get urWifiGuardHidden => 'الاسم مخفيّ من النظام';
+  @override
+  String get urWifiGuardTunnelOn => 'النفق يعمل';
+  @override
+  String get urWifiGuardTunnelOff => 'النفق متوقف';
+  @override
+  String get urWifiGuardWillConnect => 'الحارس سيتصل هنا وحده.';
+  @override
+  String get urWifiGuardOn => 'النفق قائم هنا.';
+  @override
+  String get urWifiGuardLeaving => 'الحارس سيوقف النفق هنا.';
+  @override
+  String get urWifiGuardStaysOff => 'النفق يبتعد عن هذه الشبكة.';
+  @override
+  String get urWifiGuardIdle => 'لا قاعدة تطلب شيئًا هنا.';
+  @override
+  String get urWifiGuardRules => 'القواعد';
+  @override
+  String get urWifiRuleWifi => 'الاتصال على واي فاي';
+  @override
+  String get urWifiRuleWifiHint => 'حين يدخل الهاتف واي فاي غير موثوقًا، يقوم النفق وحده.';
+  @override
+  String get urWifiRuleCell => 'الاتصال على بيانات الجوال';
+  @override
+  String get urWifiRuleCellHint => 'حين يعود الهاتف إلى بيانات الجوال، يقوم النفق وحده.';
+  @override
+  String get urWifiRuleLeave => 'الانسحاب على الشبكات الموثوقة';
+  @override
+  String get urWifiRuleLeaveHint => 'على شبكة موثوقة وُسمت أدناه، ينقشع النفق — البيت بيت.';
+  @override
+  String get urWifiGuardTrusted => 'الشبكات الموثوقة';
+  @override
+  String get urWifiGuardTrustedEmpty => 'لا شيء موثوق بعد. ادخل واي فاي الذي تثق به ووسمه هنا.';
+  @override
+  String get urWifiGuardAdd => 'وثق بهذه الشبكة';
+  @override
+  String get urWifiGuardLocation => 'يخفي أندرويد اسم الشبكة ما لم تقف إذن الموقع — الحارس يحتاجه ليميّز الشبكات. الموقع لا يُقرأ أبدًا.';
+  @override
+  String get urWifiGuardAllow => 'اسمح بالموقع';
+  @override
+  String get urWifiGuardNote => 'الحارس يصغي ما دام التطبيق حيًّا: مع النفق القائم فهو دائم اليقظة، ومع النفق المتوقف يجيب ما دام التطبيق مفتوحًا أو باقيًا في المستخدم حديثًا. الفتح القادم يطبّق القواعد على الشبكة التي يقف فيها الهاتف. الإطفاء بيد التطبيق نفسه يمسك قواعد الاتصال ساكنة نصف ساعة على الشبكة نفسها.';
+  @override
+  String get wn79Guard => 'حارس واي فاي: النفق يتبع شبكات الهاتف نفسها — يتصل وحده على الواي فاي غير الموسوم، يقوم على بيانات الجوال بطلبك، وينسحب على الشبكات الموثوقة.';
+  @override
+  String get wn79Nav => 'الشريط يركض: شعرة الاختيار تترك مقعدها مذنّبًا — شريط وردي يتمطط مع الرحلة ويهبط شعرةً منسجمة — تبويب البيت يحمل نقطة النفق نفسها (خضراء ما قامت الجلسة، كهرمانية وهي في الطريق)، والصفحات الآن تأتي من الجهة التي اختارها الإصبع.';
 
   @override
   String get wn72Settings =>

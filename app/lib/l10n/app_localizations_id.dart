@@ -3247,6 +3247,60 @@ class AppLocalizationsId extends AppLocalizations {
   String get wn78Notes => 'Notifikasi mengambang mendapat dua tanda baru yang menggambar dirinya: panah penyegaran yang saling mengejar dan panah yang mendarat di baki simpan.';
   @override
   String get wn78Nav => 'Cahaya bilah bernapas: aura kursi terpilih mengembang dan tenang, ikon menyerahkan garisnya ke isian, dan helai pink meluncur dengan pegas lembut.';
+  @override
+  String get urWifiGuard => 'Penjaga Wi-Fi';
+  @override
+  String get urWifiGuardDesc => 'Terowongan mengikuti jaringan milik ponsel sendiri: menyambung dirinya di mana Anda izinkan, dan mundur di jaringan yang Anda percayai.';
+  @override
+  String get urWifiGuardNow => 'Jaringan sekarang';
+  @override
+  String get urWifiGuardNetCell => 'Data seluler';
+  @override
+  String get urWifiGuardHidden => 'Nama disembunyikan sistem';
+  @override
+  String get urWifiGuardTunnelOn => 'Terowongan nyala';
+  @override
+  String get urWifiGuardTunnelOff => 'Terowongan mati';
+  @override
+  String get urWifiGuardWillConnect => 'Penjaga akan menyambung di sini sendiri.';
+  @override
+  String get urWifiGuardOn => 'Terowongan berdiri di sini.';
+  @override
+  String get urWifiGuardLeaving => 'Penjaga akan mematikan terowongan di sini.';
+  @override
+  String get urWifiGuardStaysOff => 'Terowongan menjauh dari jaringan ini.';
+  @override
+  String get urWifiGuardIdle => 'Tidak ada aturan yang minta apa pun di sini.';
+  @override
+  String get urWifiGuardRules => 'Aturan';
+  @override
+  String get urWifiRuleWifi => 'Menyambung di Wi-Fi';
+  @override
+  String get urWifiRuleWifiHint => 'Saat ponsel memasuki Wi-Fi yang tak dipercaya, terowongan bangun dengan sendirinya.';
+  @override
+  String get urWifiRuleCell => 'Menyambung di data seluler';
+  @override
+  String get urWifiRuleCellHint => 'Saat ponsel kembali ke data seluler, terowongan bangun dengan sendirinya.';
+  @override
+  String get urWifiRuleLeave => 'Mundur di jaringan terpercaya';
+  @override
+  String get urWifiRuleLeaveHint => 'Di jaringan yang ditandai terpercaya di bawah, terowongan mundur — rumah tetap rumah.';
+  @override
+  String get urWifiGuardTrusted => 'Jaringan terpercaya';
+  @override
+  String get urWifiGuardTrustedEmpty => 'Belum ada yang dipercaya. Masuki Wi-Fi yang Anda percayai lalu tandai di sini.';
+  @override
+  String get urWifiGuardAdd => 'Percayai jaringan ini';
+  @override
+  String get urWifiGuardLocation => 'Android menyembunyikan nama jaringan selama izin lokasi belum ada — penjaga memerlukannya untuk membedakan jaringan. Posisi tak pernah dibaca.';
+  @override
+  String get urWifiGuardAllow => 'Izinkan lokasi';
+  @override
+  String get urWifiGuardNote => 'Penjaga mendengar selama aplikasi hidup: dengan terowongan nyala ia selalu bangun, dan dengan terowongan mati ia menjawab selama aplikasi masih terbuka atau tinggal di terbaru. Kebukaan aplikasi berikutnya memasang aturan pada jaringan yang dihuni ponsel. Mematikan dengan tangan dari aplikasi sendiri menenangkan aturan sambung di jaringan yang sama selama setengah jam.';
+  @override
+  String get wn79Guard => 'Penjaga Wi-Fi: terowongan mengikuti jaringan milik ponsel — menyambung sendiri di Wi-Fi yang tak Anda tandai, bangun di data seluler saat Anda minta, dan mundur di jaringan terpercaya.';
+  @override
+  String get wn79Nav => 'Bilah berkuda: rambut pilihan meninggalkan kursinya sebagai komet — pita merah muda yang mengulur bersama perjalanan dan mendarat sebagai rambut yang rapi — tab beranda memikul titik milik terowongan (hijau selagi sesi berdiri, kuning kalau sedang berjalan), dan halaman kini masuk dari sisi yang dipilih jari.';
 
   @override
   String get wn72Settings =>

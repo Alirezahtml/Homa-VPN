@@ -63,6 +63,8 @@ class MainActivity : FlutterActivity() {
     private var pendingOpen: Result? = null
     // A launcher shortcut tapped before the app could hear.
     private var pendingShortcut: String? = null
+    /** Waits for the user's answer to the location permission (the Wi-Fi guard's network name). */
+    private var pendingLocation: Result? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         holdPhoneUpright(resources.configuration)
@@ -139,6 +141,9 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         CrashLog.install(this)
+        // The Wi-Fi guard's listener: the process's own ear for the
+        // networks the phone joins; its rules live in its own prefs.
+        WifiGuard.register(this)
         val channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app/android")
         androidChannel = channel
         channel.setMethodCallHandler { call, result ->
@@ -154,6 +159,9 @@ class MainActivity : FlutterActivity() {
                 "setOn" -> {
                     if (call.argument<Boolean>("on") != true) {
                         CoreService.turnOff(this)
+                        // The user's own hand: the Wi-Fi guard holds the
+                        // connect rules back on this network for a while.
+                        WifiGuard.suppress(this)
                         result.success(null)
                     } else {
                         askForNotifications()
@@ -514,6 +522,45 @@ class MainActivity : FlutterActivity() {
                     val intent = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
                     result.success(runCatching { startActivity(intent) }.isSuccess)
                 }
+                // The Wi-Fi guard: the phone's own networks answering the
+                // tunnel's rules. The page reads the whole state; the
+                // rules' writes answer with an immediate evaluation.
+                "wifiGuardState" -> inBackground(result) { WifiGuard.state(this) }
+                "setWifiGuardRules" -> {
+                    WifiGuard.setConnectOnWifi(this, call.argument<Boolean>("connectOnWifi") == true)
+                    WifiGuard.setConnectOnCellular(this, call.argument<Boolean>("connectOnCellular") == true)
+                    WifiGuard.setLeaveTrusted(this, call.argument<Boolean>("leaveTrusted") == true)
+                    result.success(null)
+                }
+                "addTrustedNetwork" -> {
+                    WifiGuard.addTrusted(this, call.argument<String>("ssid") ?: "")
+                    result.success(null)
+                }
+                "removeTrustedNetwork" -> {
+                    WifiGuard.removeTrusted(this, call.argument<String>("ssid") ?: "")
+                    result.success(null)
+                }
+                // The location's permission: Android hides the Wi-Fi's
+                // name without it, and the guard needs the name to tell
+                // the networks apart.
+                "requestLocationPermission" -> {
+                    if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) ==
+                        PackageManager.PERMISSION_GRANTED
+                    ) {
+                        result.success(true)
+                        WifiGuard.evaluate(this)
+                    } else {
+                        pendingLocation?.error("superseded", "superseded", null)
+                        pendingLocation = result
+                        requestPermissions(
+                            arrayOf(
+                                Manifest.permission.ACCESS_FINE_LOCATION,
+                                Manifest.permission.ACCESS_COARSE_LOCATION,
+                            ),
+                            LOCATION_REQUEST,
+                        )
+                    }
+                }
                 else -> result.notImplemented()
             }
         }
@@ -706,6 +753,22 @@ class MainActivity : FlutterActivity() {
         if (resultCode == RESULT_OK) turnOn(result) else result.error("vpn_denied", "the VPN was not allowed", null)
     }
 
+    /** The location permission's answer: the page reads it, and the guard looks at the network's name again. */
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != LOCATION_REQUEST) return
+        val result = pendingLocation ?: return
+        pendingLocation = null
+        val granted = grantResults.isNotEmpty() &&
+            grantResults[0] == PackageManager.PERMISSION_GRANTED
+        result.success(granted)
+        if (granted) WifiGuard.evaluate(this)
+    }
+
     /** Writes the pending file to [uri], the place the user picked. */
     private fun saved(resultCode: Int, uri: Uri?) {
         val (bytes, result) = pendingSave ?: return
@@ -821,6 +884,7 @@ class MainActivity : FlutterActivity() {
         private const val VPN_REQUEST = 7
         private const val SAVE_REQUEST = 8
         private const val OPEN_REQUEST = 9
+        private const val LOCATION_REQUEST = 10
         private const val MAX_OPEN_BYTES = 16 * 1024 * 1024
 
         /** The update notices' own channel and the one id they share. */

@@ -68,6 +68,7 @@ class OverviewPage extends StatelessWidget {
     this.onOpenUpstreamProxy,
     this.onOpenRouting,
     this.onOpenShare,
+    this.onOpenWifiGuard,
     this.push,
     this.phone = false,
   });
@@ -87,10 +88,11 @@ class OverviewPage extends StatelessWidget {
   final VoidCallback? onOpenConnection;
   final VoidCallback? onOpenUpstreamProxy;
 
-  /// Opens the per-app routing and the hotspot share, the drawer's rows
-  /// that walk out of the home page.
+  /// Opens the per-app routing, the hotspot share and the Wi-Fi guard,
+  /// the drawer's rows that walk out of the home page.
   final VoidCallback? onOpenRouting;
   final VoidCallback? onOpenShare;
+  final VoidCallback? onOpenWifiGuard;
 
   /// Opens a page under the shell's own stack — the ur home's drawer cards
   /// (the connections, the per-app split, the DNS page) walk out through
@@ -115,6 +117,7 @@ class OverviewPage extends StatelessWidget {
           onOpenAccounts: onOpenAccounts,
           onOpenRouting: onOpenRouting,
           onOpenShare: onOpenShare,
+          onOpenWifiGuard: onOpenWifiGuard,
           push: push,
         );
       }

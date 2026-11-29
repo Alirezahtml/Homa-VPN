@@ -15,6 +15,16 @@ List<({String title, List<String> lines})> whatsNewSections(
   AppLocalizations l,
   String version,
 ) => switch (version) {
+  '1.0.79' => [
+    (
+      title: l.whatsNewAdded,
+      lines: [l.wn79Guard],
+    ),
+    (
+      title: l.whatsNewImproved,
+      lines: [l.wn79Nav],
+    ),
+  ],
   '1.0.78' => [
     (
       title: l.whatsNewFixed,

@@ -391,24 +391,42 @@ class UrNavItem {
   final IconData? outlineIcon;
 }
 
+/// The tunnel's own signal the bar carries on the home seat: a small
+/// dot beside the icon — green while the tunnel runs, amber while it
+/// works to stand, and nothing while it rests.
+enum UrNavSignal { off, connecting, on }
+
 /// The classic bottom bar: a full-width bar at the screen's foot, each tab
 /// an icon over its name. The bar never floats, never morphs; the page's
-/// content reads over it nowhere. Its ideas, all of them about the light:
-/// the chosen tab's stage light behind the icon breathes, slow and quiet;
-/// the icon swaps its outline for its fill and lifts into its own glow;
-/// the slim pink hair under the top edge glides seat to seat on the soft
-/// bounce, mirroring in the right-to-left languages.
+/// content reads over it nowhere. Its ideas, all of them about the light
+/// and the ride:
+///
+/// - the chosen seat's stage light behind the icon breathes, slow and
+///   quiet;
+/// - the selection hair is a comet: it leaves the seat it stood on and
+///   rides to the one the finger chose, a ribbon of pink that stretches
+///   behind the head with the travel and gathers itself back into the
+///   neat dash as it lands — mirroring itself in the right-to-left
+///   languages, because the seats are geometry, not direction;
+/// - the icon swaps its outline for its fill and lifts into its own glow
+///   with a small pop;
+/// - the home seat carries the tunnel's dot: green breathing while the
+///   session stands, amber while the walk is under way.
 class UrNavBar extends StatefulWidget {
   const UrNavBar({
     super.key,
     required this.items,
     required this.index,
     required this.onSelect,
+    this.signal = UrNavSignal.off,
   });
 
   final List<UrNavItem> items;
   final int index;
   final ValueChanged<int> onSelect;
+
+  /// The tunnel's state on the home seat's dot.
+  final UrNavSignal signal;
 
   @override
   State<UrNavBar> createState() => _UrNavBarState();
@@ -425,6 +443,18 @@ class _UrNavBarState extends State<UrNavBar> with TickerProviderStateMixin {
     value: 0.5,
   );
 
+  /// The comet's ride: from the seat it stood on to the seat the finger
+  /// chose. The value stands at 1 (arrived) until a tab changes sends it
+  /// riding again.
+  late final AnimationController _travel = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 520),
+    value: 1,
+  )..addListener(() => setState(() {}));
+
+  /// The alignment the comet leaves behind, in seat centers.
+  late double _from = _seatCenter(widget.index);
+
   @override
   void initState() {
     super.initState();
@@ -438,34 +468,37 @@ class _UrNavBarState extends State<UrNavBar> with TickerProviderStateMixin {
   }
 
   @override
+  void didUpdateWidget(UrNavBar old) {
+    super.didUpdateWidget(old);
+    if (old.index == widget.index) return;
+    final still = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    _from = _seatCenter(old.index);
+    if (still) {
+      _travel.value = 1;
+    } else {
+      _travel.forward(from: 0);
+    }
+  }
+
+  @override
   void dispose() {
     _breath.dispose();
+    _travel.dispose();
     super.dispose();
+  }
+
+  /// The seat's own center across the bar: geometry, not direction — the
+  /// row of expanded seats puts every seat where it stands, so the comet
+  /// mirrors by itself in the right-to-left languages.
+  double _seatCenter(int seat) {
+    final n = widget.items.length;
+    return n <= 1 ? 0.5 : (seat + 0.5) / n;
   }
 
   @override
   Widget build(BuildContext context) {
-    final rtl = Directionality.of(context) == TextDirection.rtl;
     final items = widget.items;
     final index = widget.index;
-    // Alignment is not direction-aware: in the right-to-left languages the
-    // first tab stands at the right, so the gliding lights mirror too.
-    final x = (items.length <= 1
-            ? 0.0
-            : (index / (items.length - 1)) * 2 - 1) *
-        (rtl ? -1 : 1);
-    Widget seat(Widget child) => AnimatedAlign(
-      duration: const Duration(milliseconds: 340),
-      // The soft bounce: the light overshoots its seat by a hair and
-      // settles back — a walk with a spring in it.
-      curve: Curves.easeOutBack,
-      alignment: Alignment(x, 0),
-      child: FractionallySizedBox(
-        widthFactor: 1 / items.length,
-        heightFactor: 1,
-        child: Center(child: child),
-      ),
-    );
     return Container(
       decoration: const BoxDecoration(
         color: UrTokens.surface,
@@ -476,25 +509,18 @@ class _UrNavBarState extends State<UrNavBar> with TickerProviderStateMixin {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // The chosen tab's hair: three pixels of pink under the top
-            // edge, gliding from seat to seat, carrying its own light.
+            // The chosen tab's comet: three pixels of pink under the top
+            // edge, riding seat to seat, stretching with the travel and
+            // landing as the neat dash it rests as.
             SizedBox(
               height: 3,
-              child: seat(
-                Container(
-                  width: 22,
-                  height: 3,
-                  decoration: BoxDecoration(
-                    color: UrTokens.pink,
-                    borderRadius: BorderRadius.circular(2),
-                    boxShadow: [
-                      BoxShadow(
-                        color: UrTokens.pink.withValues(alpha: 0.45),
-                        blurRadius: 6,
-                        spreadRadius: -1,
-                      ),
-                    ],
-                  ),
+              width: double.infinity,
+              child: CustomPaint(
+                painter: _CometPainter(
+                  from: _from,
+                  to: _seatCenter(index),
+                  t: _travel.value,
+                  color: UrTokens.pink,
                 ),
               ),
             ),
@@ -511,18 +537,39 @@ class _UrNavBarState extends State<UrNavBar> with TickerProviderStateMixin {
                       final t = MediaQuery.of(context).disableAnimations
                           ? 0.5
                           : Curves.easeInOut.transform(_breath.value);
-                      return seat(
-                        Container(
-                          width: 64,
-                          height: 40,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
-                            gradient: RadialGradient(
-                              colors: [
-                                UrTokens.pink
-                                    .withValues(alpha: 0.10 + 0.08 * t),
-                                UrTokens.pink.withValues(alpha: 0.0),
-                              ],
+                      return AnimatedAlign(
+                        duration: const Duration(milliseconds: 340),
+                        curve: Curves.easeOutBack,
+                        // Alignment is not direction-aware: in the
+                        // right-to-left languages the first tab stands at
+                        // the right, so the gliding light mirrors too.
+                        alignment: Alignment(
+                          (items.length <= 1
+                                  ? 0.0
+                                  : (index / (items.length - 1)) * 2 - 1) *
+                              (Directionality.of(context) ==
+                                      TextDirection.rtl
+                                  ? -1
+                                  : 1),
+                          0,
+                        ),
+                        child: FractionallySizedBox(
+                          widthFactor: 1 / items.length,
+                          heightFactor: 1,
+                          child: Center(
+                            child: Container(
+                              width: 64,
+                              height: 40,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(20),
+                                gradient: RadialGradient(
+                                  colors: [
+                                    UrTokens.pink
+                                        .withValues(alpha: 0.10 + 0.08 * t),
+                                    UrTokens.pink.withValues(alpha: 0.0),
+                                  ],
+                                ),
+                              ),
                             ),
                           ),
                         ),
@@ -547,6 +594,10 @@ class _UrNavBarState extends State<UrNavBar> with TickerProviderStateMixin {
   Widget _tab(BuildContext context, int i) {
     final selected = i == widget.index;
     final item = widget.items[i];
+    final dot = i == 0 && widget.signal != UrNavSignal.off;
+    final dotColor = widget.signal == UrNavSignal.on
+        ? const Color(0xFF3ECF6F)
+        : const Color(0xFFF5C242);
     return UrPressable(
       scaleDown: 0.94,
       haptic: true,
@@ -557,15 +608,23 @@ class _UrNavBarState extends State<UrNavBar> with TickerProviderStateMixin {
           mainAxisSize: MainAxisSize.min,
           children: [
             // The chosen icon lifts into its own glow and eases back to
-            // its seat when another tab takes the light; the outline
-            // twin hands the seat to its fill as the light arrives —
-            // both cuts stay in the tree, one handing over by opacity.
+            // its seat when another tab takes the light — with a small
+            // pop on the way, the overshoot's own breath of size. The
+            // outline twin hands the seat to its fill as the light
+            // arrives; the home seat wears the tunnel's dot, breathing
+            // with the bar's own light.
             TweenAnimationBuilder<double>(
               tween: Tween(end: selected ? 1.0 : 0.0),
               duration: const Duration(milliseconds: 280),
               curve: Curves.easeOutBack,
               builder: (context, raw, _) {
                 final t = raw.clamp(0.0, 1.0).toDouble();
+                // The pop: only the curve's own overshoot raises the size
+                // — the seats at rest (raw 0 and raw 1) stand at their
+                // true size, the mid-ride breathes a touch larger.
+                final pop = (1.0 + (raw.abs() - 1.0).clamp(0.0, 0.12) * 1.5)
+                    .clamp(1.0, 1.18)
+                    .toDouble();
                 final outline = item.outlineIcon;
                 Widget glyph(IconData g) => Icon(
                   g,
@@ -578,24 +637,71 @@ class _UrNavBarState extends State<UrNavBar> with TickerProviderStateMixin {
                     ),
                   ],
                 );
+                final inner = outline == null
+                    ? glyph(item.icon)
+                    : SizedBox(
+                        width: 24,
+                        height: 24,
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Opacity(opacity: t, child: glyph(item.icon)),
+                            Opacity(
+                              opacity: (1 - t).clamp(0.0, 1.0).toDouble(),
+                              child: glyph(outline),
+                            ),
+                          ],
+                        ),
+                      );
                 return Transform.translate(
                   offset: Offset(0, -2 * raw.clamp(0.0, 1.2).toDouble()),
-                  child: outline == null
-                      ? glyph(item.icon)
-                      : SizedBox(
-                          width: 24,
-                          height: 24,
-                          child: Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              Opacity(opacity: t, child: glyph(item.icon)),
-                              Opacity(
-                                opacity: (1 - t).clamp(0.0, 1.0).toDouble(),
-                                child: glyph(outline),
-                              ),
-                            ],
-                          ),
-                        ),
+                  child: Transform.scale(
+                    scale: pop,
+                    child: dot
+                        ? SizedBox(
+                            width: 24,
+                            height: 24,
+                            child: Stack(
+                              clipBehavior: Clip.none,
+                              alignment: Alignment.center,
+                              children: [
+                                inner,
+                                Positioned(
+                                  top: -3,
+                                  right: -6,
+                                  child: AnimatedBuilder(
+                                    animation: _breath,
+                                    builder: (context, _) {
+                                      final quiet = MediaQuery.of(context)
+                                          .disableAnimations;
+                                      final t = quiet
+                                          ? 0.5
+                                          : Curves.easeInOut
+                                              .transform(_breath.value);
+                                      return Container(
+                                        width: 6,
+                                        height: 6,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: dotColor,
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: dotColor.withValues(
+                                                  alpha: 0.20 + 0.45 * t),
+                                              blurRadius: 5,
+                                              spreadRadius: 0.5,
+                                            ),
+                                          ],
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )
+                        : inner,
+                  ),
                 );
               },
             ),
@@ -617,4 +723,67 @@ class _UrNavBarState extends State<UrNavBar> with TickerProviderStateMixin {
       ),
     );
   }
+}
+
+/// The selection hair as a comet. The head rides from the seat it stood
+/// on to the seat the finger chose on the eased curve; the ribbon behind
+/// it stretches with the ride and gathers back into the neat 22 dp dash
+/// as the head lands. At rest — and in every still world the tests and
+/// the reduce-motion hold — it is the dash it always was, in the same
+/// place and the same glow, so nothing else on the page moves.
+class _CometPainter extends CustomPainter {
+  const _CometPainter({
+    required this.from,
+    required this.to,
+    required this.t,
+    required this.color,
+  });
+
+  final double from;
+  final double to;
+  final double t;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final span = size.width;
+    final x0 = from * span;
+    final x1 = to * span;
+    final eased = Curves.easeOutCubic.transform(t.clamp(0.0, 1.0));
+    final head = x0 + (x1 - x0) * eased;
+    // The ribbon: the ride's own stretch — it grows with the movement
+    // and gathers back as the head arrives, never shorter than the dash
+    // it rests as.
+    final ride = (t.clamp(0.0, 1.0) * (1 - eased)).clamp(0.0, 1.0);
+    final stretch = (x1 - x0).abs() * ride;
+    final width = (22.0 + stretch).clamp(22.0, span);
+    final left = (head - width / 2).clamp(0.0, span - width);
+    final rrect = RRect.fromRectAndCorners(
+      Rect.fromLTWH(left, 0, width, size.height),
+      topLeft: const Radius.circular(2),
+      topRight: const Radius.circular(2),
+      bottomLeft: const Radius.circular(2),
+      bottomRight: const Radius.circular(2),
+    );
+    // The glow first, the dash over it: the blurred pass spreads a soft
+    // halo around the hair, the sharp pass keeps its own clean read.
+    canvas.drawRRect(
+      rrect,
+      Paint()
+        ..color = color.withValues(alpha: 0.45)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3)
+        ..isAntiAlias = true,
+    );
+    canvas.drawRRect(
+      rrect,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.fill
+        ..isAntiAlias = true,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_CometPainter old) =>
+      old.from != from || old.to != to || old.t != t || old.color != color;
 }

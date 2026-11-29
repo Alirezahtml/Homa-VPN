@@ -3229,6 +3229,60 @@ class AppLocalizationsFa extends AppLocalizations {
   String get wn78Notes => 'اعلان‌های شناور دو نشانِ تازه گرفتند که خودشان را می‌کشند: پیکان‌های دنبال‌هم‌رفتهٔ تازه‌سازی و پیکانی که در سبد ذخیره می‌نشیند.';
   @override
   String get wn78Nav => 'نور نوار نفس می‌کشد: هالهٔ جایگاهِ انتخاب‌شده برمی‌آید و آرام می‌گیرد، آیکون خطِ خود را به پرشدنش می‌سپارد، و مویی صورتی با فنر نرم می‌لغزد.';
+  @override
+  String get urWifiGuard => 'نگهبان وای‌فای';
+  @override
+  String get urWifiGuardDesc => 'تونل از شبکه‌های خودِ گوشی پیروی می‌کند: آنجا که شما اجازه داده‌اید خودش وصل می‌شود، و روی شبکه‌های مطمئن شما کنار می‌کشد.';
+  @override
+  String get urWifiGuardNow => 'شبکهٔ همین حالا';
+  @override
+  String get urWifiGuardNetCell => 'دادهٔ همراه';
+  @override
+  String get urWifiGuardHidden => 'نام را سیستم پنهان کرده';
+  @override
+  String get urWifiGuardTunnelOn => 'تونل روشن';
+  @override
+  String get urWifiGuardTunnelOff => 'تونل خاموش';
+  @override
+  String get urWifiGuardWillConnect => 'نگهبان همین‌جا خودش وصل می‌شود.';
+  @override
+  String get urWifiGuardOn => 'تونل همین‌جا برقرار است.';
+  @override
+  String get urWifiGuardLeaving => 'نگهبان تونل را همین‌جا خاموش می‌کند.';
+  @override
+  String get urWifiGuardStaysOff => 'تونل از این شبکه فاصله می‌گیرد.';
+  @override
+  String get urWifiGuardIdle => 'هیچ قاعده‌ای این‌جا کاری نمی‌خواهد.';
+  @override
+  String get urWifiGuardRules => 'قاعده‌ها';
+  @override
+  String get urWifiRuleWifi => 'وصل شدن روی وای‌فای';
+  @override
+  String get urWifiRuleWifiHint => 'وقتی گوشی به وای‌فایِ مطمئن‌نشده‌ای می‌رسد، تونل خودش بالا می‌آید.';
+  @override
+  String get urWifiRuleCell => 'وصل شدن روی دادهٔ همراه';
+  @override
+  String get urWifiRuleCellHint => 'وقتی گوشی به دادهٔ همراه برمی‌گردد، تونل خودش بالا می‌آید.';
+  @override
+  String get urWifiRuleLeave => 'کنار کشیدن روی شبکه‌های مطمئن';
+  @override
+  String get urWifiRuleLeaveHint => 'روی شبکه‌ای که پایین نشانِ «مطمئن» خورده، تونل کنار می‌کشد — خانه، خانه است.';
+  @override
+  String get urWifiGuardTrusted => 'شبکه‌های مطمئن';
+  @override
+  String get urWifiGuardTrustedEmpty => 'هنوز شبکه‌ای مطمئن نشده. به وای‌فایِ مورد اعتمادتان وصل شوید و همین‌جا نشانش دهید.';
+  @override
+  String get urWifiGuardAdd => 'این شبکه مطمئن است';
+  @override
+  String get urWifiGuardLocation => 'اندروید نام شبکه را تا وقتی مجوز مکان نباشد پنهان می‌کند — نگهبان برای شناختن شبکه‌ها به آن نیاز دارد. مکان هرگز خوانده نمی‌شود.';
+  @override
+  String get urWifiGuardAllow => 'اجازهٔ مکان';
+  @override
+  String get urWifiGuardNote => 'نگهبان وقتی گوش می‌دهد که برنامه زنده است: با تونلِ روشن همیشه بیدار است، و با تونلِ خاموش تا وقتی برنامه باز است یا در کارهای اخیر مانده جواب می‌دهد. باز شدن دوبارهٔ برنامه، قاعده‌ها را روی شبکهٔ فعلی به کار می‌بندد. خاموش‌کردنِ دستی از خود برنامه، نیم‌ساعت قواعدِ وصل‌شدن را روی همان شبکه آرام نگه می‌دارد.';
+  @override
+  String get wn79Guard => 'نگهبان وای‌فای: تونل از شبکه‌های خودِ گوشی پیروی می‌کند — روی وای‌فایِ نشان‌نخورده خودش وصل می‌شود، روی دادهٔ همراه به خواست شما بالا می‌آید، و روی شبکه‌های مطمئن کنار می‌کشد.';
+  @override
+  String get wn79Nav => 'نوار می‌راند: موی انتخاب مثل یک ستارهٔ دنباله‌دار از جایگاهش راه می‌افتد — روبانی صورتی که با مسیر کش می‌آید و به‌شکل موی آرامش فرود می‌آید — زبانهٔ خانه نقطهٔ خودِ تونل را می‌گوید (سبز وقتی نشست برقرار است، کهربایی وقتی در راه است)، و صفحه‌ها حالا از سمتی می‌آیند که انگشت انتخاب کرده.';
 
   @override
   String get wn72Settings =>

@@ -3243,6 +3243,60 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wn78Notes => 'Những ghi chú nổi thêm hai dấu tự vẽ mới: những mũi tên làm mới đuổi nhau và mũi tên đáp vào khay lưu.';
   @override
   String get wn78Nav => 'Ánh sáng của thanh thở: quầng của chỗ được chọn phồng lên rồi lắng xuống, biểu tượng trao đường viền của nó cho phần tô, và sợi hồng trượt bằng lò xo êm.';
+  @override
+  String get urWifiGuard => 'Lính canh Wi-Fi';
+  @override
+  String get urWifiGuardDesc => 'Đường hầm theo mạng riêng của điện thoại: tự nối ở nơi bạn cho phép, và nhún khỏi những mạng bạn tin.';
+  @override
+  String get urWifiGuardNow => 'Mạng bây giờ';
+  @override
+  String get urWifiGuardNetCell => 'Dữ liệu di động';
+  @override
+  String get urWifiGuardHidden => 'Tên bị hệ thống che giấu';
+  @override
+  String get urWifiGuardTunnelOn => 'Đường hầm bật';
+  @override
+  String get urWifiGuardTunnelOff => 'Đường hầm tắt';
+  @override
+  String get urWifiGuardWillConnect => 'Lính canh sẽ tự nối ở đây.';
+  @override
+  String get urWifiGuardOn => 'Đường hầm đang đứng ở đây.';
+  @override
+  String get urWifiGuardLeaving => 'Lính canh sẽ tắt đường hầm ở đây.';
+  @override
+  String get urWifiGuardStaysOff => 'Đường hầm giữ khoảng cách với mạng này.';
+  @override
+  String get urWifiGuardIdle => 'Ở đây không quy tắc nào đòi hỏi gì.';
+  @override
+  String get urWifiGuardRules => 'Quy tắc';
+  @override
+  String get urWifiRuleWifi => 'Nối trên Wi-Fi';
+  @override
+  String get urWifiRuleWifiHint => 'Khi điện thoại vào một Wi-Fi chưa đánh dấu tin cậy, đường hầm tự dựng lên.';
+  @override
+  String get urWifiRuleCell => 'Nối trên dữ liệu di động';
+  @override
+  String get urWifiRuleCellHint => 'Khi điện thoại trở về dữ liệu di động, đường hầm tự dựng lên.';
+  @override
+  String get urWifiRuleLeave => 'Nhún khỏi mạng tin cậy';
+  @override
+  String get urWifiRuleLeaveHint => 'Ở mạng được đánh dấu tin cậy bên dưới, đường hầm nhún khỏi — nhà vẫn là nhà.';
+  @override
+  String get urWifiGuardTrusted => 'Mạng tin cậy';
+  @override
+  String get urWifiGuardTrustedEmpty => 'Chưa gì tin cậy. Hãy vào Wi-Fi bạn tin rồi đánh dấu ở đây.';
+  @override
+  String get urWifiGuardAdd => 'Tin mạng này';
+  @override
+  String get urWifiGuardLocation => 'Android che tên mạng cho tới khi có quyền vị trí — lính canh cần nó để phân biệt các mạng. Vị trí không bao giờ được đọc.';
+  @override
+  String get urWifiGuardAllow => 'Cho phép vị trí';
+  @override
+  String get urWifiGuardNote => 'Lính canh lắng nghe trong lúc ứng dụng còn sống: đường hầm bật thì luôn thức, đường hầm tắt thì trả lời chừng nào ứng dụng còn mở hoặc còn trong mục gần đây. Lần mở ứng dụng kế sẽ gắn quy tắc vào mạng điện thoại đang đứng. Tắt bằng tay của chính ứng dụng giữ các quy tắc nối yên nửa tiếng trên cùng một mạng.';
+  @override
+  String get wn79Guard => 'Lính canh Wi-Fi: đường hầm theo mạng riêng của điện thoại — tự nối ở Wi-Fi chưa đánh dấu, dựng lên trên dữ liệu di động khi bạn hỏi, và nhún khỏi những mạng tin cậy.';
+  @override
+  String get wn79Nav => 'Thanh phi nước đại: sợi tóc lựa chọn rời ghế như một ngôi sao chổi — dải hồng kéo dài theo hành trình rồi đáp xuống thành sợi tóc thuôn thẳng — thẻ nhà mang chấm riêng của đường hầm (xanh khi phiên đứng vững, hổ phách khi đang đi), và các trang giờ đi vào từ phía ngón tay đã chọn.';
 
   @override
   String get wn72Settings =>

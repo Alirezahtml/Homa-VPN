@@ -3242,6 +3242,60 @@ class AppLocalizationsTr extends AppLocalizations {
   String get wn78Notes => 'Yüzen bildirimler kendini çizen iki yeni işaret aldı: yenilemenin birbirini kovalayan okları ve kaydetme tepsisine inen ok.';
   @override
   String get wn78Nav => 'Çubuğun ışığı nefes alır: seçili koltuğun halesi şişip yatışır, simge çizgisini dolgusuna devreder, pembe kıl yumuşak yayla kayar.';
+  @override
+  String get urWifiGuard => 'Wi-Fi bekçisi';
+  @override
+  String get urWifiGuardDesc => 'Tünel telefonun kendi ağlarını izler: izin verdiğiniz yerde kendisi bağlanır, güvendiğiniz ağlarda kenarına çekilir.';
+  @override
+  String get urWifiGuardNow => 'Şimdiki ağ';
+  @override
+  String get urWifiGuardNetCell => 'Mobil veri';
+  @override
+  String get urWifiGuardHidden => 'Adı sistem gizliyor';
+  @override
+  String get urWifiGuardTunnelOn => 'Tünel açık';
+  @override
+  String get urWifiGuardTunnelOff => 'Tünel kapalı';
+  @override
+  String get urWifiGuardWillConnect => 'Bekçi burada kendisi bağlanacak.';
+  @override
+  String get urWifiGuardOn => 'Tünel burada ayakta.';
+  @override
+  String get urWifiGuardLeaving => 'Bekçi tüneli burada kapatacak.';
+  @override
+  String get urWifiGuardStaysOff => 'Tünel bu ağdan uzak duruyor.';
+  @override
+  String get urWifiGuardIdle => 'Burada hiçbir kural bir şey istemiyor.';
+  @override
+  String get urWifiGuardRules => 'Kurallar';
+  @override
+  String get urWifiRuleWifi => 'Wi-Fi\'de bağlanmak';
+  @override
+  String get urWifiRuleWifiHint => 'Telefon güvenilmeyen bir Wi-Fi\'ye girdiğinde tünel kendisi kalkar.';
+  @override
+  String get urWifiRuleCell => 'Mobil veride bağlanmak';
+  @override
+  String get urWifiRuleCellHint => 'Telefon mobil veriye döndüğünde tünel kendisi kalkar.';
+  @override
+  String get urWifiRuleLeave => 'Güvenilen ağlarda kenarına çekilmek';
+  @override
+  String get urWifiRuleLeaveHint => 'Aşağıda güvenilen işareti alan ağda tünel kenarına çekilir — ev evdir.';
+  @override
+  String get urWifiGuardTrusted => 'Güvenilen ağlar';
+  @override
+  String get urWifiGuardTrustedEmpty => 'Henüz güvenilen yok. Güvendiğiniz Wi-Fi\'ye girin ve burada işaretleyin.';
+  @override
+  String get urWifiGuardAdd => 'Bu ağa güven';
+  @override
+  String get urWifiGuardLocation => 'Android, konum izni yokken ağın adını gizler — bekçinin ağları ayırt etmesi için ona ihtiyacı var. Konum asla okunmaz.';
+  @override
+  String get urWifiGuardAllow => 'Konuma izin ver';
+  @override
+  String get urWifiGuardNote => 'Bekçi uygulama yaşadıkça dinler: tünel açıkken her zaman uyanıktır, tünel kapalıyken uygulama açık ya da son kullanılanlarda durduğu sürece cevap verir. Uygulamanın bir sonraki açılışı kuralları şimdiki ağa bağlar. Uygulamanın kendi eliyle kapatma yarım saat aynı ağda bağlanma kurallarını sakin tutar.';
+  @override
+  String get wn79Guard => 'Wi-Fi bekçisi: tünel telefonun kendi ağlarını izler — işaretlenmemiş Wi-Fi\'de kendisi bağlanır, mobil veride isteğinizle kalkar, güvenilen ağlarda kenarına çekilir.';
+  @override
+  String get wn79Nav => 'Bar atlar: seçimin kılı kuyruklu yıldız gibi koltuğundan yola çıkar — yolda uzanan pembeli kurdele gibi gelip düzgün kılı gibi konar — ana sekme tünelin kendi noktasını taşır (oturum ayaktayken yeşil, yoldayken kehribar), sayfalar da artık parmağın seçtiği yönden gelir.';
 
   @override
   String get wn72Settings =>

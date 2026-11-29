@@ -3267,6 +3267,60 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wn78Notes => 'Les notes flottantes gagnent deux marques de plus qui se dessinent seules : les flèches du rafraîchissement qui se poursuivent, et la flèche qui atterrit dans le plateau d’enregistrement.';
   @override
   String get wn78Nav => 'La lumière de la barre respire : l’auréole du siège choisi se gonfle puis se pose, l’icône confie son contour à son remplissage, et le fil rose glisse sur un ressort souple.';
+  @override
+  String get urWifiGuard => 'Gardien Wi-Fi';
+  @override
+  String get urWifiGuardDesc => 'Le tunnel suit les réseaux propres au téléphone : il se connecte seul où vous le permettez, et se retire sur les réseaux auxquels vous faites confiance.';
+  @override
+  String get urWifiGuardNow => 'Le réseau à présent';
+  @override
+  String get urWifiGuardNetCell => 'Données mobiles';
+  @override
+  String get urWifiGuardHidden => 'Le nom est caché par le système';
+  @override
+  String get urWifiGuardTunnelOn => 'Tunnel actif';
+  @override
+  String get urWifiGuardTunnelOff => 'Tunnel coupé';
+  @override
+  String get urWifiGuardWillConnect => 'Le gardien se connectera ici de lui-même.';
+  @override
+  String get urWifiGuardOn => 'Le tunnel se tient ici.';
+  @override
+  String get urWifiGuardLeaving => 'Le gardien coupera le tunnel ici.';
+  @override
+  String get urWifiGuardStaysOff => 'Le tunnel se tient à l\'écart de ce réseau.';
+  @override
+  String get urWifiGuardIdle => 'Aucune règle ne demande rien ici.';
+  @override
+  String get urWifiGuardRules => 'Règles';
+  @override
+  String get urWifiRuleWifi => 'Se connecter en Wi-Fi';
+  @override
+  String get urWifiRuleWifiHint => 'Quand le téléphone rejoint un Wi-Fi qui n\'est pas de confiance, le tunnel se dresse tout seul.';
+  @override
+  String get urWifiRuleCell => 'Se connecter en données mobiles';
+  @override
+  String get urWifiRuleCellHint => 'Quand le téléphone retombe sur les données mobiles, le tunnel se dresse tout seul.';
+  @override
+  String get urWifiRuleLeave => 'Se retirer sur les réseaux de confiance';
+  @override
+  String get urWifiRuleLeaveHint => 'Sur un réseau marqué ci-dessous comme de confiance, le tunnel se retire — la maison est la maison.';
+  @override
+  String get urWifiGuardTrusted => 'Réseaux de confiance';
+  @override
+  String get urWifiGuardTrustedEmpty => 'Rien n\'est de confiance pour l\'instant. Rejoignez le Wi-Fi auquel vous faites confiance et marquez-le ici.';
+  @override
+  String get urWifiGuardAdd => 'Faire confiance à ce réseau';
+  @override
+  String get urWifiGuardLocation => 'Android cache le nom du réseau tant que l\'autorisation de localisation manque — le gardien en a besoin pour distinguer les réseaux. La position n\'est jamais lue.';
+  @override
+  String get urWifiGuardAllow => 'Autoriser la localisation';
+  @override
+  String get urWifiGuardNote => 'Le gardien écoute tant que l\'appli vit : tunnel actif, il est toujours éveillé ; tunnel coupé, il répond tant que l\'appli reste ouverte ou dans les récentes. La prochaine ouverture applique les règles au réseau où se tient le téléphone. Une coupure à la main depuis l\'appli tient les règles de connexion tranquilles une demi-heure sur le même réseau.';
+  @override
+  String get wn79Guard => 'Le gardien Wi-Fi : le tunnel suit les réseaux propres au téléphone — il se connecte seul sur le Wi-Fi que vous n\'avez pas marqué, se dresse sur les données mobiles quand vous le demandez, et se retire sur les réseaux de confiance.';
+  @override
+  String get wn79Nav => 'La barre chevauche : le cheveu de la sélection quitte son siège en comète — un ruban rose qui s\'étire avec la course et atterrit en cheveu net — l\'onglet accueil porte le point propre au tunnel (vert quand la session tient, ambre quand elle marche), et les pages entrent désormais du côté que le doigt a choisi.';
 
   @override
   String get wn72Settings =>

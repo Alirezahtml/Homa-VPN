@@ -3236,6 +3236,60 @@ class AppLocalizationsBn extends AppLocalizations {
   String get wn78Notes => 'ভাসমান নোটিফিকেশন নিজে নিজে আঁকা দুটি নতুন চিহ্ন পেল: রিফ্রেশের ধাওয়া করা তীর আর সেভের ট্রেতে নামা তীর।';
   @override
   String get wn78Nav => 'বারের আলো শ্বাস নেয়: নির্বাচিত আসনের দীপ্তি ফুলে ওঠে ও স্থির হয়, আইকন তার রেখা ভরাটে হস্তান্তর করে, আর গোলাপি সুতো নরম স্প্রিংয়ে স্লাইড করে।';
+  @override
+  String get urWifiGuard => 'ওয়াই-ফাই প্রহরী';
+  @override
+  String get urWifiGuardDesc => 'টানেল ফোনের নিজের নেটওয়ার্কগুলোকে মানে: যেখানে অনুমতি দিয়েছেন সেখানে নিজে থেকে যুক্ত হয়, আর আপনার বিশ্বস্ত নেটওয়ার্কে সরে দাঁড়ায়।';
+  @override
+  String get urWifiGuardNow => 'এখনকার নেটওয়ার্ক';
+  @override
+  String get urWifiGuardNetCell => 'মোবাইল ডেটা';
+  @override
+  String get urWifiGuardHidden => 'নামটি সিস্টেম লুকিয়েছে';
+  @override
+  String get urWifiGuardTunnelOn => 'টানেল চালু';
+  @override
+  String get urWifiGuardTunnelOff => 'টানেল বন্ধ';
+  @override
+  String get urWifiGuardWillConnect => 'প্রহরী এখানে নিজে থেকেই যুক্ত হবে।';
+  @override
+  String get urWifiGuardOn => 'টানেল এখানে দাঁড়িয়ে আছে।';
+  @override
+  String get urWifiGuardLeaving => 'প্রহরী এখানে টানেল বন্ধ করবে।';
+  @override
+  String get urWifiGuardStaysOff => 'টানেল এই নেটওয়ার্ক থেকে দূরে থাকে।';
+  @override
+  String get urWifiGuardIdle => 'এখানে কোনো নিয়ম কিছু চায় না।';
+  @override
+  String get urWifiGuardRules => 'নিয়ম';
+  @override
+  String get urWifiRuleWifi => 'ওয়াই-ফাইতে যুক্ত হওয়া';
+  @override
+  String get urWifiRuleWifiHint => 'ফোন বিশ্বাস-করা-হয়নি ওয়াই-ফাইয়ে ঢুকলে টানেল নিজে থেকেই ওঠে।';
+  @override
+  String get urWifiRuleCell => 'মোবাইল ডেটায় যুক্ত হওয়া';
+  @override
+  String get urWifiRuleCellHint => 'ফোন মোবাইল ডেটায় ফিরলে টানেল নিজে থেকেই ওঠে।';
+  @override
+  String get urWifiRuleLeave => 'বিশ্বস্ত নেটওয়ার্কে সরে দাঁড়ানো';
+  @override
+  String get urWifiRuleLeaveHint => 'নিচে বিশ্বস্ত চিহ্নিত নেটওয়ার্কে টানেল সরে দাঁড়ায় — বাড়ি বাড়িই।';
+  @override
+  String get urWifiGuardTrusted => 'বিশ্বস্ত নেটওয়ার্ক';
+  @override
+  String get urWifiGuardTrustedEmpty => 'এখনো কিছু বিশ্বস্ত হয়নি। আপনার আস্থার ওয়াই-ফাইয়ে ঢুকে এখানে চিহ্নিত করুন।';
+  @override
+  String get urWifiGuardAdd => 'এই নেটওয়ার্ক বিশ্বস্ত';
+  @override
+  String get urWifiGuardLocation => 'অনুমতি না থাকলে অ্যান্ড্রয়েড নেটওয়ার্কের নাম লুকায় — নেটওয়ার্কগুলো আলাদা করতে প্রহরীর তা দরকার। অবস্থান কখনো পড়া হয় না।';
+  @override
+  String get urWifiGuardAllow => 'অবস্থানের অনুমতি';
+  @override
+  String get urWifiGuardNote => 'প্রহরী শোনে যখন অ্যাপ জীবিত থাকে: টানেল চালু থাকলে সবসময় জাগ্রত, টানেল বন্ধ থাকলে অ্যাপ খোলা বা সাম্প্রতিক তালিকায় থাকা পর্যন্ত উত্তর দেয়। অ্যাপ আবার খুললে নিয়মগুলো বর্তমান নেটওয়ার্কে প্রয়োগ হয়। অ্যাপের নিজের হাতে বন্ধ করলে আধা ঘণ্টা একই নেটওয়ার্কে যুক্ত-হওয়ার নিয়ম শান্ত থাকে।';
+  @override
+  String get wn79Guard => 'ওয়াই-ফাই প্রহরী: টানেল ফোনের নিজের নেটওয়ার্ককে মানে — চিহ্নিত-না-করা ওয়াই-ফাইয়ে নিজে যুক্ত হয়, মোবাইল ডেটায় আপনার অনুরোধে ওঠে, বিশ্বস্ত নেটওয়ার্কে সরে দাঁড়ায়।';
+  @override
+  String get wn79Nav => 'বার ছুটে যায়: নির্বাচনের চুল ধূমকেতুর মতো আসন ছেড়ে যাত্রা করে — পথে প্রসারিত গোলাপি ফিতা হয়ে সুন্দর চুলের মতো নামে — হোম ট্যাব টানেলের নিজের বিন্দু বহন করে (সেশন চালু থাকলে সবুজ, পথে থাকলে অ্যাম্বার), আর পৃষ্ঠাগুলো এখন আঙুল যে দিক বেছে নিয়েছে সেদিক থেকেই আসে।';
 
   @override
   String get wn72Settings =>

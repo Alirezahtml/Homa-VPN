@@ -67,7 +67,7 @@ For **Android, Windows, macOS, and Linux**; completely free, with no ads.
 
 📶 Hotspot sharing: the devices on the phone's hotspot can use the VPN through it
 
-⚪ The pixel globe, the app's own mark: the world on the square grid, drawn the way the URnetwork design draws it
+🛡 Wi-Fi guard: the tunnel follows the phone's own networks — it connects itself on the Wi-Fi you did not mark trusted, and stands down on the networks you trust
 
 🎨 Six home designs — URnetwork (the default), the Wheel, the Bento box, the newspaper Gazette, iOS and Material You's Pixel — each a complete look of its own: its cards, its navigation, its world map and its motion
 

@@ -3258,6 +3258,60 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wn78Notes => 'Плавающие заметки получили ещё два рисующих себя знака: догоняющие стрелки обновления и стрелка, что опускается в лоток сохранения.';
   @override
   String get wn78Nav => 'Свет панели дышит: сияние выбранного места вздувается и стихает, иконка отдаёт свой контур заливке, а розовый волос скользит на мягкой пружине.';
+  @override
+  String get urWifiGuard => 'Страж Wi-Fi';
+  @override
+  String get urWifiGuardDesc => 'Туннель следует за сетями самого телефона: сам подключается там, где вы разрешили, и отступает на сетях, которым доверяете.';
+  @override
+  String get urWifiGuardNow => 'Сеть сейчас';
+  @override
+  String get urWifiGuardNetCell => 'Мобильные данные';
+  @override
+  String get urWifiGuardHidden => 'Имя скрыто системой';
+  @override
+  String get urWifiGuardTunnelOn => 'Туннель включён';
+  @override
+  String get urWifiGuardTunnelOff => 'Туннель выключен';
+  @override
+  String get urWifiGuardWillConnect => 'Страж подключится здесь сам.';
+  @override
+  String get urWifiGuardOn => 'Туннель стоит здесь.';
+  @override
+  String get urWifiGuardLeaving => 'Страж выключит туннель здесь.';
+  @override
+  String get urWifiGuardStaysOff => 'Туннель держится в стороне от этой сети.';
+  @override
+  String get urWifiGuardIdle => 'Здесь ни одно правило ничего не просит.';
+  @override
+  String get urWifiGuardRules => 'Правила';
+  @override
+  String get urWifiRuleWifi => 'Подключаться на Wi-Fi';
+  @override
+  String get urWifiRuleWifiHint => 'Когда телефон входит в Wi-Fi, не помеченный доверенным, туннель поднимается сам.';
+  @override
+  String get urWifiRuleCell => 'Подключаться на мобильных данных';
+  @override
+  String get urWifiRuleCellHint => 'Когда телефон возвращается на мобильные данные, туннель поднимается сам.';
+  @override
+  String get urWifiRuleLeave => 'Отступать на доверенных сетях';
+  @override
+  String get urWifiRuleLeaveHint => 'На сети, помеченной ниже как доверенная, туннель отступает — дом есть дом.';
+  @override
+  String get urWifiGuardTrusted => 'Доверенные сети';
+  @override
+  String get urWifiGuardTrustedEmpty => 'Доверенных пока нет. Войдите в Wi-Fi, которому доверяете, и отметьте его здесь.';
+  @override
+  String get urWifiGuardAdd => 'Доверять этой сети';
+  @override
+  String get urWifiGuardLocation => 'Android прячет имя сети, пока нет разрешения на местоположение — стражу оно нужно, чтобы различать сети. Позиция никогда не читается.';
+  @override
+  String get urWifiGuardAllow => 'Разрешить местоположение';
+  @override
+  String get urWifiGuardNote => 'Страж слушает, пока приложение живо: с включённым туннелем он всегда на страже, с выключенным отвечает, пока приложение открыто или в недавних. Следующий запуск приложения применит правила к сети, в которой стоит телефон. Ручное выключение самим приложением полчаса держит правила подключения тихо на той же сети.';
+  @override
+  String get wn79Guard => 'Страж Wi-Fi: туннель следует за сетями самого телефона — сам подключается на не помеченном Wi-Fi, поднимается на мобильных данных по вашей просьбе и отступает на доверенных сетях.';
+  @override
+  String get wn79Nav => 'Панель мчит: волосок выбора покидает своё место кометой — розовая лента, что растягивается с дорогой и приземляется аккуратным волоском — домашняя вкладка несёт собственную точку туннеля (зелёная, пока сессия стоит, янтарная, пока в пути), и страницы теперь входят с той стороны, какую выбрал палец.';
 
   @override
   String get wn72Settings =>

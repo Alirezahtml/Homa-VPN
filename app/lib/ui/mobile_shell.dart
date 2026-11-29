@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../app_settings.dart';
 import '../core/android_core.dart';
 import '../core/core_controller.dart';
+import '../core/models.dart' show Phase;
 import '../l10n/app_localizations.dart';
 import 'about_page.dart';
 import 'announcement_panel.dart';
@@ -21,6 +22,7 @@ import 'sound.dart' show AppSounds, SoundCue;
 import 'ur_kit.dart';
 import 'ur_settings.dart';
 import 'ur_share.dart';
+import 'ur_wifi_guard.dart';
 import 'widgets.dart';
 
 /// The phone layout: two tabs, Home and Settings, as phone apps have. The
@@ -50,6 +52,10 @@ class MobileShell extends StatefulWidget {
 
 class _MobileShellState extends State<MobileShell> {
   int _tab = 0;
+
+  /// The direction the tabs last moved in: the pages cross-fade toward
+  /// the side the finger chose (mirrored in the right-to-left languages).
+  int _dir = 1;
 
   @override
   void initState() {
@@ -214,6 +220,10 @@ class _MobileShellState extends State<MobileShell> {
     );
     void openShare() =>
         _push(l.urShare, () => UrSharePage(core: core, settings: settings));
+    void openWifiGuard() => _push(
+      l.urWifiGuard,
+      () => UrWifiGuardPage(core: core, settings: settings),
+    );
     final page =
         widget.noCore ??
         (_tab == 0
@@ -226,6 +236,7 @@ class _MobileShellState extends State<MobileShell> {
                 onOpenUpstreamProxy: openUpstreamProxy,
                 onOpenRouting: openRouting,
                 onOpenShare: openShare,
+                onOpenWifiGuard: openWifiGuard,
                 push: (title, page) => _push(title, () => page),
                 phone: true,
               )
@@ -251,7 +262,12 @@ class _MobileShellState extends State<MobileShell> {
     return PopScope(
       canPop: _tab == 0,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) setState(() => _tab = 0);
+        if (!didPop) {
+          setState(() {
+            _dir = -1;
+            _tab = 0;
+          });
+        }
       },
       child: Scaffold(
         // The pages run under the floating pill; the gradient and the lists
@@ -274,16 +290,24 @@ class _MobileShellState extends State<MobileShell> {
                     duration: const Duration(milliseconds: 260),
                     switchInCurve: Curves.easeOutCubic,
                     switchOutCurve: Curves.easeIn,
-                    transitionBuilder: (child, anim) => FadeTransition(
-                      opacity: anim,
-                      child: SlideTransition(
-                        position: Tween(
-                          begin: const Offset(0, 0.03),
-                          end: Offset.zero,
-                        ).animate(anim),
-                        child: child,
-                      ),
-                    ),
+                    // The cross-fade carries the direction the tabs moved
+                    // in: the page walks in from the side the finger
+                    // chose, mirrored in the right-to-left languages.
+                    transitionBuilder: (child, anim) {
+                      final rtl = Directionality.of(context) ==
+                          TextDirection.rtl;
+                      final d = rtl ? -_dir : _dir;
+                      return FadeTransition(
+                        opacity: anim,
+                        child: SlideTransition(
+                          position: Tween(
+                            begin: Offset(0.035 * d, 0.02),
+                            end: Offset.zero,
+                          ).animate(anim),
+                          child: child,
+                        ),
+                      );
+                    },
                     child: KeyedSubtree(
                       key: ValueKey(
                         '$_tab-${widget.noCore != null}-'
@@ -304,24 +328,42 @@ class _MobileShellState extends State<MobileShell> {
 
   /// The bar at the foot: the ur design carries the classic bar — the
   /// only navigation the design has now; the other designs keep theirs.
+  /// The bar listens to the core itself: the home seat's dot carries the
+  /// tunnel's own state (green while the session stands, amber while the
+  /// walk is under way), whatever page the user reads.
   Widget _nav(BuildContext context, AppSettings settings) {
     if (AppDesign.current.key == 'ur') {
       final l = AppLocalizations.of(context);
-      return UrNavBar(
-        items: [
-          UrNavItem(
-            Icons.home_rounded,
-            l.navOverview,
-            outlineIcon: Icons.home_outlined,
-          ),
-          UrNavItem(
-            Icons.settings_rounded,
-            l.navSettings,
-            outlineIcon: Icons.settings_outlined,
-          ),
-        ],
-        index: _tab,
-        onSelect: (i) => setState(() => _tab = i),
+      return AnimatedBuilder(
+        animation: widget.core,
+        builder: (context, _) {
+          final status = widget.core.status;
+          final signal = status?.proxyOn != true
+              ? UrNavSignal.off
+              : status!.state.phase == Phase.running
+                  ? UrNavSignal.on
+                  : UrNavSignal.connecting;
+          return UrNavBar(
+            items: [
+              UrNavItem(
+                Icons.home_rounded,
+                l.navOverview,
+                outlineIcon: Icons.home_outlined,
+              ),
+              UrNavItem(
+                Icons.settings_rounded,
+                l.navSettings,
+                outlineIcon: Icons.settings_outlined,
+              ),
+            ],
+            index: _tab,
+            signal: signal,
+            onSelect: (i) => setState(() {
+              _dir = i >= _tab ? 1 : -1;
+              _tab = i;
+            }),
+          );
+        },
       );
     }
     return switch (DesignStyle.of(context).nav) {

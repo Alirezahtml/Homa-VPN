@@ -5577,6 +5577,60 @@ abstract class AppLocalizations {
   String get wn78Notes;
   /// No description provided for @wn78Nav.
   String get wn78Nav;
+  /// No description provided for @urWifiGuard.
+  String get urWifiGuard;
+  /// No description provided for @urWifiGuardDesc.
+  String get urWifiGuardDesc;
+  /// No description provided for @urWifiGuardNow.
+  String get urWifiGuardNow;
+  /// No description provided for @urWifiGuardNetCell.
+  String get urWifiGuardNetCell;
+  /// No description provided for @urWifiGuardHidden.
+  String get urWifiGuardHidden;
+  /// No description provided for @urWifiGuardTunnelOn.
+  String get urWifiGuardTunnelOn;
+  /// No description provided for @urWifiGuardTunnelOff.
+  String get urWifiGuardTunnelOff;
+  /// No description provided for @urWifiGuardWillConnect.
+  String get urWifiGuardWillConnect;
+  /// No description provided for @urWifiGuardOn.
+  String get urWifiGuardOn;
+  /// No description provided for @urWifiGuardLeaving.
+  String get urWifiGuardLeaving;
+  /// No description provided for @urWifiGuardStaysOff.
+  String get urWifiGuardStaysOff;
+  /// No description provided for @urWifiGuardIdle.
+  String get urWifiGuardIdle;
+  /// No description provided for @urWifiGuardRules.
+  String get urWifiGuardRules;
+  /// No description provided for @urWifiRuleWifi.
+  String get urWifiRuleWifi;
+  /// No description provided for @urWifiRuleWifiHint.
+  String get urWifiRuleWifiHint;
+  /// No description provided for @urWifiRuleCell.
+  String get urWifiRuleCell;
+  /// No description provided for @urWifiRuleCellHint.
+  String get urWifiRuleCellHint;
+  /// No description provided for @urWifiRuleLeave.
+  String get urWifiRuleLeave;
+  /// No description provided for @urWifiRuleLeaveHint.
+  String get urWifiRuleLeaveHint;
+  /// No description provided for @urWifiGuardTrusted.
+  String get urWifiGuardTrusted;
+  /// No description provided for @urWifiGuardTrustedEmpty.
+  String get urWifiGuardTrustedEmpty;
+  /// No description provided for @urWifiGuardAdd.
+  String get urWifiGuardAdd;
+  /// No description provided for @urWifiGuardLocation.
+  String get urWifiGuardLocation;
+  /// No description provided for @urWifiGuardAllow.
+  String get urWifiGuardAllow;
+  /// No description provided for @urWifiGuardNote.
+  String get urWifiGuardNote;
+  /// No description provided for @wn79Guard.
+  String get wn79Guard;
+  /// No description provided for @wn79Nav.
+  String get wn79Nav;
 
 
 

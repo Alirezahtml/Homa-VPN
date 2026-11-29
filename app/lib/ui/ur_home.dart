@@ -120,6 +120,7 @@ class UrHome extends StatefulWidget {
     this.onOpenAccounts,
     this.onOpenRouting,
     this.onOpenShare,
+    this.onOpenWifiGuard,
     this.push,
   });
 
@@ -130,6 +131,7 @@ class UrHome extends StatefulWidget {
   final VoidCallback? onOpenAccounts;
   final VoidCallback? onOpenRouting;
   final VoidCallback? onOpenShare;
+  final VoidCallback? onOpenWifiGuard;
 
   /// Opens a page under the shell's own stack: the drawer's deep cards —
   /// the connections, the per-app split, the DNS page — walk out through
@@ -365,6 +367,7 @@ class _UrHomeState extends State<UrHome> {
                               onOpenServers: widget.onOpenServers,
                               onOpenRouting: widget.onOpenRouting,
                               onOpenShare: widget.onOpenShare,
+                              onOpenWifiGuard: widget.onOpenWifiGuard,
                               push: widget.push,
                             ),
                           ),
@@ -962,6 +965,7 @@ class _UrDrawer extends StatelessWidget {
     this.onOpenServers,
     this.onOpenRouting,
     this.onOpenShare,
+    this.onOpenWifiGuard,
     this.push,
   });
 
@@ -982,6 +986,7 @@ class _UrDrawer extends StatelessWidget {
   final VoidCallback? onOpenServers;
   final VoidCallback? onOpenRouting;
   final VoidCallback? onOpenShare;
+  final VoidCallback? onOpenWifiGuard;
   final void Function(String title, Widget page)? push;
 
   /// The country the tunnel stands in, for the globe: the core's own IP
@@ -1116,6 +1121,8 @@ class _UrDrawer extends StatelessWidget {
             UrEntrance(index: 10, child: _QuickCard(onOpenRouting: onOpenRouting)),
             const SizedBox(height: 16),
             UrEntrance(index: 11, child: _ShareCard(onOpen: onOpenShare)),
+            const SizedBox(height: 16),
+            UrEntrance(index: 12, child: _WifiGuardCard(onOpen: onOpenWifiGuard)),
           ],
           const SizedBox(height: 16),
         ],
@@ -1828,6 +1835,64 @@ class _ShareCard extends StatelessWidget {
             _row(
               icon: Icons.wifi_tethering_rounded,
               label: l.urShare,
+              onTap: onOpen!,
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _row({
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+  }) => UrPressable(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          child: Row(
+            children: [
+              Icon(icon, size: 20, color: _Ur.muted),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(
+                  label,
+                  style: const TextStyle(fontSize: 14.5, color: _Ur.ink),
+                ),
+              ),
+              const Icon(Icons.chevron_right_rounded,
+                  size: 20, color: _Ur.muted),
+            ],
+          ),
+        ),
+      );
+}
+
+/// The Wi-Fi guard: one row that opens the guard's page, where the
+/// phone's own networks answer the tunnel's rules — connect on the
+/// untrusted Wi-Fi, connect on mobile data, stand down on the trusted
+/// ones.
+class _WifiGuardCard extends StatelessWidget {
+  const _WifiGuardCard({required this.onOpen});
+
+  final VoidCallback? onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Container(
+      decoration: BoxDecoration(
+        color: _Ur.bgTinted,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (onOpen != null)
+            _row(
+              icon: Icons.wifi_lock_rounded,
+              label: l.urWifiGuard,
               onTap: onOpen!,
             ),
         ],

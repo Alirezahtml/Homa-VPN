@@ -3263,6 +3263,60 @@ class AppLocalizationsEs extends AppLocalizations {
   String get wn78Notes => 'Las notas flotantes ganaron dos marcas más que se dibujan solas: las flechas del refresco persiguiéndose y la flecha que aterriza en la bandeja de guardar.';
   @override
   String get wn78Nav => 'La luz de la barra respira: la aureola del asiento elegido se hincha y se posa, el icono entrega su contorno a su relleno, y el hilo rosa se desliza con un muelle suave.';
+  @override
+  String get urWifiGuard => 'Guardián Wi-Fi';
+  @override
+  String get urWifiGuardDesc => 'El túnel sigue las redes propias del teléfono: se conecta solo donde tú lo permites y se aparta en las redes en las que confías.';
+  @override
+  String get urWifiGuardNow => 'La red ahora';
+  @override
+  String get urWifiGuardNetCell => 'Datos móviles';
+  @override
+  String get urWifiGuardHidden => 'El sistema oculta el nombre';
+  @override
+  String get urWifiGuardTunnelOn => 'Túnel activo';
+  @override
+  String get urWifiGuardTunnelOff => 'Túnel apagado';
+  @override
+  String get urWifiGuardWillConnect => 'El guardián se conectará aquí por sí solo.';
+  @override
+  String get urWifiGuardOn => 'El túnel está de pie aquí.';
+  @override
+  String get urWifiGuardLeaving => 'El guardián apagará el túnel aquí.';
+  @override
+  String get urWifiGuardStaysOff => 'El túnel se mantiene fuera de esta red.';
+  @override
+  String get urWifiGuardIdle => 'Ninguna regla pide nada aquí.';
+  @override
+  String get urWifiGuardRules => 'Reglas';
+  @override
+  String get urWifiRuleWifi => 'Conectar en Wi-Fi';
+  @override
+  String get urWifiRuleWifiHint => 'Cuando el teléfono entra en un Wi-Fi que no es de confianza, el túnel se levanta solo.';
+  @override
+  String get urWifiRuleCell => 'Conectar con datos móviles';
+  @override
+  String get urWifiRuleCellHint => 'Cuando el teléfono vuelve a los datos móviles, el túnel se levanta solo.';
+  @override
+  String get urWifiRuleLeave => 'Apartarse en redes de confianza';
+  @override
+  String get urWifiRuleLeaveHint => 'En una red marcada abajo como de confianza, el túnel se aparta: casa es casa.';
+  @override
+  String get urWifiGuardTrusted => 'Redes de confianza';
+  @override
+  String get urWifiGuardTrustedEmpty => 'Nada es de confianza todavía. Entra al Wi-Fi en el que confías y márcalo aquí.';
+  @override
+  String get urWifiGuardAdd => 'Confiar en esta red';
+  @override
+  String get urWifiGuardLocation => 'Android esconde el nombre de la red mientras falte el permiso de ubicación — el guardián lo necesita para distinguir las redes. La posición jamás se lee.';
+  @override
+  String get urWifiGuardAllow => 'Permitir ubicación';
+  @override
+  String get urWifiGuardNote => 'El guardián escucha mientras la app vive: con el túnel activo está siempre despierto, y con el túnel apagado responde mientras la app siga abierta o en las recientes. La próxima apertura de la app aplica las reglas a la red en la que el teléfono esté. El apagado a mano desde la propia app deja quietas las reglas de conexión media hora en la misma red.';
+  @override
+  String get wn79Guard => 'El guardián Wi-Fi: el túnel sigue las redes propias del teléfono — se conecta solo en el Wi-Fi que no marcaste, sube con los datos móviles cuando lo pides y se aparta en las redes de confianza.';
+  @override
+  String get wn79Nav => 'La barra cabalga: el pelo de la selección deja su asiento como un cometa — una cinta rosa que se estira con el viaje y aterriza como el pelo sereno — la pestaña de inicio lleva el punto propio del túnel (verde mientras la sesión dura, ámbar mientras camina), y las páginas ahora entran desde el lado que el dedo eligió.';
 
   @override
   String get wn72Settings =>

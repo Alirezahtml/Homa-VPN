@@ -3244,6 +3244,60 @@ class AppLocalizationsAz extends AppLocalizations {
   String get wn78Notes => 'Üzən bildirişlər özünü çəkən iki yeni işarə aldı: yeniləmənin bir-birini qovan oxları və yadda saxlama səbətinə enən ox.';
   @override
   String get wn78Nav => 'Panelin işığı nəfəs alır: seçilmiş yerin haləsi şişib sakinləşir, ikona xəttini dolmasına təhvil verir, çəhrayı saç yumşaq yayla sürüşür.';
+  @override
+  String get urWifiGuard => 'Wi-Fi qarovçusu';
+  @override
+  String get urWifiGuardDesc => 'Tunel telefonun öz şəbəkələrinə uyar: icazə verdiyiniz yerlərdə özü qoşulur, etibar etdiyiniz şəbəkələrdə kənarlaşır.';
+  @override
+  String get urWifiGuardNow => 'İndiki şəbəkə';
+  @override
+  String get urWifiGuardNetCell => 'Mobil data';
+  @override
+  String get urWifiGuardHidden => 'Adı sistem gizlədib';
+  @override
+  String get urWifiGuardTunnelOn => 'Tunel yanandır';
+  @override
+  String get urWifiGuardTunnelOff => 'Tunel sönülüdür';
+  @override
+  String get urWifiGuardWillConnect => 'Qarovçu burada özü qoşulacaq.';
+  @override
+  String get urWifiGuardOn => 'Tunel burada dayanıb.';
+  @override
+  String get urWifiGuardLeaving => 'Qarovçu tuneli burada söndürəcək.';
+  @override
+  String get urWifiGuardStaysOff => 'Tunel bu şəbəkədən kənar durur.';
+  @override
+  String get urWifiGuardIdle => 'Heç bir qayda burada iş istəmir.';
+  @override
+  String get urWifiGuardRules => 'Qaydalar';
+  @override
+  String get urWifiRuleWifi => 'Wi-Fi-də qoşulmaq';
+  @override
+  String get urWifiRuleWifiHint => 'Telefon etibarlanmamış Wi-Fi-yə qoşulanda tunel özü qalxır.';
+  @override
+  String get urWifiRuleCell => 'Mobil datada qoşulmaq';
+  @override
+  String get urWifiRuleCellHint => 'Telefon mobil dataya qayıtanda tunel özü qalxır.';
+  @override
+  String get urWifiRuleLeave => 'Etibarlı şəbəkələrdə kənarlaşmaq';
+  @override
+  String get urWifiRuleLeaveHint => 'Aşağıda etibarlı işarəsi alan şəbəkədə tunel kənarlaşır — ev evdir.';
+  @override
+  String get urWifiGuardTrusted => 'Etibarlı şəbəkələr';
+  @override
+  String get urWifiGuardTrustedEmpty => 'Hələ heç nə etibarlı deyil. Güvəndiyiniz Wi-Fi-yə qoşulub burada işarələyin.';
+  @override
+  String get urWifiGuardAdd => 'Bu şəbəkə etibarlıdır';
+  @override
+  String get urWifiGuardLocation => 'Android icazə olmayanda şəbəkənin adını gizlədir — qarovçu şəbəkələri ayırd etmək üçün ona ehtiyac duyur. Məkan heç vaxt oxunmur.';
+  @override
+  String get urWifiGuardAllow => 'Məkana icazə';
+  @override
+  String get urWifiGuardNote => 'Qarovçu tətbiq yaşadıqca dinləyir: tunel yananda həmişə oyaqdır, tunel sönülü olanda tətbiq açıq və ya son işlərdə qalanda cavab verir. Tətbiqin yenidən açılışı qaydaları indiki şəbəkəyə bağlayır. Tətbiqin öz əli ilə söndürmə yarım saat eyni şəbəkədə qoşulma qaydalarını sakit saxlayır.';
+  @override
+  String get wn79Guard => 'Wi-Fi qarovçusu: tunel telefonun öz şəbəkələrinə uyar — işarələnməmiş Wi-Fi-də özü qoşulur, mobil datada istəyinizlə qalxır, etibarlı şəbəkələrdə kənarlaşır.';
+  @override
+  String get wn79Nav => 'Panel yürüyür: seçim saçı komet kimi öz yerindən yollanır — yolda uzanan çəhrayı lent kimi gəlib düz saç kimi qonur — ev sekmesində tunelin öz nöqtəsi deyir (yaşıl oturanda, kəhrəba yolda), səhifələr isə indi barmağın seçdiyi tərəfdən gəlir.';
 
   @override
   String get wn72Settings =>

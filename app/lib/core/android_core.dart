@@ -417,6 +417,41 @@ class AndroidCore {
     await _channel.invokeMethod<void>('openVpnSettings');
   }
 
+  /// The Wi-Fi guard's whole state: the network the phone stands on, the
+  /// tunnel's state, the rules, and the trusted networks' names. The
+  /// engine lives on the Android side (WifiGuard.kt); the page reads this
+  /// when it opens and after every write and permission answer.
+  static Future<Map<String, Object?>> wifiGuardState() async =>
+      await _channel.invokeMapMethod<String, Object?>('wifiGuardState') ?? {};
+
+  /// Writes the guard's three rules; the Android side evaluates at once.
+  static Future<void> setWifiGuardRules({
+    required bool connectOnWifi,
+    required bool connectOnCellular,
+    required bool leaveTrusted,
+  }) async {
+    await _channel.invokeMethod<void>('setWifiGuardRules', {
+      'connectOnWifi': connectOnWifi,
+      'connectOnCellular': connectOnCellular,
+      'leaveTrusted': leaveTrusted,
+    });
+  }
+
+  /// Marks a Wi-Fi trusted (the tunnel keeps off it, by the rules) or
+  /// forgets one.
+  static Future<void> addTrustedNetwork(String ssid) async =>
+      await _channel.invokeMethod<void>('addTrustedNetwork', {'ssid': ssid});
+
+  static Future<void> removeTrustedNetwork(String ssid) async =>
+      await _channel.invokeMethod<void>('removeTrustedNetwork', {'ssid': ssid});
+
+  /// Asks Android for the location permission — the door to the Wi-Fi's
+  /// own name, which the guard needs to tell the networks apart. True
+  /// when it stands (or stood already).
+  static Future<bool> requestLocationPermission() async =>
+      await _channel.invokeMethod<bool>('requestLocationPermission') ?? false;
+
+
   /// Keeps the phone's screen awake (the window's keep-screen-on flag)
   /// while the VPN is on; the setting's effect (MainActivity.kt).
   static Future<void> setKeepScreenOn(bool on) async {

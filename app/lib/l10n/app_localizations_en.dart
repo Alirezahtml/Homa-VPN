@@ -3249,6 +3249,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wn78Notes => 'The floating notes gained two more self-drawing marks: the refresh arrows chasing each other, and the arrow landing in the save tray.';
   @override
   String get wn78Nav => 'The bar\'s light breathes: the chosen seat\'s glow swells and settles, the icon hands its outline to its fill, and the pink hair glides on the soft bounce.';
+  @override
+  String get urWifiGuard => 'Wi-Fi guard';
+  @override
+  String get urWifiGuardDesc => 'The tunnel follows the phone\'s own networks: it connects itself where you let it, and stands down on the networks you trust.';
+  @override
+  String get urWifiGuardNow => 'The network now';
+  @override
+  String get urWifiGuardNetCell => 'Mobile data';
+  @override
+  String get urWifiGuardHidden => 'The name is hidden by the system';
+  @override
+  String get urWifiGuardTunnelOn => 'Tunnel on';
+  @override
+  String get urWifiGuardTunnelOff => 'Tunnel off';
+  @override
+  String get urWifiGuardWillConnect => 'The guard will connect here on its own.';
+  @override
+  String get urWifiGuardOn => 'The tunnel stands here.';
+  @override
+  String get urWifiGuardLeaving => 'The guard stands the tunnel down here.';
+  @override
+  String get urWifiGuardStaysOff => 'The tunnel keeps off this network.';
+  @override
+  String get urWifiGuardIdle => 'No rule asks for anything here.';
+  @override
+  String get urWifiGuardRules => 'Rules';
+  @override
+  String get urWifiRuleWifi => 'Connect on Wi-Fi';
+  @override
+  String get urWifiRuleWifiHint => 'When the phone joins a Wi-Fi that is not trusted, the tunnel comes up by itself.';
+  @override
+  String get urWifiRuleCell => 'Connect on mobile data';
+  @override
+  String get urWifiRuleCellHint => 'When the phone falls back to mobile data, the tunnel comes up by itself.';
+  @override
+  String get urWifiRuleLeave => 'Leave trusted networks';
+  @override
+  String get urWifiRuleLeaveHint => 'On a network marked trusted below, the tunnel stands down — home is home.';
+  @override
+  String get urWifiGuardTrusted => 'Trusted networks';
+  @override
+  String get urWifiGuardTrustedEmpty => 'Nothing is trusted yet. Join the Wi-Fi you trust and mark it here.';
+  @override
+  String get urWifiGuardAdd => 'Trust this network';
+  @override
+  String get urWifiGuardLocation => 'Android hides the network\'s name until the location permission stands — the guard needs it to tell the networks apart. The position is never read.';
+  @override
+  String get urWifiGuardAllow => 'Allow location';
+  @override
+  String get urWifiGuardNote => 'The guard listens while the app lives: with the tunnel on it is always awake, and with the tunnel off it answers while the app is open or in the recents. The next app open applies the rules to the network the phone stands on. The app\'s own power-off holds the connect rules back on the same network for half an hour.';
+  @override
+  String get wn79Guard => 'The Wi-Fi guard: the tunnel follows the phone\'s own networks — it connects itself on the Wi-Fi you did not mark trusted, comes up on mobile data when you ask, and stands down on the networks you trust.';
+  @override
+  String get wn79Nav => 'The bar rides: the selection hair leaves its seat as a comet — a pink ribbon that stretches with the travel and lands as the neat dash — the home tab carries the tunnel\'s own dot (green while the session stands, amber while it works), and the pages now walk in from the side the finger chose.';
 
   @override
   String get wn72Settings =>

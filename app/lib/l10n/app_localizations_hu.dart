@@ -3258,6 +3258,60 @@ class AppLocalizationsHu extends AppLocalizations {
   String get wn78Notes => 'A lebegő értesítések két újabb, önmagát rajzoló jelet kaptak: a frissítés egymást kergető nyilai és a mentés tálcáján landoló nyíl.';
   @override
   String get wn78Nav => 'A sáv fénye lélegzik: a kiválasztott hely halója kiemelkedik és leül, az ikon a vonalát a kitöltésére bízza, a rózsaszín szál puha rugón csúszik.';
+  @override
+  String get urWifiGuard => 'Wi-Fi őrszem';
+  @override
+  String get urWifiGuardDesc => 'Az alagút a telefon saját hálózatait követi: ott kapcsolódik magától, ahol ön engedi, és kihúzza magát a megbízható hálózatokon.';
+  @override
+  String get urWifiGuardNow => 'A mostani hálózat';
+  @override
+  String get urWifiGuardNetCell => 'Mobiladat';
+  @override
+  String get urWifiGuardHidden => 'A nevet a rendszer elrejti';
+  @override
+  String get urWifiGuardTunnelOn => 'Alagút bekapcsolva';
+  @override
+  String get urWifiGuardTunnelOff => 'Alagút kikapcsolva';
+  @override
+  String get urWifiGuardWillConnect => 'Az őrszem itt magától csatlakozik.';
+  @override
+  String get urWifiGuardOn => 'Az alagút itt áll.';
+  @override
+  String get urWifiGuardLeaving => 'Az őrszem itt lekapcsolja az alagutat.';
+  @override
+  String get urWifiGuardStaysOff => 'Az alagút távol marad ettől a hálózattól.';
+  @override
+  String get urWifiGuardIdle => 'Itt egyetlen szabály sem kér semmit.';
+  @override
+  String get urWifiGuardRules => 'Szabályok';
+  @override
+  String get urWifiRuleWifi => 'Csatlakozás Wi-Fi-n';
+  @override
+  String get urWifiRuleWifiHint => 'Amikor a telefon megbízhatatlannak jelölt Wi-Fi-re lép, az alagút magától áll fel.';
+  @override
+  String get urWifiRuleCell => 'Csatlakozás mobiladaton';
+  @override
+  String get urWifiRuleCellHint => 'Amikor a telefon mobiladatra esik vissza, az alagút magától áll fel.';
+  @override
+  String get urWifiRuleLeave => 'Kihúzódás a megbízható hálózatokon';
+  @override
+  String get urWifiRuleLeaveHint => 'A lent megbízhatónak jelölt hálózaton az alagút kihúzza magát — az otthon otthon.';
+  @override
+  String get urWifiGuardTrusted => 'Megbízható hálózatok';
+  @override
+  String get urWifiGuardTrustedEmpty => 'Még semmi sem megbízható. Lépjen rá a megbízható Wi-Fi-re, és itt jelölje meg.';
+  @override
+  String get urWifiGuardAdd => 'Ez a hálózat megbízható';
+  @override
+  String get urWifiGuardLocation => 'Az Android addig elrejti a hálózat nevét, amíg a helymeghatározás engedélye nincs — az őrszemnek az kell, hogy megkülönböztesse a hálózatokat. A pozíciót sosem olvassa.';
+  @override
+  String get urWifiGuardAllow => 'Hely engedélyezése';
+  @override
+  String get urWifiGuardNote => 'Az őrszem addig hallgat, amíg az él: az alagúttal mindig ébren van, alagút nélkül pedig addig válaszol, amíg az alkalmazás nyitva vagy a legutóbbiakban marad. A következő megnyitás az aktuális hálózatra írja a szabályokat. Az alkalmazás saját kézi kikapcsolása fél órára lecsendesíti a csatlakozási szabályokat ugyanazon a hálózaton.';
+  @override
+  String get wn79Guard => 'Wi-Fi őrszem: az alagút a telefon saját hálózatait követi — a meg nem jelölt Wi-Fi-n magától csatlakozik, mobiladaton kérésre áll fel, a megbízható hálózatokon kihúzza magát.';
+  @override
+  String get wn79Nav => 'A sáv vágtat: a kijelölés szőre üstökként indul el üléséből — útközben nyúló rózsaszín szalag, amely sima szőrként ér földet — a nyitó fülke az alagút saját pontját hordja (zöld, míg az ülés tart, borostyán, míg úton van), és az oldalak most onnan jönnek, amerre az ujj választott.';
 
   @override
   String get wn72Settings =>

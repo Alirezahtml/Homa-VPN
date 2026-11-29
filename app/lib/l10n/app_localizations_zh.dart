@@ -3066,6 +3066,60 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wn78Notes => '浮动提示多了两个会自己画出的新记号：刷新时相互追逐的箭，以及落进保存托盘的箭。';
   @override
   String get wn78Nav => '栏的光开始呼吸：选中座位的晕升起又落下，图标把自己的描线交给填充，粉色的丝线以柔韧的弹簧滑动。';
+  @override
+  String get urWifiGuard => 'Wi-Fi 守望';
+  @override
+  String get urWifiGuardDesc => '隧道跟随手机自己的网络：在你允许的地方自行连接，在你信任的网络上退开。';
+  @override
+  String get urWifiGuardNow => '当前网络';
+  @override
+  String get urWifiGuardNetCell => '移动数据';
+  @override
+  String get urWifiGuardHidden => '名称被系统隐藏';
+  @override
+  String get urWifiGuardTunnelOn => '隧道开启';
+  @override
+  String get urWifiGuardTunnelOff => '隧道关闭';
+  @override
+  String get urWifiGuardWillConnect => '守望会在这里自行连接。';
+  @override
+  String get urWifiGuardOn => '隧道在这里站立。';
+  @override
+  String get urWifiGuardLeaving => '守望会在这里关闭隧道。';
+  @override
+  String get urWifiGuardStaysOff => '隧道与此网络保持距离。';
+  @override
+  String get urWifiGuardIdle => '这里没有规则要求任何事。';
+  @override
+  String get urWifiGuardRules => '规则';
+  @override
+  String get urWifiRuleWifi => '在 Wi-Fi 上连接';
+  @override
+  String get urWifiRuleWifiHint => '手机进入未标记信任的 Wi-Fi 时，隧道自行升起。';
+  @override
+  String get urWifiRuleCell => '在移动数据上连接';
+  @override
+  String get urWifiRuleCellHint => '手机回落到移动数据时，隧道自行升起。';
+  @override
+  String get urWifiRuleLeave => '在信任的网络上退开';
+  @override
+  String get urWifiRuleLeaveHint => '在下方标记为信任的网络上，隧道退开——家就是家。';
+  @override
+  String get urWifiGuardTrusted => '信任的网络';
+  @override
+  String get urWifiGuardTrustedEmpty => '还没有信任的网络。走进你信任的 Wi-Fi，在这里标记它。';
+  @override
+  String get urWifiGuardAdd => '信任此网络';
+  @override
+  String get urWifiGuardLocation => '在位置权限到位之前，Android 会隐藏网络的名称——守望需要它来分辨各个网络。位置从不被读取。';
+  @override
+  String get urWifiGuardAllow => '允许位置';
+  @override
+  String get urWifiGuardNote => '守望在应用活着时倾听：隧道开启时始终清醒，隧道关闭时只要应用还开着或在最近任务里就有回应。应用下次打开时，规则会落到手机当前所在的网络上。从应用本身手动关闭，会让连接规则在同一网络上安静半小时。';
+  @override
+  String get wn79Guard => 'Wi-Fi 守望：隧道跟随手机自己的网络——在未标记的 Wi-Fi 上自行连接，按你的意愿在移动数据上升起，在信任的网络上退开。';
+  @override
+  String get wn79Nav => '导航条奔跑起来：选中的发丝如彗星般离开座位——粉色的缎带随行程伸展，落地时收成整齐的发丝——主页标签携着隧道自己的圆点（会话站立时是绿色，行进中是琥珀色），页面现在从手指选择的那一侧走来。';
 
   @override
   String get wn72Settings =>
@@ -6168,6 +6222,60 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get wn78Notes => '浮動提示多了兩個會自己畫出的新記號：重新整理時相互追逐的箭，以及落進儲存托盤的箭。';
   @override
   String get wn78Nav => '欄的光開始呼吸：選中座位的暈升起又落下，圖示把自己的描線交給填色，粉色的絲線以柔韌的彈簧滑動。';
+  @override
+  String get urWifiGuard => 'Wi-Fi 守望';
+  @override
+  String get urWifiGuardDesc => '隧道跟随手机自己的网络：在你允许的地方自行连接，在你信任的网络上退开。';
+  @override
+  String get urWifiGuardNow => '当前网络';
+  @override
+  String get urWifiGuardNetCell => '移动数据';
+  @override
+  String get urWifiGuardHidden => '名称被系统隐藏';
+  @override
+  String get urWifiGuardTunnelOn => '隧道开启';
+  @override
+  String get urWifiGuardTunnelOff => '隧道关闭';
+  @override
+  String get urWifiGuardWillConnect => '守望会在这里自行连接。';
+  @override
+  String get urWifiGuardOn => '隧道在这里站立。';
+  @override
+  String get urWifiGuardLeaving => '守望会在这里关闭隧道。';
+  @override
+  String get urWifiGuardStaysOff => '隧道与此网络保持距离。';
+  @override
+  String get urWifiGuardIdle => '这里没有规则要求任何事。';
+  @override
+  String get urWifiGuardRules => '规则';
+  @override
+  String get urWifiRuleWifi => '在 Wi-Fi 上连接';
+  @override
+  String get urWifiRuleWifiHint => '手机进入未标记信任的 Wi-Fi 时，隧道自行升起。';
+  @override
+  String get urWifiRuleCell => '在移动数据上连接';
+  @override
+  String get urWifiRuleCellHint => '手机回落到移动数据时，隧道自行升起。';
+  @override
+  String get urWifiRuleLeave => '在信任的网络上退开';
+  @override
+  String get urWifiRuleLeaveHint => '在下方标记为信任的网络上，隧道退开——家就是家。';
+  @override
+  String get urWifiGuardTrusted => '信任的网络';
+  @override
+  String get urWifiGuardTrustedEmpty => '还没有信任的网络。走进你信任的 Wi-Fi，在这里标记它。';
+  @override
+  String get urWifiGuardAdd => '信任此网络';
+  @override
+  String get urWifiGuardLocation => '在位置权限到位之前，Android 会隐藏网络的名称——守望需要它来分辨各个网络。位置从不被读取。';
+  @override
+  String get urWifiGuardAllow => '允许位置';
+  @override
+  String get urWifiGuardNote => '守望在应用活着时倾听：隧道开启时始终清醒，隧道关闭时只要应用还开着或在最近任务里就有回应。应用下次打开时，规则会落到手机当前所在的网络上。从应用本身手动关闭，会让连接规则在同一网络上安静半小时。';
+  @override
+  String get wn79Guard => 'Wi-Fi 守望：隧道跟随手机自己的网络——在未标记的 Wi-Fi 上自行连接，按你的意愿在移动数据上升起，在信任的网络上退开。';
+  @override
+  String get wn79Nav => '导航条奔跑起来：选中的发丝如彗星般离开座位——粉色的缎带随行程伸展，落地时收成整齐的发丝——主页标签携着隧道自己的圆点（会话站立时是绿色，行进中是琥珀色），页面现在从手指选择的那一侧走来。';
 
   @override
   String get wn72Settings =>
