@@ -49,6 +49,11 @@ flutter:
     - assets/wordmark.png
     - assets/wordmark_dark.png
     - assets/tray/
+    # Mozilla's own server list as of this build (the vpn-serverlist
+    # records, fetched from Remote Settings): the locations the servers
+    # page shows when Mozilla's settings host cannot be fetched — the
+    # app reads the list fresh when it can, the core caches its own.
+    - assets/mozilla_servers.json
     # Country flags from flag-icons (MIT, assets/flags/LICENSE), the same
     # SVG files as the core's web dashboard.
     - assets/flags/

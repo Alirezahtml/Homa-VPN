@@ -6,6 +6,7 @@ import '../app_settings.dart';
 import '../core/core_api.dart';
 import '../core/core_controller.dart';
 import '../core/models.dart';
+import '../core/mozilla_list.dart';
 import '../l10n/app_localizations.dart';
 import 'design.dart';
 import 'design_style.dart';
@@ -20,6 +21,8 @@ import 'widgets.dart';
 /// locations as tiles with their real delay, found by search. A tap on a
 /// tile chooses it (`proxy.country`: empty for Mozilla's recommended
 /// location, `fastest` for the lowest real delay, otherwise a country).
+/// A place the core's list has not met yet — Mozilla's newest — connects
+/// by its own address (`proxy.server`) until the core's list catches up.
 class ServersPage extends StatefulWidget {
   const ServersPage({super.key, required this.core, required this.settings});
 
@@ -54,6 +57,16 @@ class _ServersPageState extends State<ServersPage> {
   final _search = TextEditingController();
   String _query = '';
 
+  /// What the core itself offers (its own list and its cache), and what
+  /// Mozilla lists beyond it: the page shows both, and a place beyond the
+  /// core's list connects by its own server address.
+  List<Location> _coreLocations = const <Location>[];
+  List<Location> _mozillaLocations = const <Location>[];
+
+  /// The exact server standing in for a place the core does not know yet
+  /// (`proxy.server`): the pick the config keeps until its list catches up.
+  String _chosenServer = '';
+
   CoreController get _core => widget.core;
 
   /// No account yet: the delays cannot be measured (Mozilla's servers
@@ -82,12 +95,14 @@ class _ServersPageState extends State<ServersPage> {
       final config = await _core.settings();
       if (!mounted) return;
       setState(() {
-        _locations = list.locations;
+        _applyCoreLocations(list.locations);
         _pingedAt = list.pingedAt;
-        if (config['proxy'] case {'country': final String country}) {
-          _country = country;
-        }
+        _readConfig(config);
       });
+      // Mozilla's own list, fetched fresh: through the tunnel when the
+      // VPN stands, directly when it does not, the bundled records when
+      // neither answers. It joins the core's list quietly.
+      unawaited(_loadMozilla());
       // Delays measured a while ago, or never: measured again at once (the
       // core does it also while the proxy is off). The gaming profile's
       // window is the short one.
@@ -104,9 +119,98 @@ class _ServersPageState extends State<ServersPage> {
     }
   }
 
+  /// Applies a fresh core list: it stands, and Mozilla's places beyond it
+  /// join; a place the page measured before keeps its figures.
+  void _applyCoreLocations(List<Location> core) {
+    _coreLocations = core;
+    _locations = MozillaServerList.merge(
+      core,
+      _mozillaLocations,
+      previous: _locations ?? const <Location>[],
+    );
+  }
+
+  /// The config's own words: the country chosen, and the exact server
+  /// standing in when it connects to a place its list does not know yet.
+  void _readConfig(Map<String, Object?> config) {
+    if (config['proxy'] case {'country': final String country}) {
+      _country = country;
+    }
+    if (config['proxy'] case {'server': final String server}) {
+      _chosenServer = server.trim();
+    }
+    _syncServerPick();
+  }
+
+  /// An exact server in the config names the pick: the page shows it
+  /// chosen, the recommended place by its own name when the server is
+  /// Mozilla's anycast one.
+  void _syncServerPick() {
+    final server = _chosenServer.trim().toLowerCase();
+    if (server.isEmpty) return;
+    final match = (_locations ?? const <Location>[])
+        .where((loc) => loc.server.trim().toLowerCase() == server)
+        .firstOrNull;
+    if (match == null) return;
+    _country = match.recommended ? '' : match.code;
+  }
+
+  /// Mozilla's own list: fetched when it can be (through the tunnel when
+  /// the VPN stands), the bundled records when it cannot. Never an error
+  /// to the user: the list shows either way.
+  Future<void> _loadMozilla() async {
+    List<Location> mozilla;
+    try {
+      mozilla = await MozillaServerList.fetch();
+    } catch (_) {
+      mozilla = await MozillaServerList.bundled();
+    }
+    if (!mounted) return;
+    setState(() {
+      _mozillaLocations = mozilla;
+      _applyCoreLocations(_coreLocations);
+      _syncServerPick();
+    });
+  }
+
   Future<void> _choose(String country) async {
-    if (_busy != null || _country.toLowerCase() == country.toLowerCase()) {
+    if (_busy != null) return;
+    final picked = country.toLowerCase();
+    if (_country.toLowerCase() == picked &&
+        _chosenServer.isEmpty &&
+        _coreLocations.isNotEmpty) {
       return;
+    }
+    // A place the core's list does not know yet — Mozilla's newest —
+    // connects by its own server address: the config keeps `proxy.server`
+    // until the core's list catches up and a country choice replaces it.
+    final mozilla = _mozillaLocations
+        .where((loc) => loc.code.toUpperCase() == country.toUpperCase())
+        .firstOrNull;
+    final coreKnows = _coreLocations.any(
+      (loc) => loc.code.toUpperCase() == country.toUpperCase(),
+    );
+    if (country.isNotEmpty && !coreKnows && mozilla != null) {
+      await _chooseByServer(mozilla, country: country);
+      return;
+    }
+    // A fresh install whose core has no list yet: Mozilla's recommended
+    // anycast server stands in for the automatic choices, so the first
+    // connect stands before the core's first fetch has answered.
+    if (country.isEmpty || picked == 'fastest') {
+      if (_coreLocations.isEmpty) {
+        final recommended = _mozillaLocations
+            .where((loc) => loc.recommended)
+            .firstOrNull;
+        if (recommended != null) {
+          final standing =
+              _chosenServer.trim().toLowerCase() ==
+              recommended.server.trim().toLowerCase();
+          if (standing && _country.toLowerCase() == picked) return;
+          await _chooseByServer(recommended, country: country);
+          return;
+        }
+      }
     }
     setState(() => _busy = country);
     // "Fastest" is chosen now, not carried over: a fresh measure of the
@@ -144,7 +248,35 @@ class _ServersPageState extends State<ServersPage> {
     if (!mounted) return;
     setState(() {
       _busy = null;
-      if (ok) _country = country;
+      if (ok) {
+        _country = country;
+        _chosenServer = '';
+      }
+    });
+  }
+
+  /// Chooses a place by its own server: the config keeps the address
+  /// (`proxy.server`) and the engine restarts onto it at once, so the
+  /// tunnel stands on a server the core's list has not met yet.
+  Future<void> _chooseByServer(
+    Location location, {
+    required String country,
+  }) async {
+    setState(() => _busy = country);
+    final ok = await runShowingErrors(context, () {
+      return _core.editSettings((config) {
+        if (config['proxy'] case final Map<String, Object?> proxy) {
+          proxy['server'] = location.server;
+        }
+      });
+    });
+    if (!mounted) return;
+    setState(() {
+      _busy = null;
+      if (ok) {
+        _chosenServer = location.server;
+        _country = country;
+      }
     });
   }
 
@@ -180,36 +312,57 @@ class _ServersPageState extends State<ServersPage> {
     }
   }
 
-  /// Fetches Mozilla's server list again (Remote Settings) and shows what
-  /// it brought. A failed fetch (offline, Mozilla unreachable) keeps the
-  /// list the page already had, and says so.
+  /// Fetches Mozilla's server list again — the app from the source itself
+  /// (through the tunnel when it stands), the core from its own fetch —
+  /// and shows what they brought. A failed fetch keeps the list the page
+  /// had; when neither answers, the page says so.
   Future<void> _refreshServers() async {
     final l = AppLocalizations.of(context);
     setState(() => _refreshing = true);
+    var updated = false;
+    var mozilla = _mozillaLocations;
+    try {
+      mozilla = await MozillaServerList.fetch();
+      updated = true;
+    } catch (_) {
+      // Mozilla's settings host could not be reached (through the tunnel
+      // or directly): the bundled records stand in for a first look.
+      if (_mozillaLocations.isEmpty) {
+        mozilla = await MozillaServerList.bundled();
+      }
+    }
+    List<Location> core = _coreLocations;
+    DateTime? pingedAt = _pingedAt;
+    Object? coreProblem;
     try {
       final result = await _core.call((api) => api.refreshLocations());
-      final config = await _core.settings();
-      if (!mounted) return;
-      setState(() {
-        _locations = result.locations;
-        _pingedAt = result.pingedAt;
-        if (config['proxy'] case {'country': final String country}) {
-          _country = country;
-        }
-      });
-      if (mounted) {
-        showToast(
-          context,
-          l.serversUpdated(result.locations.length),
-          mark: ToastMark.sync,
-        );
-      }
-    } on CoreApiException {
-      if (mounted) showError(context, l.serversUpdateFailed);
+      core = result.locations;
+      pingedAt = result.pingedAt;
+      updated = true;
+    } on CoreApiException catch (e) {
+      coreProblem = e;
     } on CoreUnavailable catch (e) {
-      if (mounted) showError(context, describeProblem(l, e));
-    } finally {
-      if (mounted) setState(() => _refreshing = false);
+      coreProblem = e;
+    }
+    if (!mounted) return;
+    setState(() {
+      _mozillaLocations = mozilla;
+      _applyCoreLocations(core);
+      _pingedAt = pingedAt;
+      _refreshing = false;
+    });
+    if (updated) {
+      showToast(
+        context,
+        l.serversUpdated((_locations ?? const <Location>[]).length),
+        mark: ToastMark.sync,
+      );
+    } else if (coreProblem is CoreApiException) {
+      showError(context, coreProblem.message);
+    } else if (coreProblem is CoreUnavailable) {
+      showError(context, describeProblem(l, coreProblem));
+    } else {
+      showError(context, l.serversUpdateFailed);
     }
   }
 
