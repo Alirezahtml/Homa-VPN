@@ -3122,6 +3122,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get urShareSteps =>
+  String get urShareFailed => 'Impossible de régler le partage — le cœur n\'a pas répondu. Connectez le VPN et réessayez.';
       '1. Activez le hotspot du téléphone\n2. Connectez l\'autre appareil au hotspot\n3. Sur cet appareil, ouvrez le proxy du réseau Wi-Fi et choisissez Manuel\n4. Mettez l\'adresse ci-dessus comme serveur — la même adresse répond aussi en SOCKS5';
 
   @override
@@ -3315,6 +3316,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get urWifiGuardLocation => 'Android cache le nom du réseau tant que l\'autorisation de localisation manque — le gardien en a besoin pour distinguer les réseaux. La position n\'est jamais lue.';
   @override
   String get urWifiGuardAllow => 'Autoriser la localisation';
+  String get urWifiGuardLocationOff => 'L\'autorisation est là, mais les services de localisation du système sont coupés — Android cache le nom du Wi-Fi tant qu\'ils sont éteints. Allumez la localisation puis revenez.';
+  String get urWifiGuardOpenLocation => 'Ouvrir les paramètres de localisation';
   @override
   String get urWifiGuardNote => 'Le gardien écoute tant que l\'appli vit : tunnel actif, il est toujours éveillé ; tunnel coupé, il répond tant que l\'appli reste ouverte ou dans les récentes. La prochaine ouverture applique les règles au réseau où se tient le téléphone. Une coupure à la main depuis l\'appli tient les règles de connexion tranquilles une demi-heure sur le même réseau.';
   @override
@@ -3343,6 +3346,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wn81About => 'La page « À propos » porte sa propre pièce : le logo respire dans un anneau de la couleur du thème, le nom lit dans la voix du display, la version s\'assied en pastille, et la note de Play Protect se tient derrière son propre bouclier.';
   @override
   String get wn81Font => 'Les mots portent une voix neuve : Rubik, la face arrondie, porte les langues latines et le russe, et Lalezar — la voix de l\'affiche — porte les titres en persan et en arabe. Chaque langue se lit toujours entière dans une face que l\'app porte.';
+  String get wn82Fixes => 'La page d\'utilisation tient désormais dans la liste même du système : le manifeste déclare la permission d\'accès aux statistiques, l\'app paraît donc dans « Applications ayant accès aux statistiques d\'utilisation » et l\'interrupteur peut enfin être activé. Le partage par point d\'accès et le garde du Wi-Fi parlent avec des mots au lieu de textes d\'exception, et le garde ouvre la porte des services de localisation quand le nom du Wi-Fi s\'y cache.';
+  String get wn82Improved => 'La page « À propos » porte la mise en page du créateur lui-même : le mot-symbole sur sa plaque blanche — l\'anneau du halo est parti —, le nom, la pastille de version et la note dans une seule colonne nette. La navigation flotte désormais : un dock au-dessus du bas de l\'écran, et le siège choisi porte un anneau du dégradé de l\'app.';
+  String get wn82Added => 'Le mode clair atteint chaque page : le jour du design ur, c\'est sa nuit relue sur le papier — des cartes blanches sur un fond pâle, le même rose et le même bleu approfondis juste ce qu\'il faut pour rester lisibles. Le choix Clair des réglages de thème fait maintenant ce qu\'il dit.';
 
   @override
   String get wn72Settings =>

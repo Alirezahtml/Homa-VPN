@@ -700,7 +700,7 @@ class _SmartPickCard extends StatelessWidget {
                 children: [
                   Text(
                     l.smartPickTitle,
-                    style: const TextStyle(
+                    style:  TextStyle(
                       fontSize: 12.5,
                       height: 1.15,
                       fontWeight: FontWeight.w700,
@@ -712,7 +712,7 @@ class _SmartPickCard extends StatelessWidget {
                   Text(
                     '${locationName(l, location.code, location.name)}'
                     '  ·  ${l.milliseconds(location.pingMs)}',
-                    style: const TextStyle(
+                    style:  TextStyle(
                       fontSize: 12.5,
                       height: 1.2,
                       color: UrTokens.muted,
@@ -830,7 +830,7 @@ class _SectionHeader extends StatelessWidget {
             const SizedBox(width: 8),
             Text(
               title,
-              style: const TextStyle(
+              style:  TextStyle(
                 fontSize: 13,
                 height: 1.1,
                 fontWeight: FontWeight.w700,
@@ -918,7 +918,7 @@ class _AutoTile extends StatelessWidget {
                     icon,
                     const Spacer(),
                     if (busy)
-                      const SizedBox.square(
+                       SizedBox.square(
                         dimension: 18,
                         child: Padding(
                           padding: EdgeInsets.all(2),
@@ -932,7 +932,7 @@ class _AutoTile extends StatelessWidget {
                       ?delay,
                       if (delay != null) const SizedBox(width: 8),
                       if (selected)
-                        const Icon(
+                         Icon(
                           Icons.check_circle_rounded,
                           size: 20,
                           color: UrTokens.pink,

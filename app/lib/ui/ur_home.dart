@@ -14,7 +14,8 @@ import '../l10n/app_localizations.dart';
 import 'format.dart';
 import 'motion.dart';
 import 'ur_globe.dart' show UrGlobeCard;
-import 'ur_kit.dart' show UrEntrance, UrPressable, UrSwitch, UrTokens;
+import 'ur_kit.dart'
+    show UrEntrance, UrPalette, UrPressable, UrSwitch, UrTokens;
 import 'ur_settings.dart' show UrPlanCard;
 import 'ur_stats.dart' show
     UrBlockerPanel,
@@ -45,36 +46,59 @@ import 'widgets.dart';
 /// system's reduce-motion), and nothing asks the core for a thing it does
 /// not already say.
 
-/// URnetwork's own palette, the tokens the original draws with.
+/// URnetwork's own palette, the tokens the original draws with — the
+/// shared ones read the app's own tokens (the app's theme builder is the
+/// hand that points them at the mode), and the state colors carry a day
+/// of their own, stepped deep where the paper would wash them out.
 abstract final class _Ur {
-  /// The screens' background (Black).
-  static const bg = Color(0xFF101010);
+  static UrPalette get _p => UrTokens.palette;
 
-  /// Bottom sheets' surface (SheetBlack: the black lightened three percent).
-  static const sheet = Color(0xFF171717);
+  /// The screens' background (Black).
+  static Color get bg => _p.bg;
+
+  /// Bottom sheets' surface (the night's SheetBlack, the day's white).
+  static Color get sheet => _p.isDay
+      ? const Color(0xFFFFFFFF)
+      : const Color(0xFF171717);
 
   /// Tinted containers: the drawer's cards (OffBlack).
-  static const bgTinted = Color(0xFF1C1C1C);
+  static Color get bgTinted => _p.bgTinted;
 
   /// Primary text (OffWhite) and the secondary and tertiary inks.
-  static const ink = Color(0xFFF8F8F8);
-  static const muted = Color(0xFF989898);
-  static const faint = Color(0xFF5A5A5A);
+  static Color get ink => _p.ink;
+  static Color get muted => _p.muted;
+  static Color get faint => _p.faint;
 
-  /// The blues: the button's fill (BlueMedium, Blue400).
-  static const blueMedium = Color(0xFF638BFC);
+  /// The blues: the button's fill (BlueMedium, Blue400 on the night, the
+  /// brand's deep blue on the day).
+  static Color get blueMedium => _p.blue;
 
-  /// The state colors the original paints with.
-  static const pink = Color(0xFFED8FFF); // Pink300, the "Change" link
-  static const red = Color(0xFFFF6C58); // Red400, a failed provider
-  static const amber = Color(0xFFF5C242); // the connecting dot
-  static const green = Color(0xFF87FB67); // Green300, a landed provider
-  static const green500 = Color(0xFF31D70B); // the connected dot
-  static const yellow = Color(0xFFEFF7BB); // Yellow200, an evaluating dot
-  static const blueLight = Color(0xFFD6E6F4); // Blue200, a color field
+  /// The state colors the original paints with, each with its day.
+  static Color get pink => _p.pink; // Pink300, the "Change" link
+  static Color get red => _p.isDay
+      ? const Color(0xFFB3261E)
+      : const Color(0xFFFF6C58); // Red400, a failed provider
+  static Color get amber => _p.isDay
+      ? const Color(0xFFC77700)
+      : const Color(0xFFF5C242); // the connecting dot
+  static Color get green => _p.isDay
+      ? const Color(0xFF1B8A3A)
+      : const Color(0xFF87FB67); // Green300, a landed provider
+  static Color get green500 => _p.isDay
+      ? const Color(0xFF188518)
+      : const Color(0xFF31D70B); // the connected dot
+  static Color get yellow => _p.isDay
+      ? const Color(0xFFB98A00)
+      : const Color(0xFFEFF7BB); // Yellow200, an evaluating dot
+  static Color get blueLight => _p.isDay
+      ? const Color(0xFF7FA8D9)
+      : const Color(0xFFD6E6F4); // Blue200, a color field
 
-  /// The face's ground: white at four percent.
-  static const face = Color(0x0AFFFFFF);
+  /// The face's ground: white at four percent on the night, the black's
+  /// own four percent on the day.
+  static Color get face => _p.isDay
+      ? const Color(0x0A000000)
+      : const Color(0x0AFFFFFF);
 }
 
 /// The connect face's own shape: the globe's outline, stepped corners and
@@ -300,10 +324,15 @@ class _UrHomeState extends State<UrHome> {
     final place = homeLocation(l, status, connected: connected);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent),
+      // the status bar's own icons read against the mode: the light
+      // glyphs on the night, the dark ones on the paper
+      value: (Theme.of(context).brightness == Brightness.dark
+              ? SystemUiOverlayStyle.light
+              : SystemUiOverlayStyle.dark)
+          .copyWith(statusBarColor: Colors.transparent),
       child: Stack(
         children: [
-          const Positioned.fill(child: ColoredBox(color: _Ur.bg)),
+           Positioned.fill(child: ColoredBox(color: _Ur.bg)),
           Positioned.fill(
             child: SafeArea(
               bottom: false,
@@ -418,7 +447,9 @@ class _ColorField {
   final Color color;
 }
 
-const List<_ColorField> _colorFields = [
+/// The fields, built per read: their colors follow the mode the app
+/// wears (a top-level final would freeze the first mode's colors).
+List<_ColorField> _colorFields() => [
   _ColorField(-1.1, 0.95, 0.4, 0.95, _Ur.red),
   _ColorField(2.55, 3.3, 2.0, 2.0, _Ur.pink),
   _ColorField(3.5, 0.3, 2.25, 0.8, _Ur.green),
@@ -865,7 +896,7 @@ class _ConnectFacePainter extends CustomPainter {
             ((fields * 2500 - delay) / 500).clamp(0.0, 1.0).toDouble();
         if (p <= 0) continue;
         final e = Curves.fastOutSlowIn.transform(p);
-        final f = _colorFields[fieldOrder[k]];
+        final f = _colorFields()[fieldOrder[k]];
         final from = Offset(f.fromX * c, f.fromY * c);
         final to = Offset(f.toX * c, f.toY * c);
         fieldPaint.color = f.color;
@@ -1000,7 +1031,7 @@ class _StatusLineState extends State<_StatusLine>
             text,
             // The status reads whole: a failed tunnel's reason wraps to
             // its own lines instead of wearing an ellipsis.
-            style: const TextStyle(fontSize: 15.5, color: _Ur.ink),
+            style: TextStyle(fontSize: 15.5, color: _Ur.ink),
             textAlign: TextAlign.center,
           ),
         ),
@@ -1115,7 +1146,7 @@ class _UrDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: _Ur.sheet,
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
@@ -1271,7 +1302,7 @@ class _LocationRow extends StatelessWidget {
                 child: Row(
                   children: [
                     best
-                        ? const Icon(
+                        ?  Icon(
                             Icons.public_rounded,
                             size: 36,
                             color: _Ur.red,
@@ -1293,7 +1324,7 @@ class _LocationRow extends StatelessWidget {
                             place.name,
                             // the place's own name, whole: a long country
                             // bends to its own line, never an ellipsis
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 16,
                               height: 1.2,
                               color: _Ur.ink,
@@ -1302,7 +1333,7 @@ class _LocationRow extends StatelessWidget {
                           const SizedBox(height: 1),
                           Text(
                             place.caption,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 13.5,
                               height: 1.2,
                               color: _Ur.muted,
@@ -1324,7 +1355,7 @@ class _LocationRow extends StatelessWidget {
             ),
             child: Text(
               l.urChangeLocation,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 14.5,
                 fontWeight: FontWeight.w600,
                 color: _Ur.pink,
@@ -1374,7 +1405,7 @@ class _ConnectAction extends StatelessWidget {
               color: on ? Colors.transparent : null,
               gradient: on
                   ? null
-                  : const LinearGradient(
+                  : LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                       colors: [Color(0xFF7AA0FD), _Ur.blueMedium],
@@ -1382,7 +1413,13 @@ class _ConnectAction extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
               border: on
                   ? Border.all(color: _Ur.faint)
-                  : Border.all(color: Colors.white.withValues(alpha: 0.16)),
+                  : Border.all(
+                      // the fill's hair: the white's own on the night, the
+                      // black's own on the day, so the button keeps its rim
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? Colors.white.withValues(alpha: 0.16)
+                          : Colors.black.withValues(alpha: 0.16),
+                    ),
               boxShadow: on
                   ? null
                   : const [
@@ -1412,7 +1449,7 @@ class _ConnectAction extends StatelessWidget {
                         Container(
                           width: 7,
                           height: 7,
-                          decoration: const BoxDecoration(
+                          decoration: BoxDecoration(
                             color: _Ur.green500,
                             shape: BoxShape.circle,
                             boxShadow: [
@@ -1481,7 +1518,7 @@ class _StatsCard extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: const TextStyle(color: _Ur.muted, fontSize: 13.5),
+              style: TextStyle(color: _Ur.muted, fontSize: 13.5),
             ),
           ),
           const SizedBox(width: 12),
@@ -1491,7 +1528,7 @@ class _StatsCard extends StatelessWidget {
               textAlign: TextAlign.end,
               // the value reads whole: a long place or a wide session
               // bends to its own lines instead of wearing an ellipsis
-              style: const TextStyle(
+              style: TextStyle(
                 color: _Ur.ink,
                 fontSize: 13.5,
                 fontWeight: FontWeight.w700,
@@ -1513,7 +1550,7 @@ class _StatsCard extends StatelessWidget {
         children: [
           Text(
             l.urStatsTitle,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
               letterSpacing: 0.3,
@@ -1619,7 +1656,7 @@ class _SpeedTile extends StatelessWidget {
                 decoration: BoxDecoration(shape: BoxShape.circle, color: color),
               ),
               const SizedBox(width: 7),
-              Text(label, style: const TextStyle(fontSize: 12.5, color: _Ur.muted)),
+              Text(label, style: TextStyle(fontSize: 12.5, color: _Ur.muted)),
             ],
           ),
           const SizedBox(height: 6),
@@ -1655,7 +1692,7 @@ class _SpeedTile extends StatelessWidget {
             child: Text(
               value == null ? '0' : urFormatByteRate(value!),
               key: ValueKey(value ?? 0),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
                 color: _Ur.ink,
@@ -1687,7 +1724,7 @@ class _TransferChart extends StatelessWidget {
         child: Center(
           child: Text(
             l.urNoData,
-            style: const TextStyle(fontSize: 12.5, color: _Ur.muted),
+            style: TextStyle(fontSize: 12.5, color: _Ur.muted),
           ),
         ),
       );
@@ -1802,7 +1839,7 @@ class _TransferPainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
           text: ltr(text),
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 9,
             fontWeight: FontWeight.w500,
             color: _Ur.muted,
@@ -1870,7 +1907,7 @@ class _QuickCard extends StatelessWidget {
         children: [
           Text(
             l.urQuickTitle,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
               letterSpacing: 0.3,
@@ -1935,13 +1972,13 @@ class _QuickCard extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     label,
-                    style: const TextStyle(fontSize: 14.5, color: _Ur.ink),
+                    style: TextStyle(fontSize: 14.5, color: _Ur.ink),
                   ),
                   if (subtitle != null) ...[
                     const SizedBox(height: 2),
                     Text(
                       subtitle,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 12, color: _Ur.muted),
                     ),
                   ],
@@ -1972,10 +2009,10 @@ class _QuickCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   label,
-                  style: const TextStyle(fontSize: 14.5, color: _Ur.ink),
+                  style: TextStyle(fontSize: 14.5, color: _Ur.ink),
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded,
+               Icon(Icons.chevron_right_rounded,
                   size: 20, color: _Ur.muted),
             ],
           ),
@@ -2028,10 +2065,10 @@ class _ShareCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   label,
-                  style: const TextStyle(fontSize: 14.5, color: _Ur.ink),
+                  style: TextStyle(fontSize: 14.5, color: _Ur.ink),
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded,
+               Icon(Icons.chevron_right_rounded,
                   size: 20, color: _Ur.muted),
             ],
           ),
@@ -2086,10 +2123,10 @@ class _WifiGuardCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   label,
-                  style: const TextStyle(fontSize: 14.5, color: _Ur.ink),
+                  style: TextStyle(fontSize: 14.5, color: _Ur.ink),
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded,
+               Icon(Icons.chevron_right_rounded,
                   size: 20, color: _Ur.muted),
             ],
           ),
@@ -2286,7 +2323,7 @@ class _ConnectOptionsState extends State<_ConnectOptions> {
                   const SizedBox(height: 2),
                   Text(
                     label,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 14.5,
                       color: UrTokens.ink,
                     ),
@@ -2295,7 +2332,7 @@ class _ConnectOptionsState extends State<_ConnectOptions> {
                     const SizedBox(height: 2),
                     Text(
                       subtitle,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         color: UrTokens.muted,
                       ),

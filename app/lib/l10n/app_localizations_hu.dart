@@ -3113,6 +3113,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get urShareSteps =>
+  String get urShareFailed => 'A megosztást nem sikerült beállítani — a mag nem válaszolt. Csatlakoztassa a VPN-t, és próbálja újra.';
       '1. Kapcsold be a telefon hotspotját\n2. Csatlakoztasd a másik eszközt a hotspotra\n3. Azon az eszközön nyisd meg a Wi-Fi hálózat proxyját, és válaszd a Manuálist\n4. A fenti címet add meg szerverként — ugyanez a cím SOCKS5-re is válaszol';
 
   @override
@@ -3306,6 +3307,8 @@ class AppLocalizationsHu extends AppLocalizations {
   String get urWifiGuardLocation => 'Az Android addig elrejti a hálózat nevét, amíg a helymeghatározás engedélye nincs — az őrszemnek az kell, hogy megkülönböztesse a hálózatokat. A pozíciót sosem olvassa.';
   @override
   String get urWifiGuardAllow => 'Hely engedélyezése';
+  String get urWifiGuardLocationOff => 'Az engedély megvan, de a rendszer helymeghatározás-szolgáltatásai kikapcsoltak — az Android addig elrejti a Wi-Fi nevét, amíg be nem kapcsolják. Kapcsolja be a helymeghatározást, majd térjen vissza.';
+  String get urWifiGuardOpenLocation => 'Helymeghatározás beállításainak megnyitása';
   @override
   String get urWifiGuardNote => 'Az őrszem addig hallgat, amíg az él: az alagúttal mindig ébren van, alagút nélkül pedig addig válaszol, amíg az alkalmazás nyitva vagy a legutóbbiakban marad. A következő megnyitás az aktuális hálózatra írja a szabályokat. Az alkalmazás saját kézi kikapcsolása fél órára lecsendesíti a csatlakozási szabályokat ugyanazon a hálózaton.';
   @override
@@ -3334,6 +3337,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get wn81About => 'A Névjegy oldal magára ölti saját szobáját: a logó a téma színű gyűrűben lélegzik, a név a kijelző hangján olvas, a verzió chiként ül, és a Play Protect jegyzete saját pajzsa mögött áll.';
   @override
   String get wn81Font => 'A szavak új hangot öltenek: a Rubik kerek arca a latin nyelveket és az oroszt viszi, a Lalezar — a plakát hangja — a perzsa és arab címeket. Minden nyelv továbbra is egészben olvas az app által hordozott arcban.';
+  String get wn82Fixes => 'A használat oldala most már a rendszer saját listájában áll: a manifest deklarálja a használat-hozzáférési engedélyt, így az app megjelenik a „Hozzáférés a használati adatokhoz” listában, és a kapcsolót végre be lehet kapcsolni. A hotspot-megosztás és a Wi-Fi őre kivételszövegek helyett szavakkal beszél, és az őrző megnyitja a helyszolgáltatások ajtaját, ha a Wi-Fi név mögöttük rejtőzik.';
+  String get wn82Improved => 'A névjegy oldal a készítő saját elrendezését viseli: a jelvény a fehér táblán — a glória gyűrűje eltűnt —, a név, a verziócsipka és a jegyzet egy tiszta oszlopban. A navigáció most lebeg: dokk a képernyő alja felett, a választott ülés az app saját színátmenetének gyűrűjét viseli.';
+  String get wn82Added => 'A világos mód minden oldalra elér: az ur dizájn napja az éjszakája papíron újraolvasva — fehér kártyák halvány alapon, ugyanaz a rózsaszín és kék annyira mélyítve, hogy olvasható maradjon. A téma beállításainak Világos választása most azt teszi, amit mond.';
 
   @override
   String get wn72Settings =>

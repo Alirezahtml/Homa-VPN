@@ -3102,6 +3102,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get urShareSteps =>
+  String get urShareFailed => 'Berbagi gagal diatur — inti tidak menjawab. Sambungkan VPN lalu coba lagi.';
       '1. Nyalakan hotspot ponsel\n2. Hubungkan perangkat lain ke hotspot\n3. Di perangkat itu, buka proxy jaringan Wi-Fi dan pilih Manual\n4. Isi alamat di atas sebagai server — alamat yang sama juga menjawab SOCKS5';
 
   @override
@@ -3295,6 +3296,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get urWifiGuardLocation => 'Android menyembunyikan nama jaringan selama izin lokasi belum ada — penjaga memerlukannya untuk membedakan jaringan. Posisi tak pernah dibaca.';
   @override
   String get urWifiGuardAllow => 'Izinkan lokasi';
+  String get urWifiGuardLocationOff => 'Izin ada, tetapi layanan lokasi sistem mati — Android menyembunyikan nama Wi-Fi sampai layanan itu dinyalakan. Nyalakan lokasi, lalu kembali.';
+  String get urWifiGuardOpenLocation => 'Buka pengaturan lokasi';
   @override
   String get urWifiGuardNote => 'Penjaga mendengar selama aplikasi hidup: dengan terowongan nyala ia selalu bangun, dan dengan terowongan mati ia menjawab selama aplikasi masih terbuka atau tinggal di terbaru. Kebukaan aplikasi berikutnya memasang aturan pada jaringan yang dihuni ponsel. Mematikan dengan tangan dari aplikasi sendiri menenangkan aturan sambung di jaringan yang sama selama setengah jam.';
   @override
@@ -3323,6 +3326,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get wn81About => 'Halaman Tentang memakai ruangnya sendiri: logo bernapas dalam cincin warna tema, nama dibaca dengan suara display, versi duduk sebagai chip, dan catatan Play Protect berdiri di belakang perisainya sendiri.';
   @override
   String get wn81Font => 'Kata-kata memakai suara baru: Rubik, wajah bulatnya, membawa bahasa-bahasa Latin dan Rusia, dan Lalezar — suara poster — membawa judul Persia dan Arab. Setiap bahasa tetap terbaca utuh dalam wajah yang aplikasi bawa.';
+  String get wn82Fixes => 'Halaman pemakaian kini berdiri di daftar milik sistem sendiri: manifest menyatakan izin akses pemakaian, jadi aplikasi muncul di «Aplikasi dengan akses pemakaian» dan sakelarnya akhirnya bisa dinyalakan. Berbagi hotspot dan penjaga Wi-Fi berbicara dengan kata-kata alih-alih teks pengecualian, dan sang penjaga membawa pintu ke layanan lokasi saat nama Wi-Fi tersembunyi di belakangnya.';
+  String get wn82Improved => 'Halaman tentang memakai tata letak pembuatnya sendiri: wordmark di piringan putihnya — cincin halo pergi — nama, chip versi, dan catatan dalam satu kolom yang rapi. Navigasi kini melayang: dok di atas kaki layar, kursi terpilih memakai cincin gradien milik aplikasi.';
+  String get wn82Added => 'Mode terang menjangkau setiap halaman: siang desain ur adalah malamnya yang dibaca ulang di atas kertas — kartu putih di atas tanah pucat, pink dan biru yang sama diperdalam cukup untuk tetap terbaca. Pilihan Terang di pengaturan tema kini berlaku seperti katanya.';
 
   @override
   String get wn72Settings =>

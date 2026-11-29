@@ -39,7 +39,7 @@ class _UrSharePageState extends State<UrSharePage> {
   bool _busy = false;
   bool _on = false;
   int _port = 10810;
-  String? _error;
+  bool _failed = false;
   String _address = '';
 
   @override
@@ -66,8 +66,11 @@ class _UrSharePageState extends State<UrSharePage> {
       _on = colon > 0 &&
           (listen.substring(0, colon) == '0.0.0.0' ||
               listen.substring(0, colon) == '::');
-    } on Exception catch (e) {
-      _error = e.toString();
+      _failed = false;
+    } on Exception {
+      // A core that is not answering is not an error text's business —
+      // the page carries the words (and the read stays readable).
+      _failed = true;
     }
     final ip = await _hotspotIp();
     if (!mounted) return;
@@ -109,7 +112,7 @@ class _UrSharePageState extends State<UrSharePage> {
   Future<void> _setShare(bool on) async {
     setState(() {
       _busy = true;
-      _error = null;
+      _failed = false;
     });
     try {
       final config = await widget.core.call((api) => api.settings());
@@ -124,9 +127,9 @@ class _UrSharePageState extends State<UrSharePage> {
       await widget.core.call((api) => api.restartProxy());
       if (!mounted) return;
       setState(() => _on = on);
-    } on Exception catch (e) {
+    } on Exception {
       if (!mounted) return;
-      setState(() => _error = e.toString());
+      setState(() => _failed = true);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -162,7 +165,7 @@ class _UrSharePageState extends State<UrSharePage> {
           const SizedBox(height: 8),
           Text(
             l.urShareDesc,
-            style: const TextStyle(fontSize: 13.5, height: 1.5, color: UrTokens.muted),
+            style:  TextStyle(fontSize: 13.5, height: 1.5, color: UrTokens.muted),
           ),
           const SizedBox(height: 20),
 
@@ -184,20 +187,20 @@ class _UrSharePageState extends State<UrSharePage> {
                       children: [
                         Text(
                           l.urShare,
-                          style: const TextStyle(
+                          style:  TextStyle(
                               fontSize: 14.5, color: UrTokens.ink),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           _on ? l.urShareOn : l.urShareNeedsVpn,
-                          style: const TextStyle(
+                          style:  TextStyle(
                               fontSize: 12, color: UrTokens.muted),
                         ),
                       ],
                     ),
                   ),
                   if (_busy)
-                    const SizedBox.square(
+                     SizedBox.square(
                       dimension: 20,
                       child: CircularProgressIndicator(
                         strokeWidth: 2.2,
@@ -213,12 +216,18 @@ class _UrSharePageState extends State<UrSharePage> {
               ),
             ),
           ),
-          if (_error != null) ...[
+          if (_failed) ...[
             const SizedBox(height: 10),
             Text(
-              _error!,
-              style: const TextStyle(
-                  fontSize: 12.5, height: 1.4, color: Color(0xFFFF6C58)),
+              l.urShareFailed,
+              style: TextStyle(
+                fontSize: 12.5,
+                height: 1.4,
+                // the trouble's red, one shade deeper on the paper
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? const Color(0xFFFF6C58)
+                    : const Color(0xFFB3261E),
+              ),
             ),
           ],
           const SizedBox(height: 20),
@@ -242,7 +251,7 @@ class _UrSharePageState extends State<UrSharePage> {
                 children: [
                   Text(
                     l.urShareProxy,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 0.3,
@@ -274,7 +283,7 @@ class _UrSharePageState extends State<UrSharePage> {
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(color: UrTokens.border),
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.copy_rounded,
                             size: 18,
                             color: UrTokens.muted,
@@ -299,7 +308,7 @@ class _UrSharePageState extends State<UrSharePage> {
                         Expanded(
                           child: Text(
                             l.urShareNeedsVpn,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 12, color: UrTokens.muted),
                           ),
                         ),
@@ -326,7 +335,7 @@ class _UrSharePageState extends State<UrSharePage> {
                 children: [
                   Text(
                     l.urShareSteps,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13.5,
                       height: 1.7,
                       color: UrTokens.ink,
@@ -352,7 +361,7 @@ class _UrSharePageState extends State<UrSharePage> {
                 ),
                 child: Text(
                   l.urShareOpenHotspot,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: UrTokens.ink,
@@ -364,7 +373,7 @@ class _UrSharePageState extends State<UrSharePage> {
           const SizedBox(height: 16),
           Text(
             l.urShareNote,
-            style: const TextStyle(
+            style: TextStyle(
                 fontSize: 12, height: 1.5, color: UrTokens.faint),
           ),
         ],

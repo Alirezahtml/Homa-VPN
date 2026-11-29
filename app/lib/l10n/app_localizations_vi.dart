@@ -3098,6 +3098,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get urShareSteps =>
+  String get urShareFailed => 'Không đặt được chế độ chia sẻ — lõi không trả lời. Hãy kết nối VPN rồi thử lại.';
       '1. Bật điểm phát sóng của điện thoại\n2. Kết nối thiết bị kia vào điểm phát sóng\n3. Trên thiết bị đó, mở proxy của mạng Wi-Fi và chọn Thủ công\n4. Đặt địa chỉ trên làm máy chủ — địa chỉ đó cũng trả lời SOCKS5';
 
   @override
@@ -3291,6 +3292,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get urWifiGuardLocation => 'Android che tên mạng cho tới khi có quyền vị trí — lính canh cần nó để phân biệt các mạng. Vị trí không bao giờ được đọc.';
   @override
   String get urWifiGuardAllow => 'Cho phép vị trí';
+  String get urWifiGuardLocationOff => 'Đã có quyền nhưng dịch vụ định vị của hệ thống đang tắt — Android ẩn tên Wi-Fi cho đến khi bật chúng. Hãy bật định vị rồi quay lại.';
+  String get urWifiGuardOpenLocation => 'Mở cài đặt vị trí';
   @override
   String get urWifiGuardNote => 'Lính canh lắng nghe trong lúc ứng dụng còn sống: đường hầm bật thì luôn thức, đường hầm tắt thì trả lời chừng nào ứng dụng còn mở hoặc còn trong mục gần đây. Lần mở ứng dụng kế sẽ gắn quy tắc vào mạng điện thoại đang đứng. Tắt bằng tay của chính ứng dụng giữ các quy tắc nối yên nửa tiếng trên cùng một mạng.';
   @override
@@ -3319,6 +3322,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wn81About => 'Trang Giới thiệu khoác căn phòng riêng: logo thở trong vòng màu của chủ đề, tên đọc bằng giọng hiển thị, phiên bản ngồi như hạt nhãn, và ghi chú Play Protect đứng sau lá chắn của riêng nó.';
   @override
   String get wn81Font => 'Những chữ khoác giọng mới: Rubik với nét tròn mang các ngôn ngữ Latin và tiếng Nga, còn Lalezar — giọng của áp phích — mang tiêu đề Ba Tư và Ả Rập. Mỗi ngôn ngữ vẫn đọc trọn vẹn bằng mặt chữ ứng dụng mang theo.';
+  String get wn82Fixes => 'Trang sử dụng giờ đứng trong chính danh sách của hệ thống: tệp kê khai tuyên bố quyền truy cập sử dụng, nên ứng dụng xuất hiện trong «Ứng dụng có quyền truy cập sử dụng» và cuối cùng có thể bật công tắc. Chia sẻ điểm phát sóng và người gác Wi-Fi nói bằng lời thay vì văn bản ngoại lệ, và người gác mang cánh cửa tới dịch vụ định vị khi tên Wi-Fi ẩn sau chúng.';
+  String get wn82Improved => 'Trang giới thiệu mang bố cục của chính nhà tạo ra: wordmark trên tấm trắng của nó — vòng hào quang đã biến mất — tên, chip phiên bản và ghi chú trong một cột sạch. Điều hướng giờ lơ lửng: một dock trên đáy màn hình, ghế được chọn đeo vòng gradient của ứng dụng.';
+  String get wn82Added => 'Chế độ sáng chạm tới mọi trang: ngày của thiết kế ur là đêm của nó được đọc lại trên giấy — thẻ trắng trên nền nhạt, cùng hồng và xanh được đào sâu vừa đủ để vẫn đọc được. Lựa chọn Sáng trong cài đặt chủ đề giờ làm đúng như nó nói.';
 
   @override
   String get wn72Settings =>

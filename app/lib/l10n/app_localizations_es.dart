@@ -3118,6 +3118,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get urShareSteps =>
+  String get urShareFailed => 'No se pudo activar el recurso compartido: el núcleo no respondió. Conecta la VPN e inténtalo de nuevo.';
       '1. Activa el hotspot del teléfono\n2. Conecta el otro dispositivo al hotspot\n3. En ese dispositivo, abre el proxy de la red Wi-Fi y elige Manual\n4. Pon la dirección de arriba como servidor — la misma dirección también responde SOCKS5';
 
   @override
@@ -3311,6 +3312,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get urWifiGuardLocation => 'Android esconde el nombre de la red mientras falte el permiso de ubicación — el guardián lo necesita para distinguir las redes. La posición jamás se lee.';
   @override
   String get urWifiGuardAllow => 'Permitir ubicación';
+  String get urWifiGuardLocationOff => 'El permiso está concedido, pero los servicios de ubicación del sistema están apagados: Android oculta el nombre del wifi hasta que se enciendan. Activa la ubicación y vuelve.';
+  String get urWifiGuardOpenLocation => 'Abrir ajustes de ubicación';
   @override
   String get urWifiGuardNote => 'El guardián escucha mientras la app vive: con el túnel activo está siempre despierto, y con el túnel apagado responde mientras la app siga abierta o en las recientes. La próxima apertura de la app aplica las reglas a la red en la que el teléfono esté. El apagado a mano desde la propia app deja quietas las reglas de conexión media hora en la misma red.';
   @override
@@ -3339,6 +3342,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get wn81About => 'La página «Acerca de» viste su propia habitación: el logotipo respira dentro de un anillo del color del tema, el nombre lee con la voz del display, la versión se sienta como chip, y la nota de Play Protect se queda tras un escudo suyo.';
   @override
   String get wn81Font => 'Las palabras visten una voz nueva: Rubik, la cara redondeada, carga las lenguas latinas y el ruso, y Lalezar — la voz del cartel — carga los títulos en persa y árabe. Cada lengua sigue leyéndose entera en una cara que la app lleva consigo.';
+  String get wn82Fixes => 'La página de uso ya aparece en la propia lista del sistema: el manifiesto declara el permiso de acceso al uso, así que la aplicación sale en «Aplicaciones con acceso al uso» y por fin se puede activar el interruptor. El recurso compartido por hotspot y el guardián del wifi hablan con palabras en vez de textos de excepción, y el guardián trae la puerta a los servicios de ubicación cuando el nombre del wifi se esconde tras ellos.';
+  String get wn82Improved => 'La página «Acerca de» viste el diseño del propio creador: la marca sobre su placa blanca — el anillo del halo se fue —, el nombre, la chapa de la versión y la nota en una sola columna limpia. La navegación ahora flota: un muelle sobre el pie de la pantalla y el asiento elegido lleva un anillo del degradado de la aplicación.';
+  String get wn82Added => 'El modo claro llega a todas las páginas: el día del diseño ur es su noche releída en papel — tarjetas blancas sobre un fondo pálido, el mismo rosa y azul profundizados lo justo para seguir leyéndose. La opción Claro de los ajustes de tema hace ahora lo que dice.';
 
   @override
   String get wn72Settings =>

@@ -561,7 +561,11 @@ class UrSettingsPage extends StatelessWidget {
     await showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
-      backgroundColor: const Color(0xFF141414),
+      // the sheet's own ground: the night's sheet black, the day's
+      // white
+      backgroundColor: Theme.of(context).brightness == Brightness.dark
+          ? const Color(0xFF141414)
+          : Colors.white,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
@@ -648,7 +652,7 @@ class _LangTile extends StatelessWidget {
               ),
             ),
             if (on)
-              const Icon(Icons.check_rounded, size: 18, color: UrTokens.pink),
+               Icon(Icons.check_rounded, size: 18, color: UrTokens.pink),
           ],
         ),
       ),
@@ -666,7 +670,7 @@ class _SectionLabel extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 8),
         child: Text(
           text,
-          style: const TextStyle(fontSize: 12, color: UrTokens.muted),
+          style:  TextStyle(fontSize: 12, color: UrTokens.muted),
         ),
       );
 }
@@ -725,7 +729,7 @@ class _NavRow extends StatelessWidget {
               child: Text(
                 label,
                 style:
-                    const TextStyle(fontSize: 14.5, color: UrTokens.ink),
+                     TextStyle(fontSize: 14.5, color: UrTokens.ink),
               ),
             ),
             if (value != null && value!.isNotEmpty) ...[
@@ -735,13 +739,13 @@ class _NavRow extends StatelessWidget {
                   value!,
                   // the value reads whole: a wide language or a long
                   // address bends to its own lines, never an ellipsis
-                  style: const TextStyle(
+                  style:  TextStyle(
                       fontSize: 13.5, color: UrTokens.muted),
                 ),
               ),
             ],
             if (onTap != null)
-              const Icon(Icons.chevron_right_rounded,
+               Icon(Icons.chevron_right_rounded,
                   size: 20, color: UrTokens.muted),
           ],
         ),
@@ -780,13 +784,13 @@ class _SwitchRow extends StatelessWidget {
                 Text(
                   label,
                   style:
-                      const TextStyle(fontSize: 14.5, color: UrTokens.ink),
+                       TextStyle(fontSize: 14.5, color: UrTokens.ink),
                 ),
                 if (subtitle != null) ...[
                   const SizedBox(height: 2),
                   Text(
                     subtitle!,
-                    style: const TextStyle(
+                    style:  TextStyle(
                         fontSize: 12, color: UrTokens.muted),
                   ),
                 ],
@@ -840,7 +844,11 @@ class _ChoiceRow<T> extends StatelessWidget {
     final picked = await showModalBottomSheet<T>(
       context: context,
       showDragHandle: true,
-      backgroundColor: const Color(0xFF141414),
+      // the sheet's own ground: the night's sheet black, the day's
+      // white
+      backgroundColor: Theme.of(context).brightness == Brightness.dark
+          ? const Color(0xFF141414)
+          : Colors.white,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
@@ -1012,7 +1020,7 @@ class _BatteryCardState extends State<_BatteryCard> with WidgetsBindingObserver 
         children: [
           Text(
             l.batteryWizardBody,
-            style: const TextStyle(
+            style:  TextStyle(
               fontSize: 13.5,
               height: 1.35,
               color: UrTokens.ink,
@@ -1021,7 +1029,7 @@ class _BatteryCardState extends State<_BatteryCard> with WidgetsBindingObserver 
           const SizedBox(height: 8),
           Text(
             l.batteryWizardSteps,
-            style: const TextStyle(
+            style:  TextStyle(
               fontSize: 12,
               height: 1.35,
               color: UrTokens.muted,
@@ -1052,7 +1060,7 @@ class _BatteryCardState extends State<_BatteryCard> with WidgetsBindingObserver 
               Expanded(
                 child: Text(
                   ignored == true ? l.batteryWizardOk : l.batteryWizardState,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13.5,
                     color: UrTokens.ink,
                   ),
@@ -1183,7 +1191,7 @@ class UrPlanCard extends StatelessWidget {
         children: [
           Text(
             l.urProfile,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
               letterSpacing: 0.3,
@@ -1208,7 +1216,7 @@ class UrPlanCard extends StatelessWidget {
                       Text(
                         name.isEmpty ? l.urNoData : name,
                         maxLines: 2,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
                           height: 1.2,
@@ -1219,7 +1227,7 @@ class UrPlanCard extends StatelessWidget {
                         Text(
                           account.email,
                           maxLines: 2,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
                             height: 1.3,
                             color: UrTokens.muted,
@@ -1250,7 +1258,7 @@ class UrPlanCard extends StatelessWidget {
                               ltr(formatBytes(usage.usedBytes)),
                               ltr(formatBytes(usage.limitBytes)),
                             )),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12.5,
                     height: 1.3,
                     color: UrTokens.muted,
@@ -1262,7 +1270,7 @@ class UrPlanCard extends StatelessWidget {
                     child: Text(
                       l.resets(formatDate(l, usage.resetAt!)),
                       textAlign: TextAlign.end,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12.5,
                         height: 1.3,
                         color: UrTokens.faint,
@@ -1333,7 +1341,7 @@ class _QuotaBar extends StatelessWidget {
                         MediaQuery.of(context).disableAnimations ? 1 : 450,
                   ),
                   curve: Curves.easeOutCubic,
-                  child: const ColoredBox(color: UrTokens.blue),
+                  child:  ColoredBox(color: UrTokens.blue),
                 ),
               ],
             ),
@@ -1346,17 +1354,17 @@ class _QuotaBar extends StatelessWidget {
             const SizedBox(width: 6),
             Text(l.urUsageUsed,
                 style:
-                    const TextStyle(fontSize: 12.5, color: UrTokens.muted)),
+                     TextStyle(fontSize: 12.5, color: UrTokens.muted)),
             const SizedBox(width: 14),
             _legendDot(UrTokens.faint),
             const SizedBox(width: 6),
             Text(l.urUsageAvailable,
                 style:
-                    const TextStyle(fontSize: 12.5, color: UrTokens.muted)),
+                     TextStyle(fontSize: 12.5, color: UrTokens.muted)),
             const Spacer(),
             Text(
               '${ltr(formatBytes(used))} / ${ltr(formatBytes(total))}',
-              style: const TextStyle(
+              style:  TextStyle(
                   fontSize: 12.5, color: UrTokens.faint),
             ),
           ],
@@ -1419,7 +1427,7 @@ class _SessionBar extends StatelessWidget {
                               MediaQuery.of(context).disableAnimations ? 1 : 450,
                         ),
                         curve: Curves.easeOutCubic,
-                        child: const ColoredBox(color: UrTokens.blue),
+                        child: ColoredBox(color: UrTokens.blue),
                       ),
                     ],
                   ),
@@ -1432,13 +1440,13 @@ class _SessionBar extends StatelessWidget {
             const SizedBox(width: 6),
             Text('${l.urSpeedUp} ${ltr(formatBytes(up))}',
                 style:
-                    const TextStyle(fontSize: 12.5, color: UrTokens.muted)),
+                     TextStyle(fontSize: 12.5, color: UrTokens.muted)),
             const SizedBox(width: 14),
             _legendDot(UrTokens.faint),
             const SizedBox(width: 6),
             Text('${l.urSpeedDown} ${ltr(formatBytes(down))}',
                 style:
-                    const TextStyle(fontSize: 12.5, color: UrTokens.muted)),
+                     TextStyle(fontSize: 12.5, color: UrTokens.muted)),
           ],
         ),
       ],

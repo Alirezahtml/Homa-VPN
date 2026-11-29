@@ -3104,6 +3104,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get urShareSteps =>
+  String get urShareFailed => 'The share could not be set — the core did not answer. Connect the VPN and try again.';
       '1. Turn on this phone\'s hotspot\n2. Connect the other device to the hotspot\n3. On that device, open the Wi-Fi network\'s proxy and choose Manual\n4. Set the server to the address above — the same address answers SOCKS5 too';
 
   @override
@@ -3297,6 +3298,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get urWifiGuardLocation => 'Android hides the network\'s name until the location permission stands — the guard needs it to tell the networks apart. The position is never read.';
   @override
   String get urWifiGuardAllow => 'Allow location';
+  String get urWifiGuardLocationOff => 'The permission stands, but the system\'s location services are off — Android hides the Wi-Fi\'s name until they are on. Turn location on, then come back.';
+  String get urWifiGuardOpenLocation => 'Open location settings';
   @override
   String get urWifiGuardNote => 'The guard listens while the app lives: with the tunnel on it is always awake, and with the tunnel off it answers while the app is open or in the recents. The next app open applies the rules to the network the phone stands on. The app\'s own power-off holds the connect rules back on the same network for half an hour.';
   @override
@@ -3325,6 +3328,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wn81About => 'The about page wears its own room: the logo breathes inside a ring of the theme\'s color, the name reads in the display\'s voice, the build sits as a chip, and Play Protect\'s note stands behind a shield of its own.';
   @override
   String get wn81Font => 'The words wear a new voice: Rubik, the rounded face, carries the Latin languages and the Russian, and Lalezar — the poster\'s face — carries the Persian and the Arabic titles. Every language still reads whole in a face the app carries.';
+  String get wn82Fixes => 'The usage page stands in the system\'s own list now: the manifest declares the Usage access permit, so the app appears in "Apps with usage access" and the toggle can finally be turned. The hotspot share and the Wi-Fi guard speak in words instead of exception texts, and the guard carries the door to the location services when the Wi-Fi\'s name hides behind them.';
+  String get wn82Improved => 'The about page wears the maker\'s own layout: the wordmark on its white plate — the halo\'s ring is gone — with the name, the build chip and the note in one clean column. The navigation floats now: a dock above the screen\'s foot, and the chosen seat wears a ring of the app\'s own gradient.';
+  String get wn82Added => 'The light mode reaches every page: the ur design\'s day is its night re-read on paper — white cards on the pale ground, the same pink and blue stepped deep enough to keep their read. The theme setting\'s Light choice does what it says now.';
 
   @override
   String get wn72Settings =>

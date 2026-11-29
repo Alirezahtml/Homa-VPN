@@ -3097,6 +3097,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get urShareSteps =>
+  String get urShareFailed => 'Paylaşım ayarlanamadı — çekirdek yanıt vermedi. VPN\'i bağlayıp yeniden deneyin.';
       '1. Telefonun hotspot\'unu açın\n2. Diğer cihazı hotspot\'a bağlayın\n3. O cihazda Wi-Fi ağının proxy\'sini açın ve Manuel\'i seçin\n4. Sunucuya yukarıdaki adresi yazın — aynı adres SOCKS5\'e de yanıt verir';
 
   @override
@@ -3290,6 +3291,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get urWifiGuardLocation => 'Android, konum izni yokken ağın adını gizler — bekçinin ağları ayırt etmesi için ona ihtiyacı var. Konum asla okunmaz.';
   @override
   String get urWifiGuardAllow => 'Konuma izin ver';
+  String get urWifiGuardLocationOff => 'İzin var ama sistemin konum servisleri kapalı — Android, onlar açılana kadar Wi-Fi adını gizler. Konumu açıp geri dönün.';
+  String get urWifiGuardOpenLocation => 'Konum ayarlarını aç';
   @override
   String get urWifiGuardNote => 'Bekçi uygulama yaşadıkça dinler: tünel açıkken her zaman uyanıktır, tünel kapalıyken uygulama açık ya da son kullanılanlarda durduğu sürece cevap verir. Uygulamanın bir sonraki açılışı kuralları şimdiki ağa bağlar. Uygulamanın kendi eliyle kapatma yarım saat aynı ağda bağlanma kurallarını sakin tutar.';
   @override
@@ -3318,6 +3321,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get wn81About => 'Hakkında sayfası kendi odasını giydi: logo temanın renginde bir halka içinde nefes alır, ad ekranın sesiyle okunur, sürüm bir rozet oturur, ve Play Protect notu kendi kalkanının ardında durur.';
   @override
   String get wn81Font => 'Sözcükler yeni bir ses giydi: Rubik yuvarlak sesiyle Latin dillerini ve Rusçayı taşır, Lalezar ise — afişin sesi — Farsça ve Arapça başlıkları taşır. Her dil, uygulamanın yanında getirdiği yüzle yine bütün olarak okunur.';
+  String get wn82Fixes => 'Kullanım sayfası artık sistemin kendi listesinde duruyor: manifest, kullanım erişimi iznini beyan ediyor; böylece uygulama "Kullanım erişimi olan uygulamalar" listesinde görünüyor ve anahtar nihayet açılabiliyor. Hotspot paylaşımı ve Wi-Fi bekçisi istisna metinleri yerine kelimelerle konuşuyor; ağ adı arkalarında gizliyken bekçi konum servislerinin kapısını da taşıyor.';
+  String get wn82Improved => 'Hakkında sayfası üreticinin kendi düzenini giyiyor: beyaz plakası üstünde wordmark — hale halkası gitti — ad, sürüm fişçeliği ve not tek bir temiz sütunda. Gezinme artık yüzer: ekran dibi üstünde bir dok, seçili koltuk uygulamanın kendi gradyanının halkasını taşıyor.';
+  String get wn82Added => 'Açık mod her sayfaya ulaşıyor: ur tasarımının gündüzü, gecesinin kâğıt üstünde yeniden okunuşu — solgun zemin üstünde beyaz kartlar, aynı pembe ve mavi okunur kalmak için yeterince derinleşti. Tema ayarlarındaki Açık seçeneği artık dediğini yapıyor.';
 
   @override
   String get wn72Settings =>

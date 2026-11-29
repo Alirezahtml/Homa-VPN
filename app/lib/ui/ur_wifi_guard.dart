@@ -164,6 +164,7 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
     final ssid = s?['ssid'] as String?;
     final trusted = s?['trusted'] as List<Object?>? ?? const [];
     final locationAllowed = s?['locationAllowed'] == true;
+    final locationServices = s?['locationServices'] != false;
 
     final networkName = onWifi
         ? (ssid ?? l.urWifiGuardHidden)
@@ -180,7 +181,7 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
           const SizedBox(height: 8),
           Text(
             l.urWifiGuardDesc,
-            style: const TextStyle(
+            style:  TextStyle(
                 fontSize: 13.5, height: 1.5, color: UrTokens.muted),
           ),
           const SizedBox(height: 20),
@@ -205,7 +206,7 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
                 children: [
                   Text(
                     l.urWifiGuardNow,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 0.3,
@@ -253,7 +254,7 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
                   const SizedBox(height: 10),
                   Text(
                     _willText(l),
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 12.5, height: 1.45, color: UrTokens.muted),
                   ),
                 ],
@@ -264,8 +265,15 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
             const SizedBox(height: 10),
             Text(
               _error!,
-              style: const TextStyle(
-                  fontSize: 12.5, height: 1.4, color: Color(0xFFFF6C58)),
+              style: TextStyle(
+                fontSize: 12.5,
+                height: 1.4,
+                // the trouble's red, one shade deeper on the paper so it
+                // keeps its read on the light
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? const Color(0xFFFF6C58)
+                    : const Color(0xFFB3261E),
+              ),
             ),
           ],
           const SizedBox(height: 20),
@@ -286,7 +294,7 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
                     padding: const EdgeInsets.only(top: 10),
                     child: Text(
                       l.urWifiGuardRules,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.3,
@@ -338,7 +346,7 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
                     padding: const EdgeInsets.only(top: 10),
                     child: Text(
                       l.urWifiGuardTrusted,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.3,
@@ -353,7 +361,7 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
                         Expanded(
                           child: Text(
                             l.urWifiGuardLocation,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 12,
                                 height: 1.45,
                                 color: UrTokens.muted),
@@ -376,7 +384,7 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
                               ),
                             ),
                             child: _asking
-                                ? const SizedBox.square(
+                                ?  SizedBox.square(
                                     dimension: 14,
                                     child: CircularProgressIndicator(
                                       strokeWidth: 2,
@@ -385,12 +393,66 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
                                   )
                                 : Text(
                                     l.urWifiGuardAllow,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w600,
                                       color: UrTokens.blue,
                                     ),
                                   ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ] else if (onWifi &&
+                      ssid == null &&
+                      !locationServices) ...[
+                    // The permission stands and the name still hides: on
+                    // Android 12 and later the system's own location
+                    // services hide it too — the page carries the word
+                    // and the door, so "no name" stops reading as a break.
+                    _hairline(),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            l.urWifiGuardLocationOff,
+                            style: TextStyle(
+                                fontSize: 12,
+                                height: 1.45,
+                                color: UrTokens.muted),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        UrPressable(
+                          haptic: true,
+                          onTap: () async {
+                            try {
+                              await AndroidCore.openLocationSettings();
+                            } on Exception catch (e) {
+                              if (mounted) setState(() => _error = '$e');
+                            }
+                            await _read();
+                          },
+                          child: Container(
+                            height: 36,
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 14),
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: UrTokens.blue.withValues(alpha: 0.16),
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                color: UrTokens.blue.withValues(alpha: 0.5),
+                              ),
+                            ),
+                            child: Text(
+                              l.urWifiGuardOpenLocation,
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: UrTokens.blue,
+                              ),
+                            ),
                           ),
                         ),
                       ],
@@ -409,7 +471,7 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       child: Text(
                         l.urWifiGuardTrustedEmpty,
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 12.5,
                             height: 1.45,
                             color: UrTokens.faint),
@@ -424,7 +486,7 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
             index: 4,
             child: Text(
               l.urWifiGuardNote,
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: 12, height: 1.5, color: UrTokens.faint),
             ),
           ),
@@ -471,13 +533,13 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
                   const SizedBox(height: 6),
                   Text(
                     title,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 14.5, color: UrTokens.ink),
                   ),
                   const SizedBox(height: 3),
                   Text(
                     subtitle,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 12,
                         height: 1.4,
                         color: UrTokens.muted),
@@ -499,14 +561,14 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
         padding: const EdgeInsets.symmetric(vertical: 6),
         child: Row(
           children: [
-            const Icon(Icons.wifi_rounded, size: 18, color: UrTokens.pink),
+             Icon(Icons.wifi_rounded, size: 18, color: UrTokens.pink),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
                 name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: UrTokens.ink),
@@ -527,7 +589,7 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
                 ),
                 child: Text(
                   AppLocalizations.of(context).urWifiGuardAdd,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                     color: UrTokens.pink,
@@ -543,14 +605,14 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
         padding: const EdgeInsets.symmetric(vertical: 6),
         child: Row(
           children: [
-            const Icon(Icons.wifi_lock_rounded, size: 18, color: UrTokens.muted),
+             Icon(Icons.wifi_lock_rounded, size: 18, color: UrTokens.muted),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
                 name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 14, color: UrTokens.ink),
+                style: TextStyle(fontSize: 14, color: UrTokens.ink),
               ),
             ),
             UrPressable(
@@ -559,7 +621,7 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
                 width: 36,
                 height: 36,
                 alignment: Alignment.center,
-                child: const Icon(
+                child: Icon(
                   Icons.delete_outline_rounded,
                   size: 18,
                   color: UrTokens.faint,

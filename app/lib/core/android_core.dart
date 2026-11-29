@@ -290,6 +290,11 @@ class AndroidCore {
   static Future<bool> openUsageAccess() async =>
       await _channel.invokeMethod<bool>('openUsageAccess') ?? false;
 
+  /// The system's location services page: the Wi-Fi's name hides behind
+  /// them too — the permission alone does not open it.
+  static Future<bool> openLocationSettings() async =>
+      await _channel.invokeMethod<bool>('openLocationSettings') ?? false;
+
   /// Publishes [favorites] (country codes) as the launcher's long-press
   /// shortcuts, newest first.
   static Future<void> setShortcuts(List<Map<String, String>> entries) async {

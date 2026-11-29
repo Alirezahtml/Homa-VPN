@@ -522,6 +522,13 @@ class MainActivity : FlutterActivity() {
                     val intent = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
                     result.success(runCatching { startActivity(intent) }.isSuccess)
                 }
+                // The system's location services: the Wi-Fi's name hides
+                // behind them too — the permission alone does not open
+                // it, and the guard's page carries the door.
+                "openLocationSettings" -> {
+                    val intent = Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
+                    result.success(runCatching { startActivity(intent) }.isSuccess)
+                }
                 // The Wi-Fi guard: the phone's own networks answering the
                 // tunnel's rules. The page reads the whole state; the
                 // rules' writes answer with an immediate evaluation.

@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -12,28 +10,113 @@ import 'package:flutter/services.dart';
 /// the morphing pill, the neon glow, the bubbles, the capsule — left with
 /// their picker.
 
-/// URnetwork's palette, the tokens the ported pieces draw with.
+/// URnetwork's palette, one full set for each mode the app wears.
+///
+/// The night is the original's own stock — the near-black canvases, the
+/// off-white ink, the pink and the blue. The day is the same palette
+/// re-read on paper: the white cards on the pale ground, the near-black
+/// ink, and the pink and the blue stepped deeper so they keep their read
+/// on the light. The app's theme builder points [UrTokens] at the set
+/// the mode asks for; every piece that draws reads through the getters
+/// and follows the mode without knowing it exists.
+class UrPalette {
+  const UrPalette({
+    required this.bg,
+    required this.bgTinted,
+    required this.ink,
+    required this.muted,
+    required this.faint,
+    required this.border,
+    required this.pink,
+    required this.blue,
+    required this.surface,
+    required this.isDay,
+  });
+
+  /// Whether this is the day's set: the state colors that carry no token
+  /// of their own read the flag and step deep for the paper.
+  final bool isDay;
+
+  /// The screens' background.
+  final Color bg;
+
+  /// Tinted containers and cards.
+  final Color bgTinted;
+
+  /// Primary text and the secondary and tertiary inks.
+  final Color ink;
+  final Color muted;
+  final Color faint;
+
+  /// Hairlines and card outlines.
+  final Color border;
+
+  /// The selected tab's pink and the button's blue.
+  final Color pink;
+  final Color blue;
+
+  /// The dock's surface: the elevated layer.
+  final Color surface;
+
+  /// The night: the original's own colors.
+  static const night = UrPalette(
+    isDay: false,
+    bg: Color(0xFF101010),
+    bgTinted: Color(0xFF1C1C1C),
+    ink: Color(0xFFF8F8F8),
+    muted: Color(0xFF989898),
+    faint: Color(0xFF5A5A5A),
+    border: Color(0x1FFFFFFF),
+    pink: Color(0xFFED8FFF),
+    blue: Color(0xFF638BFC),
+    surface: Color(0xFF1C1C1C),
+  );
+
+  /// The day: the same design on paper. The card reads a shade apart
+  /// from the ground, the border is the black's own hair, and the two
+  /// hues step deep enough to carry their weight on white.
+  static const day = UrPalette(
+    isDay: true,
+    bg: Color(0xFFF4F4F6),
+    bgTinted: Color(0xFFFFFFFF),
+    ink: Color(0xFF161616),
+    muted: Color(0xFF6C6C70),
+    faint: Color(0xFFA6A6AC),
+    border: Color(0x1F000000),
+    pink: Color(0xFFB15CDB),
+    blue: Color(0xFF3D63E8),
+    surface: Color(0xFFFFFFFF),
+  );
+}
+
+/// URnetwork's palette, the tokens the ported pieces draw with. The
+/// getters read the palette the app's theme builder pointed here — the
+/// whole design follows the mode the app wears.
 abstract final class UrTokens {
-  /// The screens' background (Black).
-  static const bg = Color(0xFF101010);
+  /// The palette this build of the tree draws with. The app's theme
+  /// builder is the one hand that sets it; the tests may set it too.
+  static UrPalette palette = UrPalette.night;
 
-  /// Tinted containers and cards (OffBlack).
-  static const bgTinted = Color(0xFF1C1C1C);
+  /// The screens' background.
+  static Color get bg => palette.bg;
 
-  /// Primary text (OffWhite) and the secondary and tertiary inks.
-  static const ink = Color(0xFFF8F8F8);
-  static const muted = Color(0xFF989898);
-  static const faint = Color(0xFF5A5A5A);
+  /// Tinted containers and cards.
+  static Color get bgTinted => palette.bgTinted;
 
-  /// Hairlines and card outlines (white at twelve percent).
-  static const border = Color(0x1FFFFFFF);
+  /// Primary text and the secondary and tertiary inks.
+  static Color get ink => palette.ink;
+  static Color get muted => palette.muted;
+  static Color get faint => palette.faint;
 
-  /// The selected tab's pink (Pink300) and the button's blue (Blue400).
-  static const pink = Color(0xFFED8FFF);
-  static const blue = Color(0xFF638BFC);
+  /// Hairlines and card outlines.
+  static Color get border => palette.border;
 
-  /// The bottom bar's surface: the elevated black.
-  static const surface = Color(0xFF1C1C1C);
+  /// The selected tab's pink and the button's blue.
+  static Color get pink => palette.pink;
+  static Color get blue => palette.blue;
+
+  /// The dock's surface: the elevated layer.
+  static Color get surface => palette.surface;
 }
 
 /// The headline the ported screens carry, the original's top bar title:
@@ -397,23 +480,24 @@ class UrNavItem {
 /// dot beside the icon — green while the tunnel runs, amber while it
 /// works to stand, and nothing while it rests.
 enum UrNavSignal { off, connecting, on }
-
-/// The classic bottom bar: a full-width bar at the screen's foot, each tab
-/// an icon over its name. The bar never floats, never morphs; the page's
-/// content reads over it nowhere. Its ideas, all of them about the light
-/// and the ride:
+/// The floating dock: the bar left the screen's foot and stands on its
+/// own island a breath above it — the seats ride inside one rounded
+/// plate, and the chosen seat wears a ring of the app's own gradient
+/// (the blue it connects with, into the pink it marks with) around its
+/// icon and its name. The ideas, all of them about the ring and the
+/// ride:
 ///
-/// - the chosen seat's stage light behind the icon breathes, slow and
-///   quiet;
-/// - the selection hair is a comet: it leaves the seat it stood on and
-///   rides to the one the finger chose, a ribbon of pink that stretches
-///   behind the head with the travel and gathers itself back into the
-///   neat dash as it lands — mirroring itself in the right-to-left
-///   languages, because the seats are geometry, not direction;
-/// - the icon swaps its outline for its fill and lifts into its own glow
-///   with a small pop;
+/// - the dock hugs the page's width, floats over the content, and casts
+///   the soft shadow an island casts;
+/// - the chosen seat's ring draws itself in with the eased ease, the
+///   glow arriving with it; the icon swaps its outline for its fill and
+///   the name's weight rides the same curve — one motion, not many;
 /// - the home seat carries the tunnel's dot: green breathing while the
-///   session stands, amber while the walk is under way.
+///   session stands, amber while the walk is under way;
+/// - the seats are geometry, not direction: the row mirrors itself in
+///   the right-to-left languages, and the ring follows the finger;
+/// - the reduce-motion world (and every test's still world) gets the
+///   same bar with the 1 ms ride the durations already ask for.
 class UrNavBar extends StatefulWidget {
   const UrNavBar({
     super.key,
@@ -434,50 +518,17 @@ class UrNavBar extends StatefulWidget {
   State<UrNavBar> createState() => _UrNavBarState();
 }
 
-class _UrNavBarState extends State<UrNavBar> with TickerProviderStateMixin {
-  /// The chosen seat's slow breath: the stage light swells and settles,
+class _UrNavBarState extends State<UrNavBar>
+    with SingleTickerProviderStateMixin {
+  /// The tunnel dot's slow breath: green standing bright and settling,
   /// the bar alive without ever asking for attention. The system's
   /// reduce-motion (and every test's still world) holds the breath: the
-  /// light stands at its mid strength and no frame is scheduled.
+  /// dot stands at its mid strength and no frame is scheduled.
   late final AnimationController _breath = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1600),
     value: 0.5,
   );
-
-  /// The comet's ride: from the seat it stood on to the seat the finger
-  /// chose. The value stands at 1 (arrived) until a tab changes sends it
-  /// riding again. When the head lands, the landing spark fires once.
-  late final AnimationController _travel = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 520),
-    value: 1,
-  )
-    ..addListener(() => setState(() {}))
-    ..addStatusListener((status) {
-      if (status == AnimationStatus.completed) _landSpark();
-    });
-
-  /// The landing spark: a small ring and three rays where the comet's
-  /// head touches down, gone in a blink — the arrival felt, not announced.
-  /// The reduce-motion world and every test's still world never fire it.
-  late final AnimationController _spark = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 460),
-  )..addListener(() => setState(() {}));
-
-  /// The spark's one life: fired when the ride completes, unless the
-  /// system holds the animation still.
-  void _landSpark() {
-    if (!mounted) return;
-    if (MediaQuery.maybeOf(context)?.disableAnimations ?? false) return;
-    _spark.forward(from: 0);
-  }
-
-  /// The alignment the comet leaves behind, in visual seat centers —
-  /// mirrored where the seats mirror. Its first value never shows: the
-  /// ride starts arrived, at the seat the bar opens on.
-  late double _from = _seatCenter(widget.index);
 
   @override
   void initState() {
@@ -492,431 +543,205 @@ class _UrNavBarState extends State<UrNavBar> with TickerProviderStateMixin {
   }
 
   @override
-  void didUpdateWidget(UrNavBar old) {
-    super.didUpdateWidget(old);
-    if (old.index == widget.index) return;
-    final still = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
-    _from = _seatX(old.index);
-    if (still) {
-      _travel.value = 1;
-    } else {
-      _travel.forward(from: 0);
-    }
-  }
-
-  @override
   void dispose() {
     _breath.dispose();
-    _travel.dispose();
     super.dispose();
   }
 
-  /// The seat's own center across the bar: geometry, not direction — the
-  /// row of expanded seats puts every seat where it stands, so the comet
-  /// mirrors by itself in the right-to-left languages.
-  double _seatCenter(int seat) {
-    final n = widget.items.length;
-    return n <= 1 ? 0.5 : (seat + 0.5) / n;
-  }
-
-  /// The seat's VISUAL center: the row of seats lays its first child at
-  /// the leading edge — the right side in the right-to-left languages —
-  /// so the comet's fractions mirror there too, and the hair lands under
-  /// the seat the finger chose in every direction. (The light below
-  /// mirrors by its own alignment; the hair mirrors here, in the same
-  /// geometry, so the two never disagree about where the seat is.)
-  double _seatX(int seat) =>
-      Directionality.of(context) == TextDirection.rtl
-      ? 1.0 - _seatCenter(seat)
-      : _seatCenter(seat);
-
   @override
   Widget build(BuildContext context) {
-    final items = widget.items;
-    final index = widget.index;
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return Container(
-      decoration: const BoxDecoration(
-        color: UrTokens.surface,
-        border: Border(top: BorderSide(color: UrTokens.border)),
-      ),
+      margin: const EdgeInsets.symmetric(horizontal: 16),
       child: SafeArea(
         top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // The chosen tab's comet: three pixels of pink under the top
-            // edge, riding seat to seat, stretching with the travel and
-            // landing as the neat dash it rests as.
-            SizedBox(
-              height: 3,
-              width: double.infinity,
-              child: CustomPaint(
-                painter: _CometPainter(
-                  from: _from,
-                  to: _seatX(index),
-                  t: _travel.value,
-                  color: UrTokens.pink,
-                ),
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: UrTokens.surface,
+            borderRadius: BorderRadius.circular(30),
+            border: Border.all(color: UrTokens.border),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: dark ? 0.45 : 0.10),
+                blurRadius: 24,
+                offset: const Offset(0, 10),
               ),
-            ),
-            Stack(
-              children: [
-                // The landing spark: behind the light and the seats, a
-                // small arrival where the comet's head touches down. It
-                // paints nothing while it rests (its life is 0), so the
-                // resting bar draws exactly what it always drew.
-                Positioned.fill(
-                  child: CustomPaint(
-                    painter: _SparkPainter(
-                      x: _seatX(index),
-                      t: _spark.value,
-                      color: UrTokens.pink,
-                    ),
-                  ),
-                ),
-                // The stage light: the chosen seat's own soft glow,
-                // breathing while it stands — the eye lands where the
-                // tunnel's doors live. The system's reduce-motion holds
-                // the breath and keeps the light.
-                Positioned.fill(
-                  child: AnimatedBuilder(
-                    animation: _breath,
-                    builder: (context, _) {
-                      final t = MediaQuery.of(context).disableAnimations
-                          ? 0.5
-                          : Curves.easeInOut.transform(_breath.value);
-                      return AnimatedAlign(
-                        duration: const Duration(milliseconds: 340),
-                        curve: Curves.easeOutBack,
-                        // Alignment is not direction-aware: in the
-                        // right-to-left languages the first tab stands at
-                        // the right, so the gliding light mirrors too.
-                        alignment: Alignment(
-                          (items.length <= 1
-                                  ? 0.0
-                                  : (index / (items.length - 1)) * 2 - 1) *
-                              (Directionality.of(context) ==
-                                      TextDirection.rtl
-                                  ? -1
-                                  : 1),
-                          0,
-                        ),
-                        child: FractionallySizedBox(
-                          widthFactor: 1 / items.length,
-                          heightFactor: 1,
-                          child: Center(
-                            child: Container(
-                              width: 64,
-                              height: 40,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(20),
-                                gradient: RadialGradient(
-                                  colors: [
-                                    UrTokens.pink
-                                        .withValues(alpha: 0.10 + 0.08 * t),
-                                    UrTokens.pink.withValues(alpha: 0.0),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-                Row(
-                  children: [
-                    for (var i = 0; i < items.length; i++)
-                      Expanded(child: _tab(context, i)),
-                  ],
-                ),
-              ],
-            ),
-          ],
+            ],
+          ),
+          child: Row(
+            children: [
+              for (var i = 0; i < widget.items.length; i++)
+                Expanded(child: _seat(context, i)),
+            ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _tab(BuildContext context, int i) {
+  /// One seat: the ring that draws itself around the chosen one, the
+  /// icon that swaps its cut, the name that rides the same curve, and
+  /// the home seat's own dot breathing over the icon.
+  Widget _seat(BuildContext context, int i) {
     final selected = i == widget.index;
     final item = widget.items[i];
+    final still = MediaQuery.of(context).disableAnimations;
     final dot = i == 0 && widget.signal != UrNavSignal.off;
     final dotColor = widget.signal == UrNavSignal.on
         ? const Color(0xFF3ECF6F)
         : const Color(0xFFF5C242);
     return UrPressable(
-      scaleDown: 0.94,
+      scaleDown: 0.96,
       haptic: true,
       onTap: () => widget.onSelect(i),
       child: Semantics(
         selected: selected,
         button: true,
-        child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // The chosen icon lifts into its own glow and eases back to
-            // its seat when another tab takes the light — with a small
-            // pop on the way, the overshoot's own breath of size. The
-            // outline twin hands the seat to its fill as the light
-            // arrives; the home seat wears the tunnel's dot, breathing
-            // with the bar's own light.
-            TweenAnimationBuilder<double>(
-              tween: Tween(end: selected ? 1.0 : 0.0),
-              duration: const Duration(milliseconds: 280),
-              curve: Curves.easeOutBack,
-              builder: (context, raw, _) {
-                final t = raw.clamp(0.0, 1.0).toDouble();
-                // The pop: only the curve's own overshoot raises the size
-                // — the seats at rest (raw 0 and raw 1) stand at their
-                // true size, the mid-ride breathes a touch larger.
-                final pop = (1.0 + (raw.abs() - 1.0).clamp(0.0, 0.12) * 1.5)
-                    .clamp(1.0, 1.18)
-                    .toDouble();
-                final outline = item.outlineIcon;
-                Widget glyph(IconData g) => Icon(
-                  g,
-                  size: 24,
-                  color: Color.lerp(UrTokens.muted, UrTokens.pink, t),
-                  shadows: [
-                    Shadow(
-                      color: UrTokens.pink.withValues(alpha: 0.40 * t),
-                      blurRadius: 10 * t,
-                    ),
-                  ],
-                );
-                final inner = outline == null
-                    ? glyph(item.icon)
-                    : SizedBox(
-                        width: 24,
-                        height: 24,
-                        child: Stack(
-                          alignment: Alignment.center,
-                          children: [
-                            Opacity(opacity: t, child: glyph(item.icon)),
-                            Opacity(
-                              opacity: (1 - t).clamp(0.0, 1.0).toDouble(),
-                              child: glyph(outline),
-                            ),
-                          ],
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(end: selected ? 1.0 : 0.0),
+          duration: Duration(milliseconds: still ? 1 : 340),
+          curve: Curves.easeOutCubic,
+          builder: (context, t, _) {
+            final ring = t.clamp(0.0, 1.0).toDouble();
+            // The icon: the outline twin hands the seat to its fill as
+            // the ring arrives, the color leaving the gray for the ink.
+            Widget glyph(IconData g, double toward) => Icon(
+              g,
+              size: 22,
+              color: Color.lerp(UrTokens.muted, UrTokens.ink, toward),
+            );
+            final outline = item.outlineIcon;
+            final icon = outline == null
+                ? glyph(item.icon, ring)
+                : SizedBox(
+                    width: 24,
+                    height: 24,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Opacity(opacity: ring, child: glyph(item.icon, 1.0)),
+                        Opacity(
+                          opacity: (1 - ring).clamp(0.0, 1.0).toDouble(),
+                          child: glyph(outline, 0.0),
                         ),
-                      );
-                return Transform.translate(
-                  offset: Offset(0, -2 * raw.clamp(0.0, 1.2).toDouble()),
-                  child: Transform.scale(
-                    scale: pop,
-                    child: dot
-                        ? SizedBox(
-                            width: 24,
-                            height: 24,
-                            child: Stack(
-                              clipBehavior: Clip.none,
-                              alignment: Alignment.center,
-                              children: [
-                                inner,
-                                Positioned(
-                                  top: -3,
-                                  right: -6,
-                                  child: AnimatedBuilder(
-                                    animation: _breath,
-                                    builder: (context, _) {
-                                      final quiet = MediaQuery.of(context)
-                                          .disableAnimations;
-                                      final t = quiet
-                                          ? 0.5
-                                          : Curves.easeInOut
-                                              .transform(_breath.value);
-                                      return Container(
-                                        width: 6,
-                                        height: 6,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: dotColor,
-                                          boxShadow: [
-                                            BoxShadow(
-                                              color: dotColor.withValues(
-                                                  alpha: 0.20 + 0.45 * t),
-                                              blurRadius: 5,
-                                              spreadRadius: 0.5,
-                                            ),
-                                          ],
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                ),
-                              ],
-                            ),
-                          )
-                        : inner,
-                  ),
-                );
-              },
-            ),
-            const SizedBox(height: 4),
-            // The name rides with its icon: a hair up while the seat takes
-            // the light, its tracking and its weight easing in with the
-            // same curve — the label joins the pop instead of standing
-            // while the icon moves.
-            TweenAnimationBuilder<double>(
-              tween: Tween(end: selected ? 1.0 : 0.0),
-              duration: const Duration(milliseconds: 280),
-              curve: Curves.easeOutCubic,
-              builder: (context, t, _) => Transform.translate(
-                offset: Offset(0, -1.5 * t),
-                child: Text(
-                  item.label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    height: 1.0,
-                    letterSpacing: 0.2 + 0.3 * t,
-                    fontWeight: FontWeight.lerp(
-                      FontWeight.w400,
-                      FontWeight.w700,
-                      t,
+                      ],
                     ),
-                    color: Color.lerp(UrTokens.muted, UrTokens.pink, t),
+                  );
+            // The home seat's dot: the tunnel's own light, breathing
+            // with the bar — the seat answers "is it on" at a glance.
+            final iconWithDot = dot
+                ? Stack(
+                    clipBehavior: Clip.none,
+                    alignment: Alignment.center,
+                    children: [
+                      icon,
+                      Positioned(
+                        top: -4,
+                        end: -7,
+                        child: AnimatedBuilder(
+                          animation: _breath,
+                          builder: (context, _) {
+                            final quiet =
+                                MediaQuery.of(context).disableAnimations;
+                            final b = quiet
+                                ? 0.5
+                                : Curves.easeInOut.transform(_breath.value);
+                            return Container(
+                              width: 6,
+                              height: 6,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: dotColor,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: dotColor.withValues(
+                                      alpha: 0.20 + 0.45 * b,
+                                    ),
+                                    blurRadius: 5,
+                                    spreadRadius: 0.5,
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  )
+                : icon;
+            final content = Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  iconWithDot,
+                  const SizedBox(width: 9),
+                  Flexible(
+                    child: Text(
+                      item.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        height: 1.0,
+                        letterSpacing: 0.2 + 0.2 * ring,
+                        fontWeight: FontWeight.lerp(
+                          FontWeight.w500,
+                          FontWeight.w700,
+                          ring,
+                        ),
+                        color: Color.lerp(UrTokens.muted, UrTokens.ink, ring),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+            return Stack(
+              alignment: Alignment.center,
+              children: [
+                // The ring: the gradient's own hair drawn around the
+                // seat, its glow arriving with the ride. The plate sits
+                // behind the content, filling the seat's whole bounds —
+                // the rim reads as a stroke, the fill as the seat's own
+                // ground.
+                Positioned.fill(
+                  child: Opacity(
+                    opacity: ring,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(22),
+                        gradient: LinearGradient(colors: [
+                          UrTokens.blue,
+                          UrTokens.pink,
+                        ]),
+                        boxShadow: [
+                          BoxShadow(
+                            color: UrTokens.pink.withValues(
+                              alpha: 0.32 * ring,
+                            ),
+                            blurRadius: 16,
+                          ),
+                        ],
+                      ),
+                      padding: const EdgeInsets.all(1.5),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20.5),
+                          color: UrTokens.surface,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
-          ],
-        ),
+                content,
+              ],
+            );
+          },
         ),
       ),
     );
   }
-}
-
-/// The selection hair as a comet. The head rides from the seat it stood
-/// on to the seat the finger chose on the eased curve; the ribbon behind
-/// it stretches with the ride and gathers back into the neat 22 dp dash
-/// as the head lands. At rest — and in every still world the tests and
-/// the reduce-motion hold — it is the dash it always was, in the same
-/// place and the same glow, so nothing else on the page moves.
-class _CometPainter extends CustomPainter {
-  const _CometPainter({
-    required this.from,
-    required this.to,
-    required this.t,
-    required this.color,
-  });
-
-  final double from;
-  final double to;
-  final double t;
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final span = size.width;
-    final x0 = from * span;
-    final x1 = to * span;
-    final eased = Curves.easeOutCubic.transform(t.clamp(0.0, 1.0));
-    final head = x0 + (x1 - x0) * eased;
-    // The ribbon: the ride's own stretch — it grows with the movement
-    // and gathers back as the head arrives, never shorter than the dash
-    // it rests as.
-    final ride = (t.clamp(0.0, 1.0) * (1 - eased)).clamp(0.0, 1.0);
-    final stretch = (x1 - x0).abs() * ride;
-    final width = (22.0 + stretch).clamp(22.0, span);
-    final left = (head - width / 2).clamp(0.0, span - width);
-    final rrect = RRect.fromRectAndCorners(
-      Rect.fromLTWH(left, 0, width, size.height),
-      topLeft: const Radius.circular(2),
-      topRight: const Radius.circular(2),
-      bottomLeft: const Radius.circular(2),
-      bottomRight: const Radius.circular(2),
-    );
-    // The glow first, the dash over it: the blurred pass spreads a soft
-    // halo around the hair, the sharp pass keeps its own clean read.
-    canvas.drawRRect(
-      rrect,
-      Paint()
-        ..color = color.withValues(alpha: 0.45)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3)
-        ..isAntiAlias = true,
-    );
-    canvas.drawRRect(
-      rrect,
-      Paint()
-        ..color = color
-        ..style = PaintingStyle.fill
-        ..isAntiAlias = true,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_CometPainter old) =>
-      old.from != from || old.to != to || old.t != t || old.color != color;
-}
-
-/// The landing spark: where the comet's head touches down, a small ring
-/// opens and three rays ride a little way out, all fading as they go —
-/// the arrival felt, then gone in under half a second. Painted behind
-/// the seats, at the hair's own height, on the same mirrored geometry
-/// the comet rides. While it rests (its life at 0, and again at 1) it
-/// paints nothing at all, so the still worlds and the resting bar draw
-/// exactly what they always drew.
-class _SparkPainter extends CustomPainter {
-  const _SparkPainter({
-    required this.x,
-    required this.t,
-    required this.color,
-  });
-
-  /// The landing seat's visual center, as a fraction of the width.
-  final double x;
-
-  /// The spark's own life, 0..1.
-  final double t;
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (t <= 0.0 || t >= 1.0) return;
-    final fade = (1.0 - t).clamp(0.0, 1.0);
-    final eased = Curves.easeOutCubic.transform(t);
-    final cx = x.clamp(0.0, 1.0) * size.width;
-    const cy = 1.5;
-    // The ring: it opens from the dash's own height outward, thinning
-    // with the fade.
-    canvas.drawCircle(
-      Offset(cx, cy),
-      2.0 + 9.0 * eased,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.2
-        ..color = color.withValues(alpha: 0.8 * fade)
-        ..isAntiAlias = true,
-    );
-    // The rays: three short strokes fanning downward, riding out as the
-    // ring opens — the arrival's own little crown.
-    final ray = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.4
-      ..strokeCap = StrokeCap.round
-      ..color = color.withValues(alpha: 0.7 * fade)
-      ..isAntiAlias = true;
-    const angles = [-0.5, 0.0, 0.5];
-    for (final angle in angles) {
-      final dir = Offset(math.sin(angle), math.cos(angle));
-      final start = 3.0 + 4.0 * eased;
-      canvas.drawLine(
-        Offset(cx, cy) + dir * start,
-        Offset(cx, cy) + dir * (start + 3.0 + 6.0 * eased),
-        ray,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_SparkPainter old) =>
-      old.t != t || old.x != x || old.color != color;
 }

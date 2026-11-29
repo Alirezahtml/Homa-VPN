@@ -987,5 +987,11 @@
   "wn81Fixes": "Hướng dẫn pin và mức dùng từng ứng dụng giờ nghe thấy lần trở lại: cấp quyền, quay lại, và trang nói ngay — không cần mở lại. Trang nhật ký nói khi lõi vắng bóng thay vì mở vào một hộp trống, giữ những dòng cuối của phiên, và nhật ký có thể chia sẻ trọn vẹn từ điện thoại.",
   "wn81Nav": "Thanh có thêm tia hạ cánh: khi sao chổi của lựa chọn chạm ghế đã chọn, một vòng nhỏ cùng tia của nó mở ra rồi tan. Và trong các ngôn ngữ từ phải sang trái, sao chổi giờ hạ xuống đúng ghế ngón tay đã chọn — sợi tóc và ánh sáng đã không đồng lòng ở đó.",
   "wn81About": "Trang Giới thiệu khoác căn phòng riêng: logo thở trong vòng màu của chủ đề, tên đọc bằng giọng hiển thị, phiên bản ngồi như hạt nhãn, và ghi chú Play Protect đứng sau lá chắn của riêng nó.",
-  "wn81Font": "Những chữ khoác giọng mới: Rubik với nét tròn mang các ngôn ngữ Latin và tiếng Nga, còn Lalezar — giọng của áp phích — mang tiêu đề Ba Tư và Ả Rập. Mỗi ngôn ngữ vẫn đọc trọn vẹn bằng mặt chữ ứng dụng mang theo."
+  "wn81Font": "Những chữ khoác giọng mới: Rubik với nét tròn mang các ngôn ngữ Latin và tiếng Nga, còn Lalezar — giọng của áp phích — mang tiêu đề Ba Tư và Ả Rập. Mỗi ngôn ngữ vẫn đọc trọn vẹn bằng mặt chữ ứng dụng mang theo.",
+  "urShareFailed": "Không đặt được chế độ chia sẻ — lõi không trả lời. Hãy kết nối VPN rồi thử lại.",
+  "urWifiGuardLocationOff": "Đã có quyền nhưng dịch vụ định vị của hệ thống đang tắt — Android ẩn tên Wi-Fi cho đến khi bật chúng. Hãy bật định vị rồi quay lại.",
+  "urWifiGuardOpenLocation": "Mở cài đặt vị trí",
+  "wn82Fixes": "Trang sử dụng giờ đứng trong chính danh sách của hệ thống: tệp kê khai tuyên bố quyền truy cập sử dụng, nên ứng dụng xuất hiện trong «Ứng dụng có quyền truy cập sử dụng» và cuối cùng có thể bật công tắc. Chia sẻ điểm phát sóng và người gác Wi-Fi nói bằng lời thay vì văn bản ngoại lệ, và người gác mang cánh cửa tới dịch vụ định vị khi tên Wi-Fi ẩn sau chúng.",
+  "wn82Improved": "Trang giới thiệu mang bố cục của chính nhà tạo ra: wordmark trên tấm trắng của nó — vòng hào quang đã biến mất — tên, chip phiên bản và ghi chú trong một cột sạch. Điều hướng giờ lơ lửng: một dock trên đáy màn hình, ghế được chọn đeo vòng gradient của ứng dụng.",
+  "wn82Added": "Chế độ sáng chạm tới mọi trang: ngày của thiết kế ur là đêm của nó được đọc lại trên giấy — thẻ trắng trên nền nhạt, cùng hồng và xanh được đào sâu vừa đủ để vẫn đọc được. Lựa chọn Sáng trong cài đặt chủ đề giờ làm đúng như nó nói."
 }

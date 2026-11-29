@@ -28,6 +28,7 @@ import 'settings_page.dart';
 import 'sound.dart' show AppSounds, SoundCue, SoundRoutes;
 import 'welcome_page.dart';
 import 'widgets.dart';
+import 'ur_kit.dart' show UrPalette, UrTokens;
 
 ThemeData _theme(Brightness brightness, Locale locale, Color? accent) {
   final dark = brightness == Brightness.dark;
@@ -330,16 +331,19 @@ class VpnApp extends StatelessWidget {
       // The theme depends on the resolved language for its font.
       builder: (context, child) {
         final locale = Localizations.localeOf(context);
-        // The ur look ships dark only: whatever the mode setting says, the
-        // night wears the app while the ur design stands (its palette has
-        // no day — the day it carries is the same stock, one lighter blue).
-        final dark = AppDesign.resolve(settings.homeDesign).key == 'ur' ||
-            switch (settings.themeMode) {
-              ThemeMode.dark => true,
-              ThemeMode.light => false,
-              ThemeMode.system =>
-                MediaQuery.platformBrightnessOf(context) == Brightness.dark,
-            };
+        // The mode the user (or the system) asked for, honored by every
+        // design now: the ur design carries a full day of its own — the
+        // paper re-read of its night stock — so the switch reaches it too.
+        final dark = switch (settings.themeMode) {
+          ThemeMode.dark => true,
+          ThemeMode.light => false,
+          ThemeMode.system =>
+            MediaQuery.platformBrightnessOf(context) == Brightness.dark,
+        };
+        // The ur design's own palette follows the mode: the night stock
+        // on the dark side, the paper re-read on the light. The app's
+        // builder is the one hand that points the tokens.
+        UrTokens.palette = dark ? UrPalette.night : UrPalette.day;
         // The static status colors (the problem boxes, the home's lights)
         // read the same accent the scheme carries; this build is the one
         // place both are decided, so they never disagree. The design is

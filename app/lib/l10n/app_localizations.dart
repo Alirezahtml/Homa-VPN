@@ -5378,6 +5378,8 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'1. Turn on this phone\'s hotspot\n2. Connect the other device to the hotspot\n3. On that device, open the Wi-Fi network\'s proxy and choose Manual\n4. Set the server to the address above — the same address answers SOCKS5 too'**
   String get urShareSteps;
+  /// No description provided for @urShareFailed.
+  String get urShareFailed;
 
   /// No description provided for @urShareNote.
   ///
@@ -5625,6 +5627,10 @@ abstract class AppLocalizations {
   String get urWifiGuardLocation;
   /// No description provided for @urWifiGuardAllow.
   String get urWifiGuardAllow;
+  /// No description provided for @urWifiGuardLocationOff.
+  String get urWifiGuardLocationOff;
+  /// No description provided for @urWifiGuardOpenLocation.
+  String get urWifiGuardOpenLocation;
   /// No description provided for @urWifiGuardNote.
   String get urWifiGuardNote;
   /// No description provided for @wn79Guard.
@@ -5658,6 +5664,12 @@ abstract class AppLocalizations {
 
   /// No description provided for @wn81Font.
   String get wn81Font;
+  /// No description provided for @wn82Fixes.
+  String get wn82Fixes;
+  /// No description provided for @wn82Improved.
+  String get wn82Improved;
+  /// No description provided for @wn82Added.
+  String get wn82Added;
 
 
 

@@ -84,6 +84,11 @@ object WifiGuard {
             "tunnel" to CoreService.on,
             "connected" to CoreService.connected,
             "locationAllowed" to location,
+            // The system's location services: the Wi-Fi's name hides
+            // behind them too — the permission alone is not enough, and
+            // the page carries the word (and the door) when they stand
+            // off, so "no name" stops reading as "the guard broke".
+            "locationServices" to locationServices(context),
             "connectOnWifi" to p.getBoolean(ON_WIFI, false),
             "connectOnCellular" to p.getBoolean(ON_CELL, false),
             "leaveTrusted" to p.getBoolean(LEAVE_TRUSTED, false),
@@ -91,6 +96,15 @@ object WifiGuard {
             "isTrusted" to (ssid != null && ssid in trusted(context)),
         )
     }
+
+    /** Whether the system's location services stand on: the SSID hides
+        without them even where the permission stands. */
+    private fun locationServices(context: Context): Boolean = runCatching {
+        android.provider.Settings.Secure.getInt(
+            context.contentResolver,
+            android.provider.Settings.Secure.LOCATION_MODE,
+        ) != android.provider.Settings.Secure.LOCATION_MODE_OFF
+    }.getOrDefault(true)
 
     fun setConnectOnWifi(context: Context, on: Boolean) {
         prefs(context).edit().putBoolean(ON_WIFI, on).apply()

@@ -122,7 +122,7 @@ class _AboutPageState extends State<AboutPage> {
         PageTitle(l.navAbout),
         const SizedBox(height: 20),
         // The identity: who this app is, in one card of its own — the
-        // logo breathing in its ring, the name in the display's voice,
+        // wordmark on its white plate, the name in the display's voice,
         // the build as a chip, and the note that says what the app is.
         // The Column centers itself: the card stretches its children to
         // the whole width, so the block sits in its true middle.
@@ -130,12 +130,38 @@ class _AboutPageState extends State<AboutPage> {
           Panel(
             child: Column(
               children: [
-                // The logo breathes inside its own ring: a soft halo of
-                // the theme's own color, swelling and settling — the
-                // reduce-motion world holds the breath and keeps the
-                // ring. The logo is the same night tile it always was.
-                const _GlowRing(child: AppLogo(size: 64)),
-                const SizedBox(height: 12),
+                // The mark, the way the maker drew it: the wordmark's
+                // black letters standing on their white tile — no ring,
+                // no halo, one quiet plate the page's own ground holds.
+                // A hairline border keeps the tile from vanishing into
+                // the light theme's page.
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 26,
+                    vertical: 20,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(26),
+                    border: Border.all(
+                      color: theme.brightness == Brightness.dark
+                          ? Colors.white.withValues(alpha: 0.14)
+                          : theme.colorScheme.outlineVariant.withValues(
+                              alpha: 0.8,
+                            ),
+                    ),
+                  ),
+                  child: Image.asset(
+                    // The day's own art: the near-black letters the
+                    // white plate was drawn for — the theme's wordmark
+                    // would put the white art on the white tile.
+                    'assets/wordmark.png',
+                    height: 52,
+                    filterQuality: FilterQuality.medium,
+                    excludeFromSemantics: true,
+                  ),
+                ),
+                const SizedBox(height: 16),
                 // The name reads in the display's own voice — the face
                 // the home's state word wears, not the page's default.
                 Text(
@@ -146,7 +172,7 @@ class _AboutPageState extends State<AboutPage> {
                     fontWeight: FontWeight.w800,
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 10),
                 // The build, as a chip: the number the update check and
                 // the release notes speak, in the display's own voice.
                 Container(
@@ -532,88 +558,6 @@ class _Line extends StatelessWidget {
           textDirection: TextDirection.ltr,
         ),
       ],
-    );
-  }
-}
-
-/// The hero's own ring: the logo's halo, a breath of the theme's own
-/// color swelling and settling around the identity — quiet enough to
-/// live on a page people open once, alive enough to say "this is the
-/// app's own room". The reduce-motion world holds the breath and keeps
-/// the ring.
-class _GlowRing extends StatefulWidget {
-  const _GlowRing({required this.child});
-
-  final Widget child;
-
-  @override
-  State<_GlowRing> createState() => _GlowRingState();
-}
-
-class _GlowRingState extends State<_GlowRing>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _breath = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 2800),
-    value: 0.5,
-  );
-
-  @override
-  void initState() {
-    super.initState();
-    if (!WidgetsBinding
-        .instance
-        .platformDispatcher
-        .accessibilityFeatures
-        .disableAnimations) {
-      _breath.repeat(reverse: true);
-    }
-  }
-
-  @override
-  void dispose() {
-    _breath.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return AnimatedBuilder(
-      animation: _breath,
-      builder: (context, child) {
-        final t = MediaQuery.of(context).disableAnimations
-            ? 0.5
-            : Curves.easeInOut.transform(_breath.value);
-        return Container(
-          width: 108,
-          height: 108,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: RadialGradient(
-              colors: [
-                theme.colorScheme.primary.withValues(alpha: 0.16 + 0.10 * t),
-                theme.colorScheme.primary.withValues(alpha: 0.0),
-              ],
-            ),
-          ),
-          alignment: Alignment.center,
-          child: child,
-        );
-      },
-      child: Container(
-        width: 92,
-        height: 92,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(
-            color: theme.colorScheme.primary.withValues(alpha: 0.35),
-            width: 1.2,
-          ),
-        ),
-        alignment: Alignment.center,
-        child: widget.child,
-      ),
     );
   }
 }

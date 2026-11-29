@@ -2922,6 +2922,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get urShareSteps =>
+  String get urShareFailed => '无法开启共享 — 核心没有响应。请连接 VPN 后重试。';
       '1. 打开手机的热点\n2. 把另一台设备连接到热点\n3. 在那台设备上，打开该 Wi-Fi 网络的代理并选择手动\n4. 把上面的地址填入服务器——同一地址也支持 SOCKS5';
 
   @override
@@ -3114,6 +3115,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get urWifiGuardLocation => '在位置权限到位之前，Android 会隐藏网络的名称——守望需要它来分辨各个网络。位置从不被读取。';
   @override
   String get urWifiGuardAllow => '允许位置';
+  String get urWifiGuardLocationOff => '权限已授予，但系统的定位服务处于关闭状态 — 在其开启前，Android 会隐藏 Wi-Fi 名称。请打开定位后返回。';
+  String get urWifiGuardOpenLocation => '開啟位置資訊設定';
   @override
   String get urWifiGuardNote => '守望在应用活着时倾听：隧道开启时始终清醒，隧道关闭时只要应用还开着或在最近任务里就有回应。应用下次打开时，规则会落到手机当前所在的网络上。从应用本身手动关闭，会让连接规则在同一网络上安静半小时。';
   @override
@@ -3142,6 +3145,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wn81About => '关于页穿上了自己的房间：标志在主题色的光环里呼吸，名称用展示字体朗读，版本号坐成一枚小片，Play Protect 的说明站在它自己的盾牌之后。';
   @override
   String get wn81Font => '文字换上了新的声音：圆润的 Rubik 承担拉丁语言与俄文，海报般的 Lalezar 承担波斯文与阿拉伯文的标题。每种语言依然完整地读在应用自带的一副字体里。';
+  String get wn82Fixes => '使用情况页现在出现在系统自己的列表里：清单文件已声明「使用情况访问权」权限，应用终于出现在“有权查看使用情况的应用”列表中，开关终于可以打开了。热点共享与 Wi-Fi 守卫改用文字说明而非异常文本；当 Wi-Fi 名称被隐藏在定位服务之后时，守卫还带来打开定位服务的入口。';
+  String get wn82Improved => '關於頁換上作者自己的版面：白色底板上的字標 — 光環圓環已移除 — 名稱、版本徽章與說明排在同一根乾淨的直欄裡。導覽現在浮動：螢幕底緣上方的底座，被選中的座位戴上應用程式自己的漸層光環。';
+  String get wn82Added => '淺色模式抵達每一頁：ur 設計的白晝是它的黑夜在紙上的重讀 — 蒼白底色上的白色卡片，同樣的粉紅與藍色加深到恰好保持清晰。主題設定裡的「淺色」選項現在說到做到。';
 
   @override
   String get wn72Settings =>
@@ -6099,6 +6105,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get urShareSteps =>
+  String get urShareFailed => '無法設定共用 — 核心沒有回應。請連線 VPN 後再試一次。';
       '1. 開啟手機的熱點\n2. 把另一台裝置連上熱點\n3. 在那台裝置上，開啟該 Wi-Fi 網路的代理並選擇手動\n4. 把上面的位址填入伺服器——同一位址也支援 SOCKS5';
 
   @override
@@ -6292,6 +6299,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get urWifiGuardLocation => '在位置权限到位之前，Android 会隐藏网络的名称——守望需要它来分辨各个网络。位置从不被读取。';
   @override
   String get urWifiGuardAllow => '允许位置';
+  String get urWifiGuardLocationOff => '權限已授予，但系統的定位服務處於關閉狀態 — 在其開啟前，Android 會隱藏 Wi-Fi 名稱。請開啟定位後返回。';
+  String get urWifiGuardOpenLocation => '開啟位置資訊設定';
   @override
   String get urWifiGuardNote => '守望在应用活着时倾听：隧道开启时始终清醒，隧道关闭时只要应用还开着或在最近任务里就有回应。应用下次打开时，规则会落到手机当前所在的网络上。从应用本身手动关闭，会让连接规则在同一网络上安静半小时。';
   @override
@@ -6320,6 +6329,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get wn81About => '關於頁穿上了自己的房間：標誌在主題色的光環裡呼吸，名稱以展示字體朗讀，版本號坐成一枚小片，Play Protect 的說明站在它自己的盾牌之後。';
   @override
   String get wn81Font => '文字換上了新的聲音：圓潤的 Rubik 承擔拉丁語言與俄文，海報般的 Lalezar 承擔波斯文與阿拉伯文的標題。每種語言依然完整地讀在應用自帶的一副字體裡。';
+  String get wn82Fixes => '使用情況頁現在出現在系統自己的清單裡：資訊清單檔案已宣告「使用情況存取權」權限，應用程式終於出現在「可查看使用情況的應用程式」清單中，開關終於可以開啟。熱點共用與 Wi-Fi 防護改以文字說明而非例外文字；當 Wi-Fi 名稱被隱藏在定位服務之後時，防護還帶來開啟定位服務的入口。';
+  String get wn82Improved => '關於頁換上作者自己的版面：白色底板上的字標 — 光環圓環已移除 — 名稱、版本徽章與說明排在同一根乾淨的直欄裡。導覽現在浮動：螢幕底緣上方的底座，被選中的座位戴上應用程式自己的漸層光環。';
+  String get wn82Added => '淺色模式抵達每一頁：ur 設計的白晝是它的黑夜在紙上的重讀 — 蒼白底色上的白色卡片，同樣的粉紅與藍色加深到恰好保持清晰。主題設定裡的「淺色」選項現在說到做到。';
 
   @override
   String get wn72Settings =>

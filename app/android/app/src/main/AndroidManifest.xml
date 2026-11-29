@@ -4,6 +4,17 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- The per-app usage page reads the system's own data accounting
+         behind the Usage access permission. The system's page for that
+         permission lists only the apps that declare this stat's permit —
+         without the declaration the app never stood in the list, and the
+         toggle could not be reached at all. The permit is a normal one
+         (an app-op the user grants by hand); the ignore silences the
+         lint that protects the protected few. -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        xmlns:tools="http://schemas.android.com/tools"
+        tools:ignore="ProtectedPermissions" />
     <!-- The app's own updates: a newer version downloads by itself, then
          Android's installer asks to install it. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />

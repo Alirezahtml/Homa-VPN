@@ -267,28 +267,29 @@ class DesignTheme {
     ),
   );
 
-  /// The ur: the URnetwork's own look, re-read for this app — the
-  /// near-black canvases (one shade for every layer, never pure gray),
-  /// the electric blue's light and the pink's mark, and the hairline
-  /// borders at twelve percent white. The look is always dark, the way
-  /// URnetwork ships; the day keeps the same stock with a lighter blue.
+  /// The ur: the URnetwork's own look, re-read for this app — the night
+  /// keeps the near-black canvases (one shade for every layer, never
+  /// pure gray) with the electric blue's light and the pink's mark; the
+  /// day is the same stock on paper: the pale ground under the white
+  /// cards, the near-black ink, and the two hues stepped deep enough to
+  /// keep their read on the light.
   static const ur = DesignTheme._(
     key: 'ur',
     day: DesignLook(
-      scaffold: Color(0xFF101010),
-      scaffoldBottom: Color(0xFF0B0B0B),
-      surface: Color(0xFF1C1C1C),
-      surfaceHigh: Color(0xFF262626),
-      containerHighest: Color(0xFF1C1C1C),
-      ink: Color(0xFFF8F8F8),
-      muted: Color(0xFF989898),
-      outline: Color(0xFF2E2E2E),
-      accent: Color(0xFF2A60FF),
+      scaffold: Color(0xFFF4F4F6),
+      scaffoldBottom: Color(0xFFECECEF),
+      surface: Color(0xFFFFFFFF),
+      surfaceHigh: Color(0xFFF7F7F9),
+      containerHighest: Color(0xFFF1F1F4),
+      ink: Color(0xFF161616),
+      muted: Color(0xFF6C6C70),
+      outline: Color(0xFFE3E3E8),
+      accent: Color(0xFF3D63E8),
       cardShadow: [],
-      homeTop: Color(0xFF101010),
-      homeBottom: Color(0xFF0B0B0B),
-      homeCard: Color(0xFF1C1C1C),
-      homeCardBorder: Color(0xFF2E2E2E),
+      homeTop: Color(0xFFF4F4F6),
+      homeBottom: Color(0xFFECECEF),
+      homeCard: Color(0xFFFFFFFF),
+      homeCardBorder: Color(0xFFE3E3E8),
     ),
     night: DesignLook(
       scaffold: Color(0xFF101010),

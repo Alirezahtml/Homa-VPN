@@ -283,7 +283,7 @@ class _UrDnsPageState extends State<UrDnsPage> {
                     formatBytes(used),
                     limit <= 0 ? '∞' : formatBytes(limit),
                   ),
-                  style: const TextStyle(
+                  style:  TextStyle(
                     fontSize: 12.5,
                     color: UrTokens.muted,
                   ),
@@ -409,7 +409,7 @@ class _UrDnsPageState extends State<UrDnsPage> {
               kind,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 10.5, color: UrTokens.muted),
+              style: TextStyle(fontSize: 10.5, color: UrTokens.muted),
             ),
           ),
           const SizedBox(width: 10),
@@ -418,7 +418,7 @@ class _UrDnsPageState extends State<UrDnsPage> {
               // the server reads whole: a long host bends to its own
               // lines instead of wearing an ellipsis
               server,
-              style: const TextStyle(fontSize: 13, color: UrTokens.ink),
+              style: TextStyle(fontSize: 13, color: UrTokens.ink),
             ),
           ),
           IconButton(
@@ -453,7 +453,7 @@ class _UrDnsPageState extends State<UrDnsPage> {
           autofocus: true,
           decoration: InputDecoration(
             hintText: l.dnsManualHint,
-            hintStyle: const TextStyle(fontSize: 12, color: UrTokens.muted),
+            hintStyle: TextStyle(fontSize: 12, color: UrTokens.muted),
           ),
         ),
         actions: [
@@ -493,21 +493,21 @@ class _UrDnsPageState extends State<UrDnsPage> {
             height: 6,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: on ? urStatusGreen : UrTokens.faint.withValues(alpha: 0.4),
+              color: on ? urStatusGreen() : UrTokens.faint.withValues(alpha: 0.4),
             ),
           ),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               label,
-              style: const TextStyle(fontSize: 14.5, color: UrTokens.ink),
+              style:  TextStyle(fontSize: 14.5, color: UrTokens.ink),
             ),
           ),
           Text(
             on ? l.urOn : l.urOff,
             style: TextStyle(
               fontSize: 14,
-              color: on ? urStatusGreen : UrTokens.muted,
+              color: on ? urStatusGreen() : UrTokens.muted,
             ),
           ),
         ],
@@ -527,7 +527,7 @@ class _SectionLabel extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 8),
         child: Text(
           text,
-          style: const TextStyle(fontSize: 12, color: UrTokens.muted),
+          style: TextStyle(fontSize: 12, color: UrTokens.muted),
         ),
       );
 }
@@ -580,7 +580,7 @@ class _NavRow extends StatelessWidget {
                 child: Text(
                   label,
                   style:
-                      const TextStyle(fontSize: 14.5, color: UrTokens.ink),
+                       TextStyle(fontSize: 14.5, color: UrTokens.ink),
                 ),
               ),
               if (value != null && value!.isNotEmpty) ...[
@@ -589,13 +589,13 @@ class _NavRow extends StatelessWidget {
                   child: Text(
                     value!,
                     textAlign: TextAlign.end,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 12.5, color: UrTokens.muted),
                   ),
                 ),
               ],
               if (onTap != null)
-                const Icon(Icons.chevron_right_rounded,
+                 Icon(Icons.chevron_right_rounded,
                     size: 20, color: UrTokens.muted),
             ],
           ),
@@ -623,13 +623,13 @@ class _NavInline extends StatelessWidget {
           children: [
             Text(
               label,
-              style: const TextStyle(fontSize: 13, color: UrTokens.muted),
+              style: TextStyle(fontSize: 13, color: UrTokens.muted),
             ),
             if (value.isNotEmpty) ...[
               const SizedBox(width: 6),
               Text(
                 value,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: UrTokens.ink,
@@ -637,7 +637,7 @@ class _NavInline extends StatelessWidget {
               ),
             ],
             const SizedBox(width: 2),
-            const Icon(
+             Icon(
               Icons.chevron_right_rounded,
               size: 18,
               color: UrTokens.muted,
@@ -674,13 +674,13 @@ class _SwitchRow extends StatelessWidget {
                 Text(
                   label,
                   style:
-                      const TextStyle(fontSize: 14.5, color: UrTokens.ink),
+                       TextStyle(fontSize: 14.5, color: UrTokens.ink),
                 ),
                 if (subtitle != null) ...[
                   const SizedBox(height: 2),
                   Text(
                     subtitle!,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 12, color: UrTokens.muted),
                   ),
                 ],
@@ -729,14 +729,14 @@ class _Tile extends StatelessWidget {
               Expanded(
                 child: Text(
                   label,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14.5,
                     color: UrTokens.ink,
                   ),
                 ),
               ),
               if (selected)
-                const Icon(Icons.check_rounded, size: 18, color: UrTokens.pink),
+                 Icon(Icons.check_rounded, size: 18, color: UrTokens.pink),
             ],
           ),
         ),

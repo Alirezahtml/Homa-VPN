@@ -34,15 +34,27 @@ import 'widgets.dart' show runShowingErrors;
 /// The carriers' brand colors, the original's own mapping
 /// (stats/TransportStatusPresentation.kt): H3 the green, HTTP/1 and HTTP/2
 /// the pale blue, the queued bucket the muted gray — coral is deliberately
-/// left out so the bar never reads as the blocked chart.
-const _h3Color = Color(0xFF87FB67); // Green300
-const _h1Color = Color(0xFFD6E6F4); // BlueLight (Blue200)
-const _h2Color = Color(0xFFA4C4F4); // Blue300, between the two blues
-const _queuedColor = Color(0xFF5A5A5A);
+/// left out so the bar never reads as the blocked chart. The night keeps
+/// the original's stock; the day steps the hues deep so the chart keeps
+/// its read on the paper. The app's theme builder is the hand that
+/// points [UrTokens] at the mode, so the getters ride the same switch.
+Color _h3Color() => UrTokens.palette.isDay
+    ? const Color(0xFF1B8A3A) // the leaf's own green
+    : const Color(0xFF87FB67); // Green300
+Color _h1Color() => UrTokens.palette.isDay
+    ? const Color(0xFF3D63E8) // the brand blue, deep
+    : const Color(0xFFD6E6F4); // BlueLight (Blue200)
+Color _h2Color() => UrTokens.palette.isDay
+    ? const Color(0xFF5B84D6) // between the deep and the mid
+    : const Color(0xFFA4C4F4); // Blue300, between the two blues
+Color _queuedColor() => UrTokens.palette.isDay
+    ? const Color(0xFFA6A6AC)
+    : const Color(0xFF5A5A5A);
 
 /// The status rows' green: the dot and the word when a row is on (the
-/// original's Green300, shared with the DNS page).
-const urStatusGreen = Color(0xFF87FB67); // Green300
+/// original's Green300 on the night, the deep leaf on the day — shared
+/// with the DNS page).
+Color urStatusGreen() => _h3Color();
 
 /// The bar's own measures: eight points tall, one second of tween, the
 /// legend's dot at six.
@@ -85,9 +97,9 @@ List<TransportShare> transportShares(
       TransportShare(
         t.toUpperCase(),
         switch (t) {
-          'h3' => _h3Color,
-          'h2' => _h2Color,
-          _ => _h1Color,
+          'h3' => _h3Color(),
+          'h2' => _h2Color(),
+          _ => _h1Color(),
         },
         n,
         n > 0,
@@ -101,7 +113,7 @@ List<TransportShare> transportShares(
     if (!known.contains(e.key)) other += e.value;
   }
   if (other > 0) {
-    shares.add(TransportShare('Q', _queuedColor, other, true));
+    shares.add(TransportShare('Q', _queuedColor(), other, true));
   }
   // The configured carrier with no connection yet: the footer's hollow dot.
   if (open == 0 && configured.isNotEmpty) {
@@ -144,7 +156,7 @@ class UrTransportBar extends StatelessWidget {
             Expanded(
               child: Text(
                 l.urTransports,
-                style: const TextStyle(
+                style:  TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w500,
                   color: UrTokens.muted,
@@ -153,7 +165,7 @@ class UrTransportBar extends StatelessWidget {
             ),
             Text(
               open > 0 ? l.connectionsOpen(open) : l.urNoData,
-              style: const TextStyle(
+              style:  TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w500,
                 color: UrTokens.faint,
@@ -215,7 +227,7 @@ class UrTransportBar extends StatelessWidget {
               children: [
                 Text(
                   l.urTransportUnused,
-                  style: const TextStyle(
+                  style:  TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
                     color: UrTokens.faint,
@@ -254,7 +266,7 @@ class UrTransportBar extends StatelessWidget {
           const SizedBox(width: 5),
           Text(
             label,
-            style: const TextStyle(
+            style:  TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w500,
               color: UrTokens.ink,
@@ -378,13 +390,13 @@ class UrSplitPanel extends StatelessWidget {
                 Expanded(
                   child: Text(
                     text,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 14,
                       color: UrTokens.ink,
                     ),
                   ),
                 ),
-                const Icon(
+                 Icon(
                   Icons.chevron_right_rounded,
                   size: 16,
                   color: UrTokens.faint,
@@ -479,7 +491,7 @@ class _UrLocalStatsCardState extends State<UrLocalStatsCard> {
             child: Center(
               child: Text(
                 l.urNoData,
-                style: const TextStyle(fontSize: 12.5, color: UrTokens.muted),
+                style: TextStyle(fontSize: 12.5, color: UrTokens.muted),
               ),
             ),
           )
@@ -496,12 +508,12 @@ class _UrLocalStatsCardState extends State<UrLocalStatsCard> {
           children: [
             Text(
               l.urDirectTraffic,
-              style: const TextStyle(fontSize: 13.5, color: UrTokens.muted),
+              style: TextStyle(fontSize: 13.5, color: UrTokens.muted),
             ),
             const Spacer(),
             Text(
               '${ltr(formatBytes(_directUp))} ↑ · ${ltr(formatBytes(_directDown))} ↓',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13.5,
                 fontWeight: FontWeight.w700,
                 color: UrTokens.ink,
@@ -512,7 +524,7 @@ class _UrLocalStatsCardState extends State<UrLocalStatsCard> {
         const SizedBox(height: 8),
         Text(
           l.urSplitRulesCount(count),
-          style: const TextStyle(fontSize: 14, color: UrTokens.ink),
+          style: TextStyle(fontSize: 14, color: UrTokens.ink),
         ),
       ],
     );
@@ -703,13 +715,13 @@ class _UrDnsCardState extends State<UrDnsCard> {
       children: [
         Text(
           summary,
-          style: const TextStyle(fontSize: 14, color: UrTokens.ink),
+          style: TextStyle(fontSize: 14, color: UrTokens.ink),
         ),
         const SizedBox(height: 10),
         if (config == null)
           Text(
             l.urNoData,
-            style: const TextStyle(fontSize: 13.5, color: UrTokens.faint),
+            style: TextStyle(fontSize: 13.5, color: UrTokens.faint),
           )
         else ...[
           _statusRow(l.urDnsRowDoh, doh),
@@ -733,21 +745,21 @@ class _UrDnsCardState extends State<UrDnsCard> {
             height: 6,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: on ? urStatusGreen : UrTokens.faint.withValues(alpha: 0.4),
+              color: on ? urStatusGreen() : UrTokens.faint.withValues(alpha: 0.4),
             ),
           ),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               label,
-              style: const TextStyle(fontSize: 14, color: UrTokens.ink),
+              style:  TextStyle(fontSize: 14, color: UrTokens.ink),
             ),
           ),
           Text(
             on ? AppLocalizations.of(context).urOn : AppLocalizations.of(context).urOff,
             style: TextStyle(
               fontSize: 14,
-              color: on ? urStatusGreen : UrTokens.muted,
+              color: on ? urStatusGreen() : UrTokens.muted,
             ),
           ),
         ],
@@ -840,12 +852,12 @@ class _UrBlockerPanelState extends State<UrBlockerPanel> {
                 const SizedBox(height: 10),
                 Text(
                   l.urDnsBlocker,
-                  style: const TextStyle(fontSize: 14.5, color: UrTokens.ink),
+                  style:  TextStyle(fontSize: 14.5, color: UrTokens.ink),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   l.urDnsBlockerNote,
-                  style: const TextStyle(fontSize: 12, color: UrTokens.muted),
+                  style:  TextStyle(fontSize: 12, color: UrTokens.muted),
                 ),
                 const SizedBox(height: 10),
               ],
@@ -892,7 +904,7 @@ class _StatsCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                     letterSpacing: 0.3,
@@ -900,7 +912,7 @@ class _StatsCard extends StatelessWidget {
                   ),
                 ),
               ),
-              const Icon(
+               Icon(
                 Icons.chevron_right_rounded,
                 size: 16,
                 color: UrTokens.faint,

@@ -134,7 +134,7 @@ class _UrServerTile extends StatelessWidget {
                   Expanded(
                     child: Text(
                       row.name,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14.5,
                         height: 1.25,
                         fontWeight: FontWeight.w600,
@@ -148,7 +148,7 @@ class _UrServerTile extends StatelessWidget {
                   // chosen row's check — an idle row gives the name its
                   // room, so a short name never breaks mid-word.
                   if (row.busy)
-                    const SizedBox.square(
+                     SizedBox.square(
                       dimension: 20,
                       child: Padding(
                         padding: EdgeInsets.all(3),
@@ -160,7 +160,7 @@ class _UrServerTile extends StatelessWidget {
                     )
                   else if (selected) ...[
                     const SizedBox(width: 6),
-                    const Icon(
+                     Icon(
                       Icons.check_circle_rounded,
                       size: 20,
                       color: UrTokens.pink,

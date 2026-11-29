@@ -3099,6 +3099,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get urShareSteps =>
+  String get urShareFailed => 'Paylaşım qurulmadı — nüvə cavab vermədi. VPN-i qoşub yenidən cəhd edin.';
       '1. Telefonun hotspotunu yandırın\n2. Digər cihazı hotspota qoşun\n3. O cihazda Wi-Fi şəbəkəsinin proksisini açıb Manual seçin\n4. Serverə yuxarıdakı ünvanı qoyun — eyni ünvan SOCKS5-ə də cavab verir';
 
   @override
@@ -3292,6 +3293,8 @@ class AppLocalizationsAz extends AppLocalizations {
   String get urWifiGuardLocation => 'Android icazə olmayanda şəbəkənin adını gizlədir — qarovçu şəbəkələri ayırd etmək üçün ona ehtiyac duyur. Məkan heç vaxt oxunmur.';
   @override
   String get urWifiGuardAllow => 'Məkana icazə';
+  String get urWifiGuardLocationOff => 'İcazə var, amma sistemin məkan xidmətləri söndür — Android Wi-Fi-nin adını onlar yanana qədər gizlədir. Məkanı yandırıb geri qayıdın.';
+  String get urWifiGuardOpenLocation => 'Məkan parametrlərini aç';
   @override
   String get urWifiGuardNote => 'Qarovçu tətbiq yaşadıqca dinləyir: tunel yananda həmişə oyaqdır, tunel sönülü olanda tətbiq açıq və ya son işlərdə qalanda cavab verir. Tətbiqin yenidən açılışı qaydaları indiki şəbəkəyə bağlayır. Tətbiqin öz əli ilə söndürmə yarım saat eyni şəbəkədə qoşulma qaydalarını sakit saxlayır.';
   @override
@@ -3320,6 +3323,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get wn81About => '«Haqqında» səhifəsi öz otağını geyindi: loqo temanın rəngində halqanın içində nəfəs alır, ad nümayişin səsi ilə oxunur, buraxılış nişanda oturur, Play Protect qeydi öz qalxanı arxasında dayanıb.';
   @override
   String get wn81Font => 'Sözlər yeni səs geyindi: Rubik yuvarlaq səsi ilə latın dillərini və rus dilini daşıyır, Lalezar isə — plakatın səsi — fars və ərəb başlıqlarını. Hər dil yenə tətbiqin özü ilə gətirdiyi şriftlə tam oxunur.';
+  String get wn82Fixes => 'İstifadə səhifəsi artıq sistemin öz siyahısında dayanır: manifest İstifadəyə giriş icazəsini bəyan edir, ona görə tətbiq «İstifadəyə giriş olan tətbiqlər» siyahısında görünür və açarı nəhayət keçirmək olar. Hotspot paylaşımı və Wi-Fi qoruyucusu istisna mətnləri əvəzinə sözlə danışır, qoruyucu Wi-Fi adı arxasında gizləndikdə məkan xidmətlərinin qapısını da saxlayır.';
+  String get wn82Improved => 'Haqqında səhifəsi yaradıcının öz düzümünü geyinir: ağ lövhə üstündə söz nişanı — halə halqası getdi — ad, versiya çipi və qeyd bir təmiz sütunda. Naviqasiya indi üzən: ekranın dibi üstündə dok, seçilmiş oturacaq tətbiqin öz qradiyentinin halqasını geyir.';
+  String get wn82Added => 'İşıq rejimi hər səhifəyə çatır: ur dizaynının gündüzü gecesinin kağızda yenidən oxunuşudur — solğun zəmin üstündə ağ kartlar, eyni çəhrayı və göy oxunuşu saxlamaq üçün kifayət qədər dərinləşib. Tema parametrlərindəki İşıq seçimi indi dediyini edir.';
 
   @override
   String get wn72Settings =>
