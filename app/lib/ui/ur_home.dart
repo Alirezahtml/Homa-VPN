@@ -197,14 +197,26 @@ class _UrHomeState extends State<UrHome> {
     setState(() {});
   }
 
+  /// The walk's own word for "the tunnel is still being made": the
+  /// attempt is pending, or the proxy runs while its confirming test
+  /// came back blocked — a verdict already in hand. A test still in
+  /// flight holds nothing: the tunnel runs, and the button says so the
+  /// moment it does, without waiting behind the verdict's own walk.
+  bool _isConfirming(CoreStatus status) {
+    if (status.connectPending) return true;
+    if (!status.proxyOn || status.state.phase != Phase.running) return false;
+    final test = widget.core.lastTest;
+    if (test == null || !status.isCurrentTest(test)) return false;
+    return !status.confirmedBy(test);
+  }
+
   /// The session's start and the samples' pace: both move only on a state
   /// change, never on a plain refresh.
   void _readSession(CoreStatus? status) {
     if (status == null) return;
     final on = status.proxyOn;
     final running = status.state.phase == Phase.running;
-    final confirming = status.connectPending ||
-        (on && running && !status.confirmedBy(widget.core.lastTest));
+    final confirming = _isConfirming(status);
     final connected = on && running && !confirming;
     if (confirming) {
       _wasConnecting = true;
@@ -264,8 +276,7 @@ class _UrHomeState extends State<UrHome> {
 
     final running = status.state.phase == Phase.running;
     final on = status.proxyOn;
-    final confirming = status.connectPending ||
-        (on && running && !status.confirmedBy(widget.core.lastTest));
+    final confirming = _isConfirming(status);
     final connected = on && running && !confirming;
     final busy = widget.core.switchingProxy || status.connectPending;
     final still = widget.settings.batterySaver ||

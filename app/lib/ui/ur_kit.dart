@@ -275,11 +275,12 @@ class UrNavItem {
 }
 
 /// The classic bottom bar: a full-width bar at the screen's foot, each tab
-/// an icon over its name, the chosen one in the pink. Plain and quiet —
-/// the bar never floats, never glows, never morphs; the page's content
-/// reads over it nowhere. The one ornament the bar allows itself: a slim
-/// pink hair under its top edge, gliding to the chosen tab on the soft
-/// ease, mirroring in the right-to-left languages.
+/// an icon over its name. Plain and quiet — the bar never floats, never
+/// morphs; the page's content reads over it nowhere. Its one idea is that
+/// the light follows the chosen seat: a slim pink hair under the top edge,
+/// a soft stage light behind the icon, and the icon itself lifting into
+/// its own glow — all three gliding to the chosen tab on the soft ease,
+/// mirroring in the right-to-left languages.
 class UrNavBar extends StatelessWidget {
   const UrNavBar({
     super.key,
@@ -296,11 +297,21 @@ class UrNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final rtl = Directionality.of(context) == TextDirection.rtl;
     // Alignment is not direction-aware: in the right-to-left languages the
-    // first tab stands at the right, so the hair's x mirrors too.
+    // first tab stands at the right, so the gliding lights mirror too.
     final x = (items.length <= 1
             ? 0.0
             : (index / (items.length - 1)) * 2 - 1) *
         (rtl ? -1 : 1);
+    Widget seat(Widget child) => AnimatedAlign(
+      duration: const Duration(milliseconds: 260),
+      curve: Curves.easeOutCubic,
+      alignment: Alignment(x, 0),
+      child: FractionallySizedBox(
+        widthFactor: 1 / items.length,
+        heightFactor: 1,
+        child: Center(child: child),
+      ),
+    );
     return Container(
       decoration: const BoxDecoration(
         color: UrTokens.surface,
@@ -312,33 +323,55 @@ class UrNavBar extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             // The chosen tab's hair: three pixels of pink under the top
-            // edge, gliding from seat to seat.
+            // edge, gliding from seat to seat, carrying its own light.
             SizedBox(
               height: 3,
-              child: AnimatedAlign(
-                duration: const Duration(milliseconds: 260),
-                curve: Curves.easeOutCubic,
-                alignment: Alignment(x, 0),
-                child: FractionallySizedBox(
-                  widthFactor: 1 / items.length,
-                  heightFactor: 1,
-                  child: Center(
-                    child: Container(
-                      width: 22,
-                      height: 3,
-                      decoration: BoxDecoration(
-                        color: UrTokens.pink,
-                        borderRadius: BorderRadius.circular(2),
+              child: seat(
+                Container(
+                  width: 22,
+                  height: 3,
+                  decoration: BoxDecoration(
+                    color: UrTokens.pink,
+                    borderRadius: BorderRadius.circular(2),
+                    boxShadow: [
+                      BoxShadow(
+                        color: UrTokens.pink.withValues(alpha: 0.45),
+                        blurRadius: 6,
+                        spreadRadius: -1,
                       ),
-                    ),
+                    ],
                   ),
                 ),
               ),
             ),
-            Row(
+            Stack(
               children: [
-                for (var i = 0; i < items.length; i++)
-                  Expanded(child: _tab(context, i)),
+                // The stage light: the chosen seat's own soft glow, riding
+                // behind the icon so the eye lands where the tunnel's
+                // doors live.
+                Positioned.fill(
+                  child: seat(
+                    Container(
+                      width: 64,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(20),
+                        gradient: RadialGradient(
+                          colors: [
+                            UrTokens.pink.withValues(alpha: 0.14),
+                            UrTokens.pink.withValues(alpha: 0.0),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Row(
+                  children: [
+                    for (var i = 0; i < items.length; i++)
+                      Expanded(child: _tab(context, i)),
+                  ],
+                ),
               ],
             ),
           ],
@@ -358,10 +391,29 @@ class UrNavBar extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              items[i].icon,
-              size: 24,
-              color: selected ? UrTokens.pink : UrTokens.muted,
+            // The chosen icon lifts into its own glow and eases back to
+            // its seat when another tab takes the light.
+            TweenAnimationBuilder<double>(
+              tween: Tween(end: selected ? 1.0 : 0.0),
+              duration: const Duration(milliseconds: 260),
+              curve: Curves.easeOutBack,
+              builder: (context, raw, _) {
+                final t = raw.clamp(0.0, 1.0).toDouble();
+                return Transform.translate(
+                  offset: Offset(0, -2 * raw.clamp(0.0, 1.2).toDouble()),
+                  child: Icon(
+                    items[i].icon,
+                    size: 24,
+                    color: Color.lerp(UrTokens.muted, UrTokens.pink, t),
+                    shadows: [
+                      Shadow(
+                        color: UrTokens.pink.withValues(alpha: 0.40 * t),
+                        blurRadius: 10 * t,
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
             const SizedBox(height: 4),
             Text(

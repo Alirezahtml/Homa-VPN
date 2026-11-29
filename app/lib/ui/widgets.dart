@@ -1284,6 +1284,21 @@ class _ToastNoteState extends State<_ToastNote> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
+    // The note's own words: nothing the page around it wears may leak
+    // in — the style carries every part itself, so no ambient
+    // underline, no foreign face, only the app's own type.
+    final base = Theme.of(context).textTheme.bodyMedium;
+    final noteStyle = TextStyle(
+      inherit: false,
+      color: Colors.white,
+      fontSize: 14.5,
+      height: 1.25,
+      fontWeight: FontWeight.w600,
+      letterSpacing: 0.15,
+      decoration: TextDecoration.none,
+      fontFamily: base?.fontFamily,
+      fontFamilyFallback: base?.fontFamilyFallback,
+    );
     return Stack(
       children: [
         // Nothing blocks the page: the note floats, and a tap on it
@@ -1317,32 +1332,56 @@ class _ToastNoteState extends State<_ToastNote> with TickerProviderStateMixin {
                         // color's own opacity carries the glass look.
                         child: Container(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 18,
+                            horizontal: 14,
                             vertical: 12,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.black.withValues(alpha: 0.82),
-                            borderRadius: BorderRadius.circular(22),
+                            color: Colors.black.withValues(alpha: 0.86),
+                            borderRadius: BorderRadius.circular(24),
                             border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.10),
+                              color: Colors.white.withValues(alpha: 0.12),
                             ),
+                            // the pill lifts off the page: one soft shadow,
+                            // so the note reads over whatever it floats on
+                            boxShadow: const [
+                              BoxShadow(
+                                color: Color(0x59000000),
+                                blurRadius: 18,
+                                offset: Offset(0, 6),
+                                spreadRadius: -2,
+                              ),
+                            ],
                           ),
                           child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  _ToastMarkView(mark: widget.mark, t: _draw),
+                                  // the mark's own seat: a quiet disc so the
+                                  // glyph reads as the standard badge it is
+                                  Container(
+                                    width: 30,
+                                    height: 30,
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: widget.mark == ToastMark.alert
+                                          ? const Color(0x2AFFB4AB)
+                                          : Colors.white.withValues(
+                                              alpha: 0.10,
+                                            ),
+                                    ),
+                                    child: _ToastMarkView(
+                                      mark: widget.mark,
+                                      t: _draw,
+                                    ),
+                                  ),
                                   const SizedBox(width: 10),
                                   Flexible(
                                     child: Text(
                                       widget.message,
                                       maxLines: widget.maxLines,
                                       overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 14.5,
-                                        fontWeight: FontWeight.w600,
-                                        letterSpacing: 0.2,
-                                      ),
+                                      textAlign: TextAlign.center,
+                                      style: noteStyle,
                                     ),
                                   ),
                                 ],
