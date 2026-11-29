@@ -3315,7 +3315,25 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get wn80Charts => 'A munkamenet grafikonjai újra mozognak: a küldés-fogadás ablaka és a közvetlen forgalom saját grafikonja most a másodpercekkel lépked, holott az első képkockánál álltak meg.';
   @override
-  String get wn80Home => 'A kezdőlap könnyebben olvasható és simábban mozog: az állapotjelző pont lélegzik, amíg a kapcsolat készül, az élő sebességek csúsznak a jeleik között, a kvóta sávja a helyére lép, a grafikonok halványuló kitöltést és világos szélt hordanak, és minden oldal egyetlen lágy mozdulattal nyílik.';
+  String get wn80Home => 'A kezdőlap könnyebben olvasható és simábban mozog: az állapotjelző pont lélegzik, amíg a kapcsolat készül, az élő sebességek csúsznak a jeleik között, a kvóta sávja a helyére lép, a grafikonok halványuló kitöltést és világos szélt hordanak, és minden oldal egyetlen lágy mozdulattal nyílik.';,
+  @override
+  String get logsCoreOff => 'A mag nem válaszol — a naplója csak addig él, amíg az alagút áll. A munkamenet utolsó sorai láthatók.';
+  @override
+  String get logsShare => 'Megosztás';
+  @override
+  String get usageTotal => 'Összes forgalom';
+  @override
+  String usageAppsCount(int count) {
+    return 'Appok: $count';
+  }
+  @override
+  String get wn81Fixes => 'Az akkumulátor-útmutató és az alkalmazásonkénti használat már hallja a visszatérést: add meg az engedélyt, jöjj vissza, és az oldal azonnal szól — újranyitás nélkül. A napló oldala kimondja, ha a mag távol van, üres doboz helyett, őrzi a munkamenet utolsó sorait, és a telefonról egészben megosztható.';
+  @override
+  String get wn81Nav => 'A sáv leszállási szikrát kap: amikor a választás üstököse a kiválasztott üléshez ér, egy kis gyűrű sugarával együtt kinyílik és elhalványul. És a jobbról balra író nyelveken az üstökös most valóban az alá az ülés alá száll, amit az ujj választott — a haj és a fény ott nem értett egyet.';
+  @override
+  String get wn81About => 'A Névjegy oldal magára ölti saját szobáját: a logó a téma színű gyűrűben lélegzik, a név a kijelző hangján olvas, a verzió chiként ül, és a Play Protect jegyzete saját pajzsa mögött áll.';
+  @override
+  String get wn81Font => 'A szavak új hangot öltenek: a Rubik kerek arca a latin nyelveket és az oroszt viszi, a Lalezar — a plakát hangja — a perzsa és arab címeket. Minden nyelv továbbra is egészben olvas az app által hordozott arcban.';
 
   @override
   String get wn72Settings =>

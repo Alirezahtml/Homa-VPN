@@ -3304,7 +3304,25 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get wn80Charts => 'Grafik sesi bergerak lagi: jendela kirim-terima dan grafik lalu lintas langsung kini maju mengikuti detik, padahal sebelumnya terpaku pada bingkai pertama.';
   @override
-  String get wn80Home => 'Halaman utama terasa lebih ringan dan bergerak lebih halus: titik status bernapas saat koneksi dibuat, laju langsung meluncur di antara tanda-tandanya, bilang kuota melangkah ke tempatnya, grafik memakai isian yang memudar dengan tepi bercahaya, dan setiap halaman terbuka dengan satu gerakan lembut.';
+  String get wn80Home => 'Halaman utama terasa lebih ringan dan bergerak lebih halus: titik status bernapas saat koneksi dibuat, laju langsung meluncur di antara tanda-tandanya, bilang kuota melangkah ke tempatnya, grafik memakai isian yang memudar dengan tepi bercahaya, dan setiap halaman terbuka dengan satu gerakan lembut.';,
+  @override
+  String get logsCoreOff => 'Inti tidak menjawab — lognya hanya hidup selama terowongan berdiri. Baris-baris terakhir sesi ditampilkan.';
+  @override
+  String get logsShare => 'Bagikan';
+  @override
+  String get usageTotal => 'Total trafik';
+  @override
+  String usageAppsCount(int count) {
+    return 'Apl: $count';
+  }
+  @override
+  String get wn81Fixes => 'Panduan baterai dan pemakaian per-ap kini mendengar kepulangan: beri izin, kembali, dan halaman langsung bilang — tak perlu dibuka lagi. Halaman log mengatakan saat inti tiada alih-alih membuka kotak kosong, menyimpan baris terakhir sesi, dan log bisa dibagikan utuh dari ponsel.';
+  @override
+  String get wn81Nav => 'Bilah mendapat percikan pendaratan: saat komet pemilihan menyentuh kursi pilihan, sebuah cincin kecil beserta sinarnya membuka lalu memudar. Dan pada bahasa kanan-ke-kiri, komet kini mendarat di bawah kursi yang jari benar-benar pilih — rambut dan cahaya dulu tak sepaham di sana.';
+  @override
+  String get wn81About => 'Halaman Tentang memakai ruangnya sendiri: logo bernapas dalam cincin warna tema, nama dibaca dengan suara display, versi duduk sebagai chip, dan catatan Play Protect berdiri di belakang perisainya sendiri.';
+  @override
+  String get wn81Font => 'Kata-kata memakai suara baru: Rubik, wajah bulatnya, membawa bahasa-bahasa Latin dan Rusia, dan Lalezar — suara poster — membawa judul Persia dan Arab. Setiap bahasa tetap terbaca utuh dalam wajah yang aplikasi bawa.';
 
   @override
   String get wn72Settings =>

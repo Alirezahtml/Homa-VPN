@@ -3299,7 +3299,25 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get wn80Charts => 'Oturumun grafikleri yeniden hareket ediyor: gönderme-alma penceresi ve doğrudan trafiğin kendi grafiği artık saniyelerle ilerliyor; eskiden ilk karede donup kalıyorlardı.';
   @override
-  String get wn80Home => 'Ana sayfa daha hafif okunuyor ve daha yumuşak geziyor: durum noktası bağlantı kurulurken nefes alıyor, canlı hızlar işaretleri arasında kayıyor, kota çubuğu yerini yürüyerek alıyor, grafikler solarak dolan bir dolgu ve ışıklı bir kenar taşıyor, her sayfa tek bir yumuşak hareketle açılıyor.';
+  String get wn80Home => 'Ana sayfa daha hafif okunuyor ve daha yumuşak geziyor: durum noktası bağlantı kurulurken nefes alıyor, canlı hızlar işaretleri arasında kayıyor, kota çubuğu yerini yürüyerek alıyor, grafikler solarak dolan bir dolgu ve ışıklı bir kenar taşıyor, her sayfa tek bir yumuşak hareketle açılıyor.';,
+  @override
+  String get logsCoreOff => 'Çekirdek yanıt vermiyor — günlüğü yalnızca tünel ayakta iken yaşar. Oturumun son satırları gösteriliyor.';
+  @override
+  String get logsShare => 'Paylaş';
+  @override
+  String get usageTotal => 'Toplam trafik';
+  @override
+  String usageAppsCount(int count) {
+    return 'Uygulama: $count';
+  }
+  @override
+  String get wn81Fixes => 'Pil rehberi ve uygulama başına kullanım artık dönüşü duyuyor: izni verin, geri gelin, sayfa hemen söyler — yeniden açmaya gerek yok. Günlük sayfası çekirdek yokken bunu söyler, boş bir kutu yerine oturumun son satırlarını tutar, ve günlük telefondan bütün olarak paylaşılabilir.';
+  @override
+  String get wn81Nav => 'Çubuk bir iniş kıvılcımı kazandı: seçimin kuyruklu yıldızı seçilen koltuğa değince küçük bir halka ışınlarıyla açılıp söner. Ve sağdan sola dillerde kuyruklu yıldız artık parmağın gerçekten seçtiği koltuğa iner — kıl ve ışık orada anlaşamıyordu.';
+  @override
+  String get wn81About => 'Hakkında sayfası kendi odasını giydi: logo temanın renginde bir halka içinde nefes alır, ad ekranın sesiyle okunur, sürüm bir rozet oturur, ve Play Protect notu kendi kalkanının ardında durur.';
+  @override
+  String get wn81Font => 'Sözcükler yeni bir ses giydi: Rubik yuvarlak sesiyle Latin dillerini ve Rusçayı taşır, Lalezar ise — afişin sesi — Farsça ve Arapça başlıkları taşır. Her dil, uygulamanın yanında getirdiği yüzle yine bütün olarak okunur.';
 
   @override
   String get wn72Settings =>

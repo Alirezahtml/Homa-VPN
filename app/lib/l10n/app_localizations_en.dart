@@ -3306,7 +3306,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wn80Charts => 'The session\'s charts move again: the send-and-receive window and the direct traffic\'s own graph answer the seconds now, where they used to hold their first frame.';
   @override
-  String get wn80Home => 'The home reads lighter and rides smoother: the status dot breathes while the connection is being made, the live rates glide between their ticks, the quota\'s bar walks to its place, the charts wear a fading fill with a lit edge, and every page opens with one soft motion.';
+  String get wn80Home => 'The home reads lighter and rides smoother: the status dot breathes while the connection is being made, the live rates glide between their ticks, the quota\'s bar walks to its place, the charts wear a fading fill with a lit edge, and every page opens with one soft motion.';,
+  @override
+  String get logsCoreOff => 'The core is not answering — its log lives only while the tunnel stands. The session\'s last lines are shown.';
+  @override
+  String get logsShare => 'Share';
+  @override
+  String get usageTotal => 'Total traffic';
+  @override
+  String usageAppsCount(int count) {
+    return 'Apps: $count';
+  }
+  @override
+  String get wn81Fixes => 'The battery guide and the per-app usage hear the return now: grant the permit or the access, come back, and the page says so at once — no reopening needed. The log page says when the core is away instead of opening onto an empty box, keeps the session\'s last lines while it is, and shares the log whole from the phone.';
+  @override
+  String get wn81Nav => 'The bar gains a landing spark: when the selection\'s comet touches the chosen seat, a small ring and its rays open and fade. And in the right-to-left languages the comet lands under the seat the finger actually chose — the hair and the light had disagreed there.';
+  @override
+  String get wn81About => 'The about page wears its own room: the logo breathes inside a ring of the theme\'s color, the name reads in the display\'s voice, the build sits as a chip, and Play Protect\'s note stands behind a shield of its own.';
+  @override
+  String get wn81Font => 'The words wear a new voice: Rubik, the rounded face, carries the Latin languages and the Russian, and Lalezar — the poster\'s face — carries the Persian and the Arabic titles. Every language still reads whole in a face the app carries.';
 
   @override
   String get wn72Settings =>

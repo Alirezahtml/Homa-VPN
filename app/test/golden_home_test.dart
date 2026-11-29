@@ -55,6 +55,13 @@ void main() {
       'SpaceGrotesk/SpaceGrotesk-SemiBold.ttf',
       'SpaceGrotesk/SpaceGrotesk-Bold.ttf',
     ]);
+    await load('Rubik', [
+      'Rubik/Rubik-Regular.ttf',
+      'Rubik/Rubik-Medium.ttf',
+      'Rubik/Rubik-SemiBold.ttf',
+      'Rubik/Rubik-Bold.ttf',
+    ]);
+    await load('Lalezar', ['Lalezar/Lalezar-Regular.ttf']);
     // The icons' own face: the drawings would show hollow boxes where
     // the nav's and the rows' glyphs stand if it were missing.
     final icons = FontLoader('MaterialIcons')

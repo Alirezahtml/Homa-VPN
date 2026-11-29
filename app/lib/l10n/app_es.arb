@@ -210,6 +210,8 @@
   "copyAll": "Copiar",
   "logsCopied": "Registros copiados",
   "noLogs": "Aún no hay líneas de registro.",
+  "logsCoreOff": "El núcleo no responde — su registro vive solo mientras el túnel está en pie. Se muestran las últimas líneas de la sesión.",
+  "logsShare": "Compartir",
   "sectionAccounts": "Cambio automático de cuenta",
   "switchThreshold": "Cambiar de cuenta al",
   "switchThresholdHint": "La siguiente cuenta toma el relevo cuando se consume este porcentaje de los datos.",
@@ -692,6 +694,8 @@
   "usageToday": "Hoy",
   "usageWeek": "Últimos 7 días",
   "usageMonth": "Últimos 30 días",
+  "usageTotal": "Tráfico total",
+  "usageAppsCount": "Apps: {count}",
   "playProtectTitle": "Google Play Protect",
   "playProtectBody": "La app se instala fuera de Google Play, así que Play Protect puede pedir analizarla en la primera instalación. Toca una vez \"Escanear app\": un análisis limpio se recuerda y las actualizaciones siguientes se instalan sin este aviso.",
   "smartLocation": "Ubicación más rápida",
@@ -979,5 +983,9 @@
   "wn79Guard": "El guardián Wi-Fi: el túnel sigue las redes propias del teléfono — se conecta solo en el Wi-Fi que no marcaste, sube con los datos móviles cuando lo pides y se aparta en las redes de confianza.",
   "wn79Nav": "La barra cabalga: el pelo de la selección deja su asiento como un cometa — una cinta rosa que se estira con el viaje y aterriza como el pelo sereno — la pestaña de inicio lleva el punto propio del túnel (verde mientras la sesión dura, ámbar mientras camina), y las páginas ahora entran desde el lado que el dedo eligió.",
   "wn80Charts": "Los gráficos de la sesión vuelven a moverse: la ventana de envío y recepción y el gráfico del tráfico directo avanzan ahora con los segundos, cuando antes se quedaban en su primer fotograma.",
-  "wn80Home": "La página de inicio se lee más ligera y se mueve con más suavidad: el punto de estado respira mientras la conexión se hace, las tasas en vivo se deslizan entre sus marcas, la barra de cuota camina hasta su sitio, los gráficos llevan un relleno que se desvanece con un borde encendido, y cada página abre con un solo gesto suave."
+  "wn80Home": "La página de inicio se lee más ligera y se mueve con más suavidad: el punto de estado respira mientras la conexión se hace, las tasas en vivo se deslizan entre sus marcas, la barra de cuota camina hasta su sitio, los gráficos llevan un relleno que se desvanece con un borde encendido, y cada página abre con un solo gesto suave.",
+  "wn81Fixes": "La guía de batería y el uso por app oyen ya la vuelta: da el permiso, vuelve, y la página lo dice al instante — sin reabrirla. La página de registros avisa cuando el núcleo no está en vez de abrirse a una caja vacía, guarda las últimas líneas de la sesión, y comparte el registro entero desde el móvil.",
+  "wn81Nav": "La barra gana una chispa de aterrizaje: cuando el cometa de la selección toca el asiento elegido, un anillo pequeño y sus rayos se abren y se desvanecen. Y en las lenguas de derecha a izquierda el cometa aterriza bajo el asiento que el dedo eligió de verdad: el pelo y la luz no se ponían de acuerdo allí.",
+  "wn81About": "La página «Acerca de» viste su propia habitación: el logotipo respira dentro de un anillo del color del tema, el nombre lee con la voz del display, la versión se sienta como chip, y la nota de Play Protect se queda tras un escudo suyo.",
+  "wn81Font": "Las palabras visten una voz nueva: Rubik, la cara redondeada, carga las lenguas latinas y el ruso, y Lalezar — la voz del cartel — carga los títulos en persa y árabe. Cada lengua sigue leyéndose entera en una cara que la app lleva consigo."
 }

@@ -3301,7 +3301,25 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get wn80Charts => 'Sessiyanın qrafikləri yenidən hərəkət edir: göndərmə-qəbul pəncərəsi və birbaşa ötürmənin öz qrafiki indi saniyələrlə irəliləyir — əvvəllər ilk çərçivədə donmuşdular.';
   @override
-  String get wn80Home => 'Ana səhifə yüngül oxunur və hamar gəzir: vəziyyət nöqtəsi bağlantı qurularkən nəfəs alır, canlı sürətlər işarələri arasında sürüşür, kvota zolağı öz yerinə yürüyür, qrafiklər gedən dolğu və işıqlı kənar geyir, hər səhifə bir yumşaq hərəkətlə açılır.';
+  String get wn80Home => 'Ana səhifə yüngül oxunur və hamar gəzir: vəziyyət nöqtəsi bağlantı qurularkən nəfəs alır, canlı sürətlər işarələri arasında sürüşür, kvota zolağı öz yerinə yürüyür, qrafiklər gedən dolğu və işıqlı kənar geyir, hər səhifə bir yumşaq hərəkətlə açılır.';,
+  @override
+  String get logsCoreOff => 'Nüvə cavab vermir — onun jurnalı yalnız tunel işləyəndə yaşayır. Sessiyanın son sətirləri göstərilir.';
+  @override
+  String get logsShare => 'Paylaş';
+  @override
+  String get usageTotal => 'Ümumi trafik';
+  @override
+  String usageAppsCount(int count) {
+    return 'Tətbiqlər: $count';
+  }
+  @override
+  String get wn81Fixes => 'Batareya bələdçisi və tətbiq istifadəsi artıq qayıdışı eşidir: icazəni verin, qayıdın və səhifə dərhal deyir — səhifəni yenidən açmaq lazım deyil. Jurnal səhifəsi nüvə uzaqda olanda boş qutu əvəzinə bunu deyir, sessiyanın son sətirlərini saxlayır, və jurnalı telefondan bütöv paylaşmaq olar.';
+  @override
+  String get wn81Nav => 'Zolaq enmə qığılcımı qazandı: seçim kometası seçilmiş oturacağa toxunanda kiçik halqa şüaları ilə açılıb sönür. Və sağdan-sola dillərdə komet indi barmağın əsl seçdiyi oturacağa enir — saç və işıq orada razı deyildi.';
+  @override
+  String get wn81About => '«Haqqında» səhifəsi öz otağını geyindi: loqo temanın rəngində halqanın içində nəfəs alır, ad nümayişin səsi ilə oxunur, buraxılış nişanda oturur, Play Protect qeydi öz qalxanı arxasında dayanıb.';
+  @override
+  String get wn81Font => 'Sözlər yeni səs geyindi: Rubik yuvarlaq səsi ilə latın dillərini və rus dilini daşıyır, Lalezar isə — plakatın səsi — fars və ərəb başlıqlarını. Hər dil yenə tətbiqin özü ilə gətirdiyi şriftlə tam oxunur.';
 
   @override
   String get wn72Settings =>

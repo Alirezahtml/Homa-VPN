@@ -210,6 +210,8 @@
   "copyAll": "Sao chép",
   "logsCopied": "Đã sao chép nhật ký",
   "noLogs": "Chưa có dòng nhật ký nào.",
+  "logsCoreOff": "Lõi không trả lời — nhật ký của nó chỉ sống khi đường hầm còn đứng. Những dòng cuối của phiên đang được hiển thị.",
+  "logsShare": "Chia sẻ",
   "sectionAccounts": "Tự động chuyển tài khoản",
   "switchThreshold": "Chuyển tài khoản khi đạt",
   "switchThresholdHint": "Khi dung lượng đã dùng đạt mức này, ứng dụng chuyển sang tài khoản tiếp theo.",
@@ -692,6 +694,8 @@
   "usageToday": "Hôm nay",
   "usageWeek": "7 ngày vừa qua",
   "usageMonth": "30 ngày vừa qua",
+  "usageTotal": "Toàn bộ lưu lượng",
+  "usageAppsCount": "Ứng dụng: {count}",
   "playProtectTitle": "Google Play Protect",
   "playProtectBody": "Ứng dụng được cài đặt bên ngoài Google Play, nên Play Protect có thể yêu cầu quét khi cài lần đầu. Nhấn \"Quét ứng dụng\" một lần — lần quét sạch sẽ được ghi nhớ, và các bản cập nhật sau đó cài đặt không cần câu hỏi này.",
   "smartLocation": "Vị trí nhanh nhất",
@@ -979,5 +983,9 @@
   "wn79Guard": "Lính canh Wi-Fi: đường hầm theo mạng riêng của điện thoại — tự nối ở Wi-Fi chưa đánh dấu, dựng lên trên dữ liệu di động khi bạn hỏi, và nhún khỏi những mạng tin cậy.",
   "wn79Nav": "Thanh phi nước đại: sợi tóc lựa chọn rời ghế như một ngôi sao chổi — dải hồng kéo dài theo hành trình rồi đáp xuống thành sợi tóc thuôn thẳng — thẻ nhà mang chấm riêng của đường hầm (xanh khi phiên đứng vững, hổ phách khi đang đi), và các trang giờ đi vào từ phía ngón tay đã chọn.",
   "wn80Charts": "Các biểu đồ của phiên lại chuyển động: cửa sổ gửi-nhận và biểu đồ của lưu lượng trực tiếp giờ đi cùng từng giây, thay vì đứng im ở khung hình đầu.",
-  "wn80Home": "Trang chủ đọc nhẹ hơn và chạy mượt hơn: chấm trạng thái thở khi kết nối đang được lập, các tốc độ trực tiếp lướt giữa các vạch của mình, thanh hạn mức bước tới chỗ của nó, các biểu đồ khoác lớp tô mờ dần với viền sáng, và mỗi trang mở ra bằng một cử động nhẹ nhàng."
+  "wn80Home": "Trang chủ đọc nhẹ hơn và chạy mượt hơn: chấm trạng thái thở khi kết nối đang được lập, các tốc độ trực tiếp lướt giữa các vạch của mình, thanh hạn mức bước tới chỗ của nó, các biểu đồ khoác lớp tô mờ dần với viền sáng, và mỗi trang mở ra bằng một cử động nhẹ nhàng.",
+  "wn81Fixes": "Hướng dẫn pin và mức dùng từng ứng dụng giờ nghe thấy lần trở lại: cấp quyền, quay lại, và trang nói ngay — không cần mở lại. Trang nhật ký nói khi lõi vắng bóng thay vì mở vào một hộp trống, giữ những dòng cuối của phiên, và nhật ký có thể chia sẻ trọn vẹn từ điện thoại.",
+  "wn81Nav": "Thanh có thêm tia hạ cánh: khi sao chổi của lựa chọn chạm ghế đã chọn, một vòng nhỏ cùng tia của nó mở ra rồi tan. Và trong các ngôn ngữ từ phải sang trái, sao chổi giờ hạ xuống đúng ghế ngón tay đã chọn — sợi tóc và ánh sáng đã không đồng lòng ở đó.",
+  "wn81About": "Trang Giới thiệu khoác căn phòng riêng: logo thở trong vòng màu của chủ đề, tên đọc bằng giọng hiển thị, phiên bản ngồi như hạt nhãn, và ghi chú Play Protect đứng sau lá chắn của riêng nó.",
+  "wn81Font": "Những chữ khoác giọng mới: Rubik với nét tròn mang các ngôn ngữ Latin và tiếng Nga, còn Lalezar — giọng của áp phích — mang tiêu đề Ba Tư và Ả Rập. Mỗi ngôn ngữ vẫn đọc trọn vẹn bằng mặt chữ ứng dụng mang theo."
 }

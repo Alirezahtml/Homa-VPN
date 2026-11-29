@@ -788,23 +788,29 @@ const languageNames = {
 /// Noto Sans TC for Traditional, Noto Sans Bengali for Bengali, and
 /// Inter — whose Latin, Cyrillic and Greek cover the rest. No language
 /// reads in the phone's own face anymore; every one reads in the app's.
+/// The Latin languages and the Russian wear Rubik (its rounded voice,
+/// new in this version); the Vietnamese and the Azerbaijani keep Inter,
+/// whose marks Rubik would half-cover — a language a face cannot wear
+/// whole is a language of two mixed faces.
 String? languageFont(String code) => switch (code) {
   'fa' || 'ar' => 'Vazirmatn',
   'zh' => 'NotoSansSC',
   'zh_Hant' => 'NotoSansTC',
   'bn' => 'NotoSansBengali',
-  _ => 'Inter',
+  'vi' || 'az' => 'Inter',
+  _ => 'Rubik',
 };
 
 /// The bundled faces a text falls back through when the language's own
 /// face misses a glyph — a Latin brand name inside Persian, a symbol
 /// inside Chinese — the app's other faces before the phone's fonts.
 List<String> fontFallbacks(String? font) => switch (font) {
-  'Vazirmatn' => ['Inter', 'NotoSansSC', 'NotoSansTC', 'NotoSansBengali'],
-  'NotoSansSC' => ['NotoSansTC', 'Inter', 'Vazirmatn', 'NotoSansBengali'],
-  'NotoSansTC' => ['NotoSansSC', 'Inter', 'Vazirmatn', 'NotoSansBengali'],
-  'NotoSansBengali' => ['Inter', 'NotoSansSC', 'NotoSansTC', 'Vazirmatn'],
-  _ => ['Vazirmatn', 'NotoSansSC', 'NotoSansTC', 'NotoSansBengali'],
+  'Vazirmatn' => ['Inter', 'Rubik', 'NotoSansSC', 'NotoSansTC', 'NotoSansBengali'],
+  'Rubik' => ['Inter', 'Vazirmatn', 'NotoSansSC', 'NotoSansTC', 'NotoSansBengali'],
+  'NotoSansSC' => ['NotoSansTC', 'Rubik', 'Inter', 'Vazirmatn', 'NotoSansBengali'],
+  'NotoSansTC' => ['NotoSansSC', 'Rubik', 'Inter', 'Vazirmatn', 'NotoSansBengali'],
+  'NotoSansBengali' => ['Rubik', 'Inter', 'NotoSansSC', 'NotoSansTC', 'Vazirmatn'],
+  _ => ['Rubik', 'Vazirmatn', 'NotoSansSC', 'NotoSansTC', 'NotoSansBengali'],
 };
 
 /// A title or label in its own language's font.
@@ -816,14 +822,15 @@ TextStyle? languageStyle(String code) => switch (languageFont(code)) {
 /// The display's own face: the app's titles, the home's state word and
 /// the stat values read in it — Space Grotesk's geometric voice for the
 /// Latin languages (a face the phone's default could never be confused
-/// with), and the language's own face for the rest: Vazirmatn for the
-/// Persian and the Arabic, Noto Sans SC/TC for the Chinese, Noto Sans
-/// Bengali for Bengali.
+/// with), Lalezar's poster voice for the Persian and the Arabic, Rubik
+/// for the Russian (whose Cyrillic Space Grotesk has never carried),
+/// and the language's own face for the Chinese and the Bengali.
 String displayFont(String code) => switch (code) {
-  'fa' || 'ar' => 'Vazirmatn',
+  'fa' || 'ar' => 'Lalezar',
   'zh' => 'NotoSansSC',
   'zh_Hant' => 'NotoSansTC',
   'bn' => 'NotoSansBengali',
+  'ru' => 'Rubik',
   _ => 'SpaceGrotesk',
 };
 
@@ -831,9 +838,29 @@ String displayFont(String code) => switch (code) {
 /// an English title, a Latin letter inside a Chinese one — the app's
 /// other bundled faces before the phone's fonts.
 List<String> displayFallbacks(String font) => switch (font) {
-  'Vazirmatn' => [
+  'Lalezar' => [
+    'Vazirmatn',
     'SpaceGrotesk',
     'Inter',
+    'Rubik',
+    'NotoSansSC',
+    'NotoSansTC',
+    'NotoSansBengali',
+  ],
+  'Vazirmatn' => [
+    'Lalezar',
+    'SpaceGrotesk',
+    'Rubik',
+    'Inter',
+    'NotoSansSC',
+    'NotoSansTC',
+    'NotoSansBengali',
+  ],
+  'Rubik' => [
+    'SpaceGrotesk',
+    'Inter',
+    'Vazirmatn',
+    'Lalezar',
     'NotoSansSC',
     'NotoSansTC',
     'NotoSansBengali',
@@ -841,25 +868,40 @@ List<String> displayFallbacks(String font) => switch (font) {
   'NotoSansSC' => [
     'NotoSansTC',
     'SpaceGrotesk',
+    'Rubik',
     'Inter',
     'Vazirmatn',
+    'Lalezar',
     'NotoSansBengali',
   ],
   'NotoSansTC' => [
     'NotoSansSC',
     'SpaceGrotesk',
+    'Rubik',
     'Inter',
     'Vazirmatn',
+    'Lalezar',
     'NotoSansBengali',
   ],
   'NotoSansBengali' => [
     'SpaceGrotesk',
+    'Rubik',
     'Inter',
+    'Vazirmatn',
+    'Lalezar',
     'NotoSansSC',
     'NotoSansTC',
-    'Vazirmatn',
   ],
-  _ => ['Inter', 'Vazirmatn', 'NotoSansSC', 'NotoSansTC', 'NotoSansBengali'],
+  _ => [
+    'SpaceGrotesk',
+    'Rubik',
+    'Inter',
+    'Vazirmatn',
+    'Lalezar',
+    'NotoSansSC',
+    'NotoSansTC',
+    'NotoSansBengali',
+  ],
 };
 
 /// The theme's display voice: the face the titles, the state word and

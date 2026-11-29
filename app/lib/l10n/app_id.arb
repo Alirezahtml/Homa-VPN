@@ -210,6 +210,8 @@
   "copyAll": "Salin",
   "logsCopied": "Log disalin",
   "noLogs": "Belum ada baris log.",
+  "logsCoreOff": "Inti tidak menjawab — lognya hanya hidup selama terowongan berdiri. Baris-baris terakhir sesi ditampilkan.",
+  "logsShare": "Bagikan",
   "sectionAccounts": "Ganti akun otomatis",
   "switchThreshold": "Ganti akun pada",
   "switchThresholdHint": "Pindah ke akun berikutnya saat kuota sudah terpakai sebanyak ini.",
@@ -692,6 +694,8 @@
   "usageToday": "Hari ini",
   "usageWeek": "7 hari terakhir",
   "usageMonth": "30 hari terakhir",
+  "usageTotal": "Total trafik",
+  "usageAppsCount": "Apl: {count}",
   "playProtectTitle": "Google Play Protect",
   "playProtectBody": "Aplikasi dipasang di luar Google Play, jadi Play Protect mungkin meminta pemindaian saat pemasangan pertama. Ketuk \"Pindai aplikasi\" sekali — pemindaian yang bersih diingat, dan pembaruan berikutnya terpasang tanpa pertanyaan ini.",
   "smartLocation": "Lokasi tercepat",
@@ -979,5 +983,9 @@
   "wn79Guard": "Penjaga Wi-Fi: terowongan mengikuti jaringan milik ponsel — menyambung sendiri di Wi-Fi yang tak Anda tandai, bangun di data seluler saat Anda minta, dan mundur di jaringan terpercaya.",
   "wn79Nav": "Bilah berkuda: rambut pilihan meninggalkan kursinya sebagai komet — pita merah muda yang mengulur bersama perjalanan dan mendarat sebagai rambut yang rapi — tab beranda memikul titik milik terowongan (hijau selagi sesi berdiri, kuning kalau sedang berjalan), dan halaman kini masuk dari sisi yang dipilih jari.",
   "wn80Charts": "Grafik sesi bergerak lagi: jendela kirim-terima dan grafik lalu lintas langsung kini maju mengikuti detik, padahal sebelumnya terpaku pada bingkai pertama.",
-  "wn80Home": "Halaman utama terasa lebih ringan dan bergerak lebih halus: titik status bernapas saat koneksi dibuat, laju langsung meluncur di antara tanda-tandanya, bilang kuota melangkah ke tempatnya, grafik memakai isian yang memudar dengan tepi bercahaya, dan setiap halaman terbuka dengan satu gerakan lembut."
+  "wn80Home": "Halaman utama terasa lebih ringan dan bergerak lebih halus: titik status bernapas saat koneksi dibuat, laju langsung meluncur di antara tanda-tandanya, bilang kuota melangkah ke tempatnya, grafik memakai isian yang memudar dengan tepi bercahaya, dan setiap halaman terbuka dengan satu gerakan lembut.",
+  "wn81Fixes": "Panduan baterai dan pemakaian per-ap kini mendengar kepulangan: beri izin, kembali, dan halaman langsung bilang — tak perlu dibuka lagi. Halaman log mengatakan saat inti tiada alih-alih membuka kotak kosong, menyimpan baris terakhir sesi, dan log bisa dibagikan utuh dari ponsel.",
+  "wn81Nav": "Bilah mendapat percikan pendaratan: saat komet pemilihan menyentuh kursi pilihan, sebuah cincin kecil beserta sinarnya membuka lalu memudar. Dan pada bahasa kanan-ke-kiri, komet kini mendarat di bawah kursi yang jari benar-benar pilih — rambut dan cahaya dulu tak sepaham di sana.",
+  "wn81About": "Halaman Tentang memakai ruangnya sendiri: logo bernapas dalam cincin warna tema, nama dibaca dengan suara display, versi duduk sebagai chip, dan catatan Play Protect berdiri di belakang perisainya sendiri.",
+  "wn81Font": "Kata-kata memakai suara baru: Rubik, wajah bulatnya, membawa bahasa-bahasa Latin dan Rusia, dan Lalezar — suara poster — membawa judul Persia dan Arab. Setiap bahasa tetap terbaca utuh dalam wajah yang aplikasi bawa."
 }

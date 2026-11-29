@@ -493,6 +493,8 @@
   "copyAll": "Copy",
   "logsCopied": "Logs copied",
   "noLogs": "No log lines yet.",
+  "logsCoreOff": "The core is not answering — its log lives only while the tunnel stands. The session's last lines are shown.",
+  "logsShare": "Share",
   "sectionAccounts": "Account switching",
   "switchThreshold": "Switch account at",
   "switchThresholdHint": "The next account takes over when this share of the quota is used.",
@@ -1291,6 +1293,15 @@
   "usageToday": "Today",
   "usageWeek": "Last 7 days",
   "usageMonth": "Last 30 days",
+  "usageTotal": "Total traffic",
+  "usageAppsCount": "Apps: {count}",
+  "@usageAppsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "playProtectTitle": "Google Play Protect",
   "playProtectBody": "The app installs outside Google Play, so Play Protect may ask to scan it on the first install. Tap \"Scan app\" once — a clean scan is remembered, and the updates after it install quietly.",
   "smartLocation": "Fastest location",
@@ -1573,5 +1584,9 @@
   "wn79Guard": "The Wi-Fi guard: the tunnel follows the phone's own networks — it connects itself on the Wi-Fi you did not mark trusted, comes up on mobile data when you ask, and stands down on the networks you trust.",
   "wn79Nav": "The bar rides: the selection hair leaves its seat as a comet — a pink ribbon that stretches with the travel and lands as the neat dash — the home tab carries the tunnel's own dot (green while the session stands, amber while it works), and the pages now walk in from the side the finger chose.",
   "wn80Charts": "The session's charts move again: the send-and-receive window and the direct traffic's own graph answer the seconds now, where they used to hold their first frame.",
-  "wn80Home": "The home reads lighter and rides smoother: the status dot breathes while the connection is being made, the live rates glide between their ticks, the quota's bar walks to its place, the charts wear a fading fill with a lit edge, and every page opens with one soft motion."
+  "wn80Home": "The home reads lighter and rides smoother: the status dot breathes while the connection is being made, the live rates glide between their ticks, the quota's bar walks to its place, the charts wear a fading fill with a lit edge, and every page opens with one soft motion.",
+  "wn81Fixes": "The battery guide and the per-app usage hear the return now: grant the permit or the access, come back, and the page says so at once — no reopening needed. The log page says when the core is away instead of opening onto an empty box, keeps the session's last lines while it is, and shares the log whole from the phone.",
+  "wn81Nav": "The bar gains a landing spark: when the selection's comet touches the chosen seat, a small ring and its rays open and fade. And in the right-to-left languages the comet lands under the seat the finger actually chose — the hair and the light had disagreed there.",
+  "wn81About": "The about page wears its own room: the logo breathes inside a ring of the theme's color, the name reads in the display's voice, the build sits as a chip, and Play Protect's note stands behind a shield of its own.",
+  "wn81Font": "The words wear a new voice: Rubik, the rounded face, carries the Latin languages and the Russian, and Lalezar — the poster's face — carries the Persian and the Arabic titles. Every language still reads whole in a face the app carries."
 }

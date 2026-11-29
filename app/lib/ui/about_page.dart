@@ -121,27 +121,67 @@ class _AboutPageState extends State<AboutPage> {
       children: [
         PageTitle(l.navAbout),
         const SizedBox(height: 20),
-        // The identity: who this app is, in one card of its own. The
-        // Center stretches the block to the card's whole width, so the
-        // logo, the name and the note truly sit in its middle — a
-        // Column alone hugs its widest line and leans to the edge.
+        // The identity: who this app is, in one card of its own — the
+        // logo breathing in its ring, the name in the display's voice,
+        // the build as a chip, and the note that says what the app is.
+        // The Column centers itself: the card stretches its children to
+        // the whole width, so the block sits in its true middle.
         arrived(
           Panel(
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const AppLogo(size: 72),
-                  const SizedBox(height: 10),
-                  Text(l.appTitle, style: theme.textTheme.titleLarge),
-                  const SizedBox(height: 4),
-                  Text(
-                    l.unofficialNote,
-                    style: muted,
-                    textAlign: TextAlign.center,
+            child: Column(
+              children: [
+                // The logo breathes inside its own ring: a soft halo of
+                // the theme's own color, swelling and settling — the
+                // reduce-motion world holds the breath and keeps the
+                // ring. The logo is the same night tile it always was.
+                const _GlowRing(child: AppLogo(size: 64)),
+                const SizedBox(height: 12),
+                // The name reads in the display's own voice — the face
+                // the home's state word wears, not the page's default.
+                Text(
+                  l.appTitle,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontFamily: typefacesOf(context).display,
+                    fontFamilyFallback: typefacesOf(context).displayFallback,
+                    fontWeight: FontWeight.w800,
                   ),
-                ],
-              ),
+                ),
+                const SizedBox(height: 8),
+                // The build, as a chip: the number the update check and
+                // the release notes speak, in the display's own voice.
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(999),
+                    color: theme.colorScheme.surfaceContainerHighest
+                        .withValues(alpha: 0.4),
+                    border: Border.all(
+                      color: theme.colorScheme.outlineVariant.withValues(
+                        alpha: 0.5,
+                      ),
+                    ),
+                  ),
+                  child: Text(
+                    'v$appVersion',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                      fontFamily: typefacesOf(context).display,
+                      fontFamilyFallback: typefacesOf(context).displayFallback,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    textDirection: TextDirection.ltr,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  l.unofficialNote,
+                  style: muted,
+                  textAlign: TextAlign.center,
+                ),
+              ],
             ),
           ),
         ),
@@ -195,7 +235,29 @@ class _AboutPageState extends State<AboutPage> {
           Panel(
             title: l.playProtectTitle,
             icon: Icons.verified_user_rounded,
-            child: Text(l.playProtectBody, style: muted),
+            child: Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.primary.withValues(alpha: 0.07),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: theme.colorScheme.primary.withValues(alpha: 0.22),
+                ),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.shield_outlined,
+                    size: 20,
+                    color: theme.colorScheme.primary,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(l.playProtectBody, style: muted),
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
         const SizedBox(height: 12),
@@ -462,10 +524,96 @@ class _Line extends StatelessWidget {
         Expanded(child: Text(label, style: theme.textTheme.titleSmall)),
         Text(
           value,
-          style: theme.textTheme.bodyMedium,
+          style: theme.textTheme.bodyMedium?.copyWith(
+            fontFeatures: const [FontFeature.tabularFigures()],
+            fontFamily: typefacesOf(context).display,
+            fontFamilyFallback: typefacesOf(context).displayFallback,
+          ),
           textDirection: TextDirection.ltr,
         ),
       ],
+    );
+  }
+}
+
+/// The hero's own ring: the logo's halo, a breath of the theme's own
+/// color swelling and settling around the identity — quiet enough to
+/// live on a page people open once, alive enough to say "this is the
+/// app's own room". The reduce-motion world holds the breath and keeps
+/// the ring.
+class _GlowRing extends StatefulWidget {
+  const _GlowRing({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_GlowRing> createState() => _GlowRingState();
+}
+
+class _GlowRingState extends State<_GlowRing>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _breath = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2800),
+    value: 0.5,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    if (!WidgetsBinding
+        .instance
+        .platformDispatcher
+        .accessibilityFeatures
+        .disableAnimations) {
+      _breath.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _breath.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return AnimatedBuilder(
+      animation: _breath,
+      builder: (context, child) {
+        final t = MediaQuery.of(context).disableAnimations
+            ? 0.5
+            : Curves.easeInOut.transform(_breath.value);
+        return Container(
+          width: 108,
+          height: 108,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: RadialGradient(
+              colors: [
+                theme.colorScheme.primary.withValues(alpha: 0.16 + 0.10 * t),
+                theme.colorScheme.primary.withValues(alpha: 0.0),
+              ],
+            ),
+          ),
+          alignment: Alignment.center,
+          child: child,
+        );
+      },
+      child: Container(
+        width: 92,
+        height: 92,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(
+            color: theme.colorScheme.primary.withValues(alpha: 0.35),
+            width: 1.2,
+          ),
+        ),
+        alignment: Alignment.center,
+        child: widget.child,
+      ),
     );
   }
 }

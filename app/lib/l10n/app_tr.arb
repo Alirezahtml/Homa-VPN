@@ -210,6 +210,8 @@
   "copyAll": "Kopyala",
   "logsCopied": "Günlükler kopyalandı",
   "noLogs": "Henüz günlük satırı yok.",
+  "logsCoreOff": "Çekirdek yanıt vermiyor — günlüğü yalnızca tünel ayakta iken yaşar. Oturumun son satırları gösteriliyor.",
+  "logsShare": "Paylaş",
   "sectionAccounts": "Otomatik hesap değiştirme",
   "switchThreshold": "Hesap değiştirme eşiği",
   "switchThresholdHint": "Kotanın bu kadarı dolunca sıradaki hesaba geçilir.",
@@ -704,6 +706,8 @@
   "usageToday": "Bugün",
   "usageWeek": "Geçen 7 gün",
   "usageMonth": "Geçen 30 gün",
+  "usageTotal": "Toplam trafik",
+  "usageAppsCount": "Uygulama: {count}",
   "playProtectTitle": "Google Play Protect",
   "playProtectBody": "Uygulama Google Play dışından kurulur; ilk kurulumda Play Protect tarama isteyebilir. Bir kez \"Uygulamayı tara\" deyin — temiz tarama hatırlanır ve sonraki güncellemeler bu soru olmadan kurulur.",
   "smartLocation": "En hızlı konum",
@@ -979,5 +983,9 @@
   "wn79Guard": "Wi-Fi bekçisi: tünel telefonun kendi ağlarını izler — işaretlenmemiş Wi-Fi'de kendisi bağlanır, mobil veride isteğinizle kalkar, güvenilen ağlarda kenarına çekilir.",
   "wn79Nav": "Bar atlar: seçimin kılı kuyruklu yıldız gibi koltuğundan yola çıkar — yolda uzanan pembeli kurdele gibi gelip düzgün kılı gibi konar — ana sekme tünelin kendi noktasını taşır (oturum ayaktayken yeşil, yoldayken kehribar), sayfalar da artık parmağın seçtiği yönden gelir.",
   "wn80Charts": "Oturumun grafikleri yeniden hareket ediyor: gönderme-alma penceresi ve doğrudan trafiğin kendi grafiği artık saniyelerle ilerliyor; eskiden ilk karede donup kalıyorlardı.",
-  "wn80Home": "Ana sayfa daha hafif okunuyor ve daha yumuşak geziyor: durum noktası bağlantı kurulurken nefes alıyor, canlı hızlar işaretleri arasında kayıyor, kota çubuğu yerini yürüyerek alıyor, grafikler solarak dolan bir dolgu ve ışıklı bir kenar taşıyor, her sayfa tek bir yumuşak hareketle açılıyor."
+  "wn80Home": "Ana sayfa daha hafif okunuyor ve daha yumuşak geziyor: durum noktası bağlantı kurulurken nefes alıyor, canlı hızlar işaretleri arasında kayıyor, kota çubuğu yerini yürüyerek alıyor, grafikler solarak dolan bir dolgu ve ışıklı bir kenar taşıyor, her sayfa tek bir yumuşak hareketle açılıyor.",
+  "wn81Fixes": "Pil rehberi ve uygulama başına kullanım artık dönüşü duyuyor: izni verin, geri gelin, sayfa hemen söyler — yeniden açmaya gerek yok. Günlük sayfası çekirdek yokken bunu söyler, boş bir kutu yerine oturumun son satırlarını tutar, ve günlük telefondan bütün olarak paylaşılabilir.",
+  "wn81Nav": "Çubuk bir iniş kıvılcımı kazandı: seçimin kuyruklu yıldızı seçilen koltuğa değince küçük bir halka ışınlarıyla açılıp söner. Ve sağdan sola dillerde kuyruklu yıldız artık parmağın gerçekten seçtiği koltuğa iner — kıl ve ışık orada anlaşamıyordu.",
+  "wn81About": "Hakkında sayfası kendi odasını giydi: logo temanın renginde bir halka içinde nefes alır, ad ekranın sesiyle okunur, sürüm bir rozet oturur, ve Play Protect notu kendi kalkanının ardında durur.",
+  "wn81Font": "Sözcükler yeni bir ses giydi: Rubik yuvarlak sesiyle Latin dillerini ve Rusçayı taşır, Lalezar ise — afişin sesi — Farsça ve Arapça başlıkları taşır. Her dil, uygulamanın yanında getirdiği yüzle yine bütün olarak okunur."
 }

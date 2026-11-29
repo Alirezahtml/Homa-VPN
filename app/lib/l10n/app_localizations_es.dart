@@ -3320,7 +3320,25 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get wn80Charts => 'Los gráficos de la sesión vuelven a moverse: la ventana de envío y recepción y el gráfico del tráfico directo avanzan ahora con los segundos, cuando antes se quedaban en su primer fotograma.';
   @override
-  String get wn80Home => 'La página de inicio se lee más ligera y se mueve con más suavidad: el punto de estado respira mientras la conexión se hace, las tasas en vivo se deslizan entre sus marcas, la barra de cuota camina hasta su sitio, los gráficos llevan un relleno que se desvanece con un borde encendido, y cada página abre con un solo gesto suave.';
+  String get wn80Home => 'La página de inicio se lee más ligera y se mueve con más suavidad: el punto de estado respira mientras la conexión se hace, las tasas en vivo se deslizan entre sus marcas, la barra de cuota camina hasta su sitio, los gráficos llevan un relleno que se desvanece con un borde encendido, y cada página abre con un solo gesto suave.';,
+  @override
+  String get logsCoreOff => 'El núcleo no responde — su registro vive solo mientras el túnel está en pie. Se muestran las últimas líneas de la sesión.';
+  @override
+  String get logsShare => 'Compartir';
+  @override
+  String get usageTotal => 'Tráfico total';
+  @override
+  String usageAppsCount(int count) {
+    return 'Apps: $count';
+  }
+  @override
+  String get wn81Fixes => 'La guía de batería y el uso por app oyen ya la vuelta: da el permiso, vuelve, y la página lo dice al instante — sin reabrirla. La página de registros avisa cuando el núcleo no está en vez de abrirse a una caja vacía, guarda las últimas líneas de la sesión, y comparte el registro entero desde el móvil.';
+  @override
+  String get wn81Nav => 'La barra gana una chispa de aterrizaje: cuando el cometa de la selección toca el asiento elegido, un anillo pequeño y sus rayos se abren y se desvanecen. Y en las lenguas de derecha a izquierda el cometa aterriza bajo el asiento que el dedo eligió de verdad: el pelo y la luz no se ponían de acuerdo allí.';
+  @override
+  String get wn81About => 'La página «Acerca de» viste su propia habitación: el logotipo respira dentro de un anillo del color del tema, el nombre lee con la voz del display, la versión se sienta como chip, y la nota de Play Protect se queda tras un escudo suyo.';
+  @override
+  String get wn81Font => 'Las palabras visten una voz nueva: Rubik, la cara redondeada, carga las lenguas latinas y el ruso, y Lalezar — la voz del cartel — carga los títulos en persa y árabe. Cada lengua sigue leyéndose entera en una cara que la app lleva consigo.';
 
   @override
   String get wn72Settings =>

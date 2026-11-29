@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -445,14 +447,36 @@ class _UrNavBarState extends State<UrNavBar> with TickerProviderStateMixin {
 
   /// The comet's ride: from the seat it stood on to the seat the finger
   /// chose. The value stands at 1 (arrived) until a tab changes sends it
-  /// riding again.
+  /// riding again. When the head lands, the landing spark fires once.
   late final AnimationController _travel = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 520),
     value: 1,
+  )
+    ..addListener(() => setState(() {}))
+    ..addStatusListener((status) {
+      if (status == AnimationStatus.completed) _landSpark();
+    });
+
+  /// The landing spark: a small ring and three rays where the comet's
+  /// head touches down, gone in a blink — the arrival felt, not announced.
+  /// The reduce-motion world and every test's still world never fire it.
+  late final AnimationController _spark = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 460),
   )..addListener(() => setState(() {}));
 
-  /// The alignment the comet leaves behind, in seat centers.
+  /// The spark's one life: fired when the ride completes, unless the
+  /// system holds the animation still.
+  void _landSpark() {
+    if (!mounted) return;
+    if (MediaQuery.maybeOf(context)?.disableAnimations ?? false) return;
+    _spark.forward(from: 0);
+  }
+
+  /// The alignment the comet leaves behind, in visual seat centers —
+  /// mirrored where the seats mirror. Its first value never shows: the
+  /// ride starts arrived, at the seat the bar opens on.
   late double _from = _seatCenter(widget.index);
 
   @override
@@ -472,7 +496,7 @@ class _UrNavBarState extends State<UrNavBar> with TickerProviderStateMixin {
     super.didUpdateWidget(old);
     if (old.index == widget.index) return;
     final still = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
-    _from = _seatCenter(old.index);
+    _from = _seatX(old.index);
     if (still) {
       _travel.value = 1;
     } else {
@@ -494,6 +518,17 @@ class _UrNavBarState extends State<UrNavBar> with TickerProviderStateMixin {
     final n = widget.items.length;
     return n <= 1 ? 0.5 : (seat + 0.5) / n;
   }
+
+  /// The seat's VISUAL center: the row of seats lays its first child at
+  /// the leading edge — the right side in the right-to-left languages —
+  /// so the comet's fractions mirror there too, and the hair lands under
+  /// the seat the finger chose in every direction. (The light below
+  /// mirrors by its own alignment; the hair mirrors here, in the same
+  /// geometry, so the two never disagree about where the seat is.)
+  double _seatX(int seat) =>
+      Directionality.of(context) == TextDirection.rtl
+      ? 1.0 - _seatCenter(seat)
+      : _seatCenter(seat);
 
   @override
   Widget build(BuildContext context) {
@@ -518,7 +553,7 @@ class _UrNavBarState extends State<UrNavBar> with TickerProviderStateMixin {
               child: CustomPaint(
                 painter: _CometPainter(
                   from: _from,
-                  to: _seatCenter(index),
+                  to: _seatX(index),
                   t: _travel.value,
                   color: UrTokens.pink,
                 ),
@@ -526,6 +561,19 @@ class _UrNavBarState extends State<UrNavBar> with TickerProviderStateMixin {
             ),
             Stack(
               children: [
+                // The landing spark: behind the light and the seats, a
+                // small arrival where the comet's head touches down. It
+                // paints nothing while it rests (its life is 0), so the
+                // resting bar draws exactly what it always drew.
+                Positioned.fill(
+                  child: CustomPaint(
+                    painter: _SparkPainter(
+                      x: _seatX(index),
+                      t: _spark.value,
+                      color: UrTokens.pink,
+                    ),
+                  ),
+                ),
                 // The stage light: the chosen seat's own soft glow,
                 // breathing while it stands — the eye lands where the
                 // tunnel's doors live. The system's reduce-motion holds
@@ -602,7 +650,10 @@ class _UrNavBarState extends State<UrNavBar> with TickerProviderStateMixin {
       scaleDown: 0.94,
       haptic: true,
       onTap: () => widget.onSelect(i),
-      child: Padding(
+      child: Semantics(
+        selected: selected,
+        button: true,
+        child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -706,19 +757,36 @@ class _UrNavBarState extends State<UrNavBar> with TickerProviderStateMixin {
               },
             ),
             const SizedBox(height: 4),
-            Text(
-              item.label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 11.5,
-                height: 1.0,
-                letterSpacing: 0.2,
-                fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
-                color: selected ? UrTokens.pink : UrTokens.muted,
+            // The name rides with its icon: a hair up while the seat takes
+            // the light, its tracking and its weight easing in with the
+            // same curve — the label joins the pop instead of standing
+            // while the icon moves.
+            TweenAnimationBuilder<double>(
+              tween: Tween(end: selected ? 1.0 : 0.0),
+              duration: const Duration(milliseconds: 280),
+              curve: Curves.easeOutCubic,
+              builder: (context, t, _) => Transform.translate(
+                offset: Offset(0, -1.5 * t),
+                child: Text(
+                  item.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    height: 1.0,
+                    letterSpacing: 0.2 + 0.3 * t,
+                    fontWeight: FontWeight.lerp(
+                      FontWeight.w400,
+                      FontWeight.w700,
+                      t,
+                    ),
+                    color: Color.lerp(UrTokens.muted, UrTokens.pink, t),
+                  ),
+                ),
               ),
             ),
           ],
+        ),
         ),
       ),
     );
@@ -786,4 +854,69 @@ class _CometPainter extends CustomPainter {
   @override
   bool shouldRepaint(_CometPainter old) =>
       old.from != from || old.to != to || old.t != t || old.color != color;
+}
+
+/// The landing spark: where the comet's head touches down, a small ring
+/// opens and three rays ride a little way out, all fading as they go —
+/// the arrival felt, then gone in under half a second. Painted behind
+/// the seats, at the hair's own height, on the same mirrored geometry
+/// the comet rides. While it rests (its life at 0, and again at 1) it
+/// paints nothing at all, so the still worlds and the resting bar draw
+/// exactly what they always drew.
+class _SparkPainter extends CustomPainter {
+  const _SparkPainter({
+    required this.x,
+    required this.t,
+    required this.color,
+  });
+
+  /// The landing seat's visual center, as a fraction of the width.
+  final double x;
+
+  /// The spark's own life, 0..1.
+  final double t;
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (t <= 0.0 || t >= 1.0) return;
+    final fade = (1.0 - t).clamp(0.0, 1.0);
+    final eased = Curves.easeOutCubic.transform(t);
+    final cx = x.clamp(0.0, 1.0) * size.width;
+    const cy = 1.5;
+    // The ring: it opens from the dash's own height outward, thinning
+    // with the fade.
+    canvas.drawCircle(
+      Offset(cx, cy),
+      2.0 + 9.0 * eased,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2
+        ..color = color.withValues(alpha: 0.8 * fade)
+        ..isAntiAlias = true,
+    );
+    // The rays: three short strokes fanning downward, riding out as the
+    // ring opens — the arrival's own little crown.
+    final ray = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4
+      ..strokeCap = StrokeCap.round
+      ..color = color.withValues(alpha: 0.7 * fade)
+      ..isAntiAlias = true;
+    const angles = [-0.5, 0.0, 0.5];
+    for (final angle in angles) {
+      final dir = Offset(math.sin(angle), math.cos(angle));
+      final start = 3.0 + 4.0 * eased;
+      canvas.drawLine(
+        Offset(cx, cy) + dir * start,
+        Offset(cx, cy) + dir * (start + 3.0 + 6.0 * eased),
+        ray,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SparkPainter old) =>
+      old.t != t || old.x != x || old.color != color;
 }

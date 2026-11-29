@@ -5634,7 +5634,30 @@ abstract class AppLocalizations {
   /// No description provided for @wn80Charts.
   String get wn80Charts;
   /// No description provided for @wn80Home.
-  String get wn80Home;
+  String get wn80Home;,
+  /// No description provided for @logsCoreOff.
+  String get logsCoreOff;
+
+  /// No description provided for @logsShare.
+  String get logsShare;
+
+  /// No description provided for @usageTotal.
+  String get usageTotal;
+
+  /// No description provided for @usageAppsCount.
+  String usageAppsCount(int count);
+
+  /// No description provided for @wn81Fixes.
+  String get wn81Fixes;
+
+  /// No description provided for @wn81Nav.
+  String get wn81Nav;
+
+  /// No description provided for @wn81About.
+  String get wn81About;
+
+  /// No description provided for @wn81Font.
+  String get wn81Font;
 
 
 

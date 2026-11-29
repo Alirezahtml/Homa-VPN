@@ -210,6 +210,8 @@
   "copyAll": "Kopyala",
   "logsCopied": "Loglar kopyalandı",
   "noLogs": "Hələ log yoxdur.",
+  "logsCoreOff": "Nüvə cavab vermir — onun jurnalı yalnız tunel işləyəndə yaşayır. Sessiyanın son sətirləri göstərilir.",
+  "logsShare": "Paylaş",
   "sectionAccounts": "Avtomatik hesab dəyişmə",
   "switchThreshold": "Hesab dəyişmə həddi",
   "switchThresholdHint": "Trafikin bu qədəri istifadə olunanda növbəti hesaba keçilir.",
@@ -692,6 +694,8 @@
   "usageToday": "Bu gün",
   "usageWeek": "Keçən 7 gün",
   "usageMonth": "Keçən 30 gün",
+  "usageTotal": "Ümumi trafik",
+  "usageAppsCount": "Tətbiqlər: {count}",
   "playProtectTitle": "Google Play Protect",
   "playProtectBody": "Tətbiq Google Play-dən kənar quraşdırılır; ilk quraşdırmada Play Protect yoxlama istəyə bilər. Bir dəfə \"Tətbiqi skan et\" düyməsinə basın — təmiz yoxlama yadda qalır və sonrakı yenilənmələr bu sorğu olmadan quraşdırılır.",
   "smartLocation": "Ən sürətli yer",
@@ -979,5 +983,9 @@
   "wn79Guard": "Wi-Fi qarovçusu: tunel telefonun öz şəbəkələrinə uyar — işarələnməmiş Wi-Fi-də özü qoşulur, mobil datada istəyinizlə qalxır, etibarlı şəbəkələrdə kənarlaşır.",
   "wn79Nav": "Panel yürüyür: seçim saçı komet kimi öz yerindən yollanır — yolda uzanan çəhrayı lent kimi gəlib düz saç kimi qonur — ev sekmesində tunelin öz nöqtəsi deyir (yaşıl oturanda, kəhrəba yolda), səhifələr isə indi barmağın seçdiyi tərəfdən gəlir.",
   "wn80Charts": "Sessiyanın qrafikləri yenidən hərəkət edir: göndərmə-qəbul pəncərəsi və birbaşa ötürmənin öz qrafiki indi saniyələrlə irəliləyir — əvvəllər ilk çərçivədə donmuşdular.",
-  "wn80Home": "Ana səhifə yüngül oxunur və hamar gəzir: vəziyyət nöqtəsi bağlantı qurularkən nəfəs alır, canlı sürətlər işarələri arasında sürüşür, kvota zolağı öz yerinə yürüyür, qrafiklər gedən dolğu və işıqlı kənar geyir, hər səhifə bir yumşaq hərəkətlə açılır."
+  "wn80Home": "Ana səhifə yüngül oxunur və hamar gəzir: vəziyyət nöqtəsi bağlantı qurularkən nəfəs alır, canlı sürətlər işarələri arasında sürüşür, kvota zolağı öz yerinə yürüyür, qrafiklər gedən dolğu və işıqlı kənar geyir, hər səhifə bir yumşaq hərəkətlə açılır.",
+  "wn81Fixes": "Batareya bələdçisi və tətbiq istifadəsi artıq qayıdışı eşidir: icazəni verin, qayıdın və səhifə dərhal deyir — səhifəni yenidən açmaq lazım deyil. Jurnal səhifəsi nüvə uzaqda olanda boş qutu əvəzinə bunu deyir, sessiyanın son sətirlərini saxlayır, və jurnalı telefondan bütöv paylaşmaq olar.",
+  "wn81Nav": "Zolaq enmə qığılcımı qazandı: seçim kometası seçilmiş oturacağa toxunanda kiçik halqa şüaları ilə açılıb sönür. Və sağdan-sola dillərdə komet indi barmağın əsl seçdiyi oturacağa enir — saç və işıq orada razı deyildi.",
+  "wn81About": "«Haqqında» səhifəsi öz otağını geyindi: loqo temanın rəngində halqanın içində nəfəs alır, ad nümayişin səsi ilə oxunur, buraxılış nişanda oturur, Play Protect qeydi öz qalxanı arxasında dayanıb.",
+  "wn81Font": "Sözlər yeni səs geyindi: Rubik yuvarlaq səsi ilə latın dillərini və rus dilini daşıyır, Lalezar isə — plakatın səsi — fars və ərəb başlıqlarını. Hər dil yenə tətbiqin özü ilə gətirdiyi şriftlə tam oxunur."
 }

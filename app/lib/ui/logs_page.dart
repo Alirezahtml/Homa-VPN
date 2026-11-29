@@ -38,6 +38,31 @@ class LogsPage extends StatefulWidget {
   State<LogsPage> createState() => _LogsPageState();
 }
 
+/// The session's own log journal -- see the note below the class.
+class LogJournal {
+  LogJournal._();
+
+  /// The session's own journal: the log lines the core answered while it
+  /// stood, kept across the page's openings. When the core stops (the
+  /// tunnel down, the service gone) its log goes with it -- it lived in
+  /// the core's own memory -- and the page opened into an empty box that
+  /// read as if the log were broken. The journal holds the session's last
+  /// lines instead, and the page shows them while the core is away.
+  static const _cap = 2000;
+  static final List<LogEntry> _lines = [];
+
+  static void addAll(Iterable<LogEntry> entries) {
+    _lines.addAll(entries);
+    if (_lines.length > _cap) {
+      _lines.removeRange(0, _lines.length - _cap);
+    }
+  }
+
+  static List<LogEntry> get lines => List.unmodifiable(_lines);
+
+  static bool get isEmpty => _lines.isEmpty;
+}
+
 class _LogsPageState extends State<LogsPage> {
   /// Levels from least to most severe; the filter shows a level and above.
   static const _levels = ['DEBUG', 'INFO', 'WARN', 'ERROR'];
@@ -57,6 +82,14 @@ class _LogsPageState extends State<LogsPage> {
 
   /// logging.verbose in the core's settings; null until read.
   bool? _verbose;
+
+  /// Whether the core's API answered the latest read: the banner names
+  /// the state while it does not.
+  bool _coreOn = true;
+
+  /// The journal moved into [_entries] once for this opening: the session's
+  /// last lines stand in for the core's log while the core is gone.
+  bool _journalShown = false;
 
   @override
   void initState() {
@@ -113,16 +146,20 @@ class _LogsPageState extends State<LogsPage> {
     _reading = true;
     try {
       final more = await widget.core.call((api) => api.logs(_after));
-      if (!mounted || more.isEmpty) return;
+      if (!mounted) return;
+      if (!_coreOn) setState(() => _coreOn = true);
+      if (more.isEmpty) return;
       // Lines logged before Clear but not yet read (the page reads once a
       // second, and a read may be under way) stay cleared.
       final cleared = widget.core.logsClearedAt;
+      final fresh = [
+        for (final e in more)
+          if (cleared == null || e.time == null || e.time!.isAfter(cleared)) e,
+      ];
+      // The session's journal: whatever the core said while it stood.
+      LogJournal.addAll(fresh);
       setState(() {
-        _entries.addAll([
-          for (final e in more)
-            if (cleared == null || e.time == null || e.time!.isAfter(cleared))
-              e,
-        ]);
+        _entries.addAll(fresh);
         _after = more.last.id;
         if (_entries.length > _max) {
           _entries.removeRange(0, _entries.length - _max);
@@ -138,7 +175,19 @@ class _LogsPageState extends State<LogsPage> {
     } on CoreApiException {
       // The next tick tries again.
     } on CoreUnavailable {
-      // The shell shows it.
+      // The shell shows it. The page, too: the banner names the state, and
+      // the session's journal stands in for the core's log while the core
+      // is gone, so an off tunnel no longer opens onto an empty box.
+      if (!mounted) return;
+      setState(() {
+        _coreOn = false;
+        if (!_journalShown &&
+            _entries.isEmpty &&
+            LogJournal.lines.isNotEmpty) {
+          _entries.addAll(LogJournal.lines);
+          _journalShown = true;
+        }
+      });
     } finally {
       _reading = false;
     }
@@ -229,6 +278,7 @@ class _LogsPageState extends State<LogsPage> {
             ),
           ),
           _copyButton(l, visible),
+          if (Platform.isAndroid) _shareButton(l, visible),
           _clearButton(l),
         ],
       ),
@@ -257,6 +307,7 @@ class _LogsPageState extends State<LogsPage> {
             ),
           ),
           _copyButton(l, visible),
+          if (Platform.isAndroid) _shareButton(l, visible),
           _clearButton(l),
           if (_verbose case final verbose?)
             PopupMenuButton<void>(
@@ -333,6 +384,23 @@ class _LogsPageState extends State<LogsPage> {
           },
   );
 
+  /// The phone's share sheet: the log's visible lines, sent whole to
+  /// wherever the user names -- the report a support chat needs, without
+  /// the clipboard detour.
+  Widget _shareButton(AppLocalizations l, List<LogEntry> visible) =>
+      IconButton(
+        tooltip: l.logsShare,
+        icon: const Icon(Icons.ios_share_rounded),
+        onPressed: visible.isEmpty
+            ? null
+            : () async {
+                await AndroidCore.shareText(
+                  visible.map(_line).join('\n'),
+                  l.navLogs,
+                );
+              },
+      );
+
   Widget _clearButton(AppLocalizations l) => IconButton(
     tooltip: l.clear,
     icon: const Icon(Icons.delete_sweep_outlined),
@@ -362,6 +430,13 @@ class _LogsPageState extends State<LogsPage> {
         children: [
           PageTitle(l.navLogs),
           const SizedBox(height: 16),
+          // The core's absence, named: the log lives in the core's own
+          // memory, so an off tunnel reads "the log is away" instead of
+          // the empty box that looked like breakage.
+          if (!_coreOn) ...[
+            _CoreOffBanner(l: l),
+            const SizedBox(height: 12),
+          ],
           if (widget.connections ?? !Platform.isAndroid) ...[
             Align(
               alignment: AlignmentDirectional.centerStart,
@@ -418,6 +493,48 @@ class _LogsPageState extends State<LogsPage> {
               ),
             ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// The banner above the log while the core does not answer: one quiet
+/// line of words, the page's own surface tint -- a state, not an error.
+class _CoreOffBanner extends StatelessWidget {
+  const _CoreOffBanner({required this.l});
+
+  final AppLocalizations l;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.45),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: theme.colorScheme.outlineVariant.withValues(alpha: 0.45),
+        ),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            Icons.info_outline_rounded,
+            size: 18,
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              l.logsCoreOff,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+                height: 1.35,
+              ),
+            ),
+          ),
         ],
       ),
     );

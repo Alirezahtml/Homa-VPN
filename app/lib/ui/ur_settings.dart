@@ -963,13 +963,32 @@ class _BatteryCard extends StatefulWidget {
   State<_BatteryCard> createState() => _BatteryCardState();
 }
 
-class _BatteryCardState extends State<_BatteryCard> {
+class _BatteryCardState extends State<_BatteryCard> with WidgetsBindingObserver {
   bool? _ignored;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _refresh();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// The permit's answer comes from the system's own dialog: the app
+  /// sits behind it while the user decides, so the moment that matters
+  /// is the return — the state is read again when the app comes back to
+  /// the front, and the card shows the exemption the moment it exists.
+  /// (The old read waited 600 ms after the tap — while the dialog still
+  /// stood — so a granted permit was drawn as a warning until the page
+  /// was reopened.)
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _refresh();
   }
 
   Future<void> _refresh() async {
@@ -1011,15 +1030,24 @@ class _BatteryCardState extends State<_BatteryCard> {
           const SizedBox(height: 12),
           Row(
             children: [
-              if (ignored == true)
-                const Icon(Icons.check_circle_rounded, size: 18, color: _green)
-              else if (ignored == false)
-                const Icon(Icons.warning_amber_rounded, size: 18, color: _red)
-              else
-                const SizedBox.square(
-                  dimension: 18,
-                  child: CircularProgressIndicator(strokeWidth: 1.5),
+              // The mark lands with its own small pop: the exemption's
+              // arrival is felt, not merely read.
+              TweenAnimationBuilder<double>(
+                tween: Tween(end: ignored == true ? 1.0 : 0.0),
+                duration: const Duration(milliseconds: 420),
+                curve: Curves.easeOutBack,
+                builder: (context, t, child) => Transform.scale(
+                  scale: 0.6 + 0.4 * t.clamp(0.0, 1.0),
+                  child: Opacity(opacity: t.clamp(0.0, 1.0), child: child),
                 ),
+                child: Icon(
+                  ignored == true
+                      ? Icons.check_circle_rounded
+                      : Icons.warning_amber_rounded,
+                  size: 18,
+                  color: ignored == true ? _green : _red,
+                ),
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(

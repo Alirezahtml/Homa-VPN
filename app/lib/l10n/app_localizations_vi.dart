@@ -3300,7 +3300,25 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get wn80Charts => 'Các biểu đồ của phiên lại chuyển động: cửa sổ gửi-nhận và biểu đồ của lưu lượng trực tiếp giờ đi cùng từng giây, thay vì đứng im ở khung hình đầu.';
   @override
-  String get wn80Home => 'Trang chủ đọc nhẹ hơn và chạy mượt hơn: chấm trạng thái thở khi kết nối đang được lập, các tốc độ trực tiếp lướt giữa các vạch của mình, thanh hạn mức bước tới chỗ của nó, các biểu đồ khoác lớp tô mờ dần với viền sáng, và mỗi trang mở ra bằng một cử động nhẹ nhàng.';
+  String get wn80Home => 'Trang chủ đọc nhẹ hơn và chạy mượt hơn: chấm trạng thái thở khi kết nối đang được lập, các tốc độ trực tiếp lướt giữa các vạch của mình, thanh hạn mức bước tới chỗ của nó, các biểu đồ khoác lớp tô mờ dần với viền sáng, và mỗi trang mở ra bằng một cử động nhẹ nhàng.';,
+  @override
+  String get logsCoreOff => 'Lõi không trả lời — nhật ký của nó chỉ sống khi đường hầm còn đứng. Những dòng cuối của phiên đang được hiển thị.';
+  @override
+  String get logsShare => 'Chia sẻ';
+  @override
+  String get usageTotal => 'Toàn bộ lưu lượng';
+  @override
+  String usageAppsCount(int count) {
+    return 'Ứng dụng: $count';
+  }
+  @override
+  String get wn81Fixes => 'Hướng dẫn pin và mức dùng từng ứng dụng giờ nghe thấy lần trở lại: cấp quyền, quay lại, và trang nói ngay — không cần mở lại. Trang nhật ký nói khi lõi vắng bóng thay vì mở vào một hộp trống, giữ những dòng cuối của phiên, và nhật ký có thể chia sẻ trọn vẹn từ điện thoại.';
+  @override
+  String get wn81Nav => 'Thanh có thêm tia hạ cánh: khi sao chổi của lựa chọn chạm ghế đã chọn, một vòng nhỏ cùng tia của nó mở ra rồi tan. Và trong các ngôn ngữ từ phải sang trái, sao chổi giờ hạ xuống đúng ghế ngón tay đã chọn — sợi tóc và ánh sáng đã không đồng lòng ở đó.';
+  @override
+  String get wn81About => 'Trang Giới thiệu khoác căn phòng riêng: logo thở trong vòng màu của chủ đề, tên đọc bằng giọng hiển thị, phiên bản ngồi như hạt nhãn, và ghi chú Play Protect đứng sau lá chắn của riêng nó.';
+  @override
+  String get wn81Font => 'Những chữ khoác giọng mới: Rubik với nét tròn mang các ngôn ngữ Latin và tiếng Nga, còn Lalezar — giọng của áp phích — mang tiêu đề Ba Tư và Ả Rập. Mỗi ngôn ngữ vẫn đọc trọn vẹn bằng mặt chữ ứng dụng mang theo.';
 
   @override
   String get wn72Settings =>

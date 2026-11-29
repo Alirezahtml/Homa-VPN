@@ -3123,7 +3123,25 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get wn80Charts => '会话的图表重新动了起来：收发窗口与直连流量的曲线现在随秒针前行，而过去停在第一帧。';
   @override
-  String get wn80Home => '首页更轻盈、滑动更顺滑：连接进行时状态点会呼吸，实时速率在刻度间滑行，配额条走到自己的位置，图表披上渐隐的填充与发光的边缘，每个页面都以一次轻柔的动作展开。';
+  String get wn80Home => '首页更轻盈、滑动更顺滑：连接进行时状态点会呼吸，实时速率在刻度间滑行，配额条走到自己的位置，图表披上渐隐的填充与发光的边缘，每个页面都以一次轻柔的动作展开。';,
+  @override
+  String get logsCoreOff => '核心没有应答——它的日志只在隧道运行时存在。这里显示的是本次会话的最后几行。';
+  @override
+  String get logsShare => '分享';
+  @override
+  String get usageTotal => '流量合计';
+  @override
+  String usageAppsCount(int count) {
+    return '应用数：$count';
+  }
+  @override
+  String get wn81Fixes => '电池指南和按应用的流量统计现在听得见「回来」：授予权限、回到应用，页面立刻说明——不必再重开一次。日志页在核心不在时直说状态，而不是打开一个空盒子；它会留住本次会话的最后几行，手机上也能整份分享日志。';
+  @override
+  String get wn81Nav => '导航条有了落地的火花：当选择的彗星碰到选中的座位，一圈小小的光环连同光线展开又消散。而在从右到左的语言里，彗星现在落在手指真正选中的座位之下——发丝与光在那里曾各说各话。';
+  @override
+  String get wn81About => '关于页穿上了自己的房间：标志在主题色的光环里呼吸，名称用展示字体朗读，版本号坐成一枚小片，Play Protect 的说明站在它自己的盾牌之后。';
+  @override
+  String get wn81Font => '文字换上了新的声音：圆润的 Rubik 承担拉丁语言与俄文，海报般的 Lalezar 承担波斯文与阿拉伯文的标题。每种语言依然完整地读在应用自带的一副字体里。';
 
   @override
   String get wn72Settings =>
@@ -6283,7 +6301,25 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get wn80Charts => '工作階段的圖表重新動了起來：收發視窗與直接流量的曲線現在隨秒針前行，而過去停在第一格畫面。';
   @override
-  String get wn80Home => '首頁更輕盈、滑動更順暢：連線進行時狀態點會呼吸，即時速率在刻度間滑行，配額列走到自己的位置，圖表披上漸隱的填色與發亮的邊緣，每個頁面都以一次輕柔的動作展開。';
+  String get wn80Home => '首頁更輕盈、滑動更順暢：連線進行時狀態點會呼吸，即時速率在刻度間滑行，配額列走到自己的位置，圖表披上漸隱的填色與發亮的邊緣，每個頁面都以一次輕柔的動作展開。';,
+  @override
+  String get logsCoreOff => '核心沒有應答——它的日誌只在通道運作時存在。這裡顯示的是本次工作階段的最後幾行。';
+  @override
+  String get logsShare => '分享';
+  @override
+  String get usageTotal => '流量合計';
+  @override
+  String usageAppsCount(int count) {
+    return '應用數：$count';
+  }
+  @override
+  String get wn81Fixes => '電池指南與各應用的流量統計現在聽得見「回來」：授予權限、回到應用，頁面立刻說明——不必再重開一次。日誌頁在核心不在時直說狀態，而不是開出一個空盒子；它會留下本次工作階段的最後幾行，手機上也能整份分享日誌。';
+  @override
+  String get wn81Nav => '導覽列有了落地的火花：當選擇的彗星碰到選定的座位，一圈小小的光環連同光線展開又消散。而在從右到左的語言裡，彗星現在落在手指真正選定的座位之下——髮絲與光在那裡曾各自表述。';
+  @override
+  String get wn81About => '關於頁穿上了自己的房間：標誌在主題色的光環裡呼吸，名稱以展示字體朗讀，版本號坐成一枚小片，Play Protect 的說明站在它自己的盾牌之後。';
+  @override
+  String get wn81Font => '文字換上了新的聲音：圓潤的 Rubik 承擔拉丁語言與俄文，海報般的 Lalezar 承擔波斯文與阿拉伯文的標題。每種語言依然完整地讀在應用自帶的一副字體裡。';
 
   @override
   String get wn72Settings =>

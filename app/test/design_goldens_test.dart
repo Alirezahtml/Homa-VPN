@@ -79,6 +79,13 @@ void main() {
       'SpaceGrotesk/SpaceGrotesk-SemiBold.ttf',
       'SpaceGrotesk/SpaceGrotesk-Bold.ttf',
     ]);
+    await load('Rubik', [
+      'Rubik/Rubik-Regular.ttf',
+      'Rubik/Rubik-Medium.ttf',
+      'Rubik/Rubik-SemiBold.ttf',
+      'Rubik/Rubik-Bold.ttf',
+    ]);
+    await load('Lalezar', ['Lalezar/Lalezar-Regular.ttf']);
     await load('GazetteSerif', [
       'NotoSerif/NotoSerif-Regular.ttf',
       'NotoSerif/NotoSerif-Medium.ttf',

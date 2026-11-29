@@ -210,6 +210,8 @@
   "copyAll": "Tout copier",
   "logsCopied": "Journaux copiés",
   "noLogs": "Aucune ligne de journal pour l'instant.",
+  "logsCoreOff": "Le noyau ne répond pas — son journal ne vit que tant que le tunnel est debout. Les dernières lignes de la session sont affichées.",
+  "logsShare": "Partager",
   "sectionAccounts": "Changement automatique de compte",
   "switchThreshold": "Changer de compte à",
   "switchThresholdHint": "Le compte suivant prend le relais lorsque ce pourcentage des données est consommé.",
@@ -692,6 +694,8 @@
   "usageToday": "Aujourd’hui",
   "usageWeek": "7 derniers jours",
   "usageMonth": "30 derniers jours",
+  "usageTotal": "Trafic total",
+  "usageAppsCount": "Apps : {count}",
   "playProtectTitle": "Google Play Protect",
   "playProtectBody": "L'application s'installe hors de Google Play ; Play Protect peut donc demander une analyse au premier install. Touchez une fois « Scanner l'application » — une analyse saine est retenue et les mises à jour suivantes s'installent sans ce message.",
   "smartLocation": "Emplacement le plus rapide",
@@ -979,5 +983,9 @@
   "wn79Guard": "Le gardien Wi-Fi : le tunnel suit les réseaux propres au téléphone — il se connecte seul sur le Wi-Fi que vous n'avez pas marqué, se dresse sur les données mobiles quand vous le demandez, et se retire sur les réseaux de confiance.",
   "wn79Nav": "La barre chevauche : le cheveu de la sélection quitte son siège en comète — un ruban rose qui s'étire avec la course et atterrit en cheveu net — l'onglet accueil porte le point propre au tunnel (vert quand la session tient, ambre quand elle marche), et les pages entrent désormais du côté que le doigt a choisi.",
   "wn80Charts": "Les graphiques de la session bougent de nouveau : la fenêtre d'envoi et de réception et le graphe du trafic direct avancent à présent avec les secondes, au lieu de rester sur leur première image.",
-  "wn80Home": "L'accueil se lit plus léger et glisse plus doucement : le point d'état respire pendant que la connexion se fait, les débits en direct glissent entre leurs marques, la barre de quota marche vers sa place, les graphiques portent un remplissage qui s'efface avec un bord lumineux, et chaque page s'ouvre d'un seul mouvement souple."
+  "wn80Home": "L'accueil se lit plus léger et glisse plus doucement : le point d'état respire pendant que la connexion se fait, les débits en direct glissent entre leurs marques, la barre de quota marche vers sa place, les graphiques portent un remplissage qui s'efface avec un bord lumineux, et chaque page s'ouvre d'un seul mouvement souple.",
+  "wn81Fixes": "Le guide batterie et l'usage par app entendent enfin le retour : accordez la permission, revenez, et la page le dit aussitôt — plus besoin de la rouvrir. La page des journaux dit quand le noyau est loin au lieu d'ouvrir sur une boîte vide, garde les dernières lignes de la session, et partage le journal entier depuis le téléphone.",
+  "wn81Nav": "La barre gagne une étincelle d'atterrissage : quand la comète de la sélection touche le siège choisi, un petit anneau et ses rayons s'ouvrent puis s'effacent. Et dans les langues de droite à gauche, la comète se pose sous le siège que le doigt a vraiment choisi — le cheveu et la lumière n'y étaient pas d'accord.",
+  "wn81About": "La page « À propos » porte sa propre pièce : le logo respire dans un anneau de la couleur du thème, le nom lit dans la voix du display, la version s'assied en pastille, et la note de Play Protect se tient derrière son propre bouclier.",
+  "wn81Font": "Les mots portent une voix neuve : Rubik, la face arrondie, porte les langues latines et le russe, et Lalezar — la voix de l'affiche — porte les titres en persan et en arabe. Chaque langue se lit toujours entière dans une face que l'app porte."
 }

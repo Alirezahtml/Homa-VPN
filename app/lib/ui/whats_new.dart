@@ -15,6 +15,20 @@ List<({String title, List<String> lines})> whatsNewSections(
   AppLocalizations l,
   String version,
 ) => switch (version) {
+  '1.0.81' => [
+    (
+      title: l.whatsNewFixed,
+      lines: [l.wn81Fixes],
+    ),
+    (
+      title: l.whatsNewImproved,
+      lines: [l.wn81Nav, l.wn81About],
+    ),
+    (
+      title: l.whatsNewAdded,
+      lines: [l.wn81Font],
+    ),
+  ],
   '1.0.80' => [
     (
       title: l.whatsNewFixed,
@@ -410,6 +424,7 @@ const _whatsNewVersions = {
   '1.0.78',
   '1.0.79',
   '1.0.80',
+  '1.0.81',
 };
 
 /// Whether this version's page is still waiting to be seen.

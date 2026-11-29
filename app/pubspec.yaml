@@ -2,7 +2,7 @@ name: arman_vpn
 description: "Cross-platform shell for the Go VPN core"
 publish_to: 'none'
 
-version: 1.0.80+201
+version: 1.0.81+202
 environment:
   sdk: ^3.13.5
 
@@ -125,6 +125,27 @@ flutter:
           weight: 600
         - asset: assets/fonts/SpaceGrotesk/SpaceGrotesk-Bold.ttf
           weight: 700
+    # Rubik (SIL OFL 1.1, assets/fonts/Rubik/OFL.txt) — the body's new
+    # voice: the rounded face the Latin languages and the Russian read
+    # in, so the body no longer hides behind the phone's default look.
+    # The Vietnamese and the Azerbaijani keep Inter (checked against the
+    # actual cmap: Rubik misses their marks, and a half-covered language
+    # renders as a mix of two faces).
+    - family: Rubik
+      fonts:
+        - asset: assets/fonts/Rubik/Rubik-Regular.ttf
+        - asset: assets/fonts/Rubik/Rubik-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Rubik/Rubik-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Rubik/Rubik-Bold.ttf
+          weight: 700
+    # Lalezar (SIL OFL 1.1, assets/fonts/Lalezar/OFL.txt) — the Persian
+    # and Arabic display's own voice: the poster's face the titles wear,
+    # a hand the phone's defaults never had. The body stays Vazirmatn.
+    - family: Lalezar
+      fonts:
+        - asset: assets/fonts/Lalezar/Lalezar-Regular.ttf
     # Noto Sans SC for Simplified Chinese, Noto Sans TC for Traditional
     # (SIL OFL 1.1, assets/fonts/NotoOFL.txt): the glyphs the app's own
     # words and the commonest few thousand characters need, subset from

@@ -3324,7 +3324,25 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get wn80Charts => 'Les graphiques de la session bougent de nouveau : la fenêtre d\'envoi et de réception et le graphe du trafic direct avancent à présent avec les secondes, au lieu de rester sur leur première image.';
   @override
-  String get wn80Home => 'L\'accueil se lit plus léger et glisse plus doucement : le point d\'état respire pendant que la connexion se fait, les débits en direct glissent entre leurs marques, la barre de quota marche vers sa place, les graphiques portent un remplissage qui s\'efface avec un bord lumineux, et chaque page s\'ouvre d\'un seul mouvement souple.';
+  String get wn80Home => 'L\'accueil se lit plus léger et glisse plus doucement : le point d\'état respire pendant que la connexion se fait, les débits en direct glissent entre leurs marques, la barre de quota marche vers sa place, les graphiques portent un remplissage qui s\'efface avec un bord lumineux, et chaque page s\'ouvre d\'un seul mouvement souple.';,
+  @override
+  String get logsCoreOff => 'Le noyau ne répond pas — son journal ne vit que tant que le tunnel est debout. Les dernières lignes de la session sont affichées.';
+  @override
+  String get logsShare => 'Partager';
+  @override
+  String get usageTotal => 'Trafic total';
+  @override
+  String usageAppsCount(int count) {
+    return 'Apps : $count';
+  }
+  @override
+  String get wn81Fixes => 'Le guide batterie et l\'usage par app entendent enfin le retour : accordez la permission, revenez, et la page le dit aussitôt — plus besoin de la rouvrir. La page des journaux dit quand le noyau est loin au lieu d\'ouvrir sur une boîte vide, garde les dernières lignes de la session, et partage le journal entier depuis le téléphone.';
+  @override
+  String get wn81Nav => 'La barre gagne une étincelle d\'atterrissage : quand la comète de la sélection touche le siège choisi, un petit anneau et ses rayons s\'ouvrent puis s\'effacent. Et dans les langues de droite à gauche, la comète se pose sous le siège que le doigt a vraiment choisi — le cheveu et la lumière n\'y étaient pas d\'accord.';
+  @override
+  String get wn81About => 'La page « À propos » porte sa propre pièce : le logo respire dans un anneau de la couleur du thème, le nom lit dans la voix du display, la version s\'assied en pastille, et la note de Play Protect se tient derrière son propre bouclier.';
+  @override
+  String get wn81Font => 'Les mots portent une voix neuve : Rubik, la face arrondie, porte les langues latines et le russe, et Lalezar — la voix de l\'affiche — porte les titres en persan et en arabe. Chaque langue se lit toujours entière dans une face que l\'app porte.';
 
   @override
   String get wn72Settings =>
