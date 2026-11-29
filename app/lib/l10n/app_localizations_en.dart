@@ -3303,6 +3303,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wn79Guard => 'The Wi-Fi guard: the tunnel follows the phone\'s own networks — it connects itself on the Wi-Fi you did not mark trusted, comes up on mobile data when you ask, and stands down on the networks you trust.';
   @override
   String get wn79Nav => 'The bar rides: the selection hair leaves its seat as a comet — a pink ribbon that stretches with the travel and lands as the neat dash — the home tab carries the tunnel\'s own dot (green while the session stands, amber while it works), and the pages now walk in from the side the finger chose.';
+  @override
+  String get wn80Charts => 'The session\'s charts move again: the send-and-receive window and the direct traffic\'s own graph answer the seconds now, where they used to hold their first frame.';
+  @override
+  String get wn80Home => 'The home reads lighter and rides smoother: the status dot breathes while the connection is being made, the live rates glide between their ticks, the quota\'s bar walks to its place, the charts wear a fading fill with a lit edge, and every page opens with one soft motion.';
 
   @override
   String get wn72Settings =>

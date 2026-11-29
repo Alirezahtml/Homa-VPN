@@ -3321,6 +3321,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wn79Guard => 'Le gardien Wi-Fi : le tunnel suit les réseaux propres au téléphone — il se connecte seul sur le Wi-Fi que vous n\'avez pas marqué, se dresse sur les données mobiles quand vous le demandez, et se retire sur les réseaux de confiance.';
   @override
   String get wn79Nav => 'La barre chevauche : le cheveu de la sélection quitte son siège en comète — un ruban rose qui s\'étire avec la course et atterrit en cheveu net — l\'onglet accueil porte le point propre au tunnel (vert quand la session tient, ambre quand elle marche), et les pages entrent désormais du côté que le doigt a choisi.';
+  @override
+  String get wn80Charts => 'Les graphiques de la session bougent de nouveau : la fenêtre d\'envoi et de réception et le graphe du trafic direct avancent à présent avec les secondes, au lieu de rester sur leur première image.';
+  @override
+  String get wn80Home => 'L\'accueil se lit plus léger et glisse plus doucement : le point d\'état respire pendant que la connexion se fait, les débits en direct glissent entre leurs marques, la barre de quota marche vers sa place, les graphiques portent un remplissage qui s\'efface avec un bord lumineux, et chaque page s\'ouvre d\'un seul mouvement souple.';
 
   @override
   String get wn72Settings =>

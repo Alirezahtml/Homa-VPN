@@ -3305,6 +3305,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get wn79Guard => 'O guardião Wi-Fi: o túnel segue as redes próprias do telefone — liga-se sozinho no Wi-Fi que você não marcou, levanta-se nos dados móveis quando pede e afasta-se nas redes de confiança.';
   @override
   String get wn79Nav => 'A barra cavalga: o fio da seleção sai do assento como um cometa — uma fita rosa que se estica com a viagem e aterrissa como o fio sereno — o separador inicial carrega o ponto próprio do túnel (verde enquanto a sessão dura, âmbar enquanto caminha), e as páginas entram agora do lado que o dedo escolheu.';
+  @override
+  String get wn80Charts => 'Os gráficos da sessão voltam a mover-se: a janela de envio e receção e o gráfico do tráfego direto avançam agora com os segundos, onde antes ficavam parados na primeira imagem.';
+  @override
+  String get wn80Home => 'A página inicial lê-se mais leve e desliza com mais suavidade: o ponto de estado respira enquanto a ligação se faz, as taxas em vivo deslizam entre as suas marcas, a barra de quota caminha até ao seu lugar, os gráficos vestem um preenchimento que se esvai com um limite aceso, e cada página abre com um só gesto suave.';
 
   @override
   String get wn72Settings =>

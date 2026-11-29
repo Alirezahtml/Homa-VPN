@@ -3297,6 +3297,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wn79Guard => 'Lính canh Wi-Fi: đường hầm theo mạng riêng của điện thoại — tự nối ở Wi-Fi chưa đánh dấu, dựng lên trên dữ liệu di động khi bạn hỏi, và nhún khỏi những mạng tin cậy.';
   @override
   String get wn79Nav => 'Thanh phi nước đại: sợi tóc lựa chọn rời ghế như một ngôi sao chổi — dải hồng kéo dài theo hành trình rồi đáp xuống thành sợi tóc thuôn thẳng — thẻ nhà mang chấm riêng của đường hầm (xanh khi phiên đứng vững, hổ phách khi đang đi), và các trang giờ đi vào từ phía ngón tay đã chọn.';
+  @override
+  String get wn80Charts => 'Các biểu đồ của phiên lại chuyển động: cửa sổ gửi-nhận và biểu đồ của lưu lượng trực tiếp giờ đi cùng từng giây, thay vì đứng im ở khung hình đầu.';
+  @override
+  String get wn80Home => 'Trang chủ đọc nhẹ hơn và chạy mượt hơn: chấm trạng thái thở khi kết nối đang được lập, các tốc độ trực tiếp lướt giữa các vạch của mình, thanh hạn mức bước tới chỗ của nó, các biểu đồ khoác lớp tô mờ dần với viền sáng, và mỗi trang mở ra bằng một cử động nhẹ nhàng.';
 
   @override
   String get wn72Settings =>

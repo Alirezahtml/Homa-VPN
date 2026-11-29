@@ -977,6 +977,7 @@
   "urWifiGuardAllow": "Konuma izin ver",
   "urWifiGuardNote": "Bekçi uygulama yaşadıkça dinler: tünel açıkken her zaman uyanıktır, tünel kapalıyken uygulama açık ya da son kullanılanlarda durduğu sürece cevap verir. Uygulamanın bir sonraki açılışı kuralları şimdiki ağa bağlar. Uygulamanın kendi eliyle kapatma yarım saat aynı ağda bağlanma kurallarını sakin tutar.",
   "wn79Guard": "Wi-Fi bekçisi: tünel telefonun kendi ağlarını izler — işaretlenmemiş Wi-Fi'de kendisi bağlanır, mobil veride isteğinizle kalkar, güvenilen ağlarda kenarına çekilir.",
-  "wn79Nav": "Bar atlar: seçimin kılı kuyruklu yıldız gibi koltuğundan yola çıkar — yolda uzanan pembeli kurdele gibi gelip düzgün kılı gibi konar — ana sekme tünelin kendi noktasını taşır (oturum ayaktayken yeşil, yoldayken kehribar), sayfalar da artık parmağın seçtiği yönden gelir."
-
+  "wn79Nav": "Bar atlar: seçimin kılı kuyruklu yıldız gibi koltuğundan yola çıkar — yolda uzanan pembeli kurdele gibi gelip düzgün kılı gibi konar — ana sekme tünelin kendi noktasını taşır (oturum ayaktayken yeşil, yoldayken kehribar), sayfalar da artık parmağın seçtiği yönden gelir.",
+  "wn80Charts": "Oturumun grafikleri yeniden hareket ediyor: gönderme-alma penceresi ve doğrudan trafiğin kendi grafiği artık saniyelerle ilerliyor; eskiden ilk karede donup kalıyorlardı.",
+  "wn80Home": "Ana sayfa daha hafif okunuyor ve daha yumuşak geziyor: durum noktası bağlantı kurulurken nefes alıyor, canlı hızlar işaretleri arasında kayıyor, kota çubuğu yerini yürüyerek alıyor, grafikler solarak dolan bir dolgu ve ışıklı bir kenar taşıyor, her sayfa tek bir yumuşak hareketle açılıyor."
 }

@@ -3312,6 +3312,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get wn79Guard => 'Wi-Fi őrszem: az alagút a telefon saját hálózatait követi — a meg nem jelölt Wi-Fi-n magától csatlakozik, mobiladaton kérésre áll fel, a megbízható hálózatokon kihúzza magát.';
   @override
   String get wn79Nav => 'A sáv vágtat: a kijelölés szőre üstökként indul el üléséből — útközben nyúló rózsaszín szalag, amely sima szőrként ér földet — a nyitó fülke az alagút saját pontját hordja (zöld, míg az ülés tart, borostyán, míg úton van), és az oldalak most onnan jönnek, amerre az ujj választott.';
+  @override
+  String get wn80Charts => 'A munkamenet grafikonjai újra mozognak: a küldés-fogadás ablaka és a közvetlen forgalom saját grafikonja most a másodpercekkel lépked, holott az első képkockánál álltak meg.';
+  @override
+  String get wn80Home => 'A kezdőlap könnyebben olvasható és simábban mozog: az állapotjelző pont lélegzik, amíg a kapcsolat készül, az élő sebességek csúsznak a jeleik között, a kvóta sávja a helyére lép, a grafikonok halványuló kitöltést és világos szélt hordanak, és minden oldal egyetlen lágy mozdulattal nyílik.';
 
   @override
   String get wn72Settings =>

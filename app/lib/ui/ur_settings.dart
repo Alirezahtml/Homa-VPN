@@ -1279,18 +1279,33 @@ class _QuotaBar extends StatelessWidget {
           borderRadius: BorderRadius.circular(6),
           child: SizedBox(
             height: 12,
-            child: Row(
+            // the full width: the Stack sizes itself by its one loose
+            // child, and the fraction would shrink the whole pill to the
+            // used share without the width forced through
+            width: double.infinity,
+            child: Stack(
               children: [
-                Expanded(
-                  flex:
-                      (usedShare / sum * 1000).round().clamp(1, 1000).toInt(),
-                  child: ColoredBox(color: UrTokens.blue),
-                ),
-                Expanded(
-                  flex:
-                      (restShare / sum * 1000).round().clamp(1, 1000).toInt(),
+                // the remaining share: the full seat the used bar rides
+                // over
+                Positioned.fill(
                   child: ColoredBox(
-                      color: UrTokens.faint.withValues(alpha: 0.55)),
+                    color: UrTokens.faint.withValues(alpha: 0.55),
+                  ),
+                ),
+                // the used share walks to its place: the width glides on
+                // the soft ease whenever the quota's numbers move, the
+                // bar answering the account instead of snapping. The
+                // reduce-motion world lands in one frame.
+                AnimatedFractionallySizedBox(
+                  alignment: AlignmentDirectional.centerStart,
+                  widthFactor: (usedShare / sum).clamp(0.015, 1.0),
+                  heightFactor: 1,
+                  duration: Duration(
+                    milliseconds:
+                        MediaQuery.of(context).disableAnimations ? 1 : 450,
+                  ),
+                  curve: Curves.easeOutCubic,
+                  child: const ColoredBox(color: UrTokens.blue),
                 ),
               ],
             ),
@@ -1348,25 +1363,35 @@ class _SessionBar extends StatelessWidget {
           borderRadius: BorderRadius.circular(6),
           child: SizedBox(
             height: 12,
+            // the full width, the way the quota's own bar takes it: the
+            // fraction's seat needs the width forced through
+            width: double.infinity,
             child: total <= 0
                 ? ColoredBox(
                     color: UrTokens.faint.withValues(alpha: 0.3))
-                : Row(
+                : Stack(
                     children: [
-                      Expanded(
-                        flex: (upShare / sum * 1000)
-                            .round()
-                            .clamp(1, 1000)
-                            .toInt(),
-                        child: ColoredBox(color: UrTokens.blue),
-                      ),
-                      Expanded(
-                        flex: (downShare / sum * 1000)
-                            .round()
-                            .clamp(1, 1000)
-                            .toInt(),
+                      // the receive share under the send's: the full
+                      // seat the used bar rides over
+                      Positioned.fill(
                         child: ColoredBox(
-                            color: UrTokens.faint.withValues(alpha: 0.55)),
+                          color:
+                              UrTokens.faint.withValues(alpha: 0.55),
+                        ),
+                      ),
+                      // the send's share glides to its place whenever
+                      // the session's numbers move; reduce-motion lands
+                      // in one frame
+                      AnimatedFractionallySizedBox(
+                        alignment: AlignmentDirectional.centerStart,
+                        widthFactor: (upShare / sum).clamp(0.015, 1.0),
+                        heightFactor: 1,
+                        duration: Duration(
+                          milliseconds:
+                              MediaQuery.of(context).disableAnimations ? 1 : 450,
+                        ),
+                        curve: Curves.easeOutCubic,
+                        child: const ColoredBox(color: UrTokens.blue),
                       ),
                     ],
                   ),

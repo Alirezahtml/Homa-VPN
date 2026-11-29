@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io' show Platform;
 import 'dart:math' as math;
+import 'dart:ui' as ui show Gradient;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -165,8 +166,10 @@ class _UrHomeState extends State<UrHome> {
   DateTime? _sessionStart;
 
   /// The speed samples the sparkline draws: (up, down) bytes per second,
-  /// one per second at most, the newest last.
-  final List<List<double>> _samples = [];
+  /// one per second at most, the newest last. Every sample lands in a
+  /// fresh list: the chart's painter reads the list it was handed, and a
+  /// new identity is what tells it the picture moved.
+  List<List<double>> _samples = [];
   DateTime _lastSample = DateTime.fromMillisecondsSinceEpoch(0);
 
   /// Whether the last attempt came down without the tunnel: the status
@@ -236,11 +239,13 @@ class _UrHomeState extends State<UrHome> {
     final now = DateTime.now();
     if (traffic != null && now.difference(_lastSample).inMilliseconds >= 900) {
       _lastSample = now;
-      _samples.add([
-        traffic.upRate.toDouble(),
-        traffic.downRate.toDouble(),
-      ]);
-      if (_samples.length > 60) _samples.removeAt(0);
+      final next = List<List<double>>.of(_samples)
+        ..add([
+          traffic.upRate.toDouble(),
+          traffic.downRate.toDouble(),
+        ]);
+      if (next.length > 60) next.removeAt(0);
+      _samples = next;
     }
   }
 
@@ -327,15 +332,24 @@ class _UrHomeState extends State<UrHome> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               const SizedBox(height: 16),
-                              _ConnectGraphic(
-                                size: room,
-                                phase: phase,
-                                busy: busy,
-                                still: still,
-                                onPressed: () => _press(context),
+                              // The face and its status walk in together
+                              // with the page — the drawer's own entrance,
+                              // the hero first and the line a beat after.
+                              UrEntrance(
+                                index: 0,
+                                child: _ConnectGraphic(
+                                  size: room,
+                                  phase: phase,
+                                  busy: busy,
+                                  still: still,
+                                  onPressed: () => _press(context),
+                                ),
                               ),
                               const SizedBox(height: 32),
-                              _StatusLine(phase: phase),
+                              UrEntrance(
+                                index: 1,
+                                child: _StatusLine(phase: phase, still: still),
+                              ),
                               const SizedBox(height: 16),
                             ],
                           ),
@@ -905,15 +919,61 @@ class _PulsePainter extends CustomPainter {
 }
 
 /// The status line: the state's dot and its word, centered under the face.
-class _StatusLine extends StatelessWidget {
-  const _StatusLine({required this.phase});
+/// The dot answers the state it names: the connecting walk breathes — a
+/// ring walking out of the amber core, again and again, until the tunnel
+/// stands or the attempt dies — and the other states wear a quiet halo
+/// of their own color. The battery saver and the system's reduce-motion
+/// hold the ring: the dot stands whole, halo and all, nothing repeating.
+class _StatusLine extends StatefulWidget {
+  const _StatusLine({required this.phase, required this.still});
 
   final _Phase phase;
+  final bool still;
+
+  @override
+  State<_StatusLine> createState() => _StatusLineState();
+}
+
+class _StatusLineState extends State<_StatusLine>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _walk();
+  }
+
+  @override
+  void didUpdateWidget(_StatusLine old) {
+    super.didUpdateWidget(old);
+    if (old.phase != widget.phase) _walk();
+  }
+
+  /// The connecting ring runs only while the walk is under way; every
+  /// other state stands still, its halo enough.
+  void _walk() {
+    if (widget.phase == _Phase.connecting && !widget.still) {
+      _pulse.repeat();
+    } else {
+      _pulse.stop();
+      _pulse.value = 0;
+    }
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final (text, dot) = switch (phase) {
+    final (text, dot) = switch (widget.phase) {
       _Phase.off => (l.urReadyToConnect, _Ur.blueMedium),
       _Phase.connecting => (l.stateConnecting, _Ur.amber),
       _Phase.connected => (l.stateConnected, _Ur.green500),
@@ -922,10 +982,17 @@ class _StatusLine extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(
-          width: 10,
-          height: 10,
-          decoration: BoxDecoration(shape: BoxShape.circle, color: dot),
+        RepaintBoundary(
+          child: AnimatedBuilder(
+            animation: _pulse,
+            builder: (context, _) => CustomPaint(
+              size: const Size(24, 24),
+              painter: _StatusDotPainter(
+                color: dot,
+                pulse: widget.still ? 0 : _pulse.value,
+              ),
+            ),
+          ),
         ),
         const SizedBox(width: 8),
         Flexible(
@@ -940,6 +1007,43 @@ class _StatusLine extends StatelessWidget {
       ],
     );
   }
+}
+
+/// The status dot: a soft halo the state's own color breathes through,
+/// the connecting ring walking out while the tunnel is being made, and
+/// the core dot over both.
+class _StatusDotPainter extends CustomPainter {
+  _StatusDotPainter({required this.color, required this.pulse});
+
+  final Color color;
+  final double pulse;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    // the quiet halo: the state's color at a breath, the dot lit from
+    // within
+    canvas.drawCircle(
+      c,
+      11,
+      Paint()..color = color.withValues(alpha: 0.16),
+    );
+    // the connecting walk: the ring rides out of the core and fades on
+    // the way, once every 1.4 s while the state stands
+    if (pulse > 0) {
+      final eased = Curves.easeOutCubic.transform(pulse);
+      canvas.drawCircle(
+        c,
+        5 + 7 * eased,
+        Paint()..color = color.withValues(alpha: 0.45 * (1 - eased)),
+      );
+    }
+    canvas.drawCircle(c, 5, Paint()..color = color);
+  }
+
+  @override
+  bool shouldRepaint(_StatusDotPainter old) =>
+      old.color != color || old.pulse != pulse;
 }
 
 // ---------------------------------------------------------------------------
@@ -1119,10 +1223,20 @@ class _UrDrawer extends StatelessWidget {
           if (Platform.isAndroid) ...[
             const SizedBox(height: 16),
             UrEntrance(index: 10, child: _QuickCard(onOpenRouting: onOpenRouting)),
-            const SizedBox(height: 16),
-            UrEntrance(index: 11, child: _ShareCard(onOpen: onOpenShare)),
-            const SizedBox(height: 16),
-            UrEntrance(index: 12, child: _WifiGuardCard(onOpen: onOpenWifiGuard)),
+            // The share and the guard cards stand only where their doors
+            // open: without the callbacks a card would carry nothing but
+            // its own padding.
+            if (onOpenShare != null) ...[
+              const SizedBox(height: 16),
+              UrEntrance(index: 11, child: _ShareCard(onOpen: onOpenShare)),
+            ],
+            if (onOpenWifiGuard != null) ...[
+              const SizedBox(height: 16),
+              UrEntrance(
+                index: 12,
+                child: _WifiGuardCard(onOpen: onOpenWifiGuard),
+              ),
+            ],
           ],
           const SizedBox(height: 16),
         ],
@@ -1509,13 +1623,44 @@ class _SpeedTile extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 6),
-          Text(
-            value == null ? '0' : urFormatByteRate(value!),
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w700,
-              color: _Ur.ink,
-              height: 1.1,
+          // The live rate glides between its ticks — the old reading
+          // fades down and out while the new one fades up and in, the
+          // numbers answering the second instead of snapping. The
+          // reduce-motion world swaps in place, one frame.
+          AnimatedSwitcher(
+            duration: Duration(
+              milliseconds: MediaQuery.of(context).disableAnimations ? 1 : 260,
+            ),
+            switchInCurve: Curves.easeOut,
+            switchOutCurve: Curves.easeIn,
+            // the readings line up at the tile's own start, not stacked
+            // centered, so the leading edge never wobbles mid-fade
+            layoutBuilder: (currentChild, previousChildren) => Stack(
+              alignment: AlignmentDirectional.centerStart,
+              children: [
+                ...previousChildren,
+                if (currentChild != null) currentChild,
+              ],
+            ),
+            transitionBuilder: (child, anim) => FadeTransition(
+              opacity: anim,
+              child: SlideTransition(
+                position: Tween(
+                  begin: const Offset(0, 0.22),
+                  end: Offset.zero,
+                ).animate(anim),
+                child: child,
+              ),
+            ),
+            child: Text(
+              value == null ? '0' : urFormatByteRate(value!),
+              key: ValueKey(value ?? 0),
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                color: _Ur.ink,
+                height: 1.1,
+              ),
             ),
           ),
         ],
@@ -1587,7 +1732,9 @@ class _TransferPainter extends CustomPainter {
     final room = size.height / 2 - 14;
 
     // One direction: the filled curve from the center axis, the 1.5 px
-    // line over it, the newest sample at the right edge.
+    // line over it, the newest sample at the right edge. The fill fades
+    // as it falls toward the axis — the color strongest at the curve,
+    // gone at the line — and the newest sample carries its own lit dot.
     void draw(int i, double peak, Color color, bool above) {
       final line = Path();
       final fill = Path();
@@ -1606,15 +1753,38 @@ class _TransferPainter extends CustomPainter {
       }
       fill.lineTo(size.width, center);
       fill.close();
-      canvas.drawPath(fill, Paint()..color = color.withValues(alpha: 0.10));
+      final far = above ? center - room : center + room;
+      canvas.drawPath(
+        fill,
+        Paint()
+          ..shader = ui.Gradient.linear(
+            Offset(0, far),
+            Offset(0, center),
+            [
+              color.withValues(alpha: 0.16),
+              color.withValues(alpha: 0.02),
+            ],
+          ),
+      );
       canvas.drawPath(
         line,
         Paint()
           ..color = color
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.5
-          ..strokeCap = StrokeCap.round,
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round,
       );
+      // The newest sample's own dot: the live edge of the chart, a lit
+      // point where the line meets the now.
+      final last = samples.last[i] / peak;
+      final ly = above ? center - last * room : center + last * room;
+      canvas.drawCircle(
+        Offset(size.width, ly),
+        4.5,
+        Paint()..color = color.withValues(alpha: 0.20),
+      );
+      canvas.drawCircle(Offset(size.width, ly), 2, Paint()..color = color);
     }
 
     draw(0, peakUp, _Ur.blueMedium, true);
@@ -1653,9 +1823,10 @@ class _TransferPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_TransferPainter old) =>
-      // The samples list is the page's own (its identity never changes),
-      // so the count is what says a new point arrived.
-      old.samples.length != samples.length;
+      // Each sample lands in a fresh list, so the identity is what says
+      // the picture moved — length alone goes quiet once the window is
+      // full (60 in, 60 out, the count stands still forever).
+      !identical(old.samples, samples);
 }
 
 /// The byte rate in the original's own words: binary steps, two decimals

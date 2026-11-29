@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui show Gradient;
 
 import 'package:flutter/material.dart';
 
@@ -412,7 +413,7 @@ class UrLocalStatsCard extends StatefulWidget {
 }
 
 class _UrLocalStatsCardState extends State<UrLocalStatsCard> {
-  final List<List<double>> _samples = [];
+  List<List<double>> _samples = [];
   int? _lastUp;
   int? _lastDown;
   DateTime? _lastAt;
@@ -432,7 +433,9 @@ class _UrLocalStatsCardState extends State<UrLocalStatsCard> {
   }
 
   /// One sample per status walk: the direct counter's delta over the time
-  /// the walk took, in bytes a second.
+  /// the walk took, in bytes a second. Every sample lands in a fresh
+  /// list: the chart's painter reads the list it was handed, and a new
+  /// identity is what tells it the picture moved.
   void _sample() {
     final traffic = widget.core.status?.traffic;
     if (traffic == null) return;
@@ -446,8 +449,10 @@ class _UrLocalStatsCardState extends State<UrLocalStatsCard> {
         final upRate = math.max(0, up - _lastUp!) / dt;
         final downRate = math.max(0, down - _lastDown!) / dt;
         setState(() {
-          _samples.add([upRate, downRate]);
-          if (_samples.length > 60) _samples.removeAt(0);
+          final next = List<List<double>>.of(_samples)
+            ..add([upRate, downRate]);
+          if (next.length > 60) next.removeAt(0);
+          _samples = next;
           _directUp = up;
           _directDown = down;
         });
@@ -562,15 +567,39 @@ class _DirectPainter extends CustomPainter {
       }
       fill.lineTo(size.width, center);
       fill.close();
-      canvas.drawPath(fill, Paint()..color = color.withValues(alpha: 0.10));
+      // the fill fades as it falls toward the axis, the color strongest
+      // at the curve and gone at the line
+      final far = above ? center - room : center + room;
+      canvas.drawPath(
+        fill,
+        Paint()
+          ..shader = ui.Gradient.linear(
+            Offset(0, far),
+            Offset(0, center),
+            [
+              color.withValues(alpha: 0.16),
+              color.withValues(alpha: 0.02),
+            ],
+          ),
+      );
       canvas.drawPath(
         line,
         Paint()
           ..color = color
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.5
-          ..strokeCap = StrokeCap.round,
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round,
       );
+      // the newest sample's own lit dot, the chart's live edge
+      final last = samples.last[i] / peak;
+      final ly = above ? center - last * room : center + last * room;
+      canvas.drawCircle(
+        Offset(size.width, ly),
+        4,
+        Paint()..color = color.withValues(alpha: 0.20),
+      );
+      canvas.drawCircle(Offset(size.width, ly), 1.8, Paint()..color = color);
     }
 
     draw(0, peak(0), UrTokens.blue, true);

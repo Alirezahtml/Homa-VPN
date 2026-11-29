@@ -977,6 +977,7 @@
   "urWifiGuardAllow": "Permitir ubicación",
   "urWifiGuardNote": "El guardián escucha mientras la app vive: con el túnel activo está siempre despierto, y con el túnel apagado responde mientras la app siga abierta o en las recientes. La próxima apertura de la app aplica las reglas a la red en la que el teléfono esté. El apagado a mano desde la propia app deja quietas las reglas de conexión media hora en la misma red.",
   "wn79Guard": "El guardián Wi-Fi: el túnel sigue las redes propias del teléfono — se conecta solo en el Wi-Fi que no marcaste, sube con los datos móviles cuando lo pides y se aparta en las redes de confianza.",
-  "wn79Nav": "La barra cabalga: el pelo de la selección deja su asiento como un cometa — una cinta rosa que se estira con el viaje y aterriza como el pelo sereno — la pestaña de inicio lleva el punto propio del túnel (verde mientras la sesión dura, ámbar mientras camina), y las páginas ahora entran desde el lado que el dedo eligió."
-
+  "wn79Nav": "La barra cabalga: el pelo de la selección deja su asiento como un cometa — una cinta rosa que se estira con el viaje y aterriza como el pelo sereno — la pestaña de inicio lleva el punto propio del túnel (verde mientras la sesión dura, ámbar mientras camina), y las páginas ahora entran desde el lado que el dedo eligió.",
+  "wn80Charts": "Los gráficos de la sesión vuelven a moverse: la ventana de envío y recepción y el gráfico del tráfico directo avanzan ahora con los segundos, cuando antes se quedaban en su primer fotograma.",
+  "wn80Home": "La página de inicio se lee más ligera y se mueve con más suavidad: el punto de estado respira mientras la conexión se hace, las tasas en vivo se deslizan entre sus marcas, la barra de cuota camina hasta su sitio, los gráficos llevan un relleno que se desvanece con un borde encendido, y cada página abre con un solo gesto suave."
 }

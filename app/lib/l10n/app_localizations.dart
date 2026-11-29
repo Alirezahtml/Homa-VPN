@@ -5631,6 +5631,10 @@ abstract class AppLocalizations {
   String get wn79Guard;
   /// No description provided for @wn79Nav.
   String get wn79Nav;
+  /// No description provided for @wn80Charts.
+  String get wn80Charts;
+  /// No description provided for @wn80Home.
+  String get wn80Home;
 
 
 

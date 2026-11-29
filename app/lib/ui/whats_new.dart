@@ -15,6 +15,16 @@ List<({String title, List<String> lines})> whatsNewSections(
   AppLocalizations l,
   String version,
 ) => switch (version) {
+  '1.0.80' => [
+    (
+      title: l.whatsNewFixed,
+      lines: [l.wn80Charts],
+    ),
+    (
+      title: l.whatsNewImproved,
+      lines: [l.wn80Home],
+    ),
+  ],
   '1.0.79' => [
     (
       title: l.whatsNewAdded,
@@ -351,6 +361,10 @@ List<({String title, List<String> lines})> whatsNewSections(
 };
 
 /// The versions that carry a page (every language has it at once).
+/// Every version with its own section above stands here too: a version
+/// missing from this set never opens its page on the first launch after
+/// the update — the story 1.0.60 through 1.0.79 told sat behind the
+/// settings row only.
 const _whatsNewVersions = {
   '1.0.52',
   '1.0.30',
@@ -376,6 +390,26 @@ const _whatsNewVersions = {
   '1.0.56',
   '1.0.58',
   '1.0.59',
+  '1.0.60',
+  '1.0.61',
+  '1.0.62',
+  '1.0.63',
+  '1.0.64',
+  '1.0.65',
+  '1.0.67',
+  '1.0.68',
+  '1.0.69',
+  '1.0.70',
+  '1.0.71',
+  '1.0.72',
+  '1.0.73',
+  '1.0.74',
+  '1.0.75',
+  '1.0.76',
+  '1.0.77',
+  '1.0.78',
+  '1.0.79',
+  '1.0.80',
 };
 
 /// Whether this version's page is still waiting to be seen.

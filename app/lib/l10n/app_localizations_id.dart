@@ -3301,6 +3301,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get wn79Guard => 'Penjaga Wi-Fi: terowongan mengikuti jaringan milik ponsel — menyambung sendiri di Wi-Fi yang tak Anda tandai, bangun di data seluler saat Anda minta, dan mundur di jaringan terpercaya.';
   @override
   String get wn79Nav => 'Bilah berkuda: rambut pilihan meninggalkan kursinya sebagai komet — pita merah muda yang mengulur bersama perjalanan dan mendarat sebagai rambut yang rapi — tab beranda memikul titik milik terowongan (hijau selagi sesi berdiri, kuning kalau sedang berjalan), dan halaman kini masuk dari sisi yang dipilih jari.';
+  @override
+  String get wn80Charts => 'Grafik sesi bergerak lagi: jendela kirim-terima dan grafik lalu lintas langsung kini maju mengikuti detik, padahal sebelumnya terpaku pada bingkai pertama.';
+  @override
+  String get wn80Home => 'Halaman utama terasa lebih ringan dan bergerak lebih halus: titik status bernapas saat koneksi dibuat, laju langsung meluncur di antara tanda-tandanya, bilang kuota melangkah ke tempatnya, grafik memakai isian yang memudar dengan tepi bercahaya, dan setiap halaman terbuka dengan satu gerakan lembut.';
 
   @override
   String get wn72Settings =>

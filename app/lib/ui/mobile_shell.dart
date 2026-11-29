@@ -97,11 +97,20 @@ class _MobileShellState extends State<MobileShell> {
   /// The header the page wears is the design's own: the monochrome keeps
   /// the Material bar, the ios wears the system bar's compact bold title
   /// and chevron.
+  ///
+  /// The walk in is the app's own: the page rises from a breath below and
+  /// fills in — one soft motion for every design, the system's
+  /// reduce-motion asking only for the fade.
   void _push(String title, Widget Function() page) {
     final header = DesignStyle.of(context).header;
+    final still = MediaQuery.of(context).disableAnimations;
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (context) => ListenableBuilder(
+      PageRouteBuilder<void>(
+        transitionDuration:
+            Duration(milliseconds: still ? 1 : 320),
+        reverseTransitionDuration:
+            Duration(milliseconds: still ? 1 : 220),
+        pageBuilder: (context, _, __) => ListenableBuilder(
           listenable: widget.core,
           builder: (context, _) {
             final body = SafeArea(
@@ -170,6 +179,26 @@ class _MobileShellState extends State<MobileShell> {
             };
           },
         ),
+        // The page's own walk: it rises from a breath below its seat and
+        // fills in on the soft ease; the leaving page stays put under it
+        // and lets the fade carry the read. The reduce-motion world gets
+        // the 1 ms walk the durations already asked for.
+        transitionsBuilder: (context, anim, secondary, child) {
+          final curved = CurvedAnimation(
+            parent: anim,
+            curve: Curves.easeOutCubic,
+          );
+          return FadeTransition(
+            opacity: curved,
+            child: SlideTransition(
+              position: Tween(
+                begin: const Offset(0, 0.035),
+                end: Offset.zero,
+              ).animate(curved),
+              child: child,
+            ),
+          );
+        },
       ),
     );
   }

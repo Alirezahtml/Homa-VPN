@@ -3298,6 +3298,10 @@ class AppLocalizationsAz extends AppLocalizations {
   String get wn79Guard => 'Wi-Fi qarovçusu: tunel telefonun öz şəbəkələrinə uyar — işarələnməmiş Wi-Fi-də özü qoşulur, mobil datada istəyinizlə qalxır, etibarlı şəbəkələrdə kənarlaşır.';
   @override
   String get wn79Nav => 'Panel yürüyür: seçim saçı komet kimi öz yerindən yollanır — yolda uzanan çəhrayı lent kimi gəlib düz saç kimi qonur — ev sekmesində tunelin öz nöqtəsi deyir (yaşıl oturanda, kəhrəba yolda), səhifələr isə indi barmağın seçdiyi tərəfdən gəlir.';
+  @override
+  String get wn80Charts => 'Sessiyanın qrafikləri yenidən hərəkət edir: göndərmə-qəbul pəncərəsi və birbaşa ötürmənin öz qrafiki indi saniyələrlə irəliləyir — əvvəllər ilk çərçivədə donmuşdular.';
+  @override
+  String get wn80Home => 'Ana səhifə yüngül oxunur və hamar gəzir: vəziyyət nöqtəsi bağlantı qurularkən nəfəs alır, canlı sürətlər işarələri arasında sürüşür, kvota zolağı öz yerinə yürüyür, qrafiklər gedən dolğu və işıqlı kənar geyir, hər səhifə bir yumşaq hərəkətlə açılır.';
 
   @override
   String get wn72Settings =>

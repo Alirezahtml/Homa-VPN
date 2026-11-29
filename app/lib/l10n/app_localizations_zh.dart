@@ -3120,6 +3120,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wn79Guard => 'Wi-Fi 守望：隧道跟随手机自己的网络——在未标记的 Wi-Fi 上自行连接，按你的意愿在移动数据上升起，在信任的网络上退开。';
   @override
   String get wn79Nav => '导航条奔跑起来：选中的发丝如彗星般离开座位——粉色的缎带随行程伸展，落地时收成整齐的发丝——主页标签携着隧道自己的圆点（会话站立时是绿色，行进中是琥珀色），页面现在从手指选择的那一侧走来。';
+  @override
+  String get wn80Charts => '会话的图表重新动了起来：收发窗口与直连流量的曲线现在随秒针前行，而过去停在第一帧。';
+  @override
+  String get wn80Home => '首页更轻盈、滑动更顺滑：连接进行时状态点会呼吸，实时速率在刻度间滑行，配额条走到自己的位置，图表披上渐隐的填充与发光的边缘，每个页面都以一次轻柔的动作展开。';
 
   @override
   String get wn72Settings =>
@@ -6276,6 +6280,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get wn79Guard => 'Wi-Fi 守望：隧道跟随手机自己的网络——在未标记的 Wi-Fi 上自行连接，按你的意愿在移动数据上升起，在信任的网络上退开。';
   @override
   String get wn79Nav => '导航条奔跑起来：选中的发丝如彗星般离开座位——粉色的缎带随行程伸展，落地时收成整齐的发丝——主页标签携着隧道自己的圆点（会话站立时是绿色，行进中是琥珀色），页面现在从手指选择的那一侧走来。';
+  @override
+  String get wn80Charts => '工作階段的圖表重新動了起來：收發視窗與直接流量的曲線現在隨秒針前行，而過去停在第一格畫面。';
+  @override
+  String get wn80Home => '首頁更輕盈、滑動更順暢：連線進行時狀態點會呼吸，即時速率在刻度間滑行，配額列走到自己的位置，圖表披上漸隱的填色與發亮的邊緣，每個頁面都以一次輕柔的動作展開。';
 
   @override
   String get wn72Settings =>
