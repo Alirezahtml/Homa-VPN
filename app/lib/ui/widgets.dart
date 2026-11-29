@@ -1603,7 +1603,9 @@ class _ToastMarkPainter extends CustomPainter {
       ring.center.dy + ring.height / 2 * math.sin(endAngle),
     );
     final tangent = endAngle + math.pi / 2;
-    final wing = radius * 0.34 * t;
+    // the wing's own size rides the ring's own radius, not the painter's:
+    // the helper stands outside the paint scope the radius lives in
+    final wing = ring.width / 2 * 0.34 * t;
     final path = Path()
       ..moveTo(
         tip.dx + wing * math.cos(tangent - 2.4),
