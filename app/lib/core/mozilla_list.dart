@@ -74,7 +74,7 @@ class MozillaServerList {
       }
       return parseEnvelope(Map<String, Object?>.from(decoded));
     } finally {
-      client.close(forceClose: true);
+      client.close(force: true);
     }
   }
 

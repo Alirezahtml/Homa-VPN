@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:arman_vpn/core/models.dart';
 import 'package:arman_vpn/core/mozilla_list.dart';
 
 void main() {
