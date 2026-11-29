@@ -110,7 +110,7 @@ class _MobileShellState extends State<MobileShell> {
             Duration(milliseconds: still ? 1 : 320),
         reverseTransitionDuration:
             Duration(milliseconds: still ? 1 : 220),
-        pageBuilder: (context, _, __) => ListenableBuilder(
+        pageBuilder: (context, _, _) => ListenableBuilder(
           listenable: widget.core,
           builder: (context, _) {
             final body = SafeArea(
