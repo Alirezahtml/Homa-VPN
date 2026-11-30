@@ -29,8 +29,6 @@
 
 &rlm;برای **اندروید، ویندوز، مک و لینوکس**؛ کاملاً رایگان، بدون تبلیغات.
 
-<p align="center"><a href="https://raw.githubusercontent.com/Alirezahtml/Homa-VPN/main/docs/screenshots/main.webp" target="_blank"><img src="../screenshots/main.webp" width="720" alt="Homa VPN"></a></p>
-
 ## 🚀 امکانات اصلی
 
 ✈️ چندپلتفرمی: اندروید، ویندوز، مک و لینوکس

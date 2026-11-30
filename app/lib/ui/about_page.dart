@@ -9,7 +9,6 @@ import '../core/core_controller.dart';
 import '../core/updates.dart';
 import '../l10n/app_localizations.dart';
 import '../platform.dart';
-import 'motion.dart';
 import 'widgets.dart';
 import 'whats_new.dart';
 
@@ -45,10 +44,26 @@ class _AboutPageState extends State<AboutPage> {
   String? _result;
   Release? _release;
 
+  /// The wordmark's two faces, warmed before the page paints: the art
+  /// decodes off the first frame, and the tile landed empty, then filled
+  /// a beat later — the identity card read as incomplete, then whole.
+  /// Both faces are warmed once, so a theme flip never replays the pop.
+  bool _marksWarm = false;
+
   @override
   void initState() {
     super.initState();
     _release = Updates.available.value;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_marksWarm) {
+      precacheImage(const AssetImage('assets/wordmark.png'), context);
+      precacheImage(const AssetImage('assets/wordmark_dark.png'), context);
+      _marksWarm = true;
+    }
   }
 
   Future<void> _check() async {
@@ -99,6 +114,7 @@ class _AboutPageState extends State<AboutPage> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
     final status = widget.core.status;
     final muted = theme.textTheme.bodySmall?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
@@ -113,19 +129,24 @@ class _AboutPageState extends State<AboutPage> {
     // Each thing on this page is a card of its own: the app's identity,
     // the versions, What's New, the channels, the update check, the web
     // console, the data folder — a card per section, the way every other
-    // page of the app lays its own out. The cards arrive in a stagger.
-    var card = 0;
-    Widget arrived(Widget child) => Reveal(index: card++, child: child);
+    // page of the app lays its own out. Each panel carries its own
+    // entrance (its Reveal inside), so the page adds no wrapper of its
+    // own — a second reveal halved the fade on the way in, and a card
+    // read as half-there, then whole. The helper stays, so every seat
+    // on the page keeps its shape.
+    Widget arrived(Widget child) => child;
     return ListView(
       padding: pagePadding(context),
       children: [
         PageTitle(l.navAbout),
         const SizedBox(height: 20),
         // The identity: who this app is, in one card of its own — the
-        // wordmark on its white plate, the name in the display's voice,
-        // the build as a chip, and the note that says what the app is.
-        // The Column centers itself: the card stretches its children to
-        // the whole width, so the block sits in its true middle.
+        // wordmark on its tile (the theme's own palette: the maker's
+        // white plate by day, the theme's tile by night), the name in
+        // the display's voice, the build as a chip, and the note that
+        // says what the app is. The Column centers itself: the card
+        // stretches its children to the whole width, so the block sits
+        // in its true middle.
         arrived(
           Panel(
             // The column takes the card's own width: the panel lays its
@@ -137,23 +158,28 @@ class _AboutPageState extends State<AboutPage> {
               width: double.infinity,
               child: Column(
                 children: [
-                  // The mark, the way the maker drew it: the wordmark's
-                  // black letters standing on their white tile — no ring,
-                  // no halo, one quiet plate the page's own ground holds.
-                  // A hairline border keeps the tile from vanishing into
-                  // the light theme's page, and the tile's own radius stays
-                  // under the card's, so it reads as a badge and never as
-                  // a second card inside the first.
+                  // The mark, the way the maker drew it: the tile wears
+                  // the theme's own palette — the day keeps the white
+                  // plate under the near-black letters, the night lays
+                  // the letters in white on the theme's own tile, so no
+                  // slab of white glares off the dark page. A hairline
+                  // border keeps the tile from vanishing into the page,
+                  // and the tile's own radius stays under the card's, so
+                  // it reads as a badge and never as a second card inside
+                  // the first.
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 24,
                       vertical: 18,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: dark
+                          ? theme.colorScheme.surfaceContainerHighest
+                                .withValues(alpha: 0.6)
+                          : Colors.white,
                       borderRadius: BorderRadius.circular(18),
                       border: Border.all(
-                        color: theme.brightness == Brightness.dark
+                        color: dark
                             ? Colors.white.withValues(alpha: 0.14)
                             : theme.colorScheme.outlineVariant.withValues(
                                 alpha: 0.8,
@@ -161,11 +187,20 @@ class _AboutPageState extends State<AboutPage> {
                       ),
                     ),
                     child: Image.asset(
-                      // The day's own art: the near-black letters the
-                      // white plate was drawn for — the theme's wordmark
-                      // would put the white art on the white tile.
-                      'assets/wordmark.png',
+                      // The theme's own art: the near-black letters for
+                      // the day's white plate, the white letters for the
+                      // night's tile — each face drawn for the ground it
+                      // lands on.
+                      dark
+                          ? 'assets/wordmark_dark.png'
+                          : 'assets/wordmark.png',
+                      // The seat is sized before the art decodes: an
+                      // image alone takes nothing until its frame is
+                      // ready, and the tile landed small, then grew —
+                      // the card read as incomplete, then whole.
+                      width: 141,
                       height: 52,
+                      fit: BoxFit.contain,
                       filterQuality: FilterQuality.medium,
                       excludeFromSemantics: true,
                     ),

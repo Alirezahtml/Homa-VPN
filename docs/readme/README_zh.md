@@ -27,8 +27,6 @@
 
 支持 **Android、Windows、macOS 和 Linux**；完全免费，没有广告。
 
-<p align="center"><a href="https://raw.githubusercontent.com/Alirezahtml/Homa-VPN/main/docs/screenshots/main.webp" target="_blank"><img src="../screenshots/main.webp" width="720" alt="Homa VPN"></a></p>
-
 ## 🚀 主要功能
 
 ✈️ 跨平台：Android、Windows、macOS 和 Linux

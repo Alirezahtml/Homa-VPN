@@ -27,8 +27,6 @@
 
 For **Android, Windows, macOS, and Linux**; completely free, with no ads.
 
-<p align="center"><a href="https://raw.githubusercontent.com/Alirezahtml/Homa-VPN/main/docs/screenshots/main.webp" target="_blank"><img src="docs/screenshots/main.webp" width="720" alt="Homa VPN"></a></p>
-
 ## 🚀 Main features
 
 ✈️ Cross-platform: Android, Windows, macOS, and Linux

@@ -29,13 +29,13 @@ import 'widgets.dart';
 
 /// The ur home: URnetwork's connect screen, ported as it ships.
 ///
-/// The pieces and their measures are the original's: the 256 dp face, now
-/// a circle wearing the brand's blue-into-pink ring, the white at four
-/// percent over the near-black stock, "Tap to connect" in twenty above
-/// the pulse dot (the ring runs one second, then rests three), the
-/// provider grid's dots popping in yellow and settling green while the
-/// tunnel builds, the five color fields that fly in once it holds, and
-/// the status line with its state dot. The drawer is the original's geometry too: the handle,
+/// The pieces and their measures are the original's: the 256 dp face whose
+/// corners step in like the globe's own outline, the white at four percent
+/// over the near-black stock, "Tap to connect" in twenty above the pulse
+/// dot (the ring runs one second, then rests three), the provider grid's
+/// dots popping in yellow and settling green while the tunnel builds, the
+/// five color fields that fly in once it holds, and the status line with
+/// its state dot. The drawer is the original's geometry too: the handle,
 /// the tinted card with the location row and the Connect button at the
 /// peek, the stats below the fold, the whole thing pulling to two thirds
 /// of the page.
@@ -52,10 +52,6 @@ import 'widgets.dart';
 /// of their own, stepped deep where the paper would wash them out.
 abstract final class _Ur {
   static UrPalette get _p => UrTokens.palette;
-
-  /// The mode the page wears: the day's paper or the night's stock —
-  /// the sheen's band reads against whichever ground it crosses.
-  static bool get isDay => _p.isDay;
 
   /// The screens' background (Black).
   static Color get bg => _p.bg;
@@ -105,10 +101,38 @@ abstract final class _Ur {
       : const Color(0x0AFFFFFF);
 }
 
-/// The connect face's own shape: one continuous circle, the round the
-/// button stands in — no corners to step, no seams to hold.
-Path _urFace(double size) {
-  return Path()..addOval(Rect.fromLTWH(0, 0, size, size));
+/// The connect face's own shape: the globe's outline, stepped corners and
+/// all, read straight from the original's vector and scaled to [size].
+Path _urSquircle(double size) {
+  final s = size / 256;
+  final p = Path();
+  p.moveTo(240 * s, 64 * s);
+  p.cubicTo(231.16 * s, 64 * s, 224 * s, 56.84 * s, 224 * s, 48 * s);
+  p.cubicTo(224 * s, 39.16 * s, 216.84 * s, 32 * s, 208 * s, 32 * s);
+  p.cubicTo(199.16 * s, 32 * s, 192 * s, 24.84 * s, 192 * s, 16 * s);
+  p.cubicTo(192 * s, 7.16 * s, 184.84 * s, 0, 176 * s, 0);
+  p.lineTo(80 * s, 0);
+  p.cubicTo(71.16 * s, 0, 64 * s, 7.16 * s, 64 * s, 16 * s);
+  p.cubicTo(64 * s, 24.84 * s, 56.84 * s, 32 * s, 48 * s, 32 * s);
+  p.cubicTo(39.16 * s, 32 * s, 32 * s, 39.16 * s, 32 * s, 48 * s);
+  p.cubicTo(32 * s, 56.84 * s, 24.84 * s, 64 * s, 16 * s, 64 * s);
+  p.cubicTo(7.16 * s, 64 * s, 0, 71.16 * s, 0, 80 * s);
+  p.lineTo(0, 176 * s);
+  p.cubicTo(0, 184.84 * s, 7.16 * s, 192 * s, 16 * s, 192 * s);
+  p.cubicTo(24.84 * s, 192 * s, 32 * s, 199.16 * s, 32 * s, 208 * s);
+  p.cubicTo(32 * s, 216.84 * s, 39.16 * s, 224 * s, 48 * s, 224 * s);
+  p.cubicTo(56.84 * s, 224 * s, 64 * s, 231.16 * s, 64 * s, 240 * s);
+  p.cubicTo(64 * s, 248.84 * s, 71.16 * s, 256 * s, 80 * s, 256 * s);
+  p.lineTo(176 * s, 256 * s);
+  p.cubicTo(184.84 * s, 256 * s, 192 * s, 248.84 * s, 192 * s, 240 * s);
+  p.cubicTo(192 * s, 231.16 * s, 199.16 * s, 224 * s, 208 * s, 224 * s);
+  p.cubicTo(216.84 * s, 224 * s, 224 * s, 216.84 * s, 224 * s, 208 * s);
+  p.cubicTo(224 * s, 199.16 * s, 231.16 * s, 192 * s, 240 * s, 192 * s);
+  p.cubicTo(248.84 * s, 192 * s, 256 * s, 184.84 * s, 256 * s, 176 * s);
+  p.lineTo(256 * s, 80 * s);
+  p.cubicTo(256 * s, 71.16 * s, 248.84 * s, 64 * s, 240 * s, 64 * s);
+  p.close();
+  return p;
 }
 
 class UrHome extends StatefulWidget {
@@ -441,8 +465,8 @@ List<_ColorField> _colorFields() => [
   _ColorField(-1.5, 3.0, 0.75, 2.25, _Ur.blueLight),
 ];
 
-/// The face: the circle with the brand's ring, the state's walk inside
-/// it, and the tap.
+/// The face: the square panel with the stepped corners, the state's walk
+/// inside it, and the tap.
 class _ConnectGraphic extends StatefulWidget {
   const _ConnectGraphic({
     required this.size,
@@ -511,15 +535,6 @@ class _ConnectGraphicState extends State<_ConnectGraphic>
   int _globeGen = 0;
   Timer? _globeTimer;
 
-  /// The face's own ambience: the ring's gradient walk, the halo's breath
-  /// and the light's sweep share one slow eight-second clock — the face
-  /// never sits dead on the page. The battery saver and the system's
-  /// reduce-motion hold the clock, like every other repeat.
-  late final AnimationController _ambience = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 8000),
-  );
-
   bool _dotsRed = false;
 
   /// The grid's dots: 46 seats on the 16-wide lattice, a fixed scatter so
@@ -542,24 +557,12 @@ class _ConnectGraphicState extends State<_ConnectGraphic>
   @override
   void initState() {
     super.initState();
-    if (!widget.still) _ambience.repeat();
     _apply(_phase, initial: true);
   }
 
   @override
   void didUpdateWidget(_ConnectGraphic old) {
     super.didUpdateWidget(old);
-    if (widget.still != old.still) {
-      // the ambience holds under the battery saver and the system's
-      // reduce-motion, and walks again when the world allows
-      if (widget.still) {
-        _ambience
-          ..stop()
-          ..value = 0;
-      } else {
-        _ambience.repeat();
-      }
-    }
     final next = widget.phase;
     if (next != _phase) {
       _apply(next, initial: false);
@@ -583,7 +586,6 @@ class _ConnectGraphicState extends State<_ConnectGraphic>
     _fade.dispose();
     _fields.dispose();
     _globe.dispose();
-    _ambience.dispose();
     super.dispose();
   }
 
@@ -749,7 +751,6 @@ class _ConnectGraphicState extends State<_ConnectGraphic>
                       fields: _fields.value,
                       fieldOrder: _fieldOrder,
                       globe: _globe.value,
-                      ambience: _ambience.value,
                       dots: _dots,
                       dotsRed: _dotsRed,
                     ),
@@ -799,14 +800,12 @@ class _ConnectGraphicState extends State<_ConnectGraphic>
                           ),
                         ),
                         // The tunnel's own readout: the live rates seated
-                        // at the face's foot — two lines inside the
-                        // circle's chord, on a pill of the page's own
-                        // ground so the color fields never drown the
-                        // digits.
+                        // at the face's foot, on a pill of the page's own
+                        // ground so the color fields never drown the digits.
                         Positioned(
                           left: 24,
                           right: 24,
-                          bottom: 20,
+                          bottom: 14,
                           child: AnimatedOpacity(
                             opacity: _phase == _Phase.connected ? 1 : 0,
                             duration: const Duration(milliseconds: 240),
@@ -815,28 +814,48 @@ class _ConnectGraphicState extends State<_ConnectGraphic>
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 12,
-                                  vertical: 8,
+                                  vertical: 7,
                                 ),
                                 decoration: BoxDecoration(
                                   color: _Ur.bg.withValues(alpha: 0.55),
-                                  borderRadius: BorderRadius.circular(12),
+                                  borderRadius: BorderRadius.circular(10),
                                   border: Border.all(
                                     color: _Ur.muted.withValues(alpha: 0.12),
                                   ),
                                 ),
-                                child: Column(
+                                child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    _RateRow(
-                                      icon: Icons.arrow_downward_rounded,
-                                      color: _Ur.green500,
-                                      rate: widget.downRate,
-                                    ),
-                                    const SizedBox(height: 5),
-                                    _RateRow(
-                                      icon: Icons.arrow_upward_rounded,
+                                    Icon(
+                                      Icons.arrow_upward_rounded,
+                                      size: 13,
                                       color: _Ur.blueMedium,
-                                      rate: widget.upRate,
+                                    ),
+                                    const SizedBox(width: 5),
+                                    Text(
+                                      urFormatByteRate(widget.upRate ?? 0),
+                                      style: TextStyle(
+                                        fontSize: 12.5,
+                                        height: 1.0,
+                                        fontWeight: FontWeight.w700,
+                                        color: _Ur.ink,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Icon(
+                                      Icons.arrow_downward_rounded,
+                                      size: 13,
+                                      color: _Ur.green500,
+                                    ),
+                                    const SizedBox(width: 5),
+                                    Text(
+                                      urFormatByteRate(widget.downRate ?? 0),
+                                      style: TextStyle(
+                                        fontSize: 12.5,
+                                        height: 1.0,
+                                        fontWeight: FontWeight.w700,
+                                        color: _Ur.ink,
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -857,44 +876,8 @@ class _ConnectGraphicState extends State<_ConnectGraphic>
   }
 }
 
-/// One rate's line: the arrow, the number — the readout's own row, the
-/// figures tabular so a jumping rate never jitters its width.
-class _RateRow extends StatelessWidget {
-  const _RateRow({
-    required this.icon,
-    required this.color,
-    required this.rate,
-  });
-
-  final IconData icon;
-  final Color color;
-  final int? rate;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 11, color: color),
-        const SizedBox(width: 4),
-        Text(
-          urFormatByteRate(rate ?? 0),
-          style: TextStyle(
-            fontSize: 11.5,
-            height: 1.0,
-            fontWeight: FontWeight.w700,
-            fontFeatures: const [FontFeature.tabularFigures()],
-            color: _Ur.ink,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// The face's paint: the circle, the state's halo, the meridians, the
-/// grid, the fields, the light's sweep — one pass, in the original's own
-/// order.
+/// The face's paint: the stepped square, the meridians, the grid, the
+/// fields — one pass, in the original's own order.
 class _ConnectFacePainter extends CustomPainter {
   _ConnectFacePainter({
     required this.phase,
@@ -904,7 +887,6 @@ class _ConnectFacePainter extends CustomPainter {
     required this.fields,
     required this.fieldOrder,
     required this.globe,
-    required this.ambience,
     required this.dots,
     required this.dotsRed,
   });
@@ -916,49 +898,32 @@ class _ConnectFacePainter extends CustomPainter {
   final double fields;
   final List<int> fieldOrder;
   final double globe;
-
-  /// The ambience's clock, 0..1 on an eight-second loop: the ring's
-  /// gradient walks it, the halo breathes on it, the light's sweep rides
-  /// it.
-  final double ambience;
   final List<(int, int)> dots;
   final bool dotsRed;
 
   @override
   void paint(Canvas canvas, Size size) {
     final s = size.width / 256;
-    final face = _urFace(size.width);
-    final center = Offset(size.width / 2, size.height / 2);
+    final face = _urSquircle(size.width);
 
     // The state's own breath: a soft halo the phase color lends the
-    // plate, and it breathes on the ambience's slow clock — the state
-    // reads before the eye reaches the dots.
+    // plate, so the face lifts off the page a shade deeper and the
+    // state reads before the eye reaches the dots.
     final halo = switch (phase) {
       _Phase.off => _Ur.blueMedium,
       _Phase.connecting => _Ur.amber,
       _Phase.connected => _Ur.green500,
       _Phase.failed => _Ur.red,
     };
-    final breath = 0.10 + 0.04 * math.sin(ambience * 2 * math.pi);
     canvas.drawPath(
       face,
       Paint()
-        ..color = halo.withValues(alpha: breath)
+        ..color = halo.withValues(alpha: 0.10)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, 20 * s),
     );
 
-    // the face's ground: white at four percent, and the state's own
-    // color pooling at the rim — the wash gives the circle its depth
+    // the face's ground: white at four percent
     canvas.drawPath(face, Paint()..color = _Ur.face);
-    canvas.drawPath(
-      face,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [halo.withValues(alpha: 0.0), halo.withValues(alpha: 0.10)],
-        ).createShader(
-          Rect.fromCircle(center: center, radius: size.width / 2),
-        ),
-    );
 
     canvas.save();
     canvas.clipPath(face);
@@ -1037,70 +1002,30 @@ class _ConnectFacePainter extends CustomPainter {
       }
     }
     canvas.restore();
+
     canvas.restore();
 
-    // The light's sweep: one soft band crossing the face on the same
-    // slow clock — the glass catching a light that never stops moving.
-    // The band holds under the battery saver, where the clock stands
-    // at zero and the band waits off the face's edge. The band clips
-    // to the face its own way: the grid's clip is long gone here.
-    if (ambience > 0.02 && ambience < 0.98) {
-      canvas.save();
-      canvas.clipPath(face);
-      canvas.translate(center.dx, center.dy);
-      canvas.rotate(-0.65);
-      final bandW = size.width * 0.30;
-      final x = -size.width * 0.95 + size.width * 1.9 * ambience;
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(
-          Rect.fromCenter(
-            center: Offset(x, 0),
-            width: bandW,
-            height: size.width * 1.8,
-          ),
-          Radius.circular(bandW / 2),
-        ),
-        Paint()
-          ..color = _Ur.isDay
-              ? Colors.black.withValues(alpha: 0.05)
-              : Colors.white.withValues(alpha: 0.06)
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, bandW * 0.45),
-      );
-      canvas.restore();
-    }
-
-    // The face's finish: the brand's duotone ring — blue into pink —
-    // walking the circle's edge on the ambience's clock, its own soft
-    // glow under it, and one inset hairline the glass keeps. The state
-    // still reads from the halo, the dots and the line below; the ring
-    // is the button's own dress.
-    final ring = Rect.fromCircle(center: center, radius: size.width / 2);
+    // The plate's own finish: one rim on the face's edge and one inset,
+    // the two hairlines the flat fill never wore — the machine's touch
+    // the stepped square was missing. Both strokes live outside the
+    // clip, so the rim's outer half keeps its seat on the edge.
     canvas.drawPath(
       face,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 4.5 * s
-        ..color = _Ur.pink.withValues(alpha: 0.12)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, 6 * s),
+        ..strokeWidth = 1.4 * s
+        ..color = _Ur.muted.withValues(alpha: 0.18),
     );
+    canvas.save();
+    canvas.translate(4 * s, 4 * s);
     canvas.drawPath(
-      face,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.6 * s
-        ..shader = SweepGradient(
-          colors: [_Ur.blueMedium, _Ur.pink, _Ur.blueMedium],
-          transform: GradientRotation(-2 * math.pi * ambience),
-        ).createShader(ring),
-    );
-    canvas.drawCircle(
-      center,
-      size.width / 2 - 6 * s,
+      _urSquircle(size.width - 8 * s),
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.0 * s
         ..color = _Ur.muted.withValues(alpha: 0.10),
     );
+    canvas.restore();
   }
 
   @override
@@ -1111,7 +1036,6 @@ class _ConnectFacePainter extends CustomPainter {
       old.fade != fade ||
       old.fields != fields ||
       old.globe != globe ||
-      old.ambience != ambience ||
       old.dotsRed != dotsRed ||
       old.fieldOrder != fieldOrder;
 }
