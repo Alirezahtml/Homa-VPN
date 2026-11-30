@@ -128,88 +128,96 @@ class _AboutPageState extends State<AboutPage> {
         // the whole width, so the block sits in its true middle.
         arrived(
           Panel(
-            child: Column(
-              children: [
-                // The mark, the way the maker drew it: the wordmark's
-                // black letters standing on their white tile — no ring,
-                // no halo, one quiet plate the page's own ground holds.
-                // A hairline border keeps the tile from vanishing into
-                // the light theme's page, and the tile's own radius stays
-                // under the card's, so it reads as a badge and never as
-                // a second card inside the first.
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 18,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(
-                      color: theme.brightness == Brightness.dark
-                          ? Colors.white.withValues(alpha: 0.14)
-                          : theme.colorScheme.outlineVariant.withValues(
-                              alpha: 0.8,
-                            ),
+            // The column takes the card's own width: the panel lays its
+            // children out from the start, so an intrinsic-width column
+            // seats the whole identity against the widest line's edge
+            // instead of the card's middle — the full width keeps the
+            // mark, the name, the chip and the note on the true center.
+            child: SizedBox(
+              width: double.infinity,
+              child: Column(
+                children: [
+                  // The mark, the way the maker drew it: the wordmark's
+                  // black letters standing on their white tile — no ring,
+                  // no halo, one quiet plate the page's own ground holds.
+                  // A hairline border keeps the tile from vanishing into
+                  // the light theme's page, and the tile's own radius stays
+                  // under the card's, so it reads as a badge and never as
+                  // a second card inside the first.
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 24,
+                      vertical: 18,
                     ),
-                  ),
-                  child: Image.asset(
-                    // The day's own art: the near-black letters the
-                    // white plate was drawn for — the theme's wordmark
-                    // would put the white art on the white tile.
-                    'assets/wordmark.png',
-                    height: 52,
-                    filterQuality: FilterQuality.medium,
-                    excludeFromSemantics: true,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                // The name reads in the display's own voice — the face
-                // the home's state word wears, not the page's default.
-                Text(
-                  l.appTitle,
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    fontFamily: typefacesOf(context).display,
-                    fontFamilyFallback: typefacesOf(context).displayFallback,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                // The build, as a chip: the number the update check and
-                // the release notes speak, in the display's own voice.
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(999),
-                    color: theme.colorScheme.surfaceContainerHighest
-                        .withValues(alpha: 0.4),
-                    border: Border.all(
-                      color: theme.colorScheme.outlineVariant.withValues(
-                        alpha: 0.5,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(
+                        color: theme.brightness == Brightness.dark
+                            ? Colors.white.withValues(alpha: 0.14)
+                            : theme.colorScheme.outlineVariant.withValues(
+                                alpha: 0.8,
+                              ),
                       ),
                     ),
+                    child: Image.asset(
+                      // The day's own art: the near-black letters the
+                      // white plate was drawn for — the theme's wordmark
+                      // would put the white art on the white tile.
+                      'assets/wordmark.png',
+                      height: 52,
+                      filterQuality: FilterQuality.medium,
+                      excludeFromSemantics: true,
+                    ),
                   ),
-                  child: Text(
-                    'v$appVersion',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      fontFeatures: const [FontFeature.tabularFigures()],
+                  const SizedBox(height: 16),
+                  // The name reads in the display's own voice — the face
+                  // the home's state word wears, not the page's default.
+                  Text(
+                    l.appTitle,
+                    style: theme.textTheme.titleLarge?.copyWith(
                       fontFamily: typefacesOf(context).display,
                       fontFamilyFallback: typefacesOf(context).displayFallback,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w800,
                     ),
-                    textDirection: TextDirection.ltr,
                   ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  l.unofficialNote,
-                  style: muted,
-                  textAlign: TextAlign.center,
-                ),
-              ],
+                  const SizedBox(height: 10),
+                  // The build, as a chip: the number the update check and
+                  // the release notes speak, in the display's own voice.
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(999),
+                      color: theme.colorScheme.surfaceContainerHighest
+                          .withValues(alpha: 0.4),
+                      border: Border.all(
+                        color: theme.colorScheme.outlineVariant.withValues(
+                          alpha: 0.5,
+                        ),
+                      ),
+                    ),
+                    child: Text(
+                      'v$appVersion',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                        fontFamily: typefacesOf(context).display,
+                        fontFamilyFallback: typefacesOf(context).displayFallback,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      textDirection: TextDirection.ltr,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    l.unofficialNote,
+                    style: muted,
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
             ),
           ),
         ),
