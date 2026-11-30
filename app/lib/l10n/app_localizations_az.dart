@@ -3362,4 +3362,29 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get wn68Ur =>
       'URnetwork dizaynı seçicinə qoşulur: nöqtələri tunel gələndə toplanan dairəvi qoşulma düyməsi, yer kartı və enli «Qoşul» düyməsi — Görünüş bölməsindən seçin';
+
+  @override
+  String get urShareHint => 'Tuneli hotspotdakı cihazlara ötürün';
+
+  @override
+  String get urShareHotspotOn => 'Hotspot aktivdir';
+
+  @override
+  String get urShareHotspotOff => 'Hotspot söndürülüb';
+
+  @override
+  String get urShareNoAddress =>
+      'Hotspotu yandırın — ünvan dərhal burada görünəcək';
+
+  @override
+  String get urSharePort => 'Port';
+
+  @override
+  String get urShareQr => 'Digər cihazın kamerasını bura tutun';
+
+  @override
+  String get urShareCopySocks => 'SOCKS5 kimi köçürün';
+
+  @override
+  String get urShareSend => 'Ünvanı göndərin';
 }

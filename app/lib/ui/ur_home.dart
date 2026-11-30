@@ -373,6 +373,8 @@ class _UrHomeState extends State<UrHome> {
                                   phase: phase,
                                   busy: busy,
                                   still: still,
+                                  upRate: status.traffic?.upRate,
+                                  downRate: status.traffic?.downRate,
                                   onPressed: () => _press(context),
                                 ),
                               ),
@@ -471,6 +473,8 @@ class _ConnectGraphic extends StatefulWidget {
     required this.phase,
     required this.busy,
     required this.still,
+    required this.upRate,
+    required this.downRate,
     required this.onPressed,
   });
 
@@ -478,6 +482,11 @@ class _ConnectGraphic extends StatefulWidget {
   final _Phase phase;
   final bool busy;
   final bool still;
+
+  /// The tunnel's live rates: the readout the face carries at its foot
+  /// once the connection holds, the design's own pulse of real numbers.
+  final int? upRate;
+  final int? downRate;
   final VoidCallback onPressed;
 
   @override
@@ -745,49 +754,116 @@ class _ConnectGraphicState extends State<_ConnectGraphic>
                       dots: _dots,
                       dotsRed: _dotsRed,
                     ),
-                    child: Center(
-                      // the CustomPaint hands its child tight constraints;
-                      // the Center loosens them, so the word and the pulse
-                      // keep their own height and stay centered
-                      child: IgnorePointer(
-                        ignoring: !off,
-                        child: AnimatedOpacity(
-                          opacity: off ? 1 : 0,
-                          duration: const Duration(milliseconds: 200),
-                          child: Padding(
-                            // the original's own -12 dp lift
-                            padding: const EdgeInsets.only(bottom: 12),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  l.tapToConnectPhone,
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                    height: 1.0,
-                                    fontWeight: FontWeight.w700,
-                                    color: _Ur.ink,
-                                    fontFamily: typefaces.display,
-                                    fontFamilyFallback:
-                                        typefaces.displayFallback,
-                                  ),
-                                ),
-                                const SizedBox(height: 8),
-                                SizedBox.square(
-                                  dimension: 82,
-                                  child: CustomPaint(
-                                    painter: _PulsePainter(
-                                      pulse: _pulse.value,
-                                      still: widget.still,
+                    child: Stack(
+                      fit: StackFit.loose,
+                      alignment: Alignment.center,
+                      children: [
+                        // The tap-to-connect word and its pulse: the off
+                        // state's own overlay, centered.
+                        IgnorePointer(
+                          ignoring: !off,
+                          child: AnimatedOpacity(
+                            opacity: off ? 1 : 0,
+                            duration: const Duration(milliseconds: 200),
+                            child: Padding(
+                              // the original's own -12 dp lift
+                              padding: const EdgeInsets.only(bottom: 12),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    l.tapToConnectPhone,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontSize: 20,
+                                      height: 1.0,
+                                      fontWeight: FontWeight.w700,
+                                      color: _Ur.ink,
+                                      fontFamily: typefaces.display,
+                                      fontFamilyFallback:
+                                          typefaces.displayFallback,
                                     ),
                                   ),
-                                ),
-                              ],
+                                  const SizedBox(height: 8),
+                                  SizedBox.square(
+                                    dimension: 82,
+                                    child: CustomPaint(
+                                      painter: _PulsePainter(
+                                        pulse: _pulse.value,
+                                        still: widget.still,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
-                      ),
+                        // The tunnel's own readout: the live rates seated
+                        // at the face's foot, on a pill of the page's own
+                        // ground so the color fields never drown the digits.
+                        Positioned(
+                          left: 24,
+                          right: 24,
+                          bottom: 14,
+                          child: AnimatedOpacity(
+                            opacity: _phase == _Phase.connected ? 1 : 0,
+                            duration: const Duration(milliseconds: 240),
+                            curve: Curves.easeOut,
+                            child: Center(
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 7,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: _Ur.bg.withValues(alpha: 0.55),
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                    color: _Ur.muted.withValues(alpha: 0.12),
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      Icons.arrow_upward_rounded,
+                                      size: 13,
+                                      color: _Ur.blueMedium,
+                                    ),
+                                    const SizedBox(width: 5),
+                                    Text(
+                                      urFormatByteRate(widget.upRate ?? 0),
+                                      style: TextStyle(
+                                        fontSize: 12.5,
+                                        height: 1.0,
+                                        fontWeight: FontWeight.w700,
+                                        color: _Ur.ink,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Icon(
+                                      Icons.arrow_downward_rounded,
+                                      size: 13,
+                                      color: _Ur.green500,
+                                    ),
+                                    const SizedBox(width: 5),
+                                    Text(
+                                      urFormatByteRate(widget.downRate ?? 0),
+                                      style: TextStyle(
+                                        fontSize: 12.5,
+                                        height: 1.0,
+                                        fontWeight: FontWeight.w700,
+                                        color: _Ur.ink,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -829,6 +905,22 @@ class _ConnectFacePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final s = size.width / 256;
     final face = _urSquircle(size.width);
+
+    // The state's own breath: a soft halo the phase color lends the
+    // plate, so the face lifts off the page a shade deeper and the
+    // state reads before the eye reaches the dots.
+    final halo = switch (phase) {
+      _Phase.off => _Ur.blueMedium,
+      _Phase.connecting => _Ur.amber,
+      _Phase.connected => _Ur.green500,
+      _Phase.failed => _Ur.red,
+    };
+    canvas.drawPath(
+      face,
+      Paint()
+        ..color = halo.withValues(alpha: 0.10)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, 20 * s),
+    );
 
     // the face's ground: white at four percent
     canvas.drawPath(face, Paint()..color = _Ur.face);
@@ -911,6 +1003,25 @@ class _ConnectFacePainter extends CustomPainter {
     }
     canvas.restore();
 
+    // The plate's own finish: one rim on the face's edge and one inset,
+    // the two hairlines the flat fill never wore — the machine's touch
+    // the stepped square was missing.
+    canvas.drawPath(
+      face,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.4 * s
+        ..color = _Ur.muted.withValues(alpha: 0.18),
+    );
+    canvas.save();
+    canvas.translate(4 * s, 4 * s);
+    canvas.drawPath(
+      _urSquircle(size.width - 8 * s),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.0 * s
+        ..color = _Ur.muted.withValues(alpha: 0.10),
+    );
     canvas.restore();
   }
 
@@ -2049,6 +2160,7 @@ class _ShareCard extends StatelessWidget {
             _row(
               icon: Icons.wifi_tethering_rounded,
               label: l.urShare,
+              hint: l.urShareHint,
               onTap: onOpen!,
             ),
         ],
@@ -2059,6 +2171,7 @@ class _ShareCard extends StatelessWidget {
   Widget _row({
     required IconData icon,
     required String label,
+    String? hint,
     required VoidCallback onTap,
   }) => UrPressable(
         onTap: onTap,
@@ -2069,9 +2182,21 @@ class _ShareCard extends StatelessWidget {
               Icon(icon, size: 20, color: _Ur.muted),
               const SizedBox(width: 14),
               Expanded(
-                child: Text(
-                  label,
-                  style: TextStyle(fontSize: 14.5, color: _Ur.ink),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      label,
+                      style: TextStyle(fontSize: 14.5, color: _Ur.ink),
+                    ),
+                    if (hint != null) ...[
+                      const SizedBox(height: 1),
+                      Text(
+                        hint,
+                        style: TextStyle(fontSize: 12, color: _Ur.muted),
+                      ),
+                    ],
+                  ],
                 ),
               ),
                Icon(Icons.chevron_right_rounded,

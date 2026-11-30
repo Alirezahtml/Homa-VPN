@@ -3354,4 +3354,29 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get wn68Ur =>
       'URnetwork ডিজাইন পিকারে যোগ দিল: গোল সংযোগ বোতাম যার বিন্দুগুলো টানেল আসার সাথে জড়ো হয়, লোকেশন কার্ড এবং চওড়া «সংযোগ» — চেহারা থেকে বেছে নিন';
+
+  @override
+  String get urShareHint => 'আপনার হটস্পটের ডিভাইসগুলিকে টানেলটি দিন';
+
+  @override
+  String get urShareHotspotOn => 'হটস্পট চালু আছে';
+
+  @override
+  String get urShareHotspotOff => 'হটস্পট বন্ধ আছে';
+
+  @override
+  String get urShareNoAddress =>
+      'হটস্পট চালু করুন — চালু হলেই ঠিকানা এখানে দেখা যাবে';
+
+  @override
+  String get urSharePort => 'পোর্ট';
+
+  @override
+  String get urShareQr => 'অন্য ডিভাইসের ক্যামেরা এখানে ধরুন';
+
+  @override
+  String get urShareCopySocks => 'SOCKS5 হিসেবে কপি করুন';
+
+  @override
+  String get urShareSend => 'ঠিকানা শেয়ার করুন';
 }

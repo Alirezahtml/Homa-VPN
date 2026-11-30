@@ -1598,7 +1598,15 @@
   "urShareFailed": "The share could not be set — the core did not answer. Connect the VPN and try again.",
   "urWifiGuardLocationOff": "The permission stands, but the system's location services are off — Android hides the Wi-Fi's name until they are on. Turn location on, then come back.",
   "urWifiGuardOpenLocation": "Open location settings",
-    "wn82Fixes": "The usage page stands in the system's own list now: the manifest declares the Usage access permit, so the app appears in \"Apps with usage access\" and the toggle can finally be turned. The hotspot share and the Wi-Fi guard speak in words instead of exception texts, and the guard carries the door to the location services when the Wi-Fi's name hides behind them. The usage page walks the grant now — Android's restricted-settings wall for apps installed outside a store gets its own two-step guide, with the system's doors a tap away. The Wi-Fi guard's notes read at the card's whole width instead of a squeezed column, the dock's ring travels between the seats and the home sheet keeps a breath clear of it, and the about page wears one quiet card per thing.",
+  "wn82Fixes": "The usage page stands in the system's own list now: the manifest declares the Usage access permit, so the app appears in \"Apps with usage access\" and the toggle can finally be turned. The hotspot share and the Wi-Fi guard speak in words instead of exception texts, and the guard carries the door to the location services when the Wi-Fi's name hides behind them. The usage page walks the grant now — Android's restricted-settings wall for apps installed outside a store gets its own two-step guide, with the system's doors a tap away. The Wi-Fi guard's notes read at the card's whole width instead of a squeezed column, the dock's ring travels between the seats and the home sheet keeps a breath clear of it, and the about page wears one quiet card per thing.",
   "wn82Improved": "The about page wears the maker's own layout: the wordmark on its white plate — the halo's ring is gone — with the name, the build chip and the note in one clean column. The navigation floats now: a dock above the screen's foot, and the chosen seat wears a ring of the app's own gradient.",
-  "wn82Added": "The light mode reaches every page: the ur design's day is its night re-read on paper — white cards on the pale ground, the same pink and blue stepped deep enough to keep their read. The theme setting's Light choice does what it says now."
+  "wn82Added": "The light mode reaches every page: the ur design's day is its night re-read on paper — white cards on the pale ground, the same pink and blue stepped deep enough to keep their read. The theme setting's Light choice does what it says now.",
+  "urShareHint": "Hand the tunnel to the devices on your hotspot",
+  "urShareHotspotOn": "Hotspot is on",
+  "urShareHotspotOff": "Hotspot is off",
+  "urShareNoAddress": "Turn the hotspot on — the address shows up here the moment it is up",
+  "urSharePort": "Port",
+  "urShareQr": "Scan this with the other device's camera",
+  "urShareCopySocks": "Copy as SOCKS5",
+  "urShareSend": "Share the address"
 }

@@ -3376,4 +3376,29 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get wn68Ur =>
       'Az URnetwork dizájn a választóba lép: a kerek csatlakozás gomb, amelynek pontjai a tunel érkezésével összegyűlnek, a helykártya és a széles «Csatlakozás» — válaszd a Megjelenésben';
+
+  @override
+  String get urShareHint => 'Add át az alagutat a hotspotod eszközeinek';
+
+  @override
+  String get urShareHotspotOn => 'A hotspot be van kapcsolva';
+
+  @override
+  String get urShareHotspotOff => 'A hotspot ki van kapcsolva';
+
+  @override
+  String get urShareNoAddress =>
+      'Kapcsold be a hotspotot — a cím azonnal itt jelenik meg';
+
+  @override
+  String get urSharePort => 'Port';
+
+  @override
+  String get urShareQr => 'Irányítd ide a másik eszköz kameráját';
+
+  @override
+  String get urShareCopySocks => 'Másolás SOCKS5-ként';
+
+  @override
+  String get urShareSend => 'Cím megosztása';
 }

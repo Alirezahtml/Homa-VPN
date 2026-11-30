@@ -997,7 +997,15 @@
   "urShareFailed": "A megosztást nem sikerült beállítani — a mag nem válaszolt. Csatlakoztassa a VPN-t, és próbálja újra.",
   "urWifiGuardLocationOff": "Az engedély megvan, de a rendszer helymeghatározás-szolgáltatásai kikapcsoltak — az Android addig elrejti a Wi-Fi nevét, amíg be nem kapcsolják. Kapcsolja be a helymeghatározást, majd térjen vissza.",
   "urWifiGuardOpenLocation": "Helymeghatározás beállításainak megnyitása",
-    "wn82Fixes": "A használat oldala most már a rendszer saját listájában áll: a manifest deklarálja a használat-hozzáférési engedélyt, így az app megjelenik a „Hozzáférés a használati adatokhoz” listában, és a kapcsolót végre be lehet kapcsolni. A hotspot-megosztás és a Wi-Fi őre kivételszövegek helyett szavakkal beszél, és az őrző megnyitja a helyszolgáltatások ajtaját, ha a Wi-Fi név mögöttük rejtőzik. A használat oldala most lépésről lépésre vezeti az engedélyt — az áruházon kívülről telepített alkalmazások Android korlátozott beállítások fala megkapta saját kétlépéses útmutatóját, és a rendszer ajtajai egy koppintásnyira állnak. A Wi-Fi Őrség jegyzetei a kártya teljes szélességében olvashatók egy szorított oszlop helyett, a sáv gyűrűje a lapok közt utazik, a főképernyő lapja tőle egy lélegzetnyit tart, és a Névjegy oldala minden dologra egy-egy nyugodt kártyát ölt.",
+  "wn82Fixes": "A használat oldala most már a rendszer saját listájában áll: a manifest deklarálja a használat-hozzáférési engedélyt, így az app megjelenik a „Hozzáférés a használati adatokhoz” listában, és a kapcsolót végre be lehet kapcsolni. A hotspot-megosztás és a Wi-Fi őre kivételszövegek helyett szavakkal beszél, és az őrző megnyitja a helyszolgáltatások ajtaját, ha a Wi-Fi név mögöttük rejtőzik. A használat oldala most lépésről lépésre vezeti az engedélyt — az áruházon kívülről telepített alkalmazások Android korlátozott beállítások fala megkapta saját kétlépéses útmutatóját, és a rendszer ajtajai egy koppintásnyira állnak. A Wi-Fi Őrség jegyzetei a kártya teljes szélességében olvashatók egy szorított oszlop helyett, a sáv gyűrűje a lapok közt utazik, a főképernyő lapja tőle egy lélegzetnyit tart, és a Névjegy oldala minden dologra egy-egy nyugodt kártyát ölt.",
   "wn82Improved": "A névjegy oldal a készítő saját elrendezését viseli: a jelvény a fehér táblán — a glória gyűrűje eltűnt —, a név, a verziócsipka és a jegyzet egy tiszta oszlopban. A navigáció most lebeg: dokk a képernyő alja felett, a választott ülés az app saját színátmenetének gyűrűjét viseli.",
-  "wn82Added": "A világos mód minden oldalra elér: az ur dizájn napja az éjszakája papíron újraolvasva — fehér kártyák halvány alapon, ugyanaz a rózsaszín és kék annyira mélyítve, hogy olvasható maradjon. A téma beállításainak Világos választása most azt teszi, amit mond."
+  "wn82Added": "A világos mód minden oldalra elér: az ur dizájn napja az éjszakája papíron újraolvasva — fehér kártyák halvány alapon, ugyanaz a rózsaszín és kék annyira mélyítve, hogy olvasható maradjon. A téma beállításainak Világos választása most azt teszi, amit mond.",
+  "urShareHint": "Add át az alagutat a hotspotod eszközeinek",
+  "urShareHotspotOn": "A hotspot be van kapcsolva",
+  "urShareHotspotOff": "A hotspot ki van kapcsolva",
+  "urShareNoAddress": "Kapcsold be a hotspotot — a cím azonnal itt jelenik meg",
+  "urSharePort": "Port",
+  "urShareQr": "Irányítd ide a másik eszköz kameráját",
+  "urShareCopySocks": "Másolás SOCKS5-ként",
+  "urShareSend": "Cím megosztása"
 }

@@ -3367,4 +3367,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wn68Ur =>
       'The URnetwork design joins the picker: the round connect button that gathers its points as the tunnel comes up, the location card, the wide Connect — choose it under Appearance';
+
+  @override
+  String get urShareHint => 'Hand the tunnel to the devices on your hotspot';
+
+  @override
+  String get urShareHotspotOn => 'Hotspot is on';
+
+  @override
+  String get urShareHotspotOff => 'Hotspot is off';
+
+  @override
+  String get urShareNoAddress =>
+      'Turn the hotspot on — the address shows up here the moment it is up';
+
+  @override
+  String get urSharePort => 'Port';
+
+  @override
+  String get urShareQr => 'Scan this with the other device\'s camera';
+
+  @override
+  String get urShareCopySocks => 'Copy as SOCKS5';
+
+  @override
+  String get urShareSend => 'Share the address';
 }

@@ -997,7 +997,15 @@
   "urShareFailed": "Không đặt được chế độ chia sẻ — lõi không trả lời. Hãy kết nối VPN rồi thử lại.",
   "urWifiGuardLocationOff": "Đã có quyền nhưng dịch vụ định vị của hệ thống đang tắt — Android ẩn tên Wi-Fi cho đến khi bật chúng. Hãy bật định vị rồi quay lại.",
   "urWifiGuardOpenLocation": "Mở cài đặt vị trí",
-    "wn82Fixes": "Trang sử dụng giờ đứng trong chính danh sách của hệ thống: tệp kê khai tuyên bố quyền truy cập sử dụng, nên ứng dụng xuất hiện trong «Ứng dụng có quyền truy cập sử dụng» và cuối cùng có thể bật công tắc. Chia sẻ điểm phát sóng và người gác Wi-Fi nói bằng lời thay vì văn bản ngoại lệ, và người gác mang cánh cửa tới dịch vụ định vị khi tên Wi-Fi ẩn sau chúng. Trang sử dụng giờ dẫn quyền từng bước — bức tường cài đặt bị hạn chế của Android với ứng dụng cài ngoài cửa hàng có riêng hướng dẫn hai bước, và các cánh cửa hệ thống cách một lần chạm. Ghi chú của người canh Wi-Fi đọc trọn bề rộng thẻ thay vì cột bị nén, vòng chọn trên thanh trượt giữa các tab, tờ trang chủ giữ một nhịp thở với nó, và trang Giới thiệu mặc cho mỗi thứ một thẻ điềm tĩnh.",
+  "wn82Fixes": "Trang sử dụng giờ đứng trong chính danh sách của hệ thống: tệp kê khai tuyên bố quyền truy cập sử dụng, nên ứng dụng xuất hiện trong «Ứng dụng có quyền truy cập sử dụng» và cuối cùng có thể bật công tắc. Chia sẻ điểm phát sóng và người gác Wi-Fi nói bằng lời thay vì văn bản ngoại lệ, và người gác mang cánh cửa tới dịch vụ định vị khi tên Wi-Fi ẩn sau chúng. Trang sử dụng giờ dẫn quyền từng bước — bức tường cài đặt bị hạn chế của Android với ứng dụng cài ngoài cửa hàng có riêng hướng dẫn hai bước, và các cánh cửa hệ thống cách một lần chạm. Ghi chú của người canh Wi-Fi đọc trọn bề rộng thẻ thay vì cột bị nén, vòng chọn trên thanh trượt giữa các tab, tờ trang chủ giữ một nhịp thở với nó, và trang Giới thiệu mặc cho mỗi thứ một thẻ điềm tĩnh.",
   "wn82Improved": "Trang giới thiệu mang bố cục của chính nhà tạo ra: wordmark trên tấm trắng của nó — vòng hào quang đã biến mất — tên, chip phiên bản và ghi chú trong một cột sạch. Điều hướng giờ lơ lửng: một dock trên đáy màn hình, ghế được chọn đeo vòng gradient của ứng dụng.",
-  "wn82Added": "Chế độ sáng chạm tới mọi trang: ngày của thiết kế ur là đêm của nó được đọc lại trên giấy — thẻ trắng trên nền nhạt, cùng hồng và xanh được đào sâu vừa đủ để vẫn đọc được. Lựa chọn Sáng trong cài đặt chủ đề giờ làm đúng như nó nói."
+  "wn82Added": "Chế độ sáng chạm tới mọi trang: ngày của thiết kế ur là đêm của nó được đọc lại trên giấy — thẻ trắng trên nền nhạt, cùng hồng và xanh được đào sâu vừa đủ để vẫn đọc được. Lựa chọn Sáng trong cài đặt chủ đề giờ làm đúng như nó nói.",
+  "urShareHint": "Trả đường hầm cho các thiết bị trên điểm phát sóng của bạn",
+  "urShareHotspotOn": "Điểm phát sóng đang bật",
+  "urShareHotspotOff": "Điểm phát sóng đang tắt",
+  "urShareNoAddress": "Bật điểm phát sóng — địa chỉ sẽ hiện ở đây ngay khi nó sẵn sàng",
+  "urSharePort": "Cổng",
+  "urShareQr": "Hướng camera của thiết bị khác vào đây",
+  "urShareCopySocks": "Sao chép dạng SOCKS5",
+  "urShareSend": "Chia sẻ địa chỉ"
 }

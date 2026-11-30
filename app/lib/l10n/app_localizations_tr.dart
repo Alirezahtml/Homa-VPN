@@ -3360,4 +3360,29 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get wn68Ur =>
       'URnetwork tasarımı seçiciye katılıyor: noktaları tünel gelince toplanan yuvarlak bağlantı düğmesi, konum kartı ve geniş «Bağlan» — Görünüm bölümünden seçin';
+
+  @override
+  String get urShareHint => 'Tüneli etkin noktanızdaki cihazlara devredin';
+
+  @override
+  String get urShareHotspotOn => 'Etkin nokta açık';
+
+  @override
+  String get urShareHotspotOff => 'Etkin nokta kapalı';
+
+  @override
+  String get urShareNoAddress =>
+      'Etkin noktayı açın — adres açılır açılmaz burada görünür';
+
+  @override
+  String get urSharePort => 'Bağlantı noktası';
+
+  @override
+  String get urShareQr => 'Diğer cihazın kamerasını buraya tutun';
+
+  @override
+  String get urShareCopySocks => 'SOCKS5 olarak kopyala';
+
+  @override
+  String get urShareSend => 'Adresi paylaş';
 }

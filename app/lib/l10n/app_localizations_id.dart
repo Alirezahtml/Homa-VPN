@@ -3365,4 +3365,29 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get wn68Ur =>
       'Desain URnetwork bergabung ke pemilih: tombol sambung bulat yang titik-titiknya berkumpul saat tunnel datang, kartu lokasi, dan «Sambungkan» lebar — pilih di Tampilan';
+
+  @override
+  String get urShareHint => 'Serahkan terowongan ke perangkat di hotspot Anda';
+
+  @override
+  String get urShareHotspotOn => 'Hotspot menyala';
+
+  @override
+  String get urShareHotspotOff => 'Hotspot mati';
+
+  @override
+  String get urShareNoAddress =>
+      'Nyalakan hotspot — alamat langsung muncul di sini';
+
+  @override
+  String get urSharePort => 'Port';
+
+  @override
+  String get urShareQr => 'Arahkan kamera perangkat lain ke sini';
+
+  @override
+  String get urShareCopySocks => 'Salin sebagai SOCKS5';
+
+  @override
+  String get urShareSend => 'Bagikan alamat';
 }

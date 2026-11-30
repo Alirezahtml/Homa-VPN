@@ -3361,4 +3361,30 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get wn68Ur =>
       'Thiết kế URnetwork gia nhập bộ chọn: nút kết nối tròn whose điểm tụ lại khi đường hầm đến, thẻ vị trí và nút «Kết nối» rộng — chọn nó trong Diện mạo';
+
+  @override
+  String get urShareHint =>
+      'Trả đường hầm cho các thiết bị trên điểm phát sóng của bạn';
+
+  @override
+  String get urShareHotspotOn => 'Điểm phát sóng đang bật';
+
+  @override
+  String get urShareHotspotOff => 'Điểm phát sóng đang tắt';
+
+  @override
+  String get urShareNoAddress =>
+      'Bật điểm phát sóng — địa chỉ sẽ hiện ở đây ngay khi nó sẵn sàng';
+
+  @override
+  String get urSharePort => 'Cổng';
+
+  @override
+  String get urShareQr => 'Hướng camera của thiết bị khác vào đây';
+
+  @override
+  String get urShareCopySocks => 'Sao chép dạng SOCKS5';
+
+  @override
+  String get urShareSend => 'Chia sẻ địa chỉ';
 }

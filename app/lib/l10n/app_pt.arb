@@ -997,7 +997,15 @@
   "urShareFailed": "Não foi possível definir a partilha — o núcleo não respondeu. Ligue a VPN e tente novamente.",
   "urWifiGuardLocationOff": "A permissão está concedida, mas os serviços de localização do sistema estão desligados — o Android esconde o nome do Wi-Fi até que estejam ligados. Ligue a localização e regresse.",
   "urWifiGuardOpenLocation": "Abrir definições de localização",
-    "wn82Fixes": "A página de utilização agora está na própria lista do sistema: o manifesto declara a permissão de acesso à utilização, por isso a aplicação aparece em \"Aplicações com acesso à utilização\" e a opção finalmente pode ser ligada. A partilha por hotspot e a guarda de Wi-Fi falam com palavras em vez de textos de exceção, e a guarda traz a porta dos serviços de localização quando o nome do Wi-Fi se esconde atrás deles. A página de uso agora guia a permissão passo a passo — o muro de configurações restritas do Android para apps instalados fora de lojas tem o próprio guia de dois passos, e as portas do sistema ficam a um toque. As notas do guarda de Wi-Fi são lidas em toda a largura do cartão em vez de uma coluna apertada, o anel da barra viaja entre as abas e a folha do início guarda um respiro dela, e a página Sobre veste um cartão sereno para cada coisa.",
+  "wn82Fixes": "A página de utilização agora está na própria lista do sistema: o manifesto declara a permissão de acesso à utilização, por isso a aplicação aparece em \"Aplicações com acesso à utilização\" e a opção finalmente pode ser ligada. A partilha por hotspot e a guarda de Wi-Fi falam com palavras em vez de textos de exceção, e a guarda traz a porta dos serviços de localização quando o nome do Wi-Fi se esconde atrás deles. A página de uso agora guia a permissão passo a passo — o muro de configurações restritas do Android para apps instalados fora de lojas tem o próprio guia de dois passos, e as portas do sistema ficam a um toque. As notas do guarda de Wi-Fi são lidas em toda a largura do cartão em vez de uma coluna apertada, o anel da barra viaja entre as abas e a folha do início guarda um respiro dela, e a página Sobre veste um cartão sereno para cada coisa.",
   "wn82Improved": "A página sobre veste a disposição do próprio criador: o logótipo na sua placa branca — o anel do halo partiu — com o nome, o selo da versão e a nota numa só coluna limpa. A navegação agora flutua: uma doca acima do fundo do ecrã, e o lugar escolhido veste um anel do gradiente da própria aplicação.",
-  "wn82Added": "O modo claro chega a todas as páginas: o dia do design ur é a sua noite relida no papel — cartões brancos sobre o fundo pálido, o mesmo rosa e azul aprofundados o suficiente para se manterem legíveis. A opção Claro nas definições do tema agora faz o que diz."
+  "wn82Added": "O modo claro chega a todas as páginas: o dia do design ur é a sua noite relida no papel — cartões brancos sobre o fundo pálido, o mesmo rosa e azul aprofundados o suficiente para se manterem legíveis. A opção Claro nas definições do tema agora faz o que diz.",
+  "urShareHint": "Passe o túnel aos dispositivos do seu ponto de acesso",
+  "urShareHotspotOn": "O ponto de acesso está ativo",
+  "urShareHotspotOff": "O ponto de acesso está desligado",
+  "urShareNoAddress": "Ligue o ponto de acesso — o endereço aparece aqui logo que esteja pronto",
+  "urSharePort": "Porta",
+  "urShareQr": "Aponte aqui a câmara do outro dispositivo",
+  "urShareCopySocks": "Copiar como SOCKS5",
+  "urShareSend": "Partilhar o endereço"
 }

@@ -3347,4 +3347,29 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get wn68Ur =>
       'طرح URnetwork به انتخابگر پیوست: دکمه‌ی اتصالِ گرد که نقاطش با بالا آمدن تانل جمع می‌شوند، کارت مکان و دکمه‌ی «اتصال» — از بخش ظاهر انتخابش کنید';
+
+  @override
+  String get urShareHint => 'تونل را به دستگاه‌های روی هات‌اسپات برسانید';
+
+  @override
+  String get urShareHotspotOn => 'هات‌اسپات روشن است';
+
+  @override
+  String get urShareHotspotOff => 'هات‌اسپات خاموش است';
+
+  @override
+  String get urShareNoAddress =>
+      'هات‌اسپات را روشن کنید — نشانی همین‌جا ظاهر می‌شود';
+
+  @override
+  String get urSharePort => 'درگاه';
+
+  @override
+  String get urShareQr => 'دوربین دستگاه دیگر را به این روبه کنید';
+
+  @override
+  String get urShareCopySocks => 'کپی به‌صورت SOCKS5';
+
+  @override
+  String get urShareSend => 'فرستادن نشانی';
 }

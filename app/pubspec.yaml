@@ -24,6 +24,9 @@ dependencies:
   # platform but Linux — where the app stays silent instead of
   # throwing.
   audioplayers: ^6.1.0
+  # The share page's own QR: the proxy address carried to the other
+  # device's camera, pure Dart, nothing on the platform side.
+  qr_flutter: ^4.1.0
 
 # Packages published less than two weeks ago are held back until they have
 # been out longer.

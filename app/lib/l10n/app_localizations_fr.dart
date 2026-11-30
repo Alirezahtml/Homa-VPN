@@ -3385,4 +3385,31 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get wn68Ur =>
       'Le design URnetwork rejoint le sélecteur : le bouton de connexion rond dont les points se rassemblent à l\'arrivée du tunnel, la carte d\'emplacement et le large « Se connecter » — choisissez-le dans Apparence';
+
+  @override
+  String get urShareHint =>
+      'Passez le tunnel aux appareils de votre point de partage';
+
+  @override
+  String get urShareHotspotOn => 'Le point de partage est actif';
+
+  @override
+  String get urShareHotspotOff => 'Le point de partage est éteint';
+
+  @override
+  String get urShareNoAddress =>
+      'Activez le point de partage — l\'adresse apparaît ici dès qu\'il est prêt';
+
+  @override
+  String get urSharePort => 'Port';
+
+  @override
+  String get urShareQr =>
+      'Visez ici avec l\'appareil photo de l\'autre appareil';
+
+  @override
+  String get urShareCopySocks => 'Copier en SOCKS5';
+
+  @override
+  String get urShareSend => 'Partager l\'adresse';
 }

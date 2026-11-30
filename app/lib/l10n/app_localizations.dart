@@ -5378,6 +5378,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'1. Turn on this phone\'s hotspot\n2. Connect the other device to the hotspot\n3. On that device, open the Wi-Fi network\'s proxy and choose Manual\n4. Set the server to the address above — the same address answers SOCKS5 too'**
   String get urShareSteps;
+
   /// No description provided for @urShareFailed.
   String get urShareFailed;
 
@@ -5726,6 +5727,55 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The URnetwork design joins the picker: the round connect button that gathers its points as the tunnel comes up, the location card, the wide Connect — choose it under Appearance'**
   String get wn68Ur;
+
+  /// No description provided for @urShareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand the tunnel to the devices on your hotspot'**
+  String get urShareHint;
+
+  /// No description provided for @urShareHotspotOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Hotspot is on'**
+  String get urShareHotspotOn;
+
+  /// No description provided for @urShareHotspotOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Hotspot is off'**
+  String get urShareHotspotOff;
+
+  /// No description provided for @urShareNoAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the hotspot on — the address shows up here the moment it is up'**
+  String get urShareNoAddress;
+
+  /// No description provided for @urSharePort.
+  ///
+  /// In en, this message translates to:
+  /// **'Port'**
+  String get urSharePort;
+
+  /// No description provided for @urShareQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan this with the other device\'s camera'**
+  String get urShareQr;
+
+  /// No description provided for @urShareCopySocks.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy as SOCKS5'**
+  String get urShareCopySocks;
+
+  /// No description provided for @urShareSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the address'**
+  String get urShareSend;
+
 }
 
 class _AppLocalizationsDelegate

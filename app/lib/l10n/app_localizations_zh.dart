@@ -3186,6 +3186,30 @@ class AppLocalizationsZh extends AppLocalizations {
       'URnetwork 设计加入选择器：圆形连接按钮随隧道建立收拢它的点、位置卡片和宽大的「连接」——在外观中选用';
 }
 
+
+  @override
+  String get urShareHint => '把隧道交给热点上的设备';
+
+  @override
+  String get urShareHotspotOn => '热点已开启';
+
+  @override
+  String get urShareHotspotOff => '热点已关闭';
+
+  @override
+  String get urShareNoAddress => '打开热点 — 开启后地址会立即显示在这里';
+
+  @override
+  String get urSharePort => '端口';
+
+  @override
+  String get urShareQr => '用另一台设备的相机对准这里';
+
+  @override
+  String get urShareCopySocks => '复制为 SOCKS5';
+
+  @override
+  String get urShareSend => '分享地址';
 /// The translations for Chinese, using the Han script (`zh_Hant`).
 class AppLocalizationsZhHant extends AppLocalizationsZh {
   AppLocalizationsZhHant() : super('zh_Hant');
@@ -6368,4 +6392,28 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get wn68Ur =>
       'URnetwork 設計加入選擇器：圓形連線按鈕隨通道建立收攏它的點、位置卡片和寬大的「連線」——在外觀中選用';
+
+  @override
+  String get urShareHint => '把通道交給熱點上的裝置';
+
+  @override
+  String get urShareHotspotOn => '熱點已開啟';
+
+  @override
+  String get urShareHotspotOff => '熱點已關閉';
+
+  @override
+  String get urShareNoAddress => '開啟熱點 — 開啟後位址會立即顯示在這裡';
+
+  @override
+  String get urSharePort => '連接埠';
+
+  @override
+  String get urShareQr => '用另一部裝置的相機對準這裡';
+
+  @override
+  String get urShareCopySocks => '複製為 SOCKS5';
+
+  @override
+  String get urShareSend => '分享位址';
 }

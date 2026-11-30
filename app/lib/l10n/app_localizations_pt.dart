@@ -3369,4 +3369,30 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get wn68Ur =>
       'O design URnetwork entra no seletor: o botão de conexão redondo cujos pontos se reúnem quando o túnel chega, o cartão de local e o «Conectar» largo — escolha-o em Aparência';
+
+  @override
+  String get urShareHint =>
+      'Passe o túnel aos dispositivos do seu ponto de acesso';
+
+  @override
+  String get urShareHotspotOn => 'O ponto de acesso está ativo';
+
+  @override
+  String get urShareHotspotOff => 'O ponto de acesso está desligado';
+
+  @override
+  String get urShareNoAddress =>
+      'Ligue o ponto de acesso — o endereço aparece aqui logo que esteja pronto';
+
+  @override
+  String get urSharePort => 'Porta';
+
+  @override
+  String get urShareQr => 'Aponte aqui a câmara do outro dispositivo';
+
+  @override
+  String get urShareCopySocks => 'Copiar como SOCKS5';
+
+  @override
+  String get urShareSend => 'Partilhar o endereço';
 }

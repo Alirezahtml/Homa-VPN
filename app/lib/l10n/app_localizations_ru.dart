@@ -3376,4 +3376,29 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get wn68Ur =>
       'Дизайн URnetwork входит в выбор: круглая кнопка подключения, чьи точки собираются с приходом туннеля, карточка локации и широкая «Подключить» — выберите его в «Оформлении»';
+
+  @override
+  String get urShareHint => 'Передайте туннель устройствам вашей точки доступа';
+
+  @override
+  String get urShareHotspotOn => 'Точка доступа включена';
+
+  @override
+  String get urShareHotspotOff => 'Точка доступа выключена';
+
+  @override
+  String get urShareNoAddress =>
+      'Включите точку доступа — адрес появится здесь, как только она заработает';
+
+  @override
+  String get urSharePort => 'Порт';
+
+  @override
+  String get urShareQr => 'Наведите сюда камеру другого устройства';
+
+  @override
+  String get urShareCopySocks => 'Копировать как SOCKS5';
+
+  @override
+  String get urShareSend => 'Поделиться адресом';
 }

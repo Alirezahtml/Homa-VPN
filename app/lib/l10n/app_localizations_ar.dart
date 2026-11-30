@@ -3365,4 +3365,29 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get wn68Ur =>
       'تصميم URnetwork ينضم إلى المنتقي: زر الاتصال الدائري الذي تجتمع نقاطه مع قدوم النفق، وبطاقة الموقع وزر «اتصال» العريض — اختره من «المظهر»';
+
+  @override
+  String get urShareHint => 'مرّر النفق إلى الأجهزة على نقطة الاتصال';
+
+  @override
+  String get urShareHotspotOn => 'نقطة الاتصال مفعّلة';
+
+  @override
+  String get urShareHotspotOff => 'نقطة الاتصال متوقفة';
+
+  @override
+  String get urShareNoAddress =>
+      'شغّل نقطة الاتصال — يظهر العنوان هنا فور عملها';
+
+  @override
+  String get urSharePort => 'المنفذ';
+
+  @override
+  String get urShareQr => 'وجّه كاميرا الجهاز الآخر إلى هنا';
+
+  @override
+  String get urShareCopySocks => 'نسخ كـ SOCKS5';
+
+  @override
+  String get urShareSend => 'مشاركة العنوان';
 }
