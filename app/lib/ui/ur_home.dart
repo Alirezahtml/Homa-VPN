@@ -1003,9 +1003,12 @@ class _ConnectFacePainter extends CustomPainter {
     }
     canvas.restore();
 
+    canvas.restore();
+
     // The plate's own finish: one rim on the face's edge and one inset,
     // the two hairlines the flat fill never wore — the machine's touch
-    // the stepped square was missing.
+    // the stepped square was missing. Both strokes live outside the
+    // clip, so the rim's outer half keeps its seat on the edge.
     canvas.drawPath(
       face,
       Paint()
