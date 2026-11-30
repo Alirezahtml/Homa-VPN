@@ -242,7 +242,7 @@ class _GrantStep extends StatelessWidget {
   final String body;
   final String button;
   final IconData icon;
-  final Future<bool> Function() onTap;
+  final Future<void> Function() onTap;
 
   @override
   Widget build(BuildContext context) {
