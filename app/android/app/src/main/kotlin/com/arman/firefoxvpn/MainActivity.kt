@@ -522,6 +522,19 @@ class MainActivity : FlutterActivity() {
                     val intent = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
                     result.success(runCatching { startActivity(intent) }.isSuccess)
                 }
+                // This app's own info page: the door the restricted
+                // settings stand behind. Apps installed outside a store
+                // carry Android's restricted-settings shield, and the
+                // Usage access toggle stays refused until the user opens
+                // this page and allows it in the three-dot menu — the
+                // usage page walks them there.
+                "openAppInfo" -> {
+                    val intent = Intent(
+                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:$packageName"),
+                    ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    result.success(runCatching { startActivity(intent) }.isSuccess)
+                }
                 // The system's location services: the Wi-Fi's name hides
                 // behind them too — the permission alone does not open
                 // it, and the guard's page carries the door.

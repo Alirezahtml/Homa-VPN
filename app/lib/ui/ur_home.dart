@@ -168,12 +168,14 @@ class UrHome extends StatefulWidget {
 }
 
 class _UrHomeState extends State<UrHome> {
-  /// The drawer meets the bar: the classic bar sits in the scaffold's own
-  /// slot below the page (the shell's safe area ends this page exactly at
-  /// the bar's top border), so the sheet's bottom edge lands on that
-  /// border and the page's darker ground never shows between the two —
-  /// the original's sheet touches the tab bar the same way.
-  static const double _navGap = 0;
+  // The drawer meets the dock: the shell's own safe area already ends
+  // the page exactly at the dock's slot, so the sheet that ran to that
+  // line touched the pill and the two whites read as one block — the
+  // layer behind the bar the eye cannot unsee. The sheet keeps a breath
+  // clear of the dock instead, and its corners round on both sides, so
+  // the page's own ground shows between the two and the bar floats
+  // alone over it.
+  static const double _sheetBreath = 12;
 
   /// The drawer's peek: the handle (22 dp), the card's above-the-fold
   /// block (the location row and the Connect button, 122 dp) and the
@@ -385,10 +387,14 @@ class _UrHomeState extends State<UrHome> {
                         ),
                       ),
                       // The drawer: the handle and the location card at the
-                      // peek, the stats below the fold.
+                      // peek, the stats below the fold — its bottom edge
+                      // keeps a breath clear of the dock, so the bar
+                      // floats over the page's own ground.
                       Positioned.fill(
                         child: Padding(
-                          padding: const EdgeInsets.only(bottom: _navGap),
+                          padding: const EdgeInsets.only(
+                            bottom: _sheetBreath,
+                          ),
                           child: DraggableScrollableSheet(
                             initialChildSize: peek,
                             minChildSize: peek,
@@ -1148,11 +1154,11 @@ class _UrDrawer extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: _Ur.sheet,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        borderRadius: BorderRadius.circular(28),
       ),
       child: ListView(
         controller: scrollController,
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         children: [
           // the drag handle, the M3's own 32x4
           Center(

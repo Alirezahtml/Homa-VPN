@@ -488,14 +488,20 @@ enum UrNavSignal { off, connecting, on }
 /// ride:
 ///
 /// - the dock hugs the page's width, floats over the content, and casts
-///   the soft shadow an island casts;
-/// - the chosen seat's ring draws itself in with the eased ease, the
-///   glow arriving with it; the icon swaps its outline for its fill and
+///   the soft shadow an island casts; nothing else of the page stands
+///   behind it — the shell keeps the drawer and the lists above the
+///   dock's own line;
+/// - the ring is one piece that travels: the chosen seat's ring slides
+///   between the seats with the eased ease, the glow arriving with it,
+///   and it lands on the seat the finger chose — one motion from seat to
+///   seat, not a disappearance and a birth;
+/// - the icon swaps its outline for its fill while the ring lands and
 ///   the name's weight rides the same curve — one motion, not many;
 /// - the home seat carries the tunnel's dot: green breathing while the
 ///   session stands, amber while the walk is under way;
 /// - the seats are geometry, not direction: the row mirrors itself in
-///   the right-to-left languages, and the ring follows the finger;
+///   the right-to-left languages, and the traveling ring rides
+///   AlignmentDirectional, so it follows the finger on both sides;
 /// - the reduce-motion world (and every test's still world) gets the
 ///   same bar with the 1 ms ride the durations already ask for.
 class UrNavBar extends StatefulWidget {
@@ -517,6 +523,14 @@ class UrNavBar extends StatefulWidget {
   @override
   State<UrNavBar> createState() => _UrNavBarState();
 }
+
+/// The dock's own footprint above the screen's foot: the plate's
+/// padding, the seat's padding, and the tallest content the seat can
+/// carry, with the float (the margin under the plate) and the system's
+/// own inset under both. A page that draws under the dock reads the
+/// whole slot from its own MediaQuery — the scaffold's `extendBody`
+/// puts the bar's measured height in the body's bottom padding.
+const double kUrDockFloat = 12.0;
 
 class _UrNavBarState extends State<UrNavBar>
     with SingleTickerProviderStateMixin {
@@ -551,12 +565,19 @@ class _UrNavBarState extends State<UrNavBar>
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
+    final still = MediaQuery.of(context).disableAnimations;
+    final count = widget.items.length;
+    // The traveling ring's seat in the row's own fractions: the first
+    // seat's start, the last's end, the middle seats between — the row's
+    // direction is the alignment's, so the ring rides the mirrored side
+    // in the right-to-left languages too.
+    final x = count <= 1 ? 0.0 : 2 * widget.index / (count - 1) - 1;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       child: SafeArea(
         top: false,
         child: Container(
-          margin: const EdgeInsets.only(bottom: 12),
+          margin: const EdgeInsets.only(bottom: kUrDockFloat),
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
             color: UrTokens.surface,
@@ -570,10 +591,52 @@ class _UrNavBarState extends State<UrNavBar>
               ),
             ],
           ),
-          child: Row(
+          child: Stack(
             children: [
-              for (var i = 0; i < widget.items.length; i++)
-                Expanded(child: _seat(context, i)),
+              // The ring: one piece that travels from seat to seat. It
+              // fills a seat's exact fraction of the row, the gradient's
+              // own hair drawn around it, its glow arriving with the
+              // ride, and the surface inside keeps the seat's own ground
+              // under the icon and the name.
+              Positioned.fill(
+                child: AnimatedAlign(
+                  alignment: AlignmentDirectional(x, 0),
+                  duration: Duration(milliseconds: still ? 1 : 380),
+                  curve: Curves.easeOutCubic,
+                  child: FractionallySizedBox(
+                    widthFactor: 1 / count,
+                    heightFactor: 1,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(22),
+                        gradient: LinearGradient(colors: [
+                          UrTokens.blue,
+                          UrTokens.pink,
+                        ]),
+                        boxShadow: [
+                          BoxShadow(
+                            color: UrTokens.pink.withValues(alpha: 0.32),
+                            blurRadius: 16,
+                          ),
+                        ],
+                      ),
+                      padding: const EdgeInsets.all(1.5),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20.5),
+                          color: UrTokens.surface,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Row(
+                children: [
+                  for (var i = 0; i < count; i++)
+                    Expanded(child: _seat(context, i)),
+                ],
+              ),
             ],
           ),
         ),
@@ -581,9 +644,10 @@ class _UrNavBarState extends State<UrNavBar>
     );
   }
 
-  /// One seat: the ring that draws itself around the chosen one, the
-  /// icon that swaps its cut, the name that rides the same curve, and
-  /// the home seat's own dot breathing over the icon.
+  /// One seat: the icon that swaps its cut while the ring lands, the
+  /// name that rides the same curve, and the home seat's own dot
+  /// breathing over the icon. The ring itself is the dock's — the seat
+  /// carries only its content.
   Widget _seat(BuildContext context, int i) {
     final selected = i == widget.index;
     final item = widget.items[i];
@@ -671,8 +735,9 @@ class _UrNavBarState extends State<UrNavBar>
                     ],
                   )
                 : icon;
-            final content = Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
+            return Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -698,46 +763,6 @@ class _UrNavBarState extends State<UrNavBar>
                   ),
                 ],
               ),
-            );
-            return Stack(
-              alignment: Alignment.center,
-              children: [
-                // The ring: the gradient's own hair drawn around the
-                // seat, its glow arriving with the ride. The plate sits
-                // behind the content, filling the seat's whole bounds —
-                // the rim reads as a stroke, the fill as the seat's own
-                // ground.
-                Positioned.fill(
-                  child: Opacity(
-                    opacity: ring,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(22),
-                        gradient: LinearGradient(colors: [
-                          UrTokens.blue,
-                          UrTokens.pink,
-                        ]),
-                        boxShadow: [
-                          BoxShadow(
-                            color: UrTokens.pink.withValues(
-                              alpha: 0.32 * ring,
-                            ),
-                            blurRadius: 16,
-                          ),
-                        ],
-                      ),
-                      padding: const EdgeInsets.all(1.5),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(20.5),
-                          color: UrTokens.surface,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                content,
-              ],
             );
           },
         ),

@@ -690,6 +690,12 @@
   "usageRowHint": "Berapa tiap app memakai",
   "usageGrant": "Buka akses pemakaian",
   "usageGrantHint": "Android menyimpan pemakaian data per app di balik izin akses pemakaian. Halaman yang dibuka tombol milik sistem; aplikasi hanya membaca angkanya.",
+  "usageRestrictedStepTitle": "Langkah 1 — izinkan setelan terbatas",
+  "usageRestrictedStepBody": "Android menolak izin aplikasi yang dipasang di luar toko sampai Anda mengizinkannya sekali. Buka halaman info aplikasi ini, ketuk menu tiga titik di kanan atas, lalu pilih \"Izinkan setelan terbatas\".",
+  "usageAccessStepTitle": "Langkah 2 — aktifkan akses penggunaan",
+  "usageAccessStepBody": "Pada daftar yang terbuka, ketuk Homa VPN dan nyalakan sakelarnya. Begitu Anda kembali, halaman membaca izinnya sendiri.",
+  "usageOpenAppInfo": "Buka info aplikasi",
+  "usageGrantReturn": "Setelah izin aktif, daftar terbuka sendiri — halaman membaca ulang izin setiap kali Anda kembali.",
   "usageEmpty": "Tidak ada pemakaian tercatat pada periode ini.",
   "usageToday": "Hari ini",
   "usageWeek": "7 hari terakhir",
@@ -991,7 +997,7 @@
   "urShareFailed": "Berbagi gagal diatur — inti tidak menjawab. Sambungkan VPN lalu coba lagi.",
   "urWifiGuardLocationOff": "Izin ada, tetapi layanan lokasi sistem mati — Android menyembunyikan nama Wi-Fi sampai layanan itu dinyalakan. Nyalakan lokasi, lalu kembali.",
   "urWifiGuardOpenLocation": "Buka pengaturan lokasi",
-  "wn82Fixes": "Halaman pemakaian kini berdiri di daftar milik sistem sendiri: manifest menyatakan izin akses pemakaian, jadi aplikasi muncul di «Aplikasi dengan akses pemakaian» dan sakelarnya akhirnya bisa dinyalakan. Berbagi hotspot dan penjaga Wi-Fi berbicara dengan kata-kata alih-alih teks pengecualian, dan sang penjaga membawa pintu ke layanan lokasi saat nama Wi-Fi tersembunyi di belakangnya.",
+    "wn82Fixes": "Halaman pemakaian kini berdiri di daftar milik sistem sendiri: manifest menyatakan izin akses pemakaian, jadi aplikasi muncul di «Aplikasi dengan akses pemakaian» dan sakelarnya akhirnya bisa dinyalakan. Berbagi hotspot dan penjaga Wi-Fi berbicara dengan kata-kata alih-alih teks pengecualian, dan sang penjaga membawa pintu ke layanan lokasi saat nama Wi-Fi tersembunyi di belakangnya. Halaman penggunaan kini memandu izin langkah demi langkah — tembok setelan terbatas Android untuk aplikasi yang dipasang di luar toko memiliki panduan dua langkahnya sendiri, dan pintu sistem hanya selebar satu ketukan. Catatan penjaga Wi-Fi terbuka selebar penuh kartu, bukan kolom sesak, cincin bilah berjalan antar tab, lembar layar utama menjaga jarak napas darinya, dan halaman Tentang memakai satu kartu tenang untuk tiap hal.",
   "wn82Improved": "Halaman tentang memakai tata letak pembuatnya sendiri: wordmark di piringan putihnya — cincin halo pergi — nama, chip versi, dan catatan dalam satu kolom yang rapi. Navigasi kini melayang: dok di atas kaki layar, kursi terpilih memakai cincin gradien milik aplikasi.",
   "wn82Added": "Mode terang menjangkau setiap halaman: siang desain ur adalah malamnya yang dibaca ulang di atas kertas — kartu putih di atas tanah pucat, pink dan biru yang sama diperdalam cukup untuk tetap terbaca. Pilihan Terang di pengaturan tema kini berlaku seperti katanya."
 }

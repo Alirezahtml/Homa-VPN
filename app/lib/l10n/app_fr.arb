@@ -690,6 +690,12 @@
   "usageRowHint": "Ce que chaque app a consommé",
   "usageGrant": "Ouvrir l’accès aux usages",
   "usageGrantHint": "Android garde l’usage de données par app derrière l’autorisation d’accès aux usages. La page qu’ouvre le bouton est celle du système ; l’app ne lit que les chiffres.",
+  "usageRestrictedStepTitle": "Étape 1 — autoriser le paramètre restreint",
+  "usageRestrictedStepBody": "Android refuse les autorisations des applications installées hors d'une boutique tant que vous ne les avez pas autorisées une fois. Ouvrez la page d'informations de cette app, touchez le menu à trois points en haut à droite et choisissez « Autoriser le paramètre restreint ».",
+  "usageAccessStepTitle": "Étape 2 — activer l'accès aux données d'utilisation",
+  "usageAccessStepBody": "Dans la liste qui s'ouvre, touchez Homa VPN et activez l'interrupteur. Dès votre retour, la page lit elle-même l'autorisation.",
+  "usageOpenAppInfo": "Ouvrir les infos de l'app",
+  "usageGrantReturn": "Une fois l'accès accordé, la liste s'ouvre d'elle-même — la page relit l'autorisation à chaque retour.",
   "usageEmpty": "Aucun usage enregistré sur la période.",
   "usageToday": "Aujourd’hui",
   "usageWeek": "7 derniers jours",
@@ -991,7 +997,7 @@
   "urShareFailed": "Impossible de régler le partage — le cœur n'a pas répondu. Connectez le VPN et réessayez.",
   "urWifiGuardLocationOff": "L'autorisation est là, mais les services de localisation du système sont coupés — Android cache le nom du Wi-Fi tant qu'ils sont éteints. Allumez la localisation puis revenez.",
   "urWifiGuardOpenLocation": "Ouvrir les paramètres de localisation",
-  "wn82Fixes": "La page d'utilisation tient désormais dans la liste même du système : le manifeste déclare la permission d'accès aux statistiques, l'app paraît donc dans « Applications ayant accès aux statistiques d'utilisation » et l'interrupteur peut enfin être activé. Le partage par point d'accès et le garde du Wi-Fi parlent avec des mots au lieu de textes d'exception, et le garde ouvre la porte des services de localisation quand le nom du Wi-Fi s'y cache.",
+    "wn82Fixes": "La page d'utilisation tient désormais dans la liste même du système : le manifeste déclare la permission d'accès aux statistiques, l'app paraît donc dans « Applications ayant accès aux statistiques d'utilisation » et l'interrupteur peut enfin être activé. Le partage par point d'accès et le garde du Wi-Fi parlent avec des mots au lieu de textes d'exception, et le garde ouvre la porte des services de localisation quand le nom du Wi-Fi s'y cache. La page d'utilisation guide maintenant l'autorisation pas à pas — le mur des paramètres restreints d'Android pour les apps installées hors boutique a son propre guide en deux étapes, et les portes du système restent à une touche. Les notes du gardien Wi-Fi se lisent sur toute la largeur de la carte au lieu d'une colonne serrée, l'anneau de la barre voyage entre les onglets et la feuille de l'accueil garde un souffle avec lui, et la page À propos porte une carte paisible pour chaque chose.",
   "wn82Improved": "La page « À propos » porte la mise en page du créateur lui-même : le mot-symbole sur sa plaque blanche — l'anneau du halo est parti —, le nom, la pastille de version et la note dans une seule colonne nette. La navigation flotte désormais : un dock au-dessus du bas de l'écran, et le siège choisi porte un anneau du dégradé de l'app.",
   "wn82Added": "Le mode clair atteint chaque page : le jour du design ur, c'est sa nuit relue sur le papier — des cartes blanches sur un fond pâle, le même rose et le même bleu approfondis juste ce qu'il faut pour rester lisibles. Le choix Clair des réglages de thème fait maintenant ce qu'il dit."
 }

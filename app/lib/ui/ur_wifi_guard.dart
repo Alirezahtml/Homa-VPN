@@ -356,36 +356,31 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
                   ),
                   if (!locationAllowed) ...[
                     _hairline(),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            l.urWifiGuardLocation,
-                            style: TextStyle(
-                                fontSize: 12,
-                                height: 1.45,
-                                color: UrTokens.muted),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        UrPressable(
+                    // The ask stands on its own: the door first, the
+                    // words under it at the card's whole width — a note
+                    // squeezed beside a wide button reads cramped, and
+                    // the design's cards breathe instead.
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      child: Center(
+                        child: UrPressable(
                           haptic: true,
                           onTap: _asking ? null : _askLocation,
                           child: Container(
-                            height: 36,
+                            height: 44,
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 14),
+                                horizontal: 20),
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
                               color: UrTokens.blue.withValues(alpha: 0.16),
-                              borderRadius: BorderRadius.circular(10),
+                              borderRadius: BorderRadius.circular(12),
                               border: Border.all(
                                 color: UrTokens.blue.withValues(alpha: 0.5),
                               ),
                             ),
                             child: _asking
                                 ?  SizedBox.square(
-                                    dimension: 14,
+                                    dimension: 16,
                                     child: CircularProgressIndicator(
                                       strokeWidth: 2,
                                       color: UrTokens.blue,
@@ -394,14 +389,24 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
                                 : Text(
                                     l.urWifiGuardAllow,
                                     style: TextStyle(
-                                      fontSize: 13,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.w600,
                                       color: UrTokens.blue,
                                     ),
                                   ),
                           ),
                         ),
-                      ],
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Text(
+                        l.urWifiGuardLocation,
+                        style: TextStyle(
+                            fontSize: 12.5,
+                            height: 1.5,
+                            color: UrTokens.muted),
+                      ),
                     ),
                   ] else if (onWifi &&
                       ssid == null &&
@@ -409,21 +414,13 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
                     // The permission stands and the name still hides: on
                     // Android 12 and later the system's own location
                     // services hide it too — the page carries the word
-                    // and the door, so "no name" stops reading as a break.
+                    // and the door, the door above the words, the same
+                    // read the ask above wears.
                     _hairline(),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            l.urWifiGuardLocationOff,
-                            style: TextStyle(
-                                fontSize: 12,
-                                height: 1.45,
-                                color: UrTokens.muted),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        UrPressable(
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      child: Center(
+                        child: UrPressable(
                           haptic: true,
                           onTap: () async {
                             try {
@@ -434,13 +431,13 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
                             await _read();
                           },
                           child: Container(
-                            height: 36,
+                            height: 44,
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 14),
+                                horizontal: 20),
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
                               color: UrTokens.blue.withValues(alpha: 0.16),
-                              borderRadius: BorderRadius.circular(10),
+                              borderRadius: BorderRadius.circular(12),
                               border: Border.all(
                                 color: UrTokens.blue.withValues(alpha: 0.5),
                               ),
@@ -448,14 +445,24 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
                             child: Text(
                               l.urWifiGuardOpenLocation,
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w600,
                                 color: UrTokens.blue,
                               ),
                             ),
                           ),
                         ),
-                      ],
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Text(
+                        l.urWifiGuardLocationOff,
+                        style: TextStyle(
+                            fontSize: 12.5,
+                            height: 1.5,
+                            color: UrTokens.muted),
+                      ),
                     ),
                   ] else if (onWifi && ssid != null) ...[
                     _hairline(),

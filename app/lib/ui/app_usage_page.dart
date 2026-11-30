@@ -160,38 +160,152 @@ class _AppUsagePageState extends State<AppUsagePage>
     );
   }
 
+  /// The grant's own room: Android keeps the Usage access toggle behind
+  /// two doors — the restricted-settings shield it puts on apps
+  /// installed outside a store, and the toggle itself. The page walks
+  /// the user through both steps with the system's own doors a tap away,
+  /// and reads the grant again the moment the app comes back to the
+  /// front (the resumed lifecycle beat above).
   Widget _grant(BuildContext context, AppLocalizations l) {
     final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.all(24),
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    Future<void> after(Future<bool> Function() open) async {
+      await open();
+      // The user stands in the system's own pages; the resumed lifecycle
+      // beat re-reads the grant. This read stays for the case the system
+      // page closed itself under them.
+      if (!mounted) return;
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+      _load();
+    }
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+      children: [
+        Icon(
+          Icons.admin_panel_settings_outlined,
+          size: 44,
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
+        const SizedBox(height: 16),
+        Text(
+          l.usageGrantHint,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodyMedium,
+        ),
+        const SizedBox(height: 20),
+        _GrantStep(
+          number: 1,
+          title: l.usageRestrictedStepTitle,
+          body: l.usageRestrictedStepBody,
+          button: l.usageOpenAppInfo,
+          icon: Icons.shield_outlined,
+          onTap: () => after(AndroidCore.openAppInfo),
+        ),
+        const SizedBox(height: 12),
+        _GrantStep(
+          number: 2,
+          title: l.usageAccessStepTitle,
+          body: l.usageAccessStepBody,
+          button: l.usageGrant,
+          icon: Icons.data_usage_rounded,
+          onTap: () => after(AndroidCore.openUsageAccess),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          l.usageGrantReturn,
+          textAlign: TextAlign.center,
+          style: muted,
+        ),
+      ],
+    );
+  }
+}
+
+/// One step of the grant's walk: its number in a badge, the title, the
+/// body that says what Android does, and the door the step opens — the
+/// whole width, so a long label never squeezes the words beside it.
+class _GrantStep extends StatelessWidget {
+  const _GrantStep({
+    required this.number,
+    required this.title,
+    required this.body,
+    required this.button,
+    required this.icon,
+    required this.onTap,
+  });
+
+  final int number;
+  final String title;
+  final String body;
+  final String button;
+  final IconData icon;
+  final Future<bool> Function() onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerHighest.withValues(
+          alpha: 0.45,
+        ),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: theme.colorScheme.outlineVariant.withValues(alpha: 0.45),
+        ),
+      ),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            Icons.admin_panel_settings_outlined,
-            size: 44,
-            color: theme.colorScheme.onSurfaceVariant,
+          Row(
+            children: [
+              Container(
+                width: 26,
+                height: 26,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: theme.colorScheme.primary.withValues(alpha: 0.14),
+                ),
+                child: Text(
+                  '$number',
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: theme.colorScheme.primary,
+                    fontWeight: FontWeight.w700,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                  textDirection: TextDirection.ltr,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  title,
+                  style: theme.textTheme.titleSmall,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 8),
           Text(
-            l.usageGrantHint,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium,
+            body,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+              height: 1.5,
+            ),
           ),
-          const SizedBox(height: 16),
-          FilledButton.icon(
-            onPressed: () async {
-              await AndroidCore.openUsageAccess();
-              // The user comes back from the settings page; the resumed
-              // lifecycle beat re-reads the grant. This read stays for
-              // the case the system page closed itself under them.
-              if (!mounted) return;
-              await Future<void>.delayed(const Duration(milliseconds: 400));
-              _load();
-            },
-            icon: const Icon(Icons.settings_rounded),
-            label: Text(l.usageGrant),
+          const SizedBox(height: 14),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: () => onTap(),
+              icon: Icon(icon, size: 18),
+              label: Text(button),
+            ),
           ),
         ],
       ),

@@ -690,6 +690,12 @@
   "usageRowHint": "Mennyit használt egy-egy app",
   "usageGrant": "Használati hozzáférés nyitása",
   "usageGrantHint": "Az Android az apponkénti adathasználatot a használati hozzáférés engedélye mögött tartja. A gomb által nyitott oldal a rendszeré; az app csak a számokat olvassa.",
+  "usageRestrictedStepTitle": "1. lépés — a korlátozott beállítás engedélyezése",
+  "usageRestrictedStepBody": "Az Android addig elutasítja az áruházon kívülről telepített alkalmazások engedélyeit, amíg egyszer meg nem engedi őket. Nyissa meg az alkalmazás információs oldalát, koppintson a jobb felül lévő hárompontos menüre, és válassza a \"Korlátozott beállítások engedélyezése\" lehetőséget.",
+  "usageAccessStepTitle": "2. lépés — a használati hozzáférés bekapcsolása",
+  "usageAccessStepBody": "A megnyíló listában koppintson a Homa VPN-re, és kapcsolja be a kapcsolót. Amint visszatér, az oldal magától beolvassa az engedélyt.",
+  "usageOpenAppInfo": "Alkalmazásinfó megnyitása",
+  "usageGrantReturn": "Ha a hozzáférés megvan, a lista magától megnyílik — az oldal minden visszatéréskor újra beolvassa az engedélyt.",
   "usageEmpty": "Ebben az időszakban nincs rögzített használat.",
   "usageToday": "Ma",
   "usageWeek": " Elmúlt 7 nap",
@@ -991,7 +997,7 @@
   "urShareFailed": "A megosztást nem sikerült beállítani — a mag nem válaszolt. Csatlakoztassa a VPN-t, és próbálja újra.",
   "urWifiGuardLocationOff": "Az engedély megvan, de a rendszer helymeghatározás-szolgáltatásai kikapcsoltak — az Android addig elrejti a Wi-Fi nevét, amíg be nem kapcsolják. Kapcsolja be a helymeghatározást, majd térjen vissza.",
   "urWifiGuardOpenLocation": "Helymeghatározás beállításainak megnyitása",
-  "wn82Fixes": "A használat oldala most már a rendszer saját listájában áll: a manifest deklarálja a használat-hozzáférési engedélyt, így az app megjelenik a „Hozzáférés a használati adatokhoz” listában, és a kapcsolót végre be lehet kapcsolni. A hotspot-megosztás és a Wi-Fi őre kivételszövegek helyett szavakkal beszél, és az őrző megnyitja a helyszolgáltatások ajtaját, ha a Wi-Fi név mögöttük rejtőzik.",
+    "wn82Fixes": "A használat oldala most már a rendszer saját listájában áll: a manifest deklarálja a használat-hozzáférési engedélyt, így az app megjelenik a „Hozzáférés a használati adatokhoz” listában, és a kapcsolót végre be lehet kapcsolni. A hotspot-megosztás és a Wi-Fi őre kivételszövegek helyett szavakkal beszél, és az őrző megnyitja a helyszolgáltatások ajtaját, ha a Wi-Fi név mögöttük rejtőzik. A használat oldala most lépésről lépésre vezeti az engedélyt — az áruházon kívülről telepített alkalmazások Android korlátozott beállítások fala megkapta saját kétlépéses útmutatóját, és a rendszer ajtajai egy koppintásnyira állnak. A Wi-Fi Őrség jegyzetei a kártya teljes szélességében olvashatók egy szorított oszlop helyett, a sáv gyűrűje a lapok közt utazik, a főképernyő lapja tőle egy lélegzetnyit tart, és a Névjegy oldala minden dologra egy-egy nyugodt kártyát ölt.",
   "wn82Improved": "A névjegy oldal a készítő saját elrendezését viseli: a jelvény a fehér táblán — a glória gyűrűje eltűnt —, a név, a verziócsipka és a jegyzet egy tiszta oszlopban. A navigáció most lebeg: dokk a képernyő alja felett, a választott ülés az app saját színátmenetének gyűrűjét viseli.",
   "wn82Added": "A világos mód minden oldalra elér: az ur dizájn napja az éjszakája papíron újraolvasva — fehér kártyák halvány alapon, ugyanaz a rózsaszín és kék annyira mélyítve, hogy olvasható maradjon. A téma beállításainak Világos választása most azt teszi, amit mond."
 }

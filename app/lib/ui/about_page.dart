@@ -134,15 +134,17 @@ class _AboutPageState extends State<AboutPage> {
                 // black letters standing on their white tile — no ring,
                 // no halo, one quiet plate the page's own ground holds.
                 // A hairline border keeps the tile from vanishing into
-                // the light theme's page.
+                // the light theme's page, and the tile's own radius stays
+                // under the card's, so it reads as a badge and never as
+                // a second card inside the first.
                 Container(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 26,
-                    vertical: 20,
+                    horizontal: 24,
+                    vertical: 18,
                   ),
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(26),
+                    borderRadius: BorderRadius.circular(18),
                     border: Border.all(
                       color: theme.brightness == Brightness.dark
                           ? Colors.white.withValues(alpha: 0.14)
@@ -256,34 +258,14 @@ class _AboutPageState extends State<AboutPage> {
         // The app lives outside Google Play, so Play Protect hasn't seen
         // its signature before — one clean scan and the updates that
         // follow install quietly. Said here, the dialog reads as routine
-        // instead of danger.
+        // instead of danger. The card's own hint text carries the words:
+        // a tinted box inside the card made the page read as a card on a
+        // card, and the note reads cleaner as the card's own body.
         arrived(
           Panel(
             title: l.playProtectTitle,
             icon: Icons.verified_user_rounded,
-            child: Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.primary.withValues(alpha: 0.07),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: theme.colorScheme.primary.withValues(alpha: 0.22),
-                ),
-              ),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.shield_outlined,
-                    size: 20,
-                    color: theme.colorScheme.primary,
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(l.playProtectBody, style: muted),
-                  ),
-                ],
-              ),
-            ),
+            child: Text(l.playProtectBody, style: muted),
           ),
         ),
         const SizedBox(height: 12),

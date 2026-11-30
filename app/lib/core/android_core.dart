@@ -290,6 +290,12 @@ class AndroidCore {
   static Future<bool> openUsageAccess() async =>
       await _channel.invokeMethod<bool>('openUsageAccess') ?? false;
 
+  /// This app's own info page: where the three-dot menu carries "Allow
+  /// restricted settings" — the one door Android gives the Usage access
+  /// toggle of an app installed outside a store.
+  static Future<bool> openAppInfo() async =>
+      await _channel.invokeMethod<bool>('openAppInfo') ?? false;
+
   /// The system's location services page: the Wi-Fi's name hides behind
   /// them too — the permission alone does not open it.
   static Future<bool> openLocationSettings() async =>

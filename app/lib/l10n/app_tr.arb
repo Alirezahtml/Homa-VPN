@@ -702,6 +702,12 @@
   "usageRowHint": "Her uygulama ne kadar kullandı",
   "usageGrant": "Kullanım erişimini aç",
   "usageGrantHint": "Android, uygulama başına veri kullanımını Kullanım erişimi izninin arkasında tutar. Düğmenin açtığı sayfa sistemin kendisidir; uygulama yalnızca sayıları okur.",
+  "usageRestrictedStepTitle": "Adım 1 — kısıtlı ayara izin ver",
+  "usageRestrictedStepBody": "Android, mağaza dışından yüklenen uygulamaların izinlerini bir kez izin verene kadar reddeder. Bu uygulamanın bilgi sayfasını açın, sağ üstteki üç nokta menüsüne dokunun ve \"Kısıtlı ayarlara izin ver\"i seçin.",
+  "usageAccessStepTitle": "Adım 2 — kullanım erişimini aç",
+  "usageAccessStepBody": "Açılan listede Homa VPN'e dokunun ve anahtarını açın. Geri döndüğünüz anda sayfa izni kendisi okur.",
+  "usageOpenAppInfo": "Uygulama bilgilerini aç",
+  "usageGrantReturn": "Erişim sağlandığında liste kendiliğinden açılır — sayfa her dönüşünüzde izni yeniden okur.",
   "usageEmpty": "Bu dönemde kayıtlı kullanım yok.",
   "usageToday": "Bugün",
   "usageWeek": "Geçen 7 gün",
@@ -991,7 +997,7 @@
   "urShareFailed": "Paylaşım ayarlanamadı — çekirdek yanıt vermedi. VPN'i bağlayıp yeniden deneyin.",
   "urWifiGuardLocationOff": "İzin var ama sistemin konum servisleri kapalı — Android, onlar açılana kadar Wi-Fi adını gizler. Konumu açıp geri dönün.",
   "urWifiGuardOpenLocation": "Konum ayarlarını aç",
-  "wn82Fixes": "Kullanım sayfası artık sistemin kendi listesinde duruyor: manifest, kullanım erişimi iznini beyan ediyor; böylece uygulama \"Kullanım erişimi olan uygulamalar\" listesinde görünüyor ve anahtar nihayet açılabiliyor. Hotspot paylaşımı ve Wi-Fi bekçisi istisna metinleri yerine kelimelerle konuşuyor; ağ adı arkalarında gizliyken bekçi konum servislerinin kapısını da taşıyor.",
+    "wn82Fixes": "Kullanım sayfası artık sistemin kendi listesinde duruyor: manifest, kullanım erişimi iznini beyan ediyor; böylece uygulama \"Kullanım erişimi olan uygulamalar\" listesinde görünüyor ve anahtar nihayet açılabiliyor. Hotspot paylaşımı ve Wi-Fi bekçisi istisna metinleri yerine kelimelerle konuşuyor; ağ adı arkalarında gizliyken bekçi konum servislerinin kapısını da taşıyor. Kullanım sayfası artık izni adım adım götürür — mağaza dışından yüklenen uygulamalar için Android'in kısıtlı ayarlar duvarının kendi iki adımlı kılavuzu var ve sistemin kapıları bir dokunuş uzağa duruyor. Wi-Fi bekçisinin notları sıkıştırılmış bir sütun yerine kartın tüm genişliğinde okunuyor, çubuğun halkası sekmeler arasında yol alıyor ve ana sayfa yaprağı ondan bir nefes uzak duruyor, hakkında sayfası ise her şeye kendi sakin kartını giydiriyor.",
   "wn82Improved": "Hakkında sayfası üreticinin kendi düzenini giyiyor: beyaz plakası üstünde wordmark — hale halkası gitti — ad, sürüm fişçeliği ve not tek bir temiz sütunda. Gezinme artık yüzer: ekran dibi üstünde bir dok, seçili koltuk uygulamanın kendi gradyanının halkasını taşıyor.",
   "wn82Added": "Açık mod her sayfaya ulaşıyor: ur tasarımının gündüzü, gecesinin kâğıt üstünde yeniden okunuşu — solgun zemin üstünde beyaz kartlar, aynı pembe ve mavi okunur kalmak için yeterince derinleşti. Tema ayarlarındaki Açık seçeneği artık dediğini yapıyor."
 }

@@ -690,6 +690,12 @@
   "usageRowHint": "Cuánto usó cada app",
   "usageGrant": "Abrir acceso de uso",
   "usageGrantHint": "Android guarda el uso de datos por app tras el permiso de acceso de uso. La página que abre el botón es del sistema; la app solo lee los números.",
+  "usageRestrictedStepTitle": "Paso 1 — permitir el ajuste restringido",
+  "usageRestrictedStepBody": "Android rechaza los permisos de las aplicaciones instaladas fuera de una tienda hasta que las permitas una vez. Abre la página de información de esta app, toca el menú de tres puntos de la esquina superior derecha y elige \"Permitir ajuste restringido\".",
+  "usageAccessStepTitle": "Paso 2 — activar el acceso al uso",
+  "usageAccessStepBody": "En la lista que se abre, toca Homa VPN y activa el interruptor. En cuanto vuelvas, la página lee el permiso por sí sola.",
+  "usageOpenAppInfo": "Abrir información de la app",
+  "usageGrantReturn": "Cuando el acceso esté concedido, la lista se abre sola — la página vuelve a leer el permiso cada vez que regresas.",
   "usageEmpty": "Sin uso registrado en este periodo.",
   "usageToday": "Hoy",
   "usageWeek": "Últimos 7 días",
@@ -991,7 +997,7 @@
   "urShareFailed": "No se pudo activar el recurso compartido: el núcleo no respondió. Conecta la VPN e inténtalo de nuevo.",
   "urWifiGuardLocationOff": "El permiso está concedido, pero los servicios de ubicación del sistema están apagados: Android oculta el nombre del wifi hasta que se enciendan. Activa la ubicación y vuelve.",
   "urWifiGuardOpenLocation": "Abrir ajustes de ubicación",
-  "wn82Fixes": "La página de uso ya aparece en la propia lista del sistema: el manifiesto declara el permiso de acceso al uso, así que la aplicación sale en «Aplicaciones con acceso al uso» y por fin se puede activar el interruptor. El recurso compartido por hotspot y el guardián del wifi hablan con palabras en vez de textos de excepción, y el guardián trae la puerta a los servicios de ubicación cuando el nombre del wifi se esconde tras ellos.",
+    "wn82Fixes": "La página de uso ya aparece en la propia lista del sistema: el manifiesto declara el permiso de acceso al uso, así que la aplicación sale en «Aplicaciones con acceso al uso» y por fin se puede activar el interruptor. El recurso compartido por hotspot y el guardián del wifi hablan con palabras en vez de textos de excepción, y el guardián trae la puerta a los servicios de ubicación cuando el nombre del wifi se esconde tras ellos. La página de uso ahora guía el permiso paso a paso — el muro de ajustes restringidos de Android para apps instaladas fuera de una tienda tiene su propia guía de dos pasos, y las puertas del sistema quedan a un toque. Las notas del guardián de Wi-Fi se leen a todo el ancho de la tarjeta y no en una columna apretada, el anillo de la barra viaja entre las pestañas y la hoja del inicio guarda un respiro respecto a ella, y la página Acerca de lleva una tarjeta serena por cada cosa.",
   "wn82Improved": "La página «Acerca de» viste el diseño del propio creador: la marca sobre su placa blanca — el anillo del halo se fue —, el nombre, la chapa de la versión y la nota en una sola columna limpia. La navegación ahora flota: un muelle sobre el pie de la pantalla y el asiento elegido lleva un anillo del degradado de la aplicación.",
   "wn82Added": "El modo claro llega a todas las páginas: el día del diseño ur es su noche releída en papel — tarjetas blancas sobre un fondo pálido, el mismo rosa y azul profundizados lo justo para seguir leyéndose. La opción Claro de los ajustes de tema hace ahora lo que dice."
 }
