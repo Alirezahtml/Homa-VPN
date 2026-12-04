@@ -7,6 +7,8 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+
+	"github.com/armanlife/arman-vpn-client/core/internal/config"
 )
 
 // The macOS proxy setting of every enabled network service, through
@@ -21,7 +23,7 @@ var macNetworkSetup = networkSetup{
 		if err != nil {
 			return "", err
 		}
-		return filepath.Join(dir, "Arman VPN", "previous-proxy.json"), nil
+		return filepath.Join(dir, config.AppFolder, "previous-proxy.json"), nil
 	},
 }
 

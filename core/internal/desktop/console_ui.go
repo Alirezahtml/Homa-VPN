@@ -832,9 +832,9 @@ func (ui *consoleUI) homeScreen(width, height int) []string {
 	label, text, color := "connecting", "Connecting…", ansiGrey
 	switch {
 	case st == nil && ui.lastErr != "":
-		label, text, color = "stopped", "Arman VPN is not running", ansiRed
+		label, text, color = "stopped", "Homa VPN is not running", ansiRed
 	case st != nil && ui.lastErr != "":
-		label, text = "unreachable", "Arman VPN does not answer"
+		label, text = "unreachable", "Homa VPN does not answer"
 	case st != nil:
 		label, text = phaseLabel(st.State.Phase), st.State.Message
 		switch st.State.Phase {
@@ -946,7 +946,7 @@ func (ui *consoleUI) menuItems() []menuItem {
 	}
 	items = append(items, menuItem{action: actLog, label: "Show the log", group: 4})
 	if !own && st != nil && st.CanExit {
-		items = append(items, menuItem{action: actExit, label: "Exit Arman VPN completely", group: 4})
+		items = append(items, menuItem{action: actExit, label: "Exit Homa VPN completely", group: 4})
 	}
 	return items
 }
