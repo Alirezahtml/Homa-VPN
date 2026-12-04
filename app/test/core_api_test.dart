@@ -318,11 +318,11 @@ void main() {
       expect(dir(portable: true), r'D:\dist\Arman-VPN-1.3\user-data');
       expect(
         dir(os: 'macos', env: {'HOME': '/Users/u'}),
-        '/Users/u/Library/Application Support/Arman VPN',
+        '/Users/u/Library/Application Support/${CoreLocator.appFolder}',
       );
       expect(
         dir(os: 'linux', env: {'HOME': '/home/u'}),
-        '/home/u/.local/share/arman-vpn',
+        '/home/u/.local/share/${CoreLocator.linuxFolder}',
       );
     });
 
@@ -337,7 +337,7 @@ void main() {
   });
 
   test(
-    'the data folder of a version before 1.0.9 moves to the new name, once',
+    'the data folder of a version before this one moves to the new name, once',
     () {
       final sep = Platform.pathSeparator;
       for (final names in [
