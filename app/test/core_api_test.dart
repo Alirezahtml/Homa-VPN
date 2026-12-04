@@ -341,8 +341,8 @@ void main() {
     () {
       final sep = Platform.pathSeparator;
       for (final names in [
-        ['Firefox VPN Client', 'Arman VPN'],
-        ['firefox-vpn-client', 'arman-vpn'],
+        ['Arman VPN', 'Homa VPN'],
+        ['arman-vpn', 'homa-vpn'],
       ]) {
         final base = Directory.systemTemp.createTempSync('legacy');
         addTearDown(() => base.deleteSync(recursive: true));
@@ -360,7 +360,7 @@ void main() {
       // user-data beside the app keeps its name.
       final base = Directory.systemTemp.createTempSync('legacy');
       addTearDown(() => base.deleteSync(recursive: true));
-      Directory('${base.path}${sep}Firefox VPN Client').createSync();
+      Directory('${base.path}${sep}Arman VPN').createSync();
       CoreLocator.moveLegacyDataDir('${base.path}${sep}user-data');
       expect(Directory('${base.path}${sep}user-data').existsSync(), isFalse);
     },
