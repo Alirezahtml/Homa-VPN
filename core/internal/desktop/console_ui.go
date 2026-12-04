@@ -642,7 +642,7 @@ func (ui *consoleUI) exitCompletely(own bool, status *service.StatusView) {
 		return
 	}
 	// Exiting never waits for another task (such as a latency measurement).
-	ui.setMessage("Exiting Arman VPN…", ansiYellow)
+	ui.setMessage("Exiting Homa VPN…", ansiYellow)
 	go func() {
 		ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 		defer cancel()
@@ -939,7 +939,7 @@ func (ui *consoleUI) menuItems() []menuItem {
 			items = append(items, menuItem{action: actSysProxy, label: label, group: 2})
 		}
 	} else if !own {
-		items = append(items, menuItem{action: actStart, label: "Start Arman VPN", group: 2})
+		items = append(items, menuItem{action: actStart, label: "Start Homa VPN", group: 2})
 	}
 	if online {
 		items = append(items, menuItem{action: actReset, label: "Set panel login", group: 3})
