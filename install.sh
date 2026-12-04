@@ -32,17 +32,17 @@ if [ "$VERSION" = "latest" ]; then
 else
   BASE_URL="${BASE_URL:-https://github.com/$REPO/releases/download/$VERSION}"
 fi
-COMMAND=/usr/local/bin/arman-vpn
+COMMAND=/usr/local/bin/homa-vpn
 OS="$(uname -s)"
 PURGE="${PURGE:-0}"
 
-# The program's names before 1.0.9, when it was called Firefox VPN. They
-# are here only to move what those versions installed to the new names
-# (and to remove it); nothing new is installed under them.
-LEGACY_NAME="Firefox VPN"
-LEGACY_ID=firefox-vpn
+# The program's names before this version, when it was called Arman VPN.
+# They are here only to move what those versions installed to the new
+# names (and to remove it); nothing new is installed under them.
+LEGACY_NAME="Arman VPN"
+LEGACY_ID=arman-vpn
 
-# The update command of a service installed before 1.0.9 passes that
+# The update command of a service installed before this one passes that
 # version's default names; they are the defaults, which are the new names
 # now (core/scripts/install-systemd.sh moves the service).
 if [ "${INSTALL_DIR:-}" = "/opt/$LEGACY_ID" ] && [ "${SERVICE_NAME:-}" = "$LEGACY_ID" ] &&
@@ -52,7 +52,7 @@ fi
 
 # The service's unit, and its settings to pass through sudo, which clears
 # the environment.
-SERVICE_UNIT="/etc/systemd/system/${SERVICE_NAME:-arman-vpn}.service"
+SERVICE_UNIT="/etc/systemd/system/${SERVICE_NAME:-homa-vpn}.service"
 SERVICE_ENV=()
 [ -z "${INSTALL_DIR:-}" ] || SERVICE_ENV+=("INSTALL_DIR=$INSTALL_DIR")
 [ -z "${SERVICE_NAME:-}" ] || SERVICE_ENV+=("SERVICE_NAME=$SERVICE_NAME")
@@ -60,15 +60,15 @@ SERVICE_ENV=()
 
 # The Linux app's places, for the current user.
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
-APP_DIR="$HOME/.local/opt/arman-vpn"
-DESKTOP_FILE="$DATA_HOME/applications/com.arman.firefoxvpn.desktop"
-AUTOSTART_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/arman-vpn.desktop"
-APP_DATA="$DATA_HOME/arman-vpn"
+APP_DIR="$HOME/.local/opt/homa-vpn"
+DESKTOP_FILE="$DATA_HOME/applications/com.homa.vpn.desktop"
+AUTOSTART_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/homa-vpn.desktop"
+APP_DATA="$DATA_HOME/homa-vpn"
 
 # The macOS app's.
 MAC_APP="Homa VPN.app"
-MAC_AGENT="$HOME/Library/LaunchAgents/com.arman.firefoxvpn.plist"
-MAC_DATA="$HOME/Library/Application Support/Arman VPN"
+MAC_AGENT="$HOME/Library/LaunchAgents/com.homa.vpn.plist"
+MAC_DATA="$HOME/Library/Application Support/Homa VPN"
 
 # The TUN mode's service, which the app installs for the whole computer the
 # first time the mode is chosen (core/cmd/arman-vpn-tun).
@@ -79,12 +79,12 @@ TUN_MAC="/Library/Application Support/Arman VPN TUN/arman-vpn-tun"
 # to the new names, a removal removes them.
 LEGACY_COMMAND="/usr/local/bin/$LEGACY_ID"
 LEGACY_UNIT="/etc/systemd/system/$LEGACY_ID.service"
-LEGACY_APP_DIR="$HOME/.local/opt/$LEGACY_ID-client"
+LEGACY_APP_DIR="$HOME/.local/opt/$LEGACY_ID"
 LEGACY_APP_EXE="$LEGACY_APP_DIR/$LEGACY_ID"
-LEGACY_AUTOSTART="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/$LEGACY_ID-client.desktop"
-LEGACY_APP_DATA="$DATA_HOME/$LEGACY_ID-client"
+LEGACY_AUTOSTART="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/$LEGACY_ID.desktop"
+LEGACY_APP_DATA="$DATA_HOME/$LEGACY_ID"
 LEGACY_MAC_APP="$LEGACY_NAME.app"
-LEGACY_MAC_DATA="$HOME/Library/Application Support/$LEGACY_NAME Client"
+LEGACY_MAC_DATA="$HOME/Library/Application Support/$LEGACY_NAME"
 LEGACY_TUN_LINUX="/opt/$LEGACY_ID-tun/$LEGACY_ID-tun"
 LEGACY_TUN_MAC="/Library/Application Support/$LEGACY_NAME TUN/$LEGACY_ID-tun"
 
@@ -355,21 +355,21 @@ install_server() {
 
   step "Installing the service"
   # Its own lines only when it fails.
-  if ! $SUDO env ${SERVICE_ENV[@]+"${SERVICE_ENV[@]}"} SELF=arman-vpn BINARY="$dir/arman-vpn-core" \
+  if ! $SUDO env ${SERVICE_ENV[@]+"${SERVICE_ENV[@]}"} SELF=homa-vpn BINARY="$dir/arman-vpn-core" \
     bash "$dir/install-systemd.sh" install >"$tmp/service.log" 2>&1; then
     cat "$tmp/service.log" >&2
     die "installing the service failed"
   fi
   $SUDO install -m 0755 "$dir/install-systemd.sh" "$COMMAND"
-  # The command's name before 1.0.9; the service took the new names.
+  # The command's name before this one; the service took the new names.
   if [ -f "$LEGACY_COMMAND" ]; then
     $SUDO rm -f "$LEGACY_COMMAND"
-    log "the command is arman-vpn now (it was $LEGACY_ID)"
+    log "the command is homa-vpn now (it was $LEGACY_ID)"
   fi
   ok "the service runs, and starts with the server"
 
   if [ "$fresh" = 0 ]; then
-    printf '\n  %s%s Arman VPN is updated and running.%s\n' "$GREEN$BOLD" "$TICK" "$OFF"
+    printf '\n  %s%s Homa VPN is updated and running.%s\n' "$GREEN$BOLD" "$TICK" "$OFF"
     log "The panel and the proxy keep their addresses and logins."
     command_menu
     return
@@ -379,7 +379,7 @@ install_server() {
   step "Opening the panel and the proxy to the network"
   local out
   out="$($SUDO env ${SERVICE_ENV[@]+"${SERVICE_ENV[@]}"} bash "$COMMAND" setup-server "$user")" ||
-    die "setting up the logins failed; set them with: sudo arman-vpn panel"
+    die "setting up the logins failed; set them with: sudo homa-vpn panel"
   value() { printf '%s\n' "$out" | sed -n "s/^$1=//p"; }
   local panel_user panel_pass panel_port proxy_user proxy_pass proxy_port lan wan
   panel_user="$(value dashboard_username)"
@@ -393,7 +393,7 @@ install_server() {
   ok "each behind its own login"
   [ "$lan" != "$wan" ] || lan=""
 
-  printf '\n  %s%s Arman VPN is installed and running.%s\n' "$GREEN$BOLD" "$TICK" "$OFF"
+  printf '\n  %s%s Homa VPN is installed and running.%s\n' "$GREEN$BOLD" "$TICK" "$OFF"
   printf '  %s%s%s\n' "$DIM" "$(rule 58)" "$OFF"
   section "Proxy ${DIM}(SOCKS5 and HTTP)${OFF}"
   [ -z "$lan" ] || field "Local" "$lan:$proxy_port" "$CYAN"
@@ -413,31 +413,31 @@ install_server() {
   command_menu
 }
 
-# command_menu: what the arman-vpn command does on this server.
+# command_menu: what the homa-vpn command does on this server.
 command_menu() {
   local width=58
-  section "Arman VPN commands"
+  section "Homa VPN commands"
   printf '  %s%s%s\n' "$DIM" "$(rule $width)" "$OFF"
-  # In the groups of the arman-vpn menu, a rule between them.
-  menu_line "arman-vpn" "The menu: pick a command by its number"
+  # In the groups of the homa-vpn menu, a rule between them.
+  menu_line "homa-vpn" "The menu: pick a command by its number"
   printf '  %s%s%s\n' "$DIM" "$(rule $width)" "$OFF"
-  menu_line "arman-vpn update" "Update"
-  menu_line "arman-vpn uninstall" "Uninstall"
+  menu_line "homa-vpn update" "Update"
+  menu_line "homa-vpn uninstall" "Uninstall"
   printf '  %s%s%s\n' "$DIM" "$(rule $width)" "$OFF"
-  menu_line "arman-vpn panel" "Set panel login"
-  menu_line "arman-vpn panel-info" "View panel info"
+  menu_line "homa-vpn panel" "Set panel login"
+  menu_line "homa-vpn panel-info" "View panel info"
   printf '  %s%s%s\n' "$DIM" "$(rule $width)" "$OFF"
-  menu_line "arman-vpn status" "The service's state"
-  menu_line "arman-vpn start" "Start the service"
-  menu_line "arman-vpn stop" "Stop the service"
-  menu_line "arman-vpn restart" "Restart the service"
-  menu_line "arman-vpn logs" "Show the log"
+  menu_line "homa-vpn status" "The service's state"
+  menu_line "homa-vpn start" "Start the service"
+  menu_line "homa-vpn stop" "Stop the service"
+  menu_line "homa-vpn restart" "Restart the service"
+  menu_line "homa-vpn logs" "Show the log"
   printf '  %s%s%s\n' "$DIM" "$(rule $width)" "$OFF"
-  menu_line "arman-vpn enable" "Enable autostart"
-  menu_line "arman-vpn disable" "Disable autostart"
+  menu_line "homa-vpn enable" "Enable autostart"
+  menu_line "homa-vpn disable" "Disable autostart"
   printf '  %s%s%s\n' "$DIM" "$(rule $width)" "$OFF"
-  menu_line "arman-vpn add-account" "Add a Firefox Account"
-  menu_line "arman-vpn list-accounts" "List the accounts"
+  menu_line "homa-vpn add-account" "Add a Firefox Account"
+  menu_line "homa-vpn list-accounts" "List the accounts"
   printf '  %s%s%s\n' "$DIM" "$(rule $width)" "$OFF"
   printf '\n'
 }
@@ -506,7 +506,7 @@ install_linux_app() {
   file="Homa-VPN-Linux-$(arch).tar.gz"
   download "$file"
   tar -xzf "$tmp/$file" -C "$tmp"
-  [ -f "$tmp/arman-vpn/arman-vpn" ] || die "not an Arman VPN archive"
+  [ -f "$tmp/arman-vpn/arman-vpn" ] || die "not a Homa VPN archive"
   chmod 0755 "$tmp/arman-vpn/arman-vpn" "$tmp/arman-vpn/core/arman-vpn-core"
   if [ -f "$tmp/arman-vpn/core/arman-vpn-tun" ]; then chmod 0755 "$tmp/arman-vpn/core/arman-vpn-tun"; fi
 
@@ -516,12 +516,12 @@ install_linux_app() {
   if [ -d "$APP_DIR" ]; then mv "$APP_DIR" "$APP_DIR.old"; fi
   mv "$tmp/arman-vpn" "$APP_DIR"
   rm -rf "$APP_DIR.old"
-  # The app under its name before 1.0.9: the new one takes its place (and
+  # The app under its name before this one: the new one takes its place (and
   # its data folder, at its first start), and its autostart entry.
   rm -rf "$LEGACY_APP_DIR" "$LEGACY_APP_DIR.old"
   if [ -f "$LEGACY_AUTOSTART" ]; then
     sed -e "s|$LEGACY_APP_EXE|$APP_DIR/arman-vpn|g" -e "s|$LEGACY_APP_DIR/|$APP_DIR/|g" \
-      -e "s|^Name=$LEGACY_NAME\$|Name=Arman VPN|" "$LEGACY_AUTOSTART" >"$AUTOSTART_FILE"
+      -e "s|^Name=$LEGACY_NAME\$|Name=Homa VPN|" "$LEGACY_AUTOSTART" >"$AUTOSTART_FILE"
     rm -f "$LEGACY_AUTOSTART"
   fi
 
@@ -529,7 +529,7 @@ install_linux_app() {
   cat >"$DESKTOP_FILE" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Arman VPN
+Name=Homa VPN
 Comment=Free VPN through Mozilla's servers
 Exec="$APP_DIR/arman-vpn"
 Icon=$APP_DIR/data/app_icon.png

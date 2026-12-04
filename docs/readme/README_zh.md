@@ -121,10 +121,10 @@ curl -fsSL https://raw.githubusercontent.com/Alirezahtml/Homa-VPN/main/install.s
 
 ### ⌨️ 在终端中管理
 
-在服务器上运行 `sudo arman-vpn`，即可打开管理菜单：
+在服务器上运行 `sudo homa-vpn`，即可打开管理菜单：
 
 ```text
-$ sudo arman-vpn
+$ sudo homa-vpn
 
   Homa VPN
   ────────────────────────────────────────────────────────────────────────────
@@ -133,23 +133,23 @@ $ sudo arman-vpn
   ────────────────────────────────────────────────────────────────────────────
    0) Exit
   ────────────────────────────────────────────────────────────────────────────
-   1) Update                                   arman-vpn update
-   2) Uninstall                                arman-vpn uninstall
+   1) Update                                   homa-vpn update
+   2) Uninstall                                homa-vpn uninstall
   ────────────────────────────────────────────────────────────────────────────
-   3) Set panel login                          arman-vpn panel
-   4) View panel info                          arman-vpn panel-info
+   3) Set panel login                          homa-vpn panel
+   4) View panel info                          homa-vpn panel-info
   ────────────────────────────────────────────────────────────────────────────
-   5) Status                                   arman-vpn status
-   6) Start                                    arman-vpn start
-   7) Stop                                     arman-vpn stop
-   8) Restart                                  arman-vpn restart
-   9) Show the log                             arman-vpn logs
+   5) Status                                   homa-vpn status
+   6) Start                                    homa-vpn start
+   7) Stop                                     homa-vpn stop
+   8) Restart                                  homa-vpn restart
+   9) Show the log                             homa-vpn logs
   ────────────────────────────────────────────────────────────────────────────
-  10) Enable autostart                         arman-vpn enable
-  11) Disable autostart                        arman-vpn disable
+  10) Enable autostart                         homa-vpn enable
+  11) Disable autostart                        homa-vpn disable
   ────────────────────────────────────────────────────────────────────────────
-  12) Add a Firefox Account                    arman-vpn add-account
-  13) List the accounts                        arman-vpn list-accounts
+  12) Add a Firefox Account                    homa-vpn add-account
+  13) List the accounts                        homa-vpn list-accounts
   ────────────────────────────────────────────────────────────────────────────
   Enter a number [0-13]:
 ```

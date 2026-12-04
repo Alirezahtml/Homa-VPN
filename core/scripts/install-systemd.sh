@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installs arman-vpn-core as a systemd service on Linux, from the source
 # tree or from a prebuilt binary. The release's install.sh (at the repository
-# root) runs it with the downloaded binary and keeps it as the arman-vpn
+# root) runs it with the downloaded binary and keeps it as the homa-vpn
 # command.
 #
 # The program and its data folder live together in INSTALL_DIR (portable
@@ -10,12 +10,12 @@
 # with the subcommands below.
 set -euo pipefail
 
-SERVICE_NAME="${SERVICE_NAME:-arman-vpn}"
-SERVICE_USER="${SERVICE_USER:-arman-vpn}"
-INSTALL_DIR="${INSTALL_DIR:-/opt/arman-vpn}"
+SERVICE_NAME="${SERVICE_NAME:-homa-vpn}"
+SERVICE_USER="${SERVICE_USER:-homa-vpn}"
+INSTALL_DIR="${INSTALL_DIR:-/opt/homa-vpn}"
 BINARY="${BINARY:-}"
 PURGE="${PURGE:-0}"
-# How the help and the messages name this script (install.sh: arman-vpn).
+# How the help and the messages name this script (install.sh: homa-vpn).
 SELF="${SELF:-$0}"
 UNIT_FILE="/etc/systemd/system/${SERVICE_NAME}.service"
 BIN_PATH="$INSTALL_DIR/arman-vpn-core"
@@ -23,8 +23,8 @@ DATA_DIR="$INSTALL_DIR/user-data"
 # update runs the release's installer, which downloads the newest core,
 # keeps the data folder (accounts, settings, logins), and replaces this
 # command too; RELEASES_URL/latest leads to the newest release's tag.
-INSTALLER_URL="${INSTALLER_URL:-https://raw.githubusercontent.com/armanlife/arman-vpn-client/main/install.sh}"
-RELEASES_URL="${RELEASES_URL:-https://github.com/armanlife/arman-vpn-client/releases}"
+INSTALLER_URL="${INSTALLER_URL:-https://raw.githubusercontent.com/Alirezahtml/Homa-VPN/main/install.sh}"
+RELEASES_URL="${RELEASES_URL:-https://github.com/Alirezahtml/Homa-VPN/releases}"
 
 # The command being run, for the messages.
 COMMAND_NAME="${1:-}"
@@ -72,7 +72,7 @@ Commands:
 
 Environment:
   BINARY=path          Install this prebuilt binary instead of building from the source tree
-  INSTALL_DIR=dir      Program and data folder (default /opt/arman-vpn)
+  INSTALL_DIR=dir      Program and data folder (default /opt/homa-vpn)
   SERVICE_NAME, SERVICE_USER
 
 The dashboard is at http://<address>:10820/app/. It opens to other devices only
@@ -100,7 +100,7 @@ build_binary() {
     cp "$BINARY" "$out"
     return
   fi
-  # Installed as the arman-vpn command (install.sh), with no source tree.
+  # Installed as the homa-vpn command (install.sh), with no source tree.
   [ -d "$(repo_root)/cmd/arman-vpn-core" ] ||
     die "no source tree to build from; to update, run: sudo $NAME update"
   command -v go >/dev/null 2>&1 || die "Go is not installed; install Go or pass BINARY=path/to/arman-vpn-core"
@@ -119,7 +119,7 @@ ensure_user() {
 write_unit() {
   cat >"$UNIT_FILE" <<EOF
 [Unit]
-Description=Arman VPN SOCKS5 proxy and dashboard
+Description=Homa VPN SOCKS5 proxy and dashboard
 After=network-online.target
 Wants=network-online.target
 
@@ -147,22 +147,22 @@ run_as_service_user() {
   runuser -u "$SERVICE_USER" -- "$BIN_PATH" "$@"
 }
 
-# migrate_legacy: a service installed before 1.0.9, when the program was
-# called Firefox VPN (the unit, user, and folder firefox-vpn), takes the new
-# names with its data: accounts, settings, and logins stay. Only for the
-# default names.
+# migrate_legacy: a service installed before this one, when the program
+# was called Arman VPN (the unit, user, and folder arman-vpn), takes the
+# new names with its data: accounts, settings, and logins stay. Only for
+# the default names.
 migrate_legacy() {
-  local old=firefox-vpn
-  [ "$SERVICE_NAME" = arman-vpn ] && [ -f "/etc/systemd/system/$old.service" ] || return 0
+  local old=arman-vpn
+  [ "$SERVICE_NAME" = homa-vpn ] && [ -f "/etc/systemd/system/$old.service" ] || return 0
   log "moving the service from its old name ($old)"
   systemctl disable --now "$old.service" >/dev/null 2>&1 || true
   rm -f "/etc/systemd/system/$old.service"
   systemctl daemon-reload
-  if [ "$INSTALL_DIR" = /opt/arman-vpn ] && [ -d "/opt/$old" ] && [ ! -e "$INSTALL_DIR" ]; then
+  if [ "$INSTALL_DIR" = /opt/homa-vpn ] && [ -d "/opt/$old" ] && [ ! -e "$INSTALL_DIR" ]; then
     mv "/opt/$old" "$INSTALL_DIR"
     rm -f "$INSTALL_DIR/$old-core"
   fi
-  if [ "$SERVICE_USER" = arman-vpn ] && id "$old" >/dev/null 2>&1 && ! id "$SERVICE_USER" >/dev/null 2>&1; then
+  if [ "$SERVICE_USER" = homa-vpn ] && id "$old" >/dev/null 2>&1 && ! id "$SERVICE_USER" >/dev/null 2>&1; then
     usermod -l "$SERVICE_USER" -d "$DATA_DIR" "$old"
     groupmod -n "$SERVICE_USER" "$old" 2>/dev/null || true
   fi

@@ -546,7 +546,7 @@ abstract final class Updates {
         final req = await client
             .getUrl(Uri.parse(url))
             .timeout(const Duration(seconds: 20));
-        req.headers.set(HttpHeaders.userAgentHeader, 'arman-vpn/$appVersion');
+        req.headers.set(HttpHeaders.userAgentHeader, 'homa-vpn/$appVersion');
         final res = await req.close().timeout(const Duration(seconds: 30));
         if (res.statusCode != 200) {
           throw HttpException('HTTP ${res.statusCode}');

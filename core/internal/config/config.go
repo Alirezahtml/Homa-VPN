@@ -795,7 +795,7 @@ const DataDirName = "user-data"
 // (inside the macOS bundle). A core started from either place uses the
 // app's data folder, so it sees the app's accounts and settings.
 const (
-	AppFolder      = "Arman VPN"
+	AppFolder      = "Homa VPN"
 	PortableMarker = "portable"
 	CoreFolder     = "core"
 )
@@ -818,10 +818,10 @@ func DefaultDataDir() (string, error) {
 }
 
 // The app's data folder on macOS and Linux before 1.0.9, when the program
-// was called Firefox VPN: beside the new one, by its new name.
-var legacyDataFolders = map[string]string{AppFolder: "Firefox VPN Client", linuxDataFolder: "firefox-vpn-client"}
+// was called Arman VPN: beside the new one, by its new name.
+var legacyDataFolders = map[string]string{AppFolder: "Arman VPN", linuxDataFolder: "arman-vpn"}
 
-// MoveLegacyDataDir moves the app's data folder of a version before 1.0.9
+// MoveLegacyDataDir moves the app's data folder of a version before this one
 // to dir, the app's data folder now, when the old one exists and the new
 // one does not yet (the app does the same: app/lib/core/core_api.dart).
 // Other folders (Windows' and a portable copy's user-data beside the app)
@@ -915,7 +915,7 @@ func defaultDataDirFor(exeDir, goos string, getenv func(string) string, exists f
 }
 
 // linuxDataFolder is the app's data folder on Linux, in XDG_DATA_HOME.
-const linuxDataFolder = "arman-vpn"
+const linuxDataFolder = "homa-vpn"
 
 // CheckWritable verifies that dir can be created and written, so a
 // read-only installation folder fails with a clear message at startup.

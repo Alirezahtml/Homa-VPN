@@ -565,7 +565,14 @@ class _ConnectGraphicState extends State<_ConnectGraphic>
     super.didUpdateWidget(old);
     final next = widget.phase;
     if (next != _phase) {
-      _apply(next, initial: false);
+      if (next == _Phase.connecting && _phase == _Phase.connected) {
+        // A held tunnel under a fresh evaluation: the face keeps the
+        // connected dress it wears — nothing moves until the verdict
+        // lands, and the word and the halo carry the state meanwhile.
+        _phase = next;
+      } else {
+        _apply(next, initial: false);
+      }
     } else if (next == _Phase.off) {
       // Only the still flag moved: the pulse stops with it, or resumes.
       if (widget.still && _pulseRunning) {
@@ -590,7 +597,6 @@ class _ConnectGraphicState extends State<_ConnectGraphic>
   }
 
   void _apply(_Phase next, {required bool initial}) {
-    final prev = _phase;
     _phase = next;
     switch (next) {
       case _Phase.off:
@@ -610,24 +616,17 @@ class _ConnectGraphicState extends State<_ConnectGraphic>
             ..reverse();
         }
       case _Phase.connecting:
-        _stopPulse();
-        _setGlobe(true);
+        // The face holds the dress it wears while the attempt is under
+        // way: the word and the halo carry the state instead, and the
+        // face's own animation waits for the tunnel it belongs to — the
+        // sweep and the fields play when the connection holds, never
+        // before it. The red wash of the state it came from goes back,
+        // and the off breath goes on.
+        _setGlobe(false);
         _gridOutTimer?.cancel();
         _dotsRed = false;
-        if (initial) {
-          _grid.forward();
-        } else if (prev == _Phase.connected) {
-          // a fresh evaluation under a held tunnel: the dots come back
-          _fade.reverse();
-        } else {
-          _fade.reset();
-          _grid
-            ..duration = const Duration(milliseconds: 2200)
-            ..forward(from: 0);
-          _fields
-            ..duration = const Duration(milliseconds: 500)
-            ..reverse();
-        }
+        _fade.reset();
+        if (!widget.still && !_pulseRunning) _startPulse();
       case _Phase.connected:
         _stopPulse();
         _setGlobe(false);

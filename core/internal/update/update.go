@@ -121,7 +121,7 @@ const releasesURL = "https://github.com/armanlife/arman-vpn-client/releases/down
 // updates with a local test release: it serves
 // <server>/releases/download/v<version>/<file>. A loopback server is
 // reached directly.
-const ServerEnv = "ARMAN_VPN_UPDATE_SERVER"
+const ServerEnv = "HOMA_VPN_UPDATE_SERVER"
 
 // Size limits of what a download reads.
 const (

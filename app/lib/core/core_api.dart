@@ -70,7 +70,7 @@ abstract final class CoreLocator {
   static const _defaultPort = 10820;
 
   /// The folder name under the per-user data location (macOS).
-  static const appFolder = 'Arman VPN';
+  static const appFolder = 'Homa VPN';
 
   /// The file next to the app that makes it portable: its data stays in
   /// `user-data` beside it instead of the per-user location.
@@ -96,17 +96,17 @@ abstract final class CoreLocator {
     return dir;
   }
 
-  /// The per-user data folders of the versions before 1.0.9, when the
-  /// program was called Firefox VPN, by the new folder's name: beside it.
+  /// The per-user data folder of the versions before this one, when the
+  /// program was called Arman VPN, by the new folder's name: beside it.
   static const legacyFolders = {
-    appFolder: 'Firefox VPN Client',
-    linuxFolder: 'firefox-vpn-client',
+    appFolder: 'Arman VPN',
+    linuxFolder: 'arman-vpn',
   };
 
   /// The folder name under the per-user data location (Linux).
-  static const linuxFolder = 'arman-vpn';
+  static const linuxFolder = 'homa-vpn';
 
-  /// Moves the data folder of a version before 1.0.9 to [dir] when only the
+  /// Moves the data folder of a version before this one (Arman VPN's) to [dir] when only the
   /// old one exists (the core does the same: MoveLegacyDataDir in
   /// core/internal/config).
   static void moveLegacyDataDir(String dir) {
