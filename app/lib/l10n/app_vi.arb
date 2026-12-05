@@ -1084,5 +1084,20 @@
   "resetSettings": "Đặt lại cài đặt",
   "resetSettingsText": "Bạn có chắc muốn quay lại cài đặt mặc định không?",
   "reset": "Đặt lại",
-  "resetSettingsDone": "Đã đặt lại cài đặt"
+  "resetSettingsDone": "Đã đặt lại cài đặt",
+  "publicEngine": "Kết nối công khai",
+  "publicEngineHint": "Kết nối qua máy chủ của bạn thay vì chuyển tiếp của Mozilla: thêm URL đăng ký hoặc dán liên kết máy chủ (ss, vmess, vless, trojan), rồi chọn một máy chủ.",
+  "pubEngineFirefox": "Firefox",
+  "pubEnginePublic": "Công khai",
+  "pubServersEmpty": "Chưa có máy chủ: thêm đăng ký hoặc dán liên kết.",
+  "pubAddSubscription": "Thêm đăng ký",
+  "pubPasteLinks": "Dán liên kết",
+  "pubPingAll": "Kiểm tra tất cả",
+  "pubProbe": "Thử kết nối",
+  "pubProbePass": "Lưu lượng đi qua máy chủ.",
+  "pubAdd": "Thêm",
+  "pubImportHint": "Mỗi dòng một liên kết: ss://… vmess://… vless://… trojan://…",
+  "pubSubscriptionUrl": "https://example.com/subscription",
+  "pubDeleteServer": "Xóa máy chủ này",
+  "pubDown": "không tới được"
 }

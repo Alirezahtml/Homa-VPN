@@ -5535,6 +5535,22 @@ abstract class AppLocalizations {
   /// **'The notification\'s own switches joined the settings: the live speed in the notification, and the country\'s flag beside the name.'**
   String get wn73Notifications;
 
+  String get publicEngine;
+  String get publicEngineHint;
+  String get pubEngineFirefox;
+  String get pubEnginePublic;
+  String get pubServersEmpty;
+  String get pubAddSubscription;
+  String get pubPasteLinks;
+  String get pubPingAll;
+  String get pubProbe;
+  String get pubProbePass;
+  String get pubAdd;
+  String get pubImportHint;
+  String get pubSubscriptionUrl;
+  String get pubDeleteServer;
+  String get pubDown;
+
   /// No description provided for @urTransports.
   ///
   /// In en, this message translates to:

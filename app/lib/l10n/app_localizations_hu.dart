@@ -3187,6 +3187,66 @@ class AppLocalizationsHu extends AppLocalizations {
       'Az értesítés saját kapcsolói is a beállításokba kerültek: az élő sebesség az értesítésben, és az ország zászlaja a név mellett.';
 
   @override
+  String get publicEngine =>
+      'Nyilvános kapcsolat';
+
+  @override
+  String get publicEngineHint =>
+      'Csatlakozzon a saját szerverein keresztül a Mozilla reléje helyett: adjon meg egy előfizetési linket, vagy illessze be a szerverek linkjeit (ss, vmess, vless, trojan), majd válasszon egyet.';
+
+  @override
+  String get pubEngineFirefox =>
+      'Firefox';
+
+  @override
+  String get pubEnginePublic =>
+      'Nyilvános';
+
+  @override
+  String get pubServersEmpty =>
+      'Még nincs szerver: adjon hozzá előfizetést, vagy illesszen be linkeket.';
+
+  @override
+  String get pubAddSubscription =>
+      'Előfizetés hozzáadása';
+
+  @override
+  String get pubPasteLinks =>
+      'Linkek beillesztése';
+
+  @override
+  String get pubPingAll =>
+      'Mind tesztelése';
+
+  @override
+  String get pubProbe =>
+      'Kapcsolat tesztelése';
+
+  @override
+  String get pubProbePass =>
+      'A forgalom átmegy a szerveren.';
+
+  @override
+  String get pubAdd =>
+      'Hozzáadás';
+
+  @override
+  String get pubImportHint =>
+      'Soronként egy link: ss://… vmess://… vless://… trojan://…';
+
+  @override
+  String get pubSubscriptionUrl =>
+      'https://example.com/subscription';
+
+  @override
+  String get pubDeleteServer =>
+      'A szerver törlése';
+
+  @override
+  String get pubDown =>
+      'elérhetetlen';
+
+  @override
   String get urTransports => 'Szállítások';
 
   @override

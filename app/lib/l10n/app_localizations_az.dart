@@ -3170,6 +3170,66 @@ class AppLocalizationsAz extends AppLocalizations {
       'Bildirişin öz açarları da parametrlərə qoşuldu: bildirişdə canlı sürət və adın yanında ölkənin bayrağı.';
 
   @override
+  String get publicEngine =>
+      'Ümumi qoşulma';
+
+  @override
+  String get publicEngineHint =>
+      'Mozilla relesinin əvəzinə öz serverlərin üzərindən qoşul: abunə linki əlavə et və ya server linklərini yapışdır (ss, vmess, vless, trojan), sonra birini seç.';
+
+  @override
+  String get pubEngineFirefox =>
+      'Firefox';
+
+  @override
+  String get pubEnginePublic =>
+      'Ümumi';
+
+  @override
+  String get pubServersEmpty =>
+      'Hələ server yoxdur: abunə əlavə et və ya link yapışdır.';
+
+  @override
+  String get pubAddSubscription =>
+      'Abunə əlavə et';
+
+  @override
+  String get pubPasteLinks =>
+      'Linkləri yapışdır';
+
+  @override
+  String get pubPingAll =>
+      'Hamısını yoxla';
+
+  @override
+  String get pubProbe =>
+      'Qoşulmanı yoxla';
+
+  @override
+  String get pubProbePass =>
+      'Trafik serverdən keçir.';
+
+  @override
+  String get pubAdd =>
+      'Əlavə et';
+
+  @override
+  String get pubImportHint =>
+      'Hər sətirdə bir link: ss://… vmess://… vless://… trojan://…';
+
+  @override
+  String get pubSubscriptionUrl =>
+      'https://example.com/subscription';
+
+  @override
+  String get pubDeleteServer =>
+      'Bu serveri sil';
+
+  @override
+  String get pubDown =>
+      'əlçatmaz';
+
+  @override
   String get urTransports => 'Daşımalar';
 
   @override

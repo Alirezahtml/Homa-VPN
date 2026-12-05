@@ -3168,6 +3168,66 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bildirimin kendi anahtarları da ayarlara katıldı: bildirimde canlı hız ve adın yanında ülkenin bayrağı.';
 
   @override
+  String get publicEngine =>
+      'Genel bağlantı';
+
+  @override
+  String get publicEngineHint =>
+      'Mozilla aktarıcıları yerine kendi sunucularınızdan bağlanın: bir abonelik adresi ekleyin veya sunucu bağlantılarını yapıştırın (ss, vmess, vless, trojan), sonra birini seçin.';
+
+  @override
+  String get pubEngineFirefox =>
+      'Firefox';
+
+  @override
+  String get pubEnginePublic =>
+      'Genel';
+
+  @override
+  String get pubServersEmpty =>
+      'Henüz sunucu yok: bir abonelik ekleyin veya bağlantı yapıştırın.';
+
+  @override
+  String get pubAddSubscription =>
+      'Abonelik ekle';
+
+  @override
+  String get pubPasteLinks =>
+      'Bağlantıları yapıştır';
+
+  @override
+  String get pubPingAll =>
+      'Tümünü test et';
+
+  @override
+  String get pubProbe =>
+      'Bağlantıyı test et';
+
+  @override
+  String get pubProbePass =>
+      'Trafik sunucudan geçiyor.';
+
+  @override
+  String get pubAdd =>
+      'Ekle';
+
+  @override
+  String get pubImportHint =>
+      'Her satıra bir bağlantı: ss://… vmess://… vless://… trojan://…';
+
+  @override
+  String get pubSubscriptionUrl =>
+      'https://example.com/subscription';
+
+  @override
+  String get pubDeleteServer =>
+      'Bu sunucuyu sil';
+
+  @override
+  String get pubDown =>
+      'erişilemiyor';
+
+  @override
   String get urTransports => 'Taşımalar';
 
   @override

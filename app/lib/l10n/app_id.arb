@@ -1084,5 +1084,20 @@
   "resetSettings": "Atur ulang pengaturan",
   "resetSettingsText": "Yakin ingin kembali ke pengaturan bawaan?",
   "reset": "Atur ulang",
-  "resetSettingsDone": "Pengaturan diatur ulang"
+  "resetSettingsDone": "Pengaturan diatur ulang",
+  "publicEngine": "Koneksi publik",
+  "publicEngineHint": "Terhubung lewat server sendiri alih-alih relai Mozilla: tambahkan URL langganan atau tempel tautan server (ss, vmess, vless, trojan), lalu pilih satu.",
+  "pubEngineFirefox": "Firefox",
+  "pubEnginePublic": "Publik",
+  "pubServersEmpty": "Belum ada server: tambahkan langganan atau tempel tautan.",
+  "pubAddSubscription": "Tambah langganan",
+  "pubPasteLinks": "Tempel tautan",
+  "pubPingAll": "Uji semua",
+  "pubProbe": "Uji koneksi",
+  "pubProbePass": "Lalu lintas melewati server.",
+  "pubAdd": "Tambah",
+  "pubImportHint": "Satu tautan per baris: ss://… vmess://… vless://… trojan://…",
+  "pubSubscriptionUrl": "https://example.com/subscription",
+  "pubDeleteServer": "Hapus server ini",
+  "pubDown": "tak terjangkau"
 }

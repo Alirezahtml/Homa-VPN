@@ -1084,5 +1084,20 @@
   "resetSettings": "Restablecer ajustes",
   "resetSettingsText": "¿Seguro que quieres volver a los ajustes predeterminados?",
   "reset": "Restablecer",
-  "resetSettingsDone": "Ajustes restablecidos"
+  "resetSettingsDone": "Ajustes restablecidos",
+  "publicEngine": "Conexión pública",
+  "publicEngineHint": "Conéctate por tus propios servidores en vez del relevo de Mozilla: añade la URL de una suscripción o pega enlaces de servidores (ss, vmess, vless, trojan) y elige uno.",
+  "pubEngineFirefox": "Firefox",
+  "pubEnginePublic": "Pública",
+  "pubServersEmpty": "Aún no hay servidores: añade una suscripción o pega enlaces.",
+  "pubAddSubscription": "Añadir suscripción",
+  "pubPasteLinks": "Pegar enlaces",
+  "pubPingAll": "Probar todos",
+  "pubProbe": "Probar la conexión",
+  "pubProbePass": "El tráfico pasa por el servidor.",
+  "pubAdd": "Añadir",
+  "pubImportHint": "Un enlace por línea: ss://… vmess://… vless://… trojan://…",
+  "pubSubscriptionUrl": "https://example.com/suscripcion",
+  "pubDeleteServer": "Eliminar este servidor",
+  "pubDown": "inaccesible"
 }

@@ -1084,5 +1084,20 @@
   "resetSettings": "Réinitialiser les réglages",
   "resetSettingsText": "Voulez-vous vraiment revenir aux réglages par défaut ?",
   "reset": "Réinitialiser",
-  "resetSettingsDone": "Réglages réinitialisés"
+  "resetSettingsDone": "Réglages réinitialisés",
+  "publicEngine": "Connexion publique",
+  "publicEngineHint": "Connectez-vous via vos propres serveurs au lieu du relais de Mozilla : ajoutez l'URL d'un abonnement ou collez des liens de serveurs (ss, vmess, vless, trojan), puis choisissez-en un.",
+  "pubEngineFirefox": "Firefox",
+  "pubEnginePublic": "Publique",
+  "pubServersEmpty": "Aucun serveur pour l'instant : ajoutez un abonnement ou collez des liens.",
+  "pubAddSubscription": "Ajouter un abonnement",
+  "pubPasteLinks": "Coller des liens",
+  "pubPingAll": "Tout tester",
+  "pubProbe": "Tester la connexion",
+  "pubProbePass": "Le trafic passe par le serveur.",
+  "pubAdd": "Ajouter",
+  "pubImportHint": "Un lien par ligne : ss://… vmess://… vless://… trojan://…",
+  "pubSubscriptionUrl": "https://example.com/abonnement",
+  "pubDeleteServer": "Supprimer ce serveur",
+  "pubDown": "injoignable"
 }

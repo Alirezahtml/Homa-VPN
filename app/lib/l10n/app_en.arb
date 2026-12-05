@@ -1811,5 +1811,20 @@
   },
   "resetSettingsText": "Are you sure you want to go back to the default settings?",
   "reset": "Reset",
-  "resetSettingsDone": "Settings reset"
+  "resetSettingsDone": "Settings reset",
+  "publicEngine": "Public connection",
+  "publicEngineHint": "Connect through your own servers instead of Mozilla's relay: add a subscription URL or paste server links (ss, vmess, vless, trojan), then pick one.",
+  "pubEngineFirefox": "Firefox",
+  "pubEnginePublic": "Public",
+  "pubServersEmpty": "No server yet: add a subscription or paste links.",
+  "pubAddSubscription": "Add subscription",
+  "pubPasteLinks": "Paste links",
+  "pubPingAll": "Ping all",
+  "pubProbe": "Test the connection",
+  "pubProbePass": "Traffic passes through the server.",
+  "pubAdd": "Add",
+  "pubImportHint": "One link per line: ss://… vmess://… vless://… trojan://…",
+  "pubSubscriptionUrl": "https://example.com/subscription",
+  "pubDeleteServer": "Delete this server",
+  "pubDown": "unreachable"
 }

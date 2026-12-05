@@ -2978,6 +2978,66 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wn73Notifications => '通知自己的开关也加入了设置：通知中的实时速度，以及名字旁的国旗。';
 
   @override
+  String get publicEngine =>
+      '公共连接';
+
+  @override
+  String get publicEngineHint =>
+      '通过自己的服务器连接，而不是 Mozilla 的中继：添加订阅链接或粘贴服务器链接（ss、vmess、vless、trojan），然后选择一个。';
+
+  @override
+  String get pubEngineFirefox =>
+      'Firefox';
+
+  @override
+  String get pubEnginePublic =>
+      '公共';
+
+  @override
+  String get pubServersEmpty =>
+      '还没有服务器：添加订阅或粘贴链接。';
+
+  @override
+  String get pubAddSubscription =>
+      '添加订阅';
+
+  @override
+  String get pubPasteLinks =>
+      '粘贴链接';
+
+  @override
+  String get pubPingAll =>
+      '全部测试';
+
+  @override
+  String get pubProbe =>
+      '测试连接';
+
+  @override
+  String get pubProbePass =>
+      '流量已经通过服务器。';
+
+  @override
+  String get pubAdd =>
+      '添加';
+
+  @override
+  String get pubImportHint =>
+      '每行一个链接：ss://… vmess://… vless://… trojan://…';
+
+  @override
+  String get pubSubscriptionUrl =>
+      'https://example.com/subscription';
+
+  @override
+  String get pubDeleteServer =>
+      '删除此服务器';
+
+  @override
+  String get pubDown =>
+      '无法连接';
+
+  @override
   String get urTransports => '传输层';
 
   @override
@@ -6492,6 +6552,66 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get wn73Notifications => '通知自己的開關也加入了設定：通知中的即時速度，以及名字旁的國旗。';
+
+  @override
+  String get publicEngine =>
+      '公共連線';
+
+  @override
+  String get publicEngineHint =>
+      '透過自己的伺服器連線，而不是 Mozilla 的中繼：新增訂閱連結或貼上伺服器連結（ss、vmess、vless、trojan），然後選擇一個。';
+
+  @override
+  String get pubEngineFirefox =>
+      'Firefox';
+
+  @override
+  String get pubEnginePublic =>
+      '公共';
+
+  @override
+  String get pubServersEmpty =>
+      '還沒有伺服器：新增訂閱或貼上連結。';
+
+  @override
+  String get pubAddSubscription =>
+      '新增訂閱';
+
+  @override
+  String get pubPasteLinks =>
+      '貼上連結';
+
+  @override
+  String get pubPingAll =>
+      '全部測試';
+
+  @override
+  String get pubProbe =>
+      '測試連線';
+
+  @override
+  String get pubProbePass =>
+      '流量已通過伺服器。';
+
+  @override
+  String get pubAdd =>
+      '新增';
+
+  @override
+  String get pubImportHint =>
+      '每行一個連結：ss://… vmess://… vless://… trojan://…';
+
+  @override
+  String get pubSubscriptionUrl =>
+      'https://example.com/subscription';
+
+  @override
+  String get pubDeleteServer =>
+      '刪除此伺服器';
+
+  @override
+  String get pubDown =>
+      '無法連線';
 
   @override
   String get urTransports => '傳輸層';

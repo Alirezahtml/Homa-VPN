@@ -1084,5 +1084,20 @@
   "resetSettings": "সেটিংস রিসেট করুন",
   "resetSettingsText": "আপনি কি নিশ্চিত যে ডিফল্ট সেটিংসে ফিরে যেতে চান?",
   "reset": "রিসেট",
-  "resetSettingsDone": "সেটিংস রিসেট হয়েছে"
+  "resetSettingsDone": "সেটিংস রিসেট হয়েছে",
+  "publicEngine": "পাবলিক সংযোগ",
+  "publicEngineHint": "মোজিলার রিলের বদলে নিজের সার্ভার দিয়ে সংযোগ করুন: একটি সাবস্ক্রিপশন লিঙ্ক যোগ করুন বা সার্ভারের লিঙ্ক পেস্ট করুন (ss, vmess, vless, trojan), তারপর একটি বেছে নিন।",
+  "pubEngineFirefox": "ফায়ারফক্স",
+  "pubEnginePublic": "পাবলিক",
+  "pubServersEmpty": "এখনও কোনো সার্ভার নেই: সাবস্ক্রিপশন যোগ করুন বা লিঙ্ক পেস্ট করুন।",
+  "pubAddSubscription": "সাবস্ক্রিপশন যোগ করুন",
+  "pubPasteLinks": "লিঙ্ক পেস্ট করুন",
+  "pubPingAll": "সব পরীক্ষা করুন",
+  "pubProbe": "সংযোগ পরীক্ষা",
+  "pubProbePass": "ট্রাফিক সার্ভারের ভেতর দিয়ে যায়।",
+  "pubAdd": "যোগ করুন",
+  "pubImportHint": "প্রতি লাইনে একটি লিঙ্ক: ss://… vmess://… vless://… trojan://…",
+  "pubSubscriptionUrl": "https://example.com/subscription",
+  "pubDeleteServer": "এই সার্ভার মুছুন",
+  "pubDown": "পাওয়া যাচ্ছে না"
 }

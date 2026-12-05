@@ -3170,6 +3170,66 @@ class AppLocalizationsVi extends AppLocalizations {
       'Các công tắc của thông báo cũng vào cài đặt: tốc độ trực tiếp trong thông báo, và cờ quốc gia bên cạnh tên.';
 
   @override
+  String get publicEngine =>
+      'Kết nối công khai';
+
+  @override
+  String get publicEngineHint =>
+      'Kết nối qua máy chủ của bạn thay vì chuyển tiếp của Mozilla: thêm URL đăng ký hoặc dán liên kết máy chủ (ss, vmess, vless, trojan), rồi chọn một máy chủ.';
+
+  @override
+  String get pubEngineFirefox =>
+      'Firefox';
+
+  @override
+  String get pubEnginePublic =>
+      'Công khai';
+
+  @override
+  String get pubServersEmpty =>
+      'Chưa có máy chủ: thêm đăng ký hoặc dán liên kết.';
+
+  @override
+  String get pubAddSubscription =>
+      'Thêm đăng ký';
+
+  @override
+  String get pubPasteLinks =>
+      'Dán liên kết';
+
+  @override
+  String get pubPingAll =>
+      'Kiểm tra tất cả';
+
+  @override
+  String get pubProbe =>
+      'Thử kết nối';
+
+  @override
+  String get pubProbePass =>
+      'Lưu lượng đi qua máy chủ.';
+
+  @override
+  String get pubAdd =>
+      'Thêm';
+
+  @override
+  String get pubImportHint =>
+      'Mỗi dòng một liên kết: ss://… vmess://… vless://… trojan://…';
+
+  @override
+  String get pubSubscriptionUrl =>
+      'https://example.com/subscription';
+
+  @override
+  String get pubDeleteServer =>
+      'Xóa máy chủ này';
+
+  @override
+  String get pubDown =>
+      'không tới được';
+
+  @override
   String get urTransports => 'Giao thức vận chuyển';
 
   @override

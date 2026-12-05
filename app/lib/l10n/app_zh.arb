@@ -1084,5 +1084,20 @@
   "resetSettings": "重置设置",
   "resetSettingsText": "确定要恢复为默认设置吗？",
   "reset": "重置",
-  "resetSettingsDone": "设置已重置"
+  "resetSettingsDone": "设置已重置",
+  "publicEngine": "公共连接",
+  "publicEngineHint": "通过自己的服务器连接，而不是 Mozilla 的中继：添加订阅链接或粘贴服务器链接（ss、vmess、vless、trojan），然后选择一个。",
+  "pubEngineFirefox": "Firefox",
+  "pubEnginePublic": "公共",
+  "pubServersEmpty": "还没有服务器：添加订阅或粘贴链接。",
+  "pubAddSubscription": "添加订阅",
+  "pubPasteLinks": "粘贴链接",
+  "pubPingAll": "全部测试",
+  "pubProbe": "测试连接",
+  "pubProbePass": "流量已经通过服务器。",
+  "pubAdd": "添加",
+  "pubImportHint": "每行一个链接：ss://… vmess://… vless://… trojan://…",
+  "pubSubscriptionUrl": "https://example.com/subscription",
+  "pubDeleteServer": "删除此服务器",
+  "pubDown": "无法连接"
 }

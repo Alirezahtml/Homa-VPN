@@ -1084,5 +1084,20 @@
   "resetSettings": "Beállítások visszaállítása",
   "resetSettingsText": "Biztosan vissza szeretne térni az alapértelmezett beállításokhoz?",
   "reset": "Visszaállítás",
-  "resetSettingsDone": "A beállítások visszaálltak"
+  "resetSettingsDone": "A beállítások visszaálltak",
+  "publicEngine": "Nyilvános kapcsolat",
+  "publicEngineHint": "Csatlakozzon a saját szerverein keresztül a Mozilla reléje helyett: adjon meg egy előfizetési linket, vagy illessze be a szerverek linkjeit (ss, vmess, vless, trojan), majd válasszon egyet.",
+  "pubEngineFirefox": "Firefox",
+  "pubEnginePublic": "Nyilvános",
+  "pubServersEmpty": "Még nincs szerver: adjon hozzá előfizetést, vagy illesszen be linkeket.",
+  "pubAddSubscription": "Előfizetés hozzáadása",
+  "pubPasteLinks": "Linkek beillesztése",
+  "pubPingAll": "Mind tesztelése",
+  "pubProbe": "Kapcsolat tesztelése",
+  "pubProbePass": "A forgalom átmegy a szerveren.",
+  "pubAdd": "Hozzáadás",
+  "pubImportHint": "Soronként egy link: ss://… vmess://… vless://… trojan://…",
+  "pubSubscriptionUrl": "https://example.com/subscription",
+  "pubDeleteServer": "A szerver törlése",
+  "pubDown": "elérhetetlen"
 }

@@ -1084,5 +1084,20 @@
   "resetSettings": "إعادة ضبط الإعدادات",
   "resetSettingsText": "هل أنت متأكد أنك تريد العودة إلى الإعدادات الافتراضية؟",
   "reset": "إعادة ضبط",
-  "resetSettingsDone": "أُعيد ضبط الإعدادات"
+  "resetSettingsDone": "أُعيد ضبط الإعدادات",
+  "publicEngine": "الاتصال العام",
+  "publicEngineHint": "اتصل عبر خوادمك بدلاً من مرسل موزيلا: أضف رابط اشتراك أو الصق روابط الخوادم (ss، vmess، vless، trojan)، ثم اختر واحدة.",
+  "pubEngineFirefox": "فايرفوكس",
+  "pubEnginePublic": "عام",
+  "pubServersEmpty": "لا خادم بعد: أضف اشتراكاً أو الصق روابط.",
+  "pubAddSubscription": "إضافة اشتراك",
+  "pubPasteLinks": "لصق الروابط",
+  "pubPingAll": "فحص الكل",
+  "pubProbe": "اختبار الاتصال",
+  "pubProbePass": "البيانات تمر عبر الخادم.",
+  "pubAdd": "إضافة",
+  "pubImportHint": "رابط لكل سطر: ss://… vmess://… vless://… trojan://…",
+  "pubSubscriptionUrl": "https://example.com/subscription",
+  "pubDeleteServer": "حذف هذا الخادم",
+  "pubDown": "غير متاح"
 }

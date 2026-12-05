@@ -271,6 +271,42 @@ class CoreApi {
   /// Forgets the WARP engine's log lines.
   Future<void> clearWarpLog() => _json('POST', '/api/warp/clear', const {});
 
+  /// The public engine's state: its engine, servers, subscriptions, and
+  /// the last probe's outcome (GET /api/public).
+  Future<Map<String, Object?>> publicState() =>
+      _json('GET', '/api/public', const {});
+
+  /// Replaces the subscription URLs, fetches each at once, and answers
+  /// the refreshed state; a failing subscription is in it, not thrown.
+  Future<Map<String, Object?>> publicSubscriptions(List<String> urls) =>
+      _json('PUT', '/api/public/subscriptions', {'urls': urls}, _slowest);
+
+  /// Parses pasted links (one per line) and adds the new servers.
+  Future<Map<String, Object?>> publicImport(String links) =>
+      _json('POST', '/api/public/import', {'links': links}, _slow);
+
+  /// Deletes one public server.
+  Future<Map<String, Object?>> publicDeleteServer(String id) =>
+      _json('DELETE', '/api/public/server/${_seg(id)}', const {});
+
+  /// Selects the server the public engine connects through ('' lets the
+  /// fastest ping pick).
+  Future<Map<String, Object?>> publicSelect(String id) =>
+      _json('POST', '/api/public/select', {'id': id}, _slow);
+
+  /// Pings every public server at once; latencies come in the answer.
+  Future<Map<String, Object?>> publicPing() =>
+      _json('POST', '/api/public/ping', const {}, _slowest);
+
+  /// Switches the engine: 'firefox' (Mozilla's relay) or 'public' (the
+  /// user's own servers).
+  Future<Map<String, Object?>> publicEngine(String engine) =>
+      _json('POST', '/api/public/engine', {'engine': engine}, _slow);
+
+  /// Sends one real request through the running public engine.
+  Future<Map<String, Object?>> publicProbe() =>
+      _json('POST', '/api/public/probe', const {}, _slow);
+
   /// Sends one request through WARP, starting it for the test if needed.
   Future<WarpTest> warpTest() async => WarpTest.fromJson(
     await _json('POST', '/api/warp/test', const {}, _slowest),

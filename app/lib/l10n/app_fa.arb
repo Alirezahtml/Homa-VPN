@@ -1084,5 +1084,20 @@
   "resetSettings": "تنظیم مجدد به حالت پیش‌فرض",
   "resetSettingsText": "آیا مطمئن هستید که می‌خواهید به تنظیمات پیش‌فرض برگردید؟",
   "reset": "تنظیم مجدد",
-  "resetSettingsDone": "تنظیمات به حالت پیش‌فرض برگشت"
+  "resetSettingsDone": "تنظیمات به حالت پیش‌فرض برگشت",
+  "publicEngine": "اتصال عمومی",
+  "publicEngineHint": "اتصال از راه سرورهای خودت به‌جای رلهٔ موزیلا: نشانی یک اشتراک اضافه کن یا پیوند سرورها را بچسبان (ss، vmess، vless، trojan)، بعد یکی را انتخاب کن.",
+  "pubEngineFirefox": "فایرفاکس",
+  "pubEnginePublic": "عمومی",
+  "pubServersEmpty": "هنوز سروری نیست: یک اشتراک اضافه کن یا پیوند بچسبان.",
+  "pubAddSubscription": "افزودن اشتراک",
+  "pubPasteLinks": "چسباندن پیوند",
+  "pubPingAll": "تست همه",
+  "pubProbe": "تست اتصال",
+  "pubProbePass": "ترافیک از سرور می‌گذرد.",
+  "pubAdd": "افزودن",
+  "pubImportHint": "هر خط یک پیوند: ss://… vmess://… vless://… trojan://…",
+  "pubSubscriptionUrl": "نشانی اشتراک (https://…)",
+  "pubDeleteServer": "حذف این سرور",
+  "pubDown": "در دسترس نیست"
 }

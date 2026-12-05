@@ -3171,6 +3171,66 @@ class AppLocalizationsAr extends AppLocalizations {
       'انضمت مفاتيح الإشعارات نفسها إلى الإعدادات: السرعة الحيّة في الإشعار، وعلم الدولة بجانب الاسم.';
 
   @override
+  String get publicEngine =>
+      'الاتصال العام';
+
+  @override
+  String get publicEngineHint =>
+      'اتصل عبر خوادمك بدلاً من مرسل موزيلا: أضف رابط اشتراك أو الصق روابط الخوادم (ss، vmess، vless، trojan)، ثم اختر واحدة.';
+
+  @override
+  String get pubEngineFirefox =>
+      'فايرفوكس';
+
+  @override
+  String get pubEnginePublic =>
+      'عام';
+
+  @override
+  String get pubServersEmpty =>
+      'لا خادم بعد: أضف اشتراكاً أو الصق روابط.';
+
+  @override
+  String get pubAddSubscription =>
+      'إضافة اشتراك';
+
+  @override
+  String get pubPasteLinks =>
+      'لصق الروابط';
+
+  @override
+  String get pubPingAll =>
+      'فحص الكل';
+
+  @override
+  String get pubProbe =>
+      'اختبار الاتصال';
+
+  @override
+  String get pubProbePass =>
+      'البيانات تمر عبر الخادم.';
+
+  @override
+  String get pubAdd =>
+      'إضافة';
+
+  @override
+  String get pubImportHint =>
+      'رابط لكل سطر: ss://… vmess://… vless://… trojan://…';
+
+  @override
+  String get pubSubscriptionUrl =>
+      'https://example.com/subscription';
+
+  @override
+  String get pubDeleteServer =>
+      'حذف هذا الخادم';
+
+  @override
+  String get pubDown =>
+      'غير متاح';
+
+  @override
   String get urTransports => 'النقل';
 
   @override

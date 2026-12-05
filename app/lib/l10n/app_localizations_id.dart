@@ -3173,6 +3173,66 @@ class AppLocalizationsId extends AppLocalizations {
       'Sakelar notifikasi sendiri ikut masuk ke pengaturan: kecepatan langsung di notifikasi, dan bendera negara di samping namanya.';
 
   @override
+  String get publicEngine =>
+      'Koneksi publik';
+
+  @override
+  String get publicEngineHint =>
+      'Terhubung lewat server sendiri alih-alih relai Mozilla: tambahkan URL langganan atau tempel tautan server (ss, vmess, vless, trojan), lalu pilih satu.';
+
+  @override
+  String get pubEngineFirefox =>
+      'Firefox';
+
+  @override
+  String get pubEnginePublic =>
+      'Publik';
+
+  @override
+  String get pubServersEmpty =>
+      'Belum ada server: tambahkan langganan atau tempel tautan.';
+
+  @override
+  String get pubAddSubscription =>
+      'Tambah langganan';
+
+  @override
+  String get pubPasteLinks =>
+      'Tempel tautan';
+
+  @override
+  String get pubPingAll =>
+      'Uji semua';
+
+  @override
+  String get pubProbe =>
+      'Uji koneksi';
+
+  @override
+  String get pubProbePass =>
+      'Lalu lintas melewati server.';
+
+  @override
+  String get pubAdd =>
+      'Tambah';
+
+  @override
+  String get pubImportHint =>
+      'Satu tautan per baris: ss://… vmess://… vless://… trojan://…';
+
+  @override
+  String get pubSubscriptionUrl =>
+      'https://example.com/subscription';
+
+  @override
+  String get pubDeleteServer =>
+      'Hapus server ini';
+
+  @override
+  String get pubDown =>
+      'tak terjangkau';
+
+  @override
   String get urTransports => 'Transport';
 
   @override

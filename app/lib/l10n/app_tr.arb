@@ -1084,5 +1084,20 @@
   "resetSettings": "Ayarları sıfırla",
   "resetSettingsText": "Varsayılan ayarlara dönmek istediğinizden emin misiniz?",
   "reset": "Sıfırla",
-  "resetSettingsDone": "Ayarlar sıfırlandı"
+  "resetSettingsDone": "Ayarlar sıfırlandı",
+  "publicEngine": "Genel bağlantı",
+  "publicEngineHint": "Mozilla aktarıcıları yerine kendi sunucularınızdan bağlanın: bir abonelik adresi ekleyin veya sunucu bağlantılarını yapıştırın (ss, vmess, vless, trojan), sonra birini seçin.",
+  "pubEngineFirefox": "Firefox",
+  "pubEnginePublic": "Genel",
+  "pubServersEmpty": "Henüz sunucu yok: bir abonelik ekleyin veya bağlantı yapıştırın.",
+  "pubAddSubscription": "Abonelik ekle",
+  "pubPasteLinks": "Bağlantıları yapıştır",
+  "pubPingAll": "Tümünü test et",
+  "pubProbe": "Bağlantıyı test et",
+  "pubProbePass": "Trafik sunucudan geçiyor.",
+  "pubAdd": "Ekle",
+  "pubImportHint": "Her satıra bir bağlantı: ss://… vmess://… vless://… trojan://…",
+  "pubSubscriptionUrl": "https://example.com/subscription",
+  "pubDeleteServer": "Bu sunucuyu sil",
+  "pubDown": "erişilemiyor"
 }

@@ -3185,6 +3185,66 @@ class AppLocalizationsRu extends AppLocalizations {
       'Свои переключатели уведомления тоже вошли в настройки: живая скорость в уведомлении и флаг страны рядом с названием.';
 
   @override
+  String get publicEngine =>
+      'Публичное подключение';
+
+  @override
+  String get publicEngineHint =>
+      'Подключайтесь через свои серверы вместо реле Mozilla: добавьте ссылку на подписку или вставьте ссылки на серверы (ss, vmess, vless, trojan) и выберите одну.';
+
+  @override
+  String get pubEngineFirefox =>
+      'Firefox';
+
+  @override
+  String get pubEnginePublic =>
+      'Публичный';
+
+  @override
+  String get pubServersEmpty =>
+      'Серверов пока нет: добавьте подписку или вставьте ссылки.';
+
+  @override
+  String get pubAddSubscription =>
+      'Добавить подписку';
+
+  @override
+  String get pubPasteLinks =>
+      'Вставить ссылки';
+
+  @override
+  String get pubPingAll =>
+      'Проверить все';
+
+  @override
+  String get pubProbe =>
+      'Проверить подключение';
+
+  @override
+  String get pubProbePass =>
+      'Трафик проходит через сервер.';
+
+  @override
+  String get pubAdd =>
+      'Добавить';
+
+  @override
+  String get pubImportHint =>
+      'Одна ссылка в строке: ss://… vmess://… vless://… trojan://…';
+
+  @override
+  String get pubSubscriptionUrl =>
+      'https://example.com/subscription';
+
+  @override
+  String get pubDeleteServer =>
+      'Удалить этот сервер';
+
+  @override
+  String get pubDown =>
+      'недоступен';
+
+  @override
   String get urTransports => 'Транспорты';
 
   @override

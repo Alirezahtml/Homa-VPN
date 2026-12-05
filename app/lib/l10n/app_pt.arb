@@ -1084,5 +1084,20 @@
   "resetSettings": "Redefinir configurações",
   "resetSettingsText": "Tem certeza de que quer voltar às configurações padrão?",
   "reset": "Redefinir",
-  "resetSettingsDone": "Configurações redefinidas"
+  "resetSettingsDone": "Configurações redefinidas",
+  "publicEngine": "Conexão pública",
+  "publicEngineHint": "Conecte-se por servidores seus em vez do retransmissor da Mozilla: adicione o URL de uma assinatura ou cole links de servidores (ss, vmess, vless, trojan) e escolha um.",
+  "pubEngineFirefox": "Firefox",
+  "pubEnginePublic": "Pública",
+  "pubServersEmpty": "Ainda não há servidores: adicione uma assinatura ou cole links.",
+  "pubAddSubscription": "Adicionar assinatura",
+  "pubPasteLinks": "Colar links",
+  "pubPingAll": "Testar todos",
+  "pubProbe": "Testar a conexão",
+  "pubProbePass": "O tráfego passa pelo servidor.",
+  "pubAdd": "Adicionar",
+  "pubImportHint": "Um link por linha: ss://… vmess://… vless://… trojan://…",
+  "pubSubscriptionUrl": "https://example.com/assinatura",
+  "pubDeleteServer": "Eliminar este servidor",
+  "pubDown": "inalcançável"
 }

@@ -3161,6 +3161,66 @@ class AppLocalizationsBn extends AppLocalizations {
       'নোটিফিকেশনের নিজের সুইচগুলোও সেটিংসে এসেছে: নোটিফিকেশনে লাইভ গতি, আর নামের পাশে দেশের পতাকা।';
 
   @override
+  String get publicEngine =>
+      'পাবলিক সংযোগ';
+
+  @override
+  String get publicEngineHint =>
+      'মোজিলার রিলের বদলে নিজের সার্ভার দিয়ে সংযোগ করুন: একটি সাবস্ক্রিপশন লিঙ্ক যোগ করুন বা সার্ভারের লিঙ্ক পেস্ট করুন (ss, vmess, vless, trojan), তারপর একটি বেছে নিন।';
+
+  @override
+  String get pubEngineFirefox =>
+      'ফায়ারফক্স';
+
+  @override
+  String get pubEnginePublic =>
+      'পাবলিক';
+
+  @override
+  String get pubServersEmpty =>
+      'এখনও কোনো সার্ভার নেই: সাবস্ক্রিপশন যোগ করুন বা লিঙ্ক পেস্ট করুন।';
+
+  @override
+  String get pubAddSubscription =>
+      'সাবস্ক্রিপশন যোগ করুন';
+
+  @override
+  String get pubPasteLinks =>
+      'লিঙ্ক পেস্ট করুন';
+
+  @override
+  String get pubPingAll =>
+      'সব পরীক্ষা করুন';
+
+  @override
+  String get pubProbe =>
+      'সংযোগ পরীক্ষা';
+
+  @override
+  String get pubProbePass =>
+      'ট্রাফিক সার্ভারের ভেতর দিয়ে যায়।';
+
+  @override
+  String get pubAdd =>
+      'যোগ করুন';
+
+  @override
+  String get pubImportHint =>
+      'প্রতি লাইনে একটি লিঙ্ক: ss://… vmess://… vless://… trojan://…';
+
+  @override
+  String get pubSubscriptionUrl =>
+      'https://example.com/subscription';
+
+  @override
+  String get pubDeleteServer =>
+      'এই সার্ভার মুছুন';
+
+  @override
+  String get pubDown =>
+      'পাওয়া যাচ্ছে না';
+
+  @override
   String get urTransports => 'ট্রান্সপোর্ট';
 
   @override

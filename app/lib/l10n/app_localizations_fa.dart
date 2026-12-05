@@ -3153,6 +3153,66 @@ class AppLocalizationsFa extends AppLocalizations {
       'کلیدهای خودِ اعلان هم به تنظیمات آمدند: نمایش سرعت زنده در اعلان، و پرچم کشور کنار نامش.';
 
   @override
+  String get publicEngine =>
+      'اتصال عمومی';
+
+  @override
+  String get publicEngineHint =>
+      'اتصال از راه سرورهای خودت به‌جای رلهٔ موزیلا: نشانی یک اشتراک اضافه کن یا پیوند سرورها را بچسبان (ss، vmess، vless، trojan)، بعد یکی را انتخاب کن.';
+
+  @override
+  String get pubEngineFirefox =>
+      'فایرفاکس';
+
+  @override
+  String get pubEnginePublic =>
+      'عمومی';
+
+  @override
+  String get pubServersEmpty =>
+      'هنوز سروری نیست: یک اشتراک اضافه کن یا پیوند بچسبان.';
+
+  @override
+  String get pubAddSubscription =>
+      'افزودن اشتراک';
+
+  @override
+  String get pubPasteLinks =>
+      'چسباندن پیوند';
+
+  @override
+  String get pubPingAll =>
+      'تست همه';
+
+  @override
+  String get pubProbe =>
+      'تست اتصال';
+
+  @override
+  String get pubProbePass =>
+      'ترافیک از سرور می‌گذرد.';
+
+  @override
+  String get pubAdd =>
+      'افزودن';
+
+  @override
+  String get pubImportHint =>
+      'هر خط یک پیوند: ss://… vmess://… vless://… trojan://…';
+
+  @override
+  String get pubSubscriptionUrl =>
+      'نشانی اشتراک (https://…)';
+
+  @override
+  String get pubDeleteServer =>
+      'حذف این سرور';
+
+  @override
+  String get pubDown =>
+      'در دسترس نیست';
+
+  @override
   String get urTransports => 'ترنسپورت‌ها';
 
   @override

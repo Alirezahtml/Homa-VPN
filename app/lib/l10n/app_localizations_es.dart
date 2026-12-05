@@ -3191,6 +3191,66 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los interruptores de la notificación se unieron a los ajustes: la velocidad en vivo en la notificación y la bandera del país junto al nombre.';
 
   @override
+  String get publicEngine =>
+      'Conexión pública';
+
+  @override
+  String get publicEngineHint =>
+      'Conéctate por tus propios servidores en vez del relevo de Mozilla: añade la URL de una suscripción o pega enlaces de servidores (ss, vmess, vless, trojan) y elige uno.';
+
+  @override
+  String get pubEngineFirefox =>
+      'Firefox';
+
+  @override
+  String get pubEnginePublic =>
+      'Pública';
+
+  @override
+  String get pubServersEmpty =>
+      'Aún no hay servidores: añade una suscripción o pega enlaces.';
+
+  @override
+  String get pubAddSubscription =>
+      'Añadir suscripción';
+
+  @override
+  String get pubPasteLinks =>
+      'Pegar enlaces';
+
+  @override
+  String get pubPingAll =>
+      'Probar todos';
+
+  @override
+  String get pubProbe =>
+      'Probar la conexión';
+
+  @override
+  String get pubProbePass =>
+      'El tráfico pasa por el servidor.';
+
+  @override
+  String get pubAdd =>
+      'Añadir';
+
+  @override
+  String get pubImportHint =>
+      'Un enlace por línea: ss://… vmess://… vless://… trojan://…';
+
+  @override
+  String get pubSubscriptionUrl =>
+      'https://example.com/suscripcion';
+
+  @override
+  String get pubDeleteServer =>
+      'Eliminar este servidor';
+
+  @override
+  String get pubDown =>
+      'inaccesible';
+
+  @override
   String get urTransports => 'Transportes';
 
   @override

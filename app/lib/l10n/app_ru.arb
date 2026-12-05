@@ -1084,5 +1084,20 @@
   "resetSettings": "Сбросить настройки",
   "resetSettingsText": "Вы уверены, что хотите вернуться к настройкам по умолчанию?",
   "reset": "Сбросить",
-  "resetSettingsDone": "Настройки сброшены"
+  "resetSettingsDone": "Настройки сброшены",
+  "publicEngine": "Публичное подключение",
+  "publicEngineHint": "Подключайтесь через свои серверы вместо реле Mozilla: добавьте ссылку на подписку или вставьте ссылки на серверы (ss, vmess, vless, trojan) и выберите одну.",
+  "pubEngineFirefox": "Firefox",
+  "pubEnginePublic": "Публичный",
+  "pubServersEmpty": "Серверов пока нет: добавьте подписку или вставьте ссылки.",
+  "pubAddSubscription": "Добавить подписку",
+  "pubPasteLinks": "Вставить ссылки",
+  "pubPingAll": "Проверить все",
+  "pubProbe": "Проверить подключение",
+  "pubProbePass": "Трафик проходит через сервер.",
+  "pubAdd": "Добавить",
+  "pubImportHint": "Одна ссылка в строке: ss://… vmess://… vless://… trojan://…",
+  "pubSubscriptionUrl": "https://example.com/subscription",
+  "pubDeleteServer": "Удалить этот сервер",
+  "pubDown": "недоступен"
 }

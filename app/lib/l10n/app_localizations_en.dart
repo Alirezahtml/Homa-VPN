@@ -3175,6 +3175,66 @@ class AppLocalizationsEn extends AppLocalizations {
       'The notification\'s own switches joined the settings: the live speed in the notification, and the country\'s flag beside the name.';
 
   @override
+  String get publicEngine =>
+      'Public connection';
+
+  @override
+  String get publicEngineHint =>
+      'Connect through your own servers instead of Mozilla\'s relay: add a subscription URL or paste server links (ss, vmess, vless, trojan), then pick one.';
+
+  @override
+  String get pubEngineFirefox =>
+      'Firefox';
+
+  @override
+  String get pubEnginePublic =>
+      'Public';
+
+  @override
+  String get pubServersEmpty =>
+      'No server yet: add a subscription or paste links.';
+
+  @override
+  String get pubAddSubscription =>
+      'Add subscription';
+
+  @override
+  String get pubPasteLinks =>
+      'Paste links';
+
+  @override
+  String get pubPingAll =>
+      'Ping all';
+
+  @override
+  String get pubProbe =>
+      'Test the connection';
+
+  @override
+  String get pubProbePass =>
+      'Traffic passes through the server.';
+
+  @override
+  String get pubAdd =>
+      'Add';
+
+  @override
+  String get pubImportHint =>
+      'One link per line: ss://… vmess://… vless://… trojan://…';
+
+  @override
+  String get pubSubscriptionUrl =>
+      'https://example.com/subscription';
+
+  @override
+  String get pubDeleteServer =>
+      'Delete this server';
+
+  @override
+  String get pubDown =>
+      'unreachable';
+
+  @override
   String get urTransports => 'Transports';
 
   @override

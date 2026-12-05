@@ -1084,5 +1084,20 @@
   "resetSettings": "Ayarları sıfırla",
   "resetSettingsText": "Standart ayarlara qayıtmaq istədiyinizə əminsiniz?",
   "reset": "Sıfırla",
-  "resetSettingsDone": "Ayarlar sıfırlandı"
+  "resetSettingsDone": "Ayarlar sıfırlandı",
+  "publicEngine": "Ümumi qoşulma",
+  "publicEngineHint": "Mozilla relesinin əvəzinə öz serverlərin üzərindən qoşul: abunə linki əlavə et və ya server linklərini yapışdır (ss, vmess, vless, trojan), sonra birini seç.",
+  "pubEngineFirefox": "Firefox",
+  "pubEnginePublic": "Ümumi",
+  "pubServersEmpty": "Hələ server yoxdur: abunə əlavə et və ya link yapışdır.",
+  "pubAddSubscription": "Abunə əlavə et",
+  "pubPasteLinks": "Linkləri yapışdır",
+  "pubPingAll": "Hamısını yoxla",
+  "pubProbe": "Qoşulmanı yoxla",
+  "pubProbePass": "Trafik serverdən keçir.",
+  "pubAdd": "Əlavə et",
+  "pubImportHint": "Hər sətirdə bir link: ss://… vmess://… vless://… trojan://…",
+  "pubSubscriptionUrl": "https://example.com/subscription",
+  "pubDeleteServer": "Bu serveri sil",
+  "pubDown": "əlçatmaz"
 }

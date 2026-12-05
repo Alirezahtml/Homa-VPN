@@ -28,6 +28,7 @@ import 'motion.dart';
 import 'port_dialog.dart';
 import 'relay_test_dialog.dart';
 import 'reset_settings.dart';
+import 'public_page.dart';
 import 'warp_details.dart';
 import 'widgets.dart';
 import 'world_map.dart' show GlobePalette, GlobeStyle, MapKind;
@@ -99,6 +100,7 @@ enum SettingsSection {
   appearance,
   connection,
   warp,
+  public,
   relay,
   upstreamProxy,
   fragment,
@@ -139,6 +141,7 @@ List<(String, List<SettingsEntry>)> settingsGroups(
     l.sectionBypass,
     [
       (SettingsSection.warp, Icons.cloud_outlined, l.warp),
+      (SettingsSection.public, Icons.public_rounded, l.publicEngine),
       (SettingsSection.relay, Icons.cloud_sync_outlined, l.apiRelay),
       (SettingsSection.fragment, Icons.content_cut_rounded, l.tlsFragment),
       (SettingsSection.upstreamProxy, Icons.lan_outlined, l.upstreamProxy),
@@ -758,6 +761,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 SettingsSection.relay => _bypass(l),
                 SettingsSection.upstreamProxy => _upstreamProxy(l),
                 SettingsSection.warp => _warp(l),
+                SettingsSection.public => _public(l),
                 SettingsSection.fragment => _fragment(l),
                 SettingsSection.routing => _routing(l),
                 SettingsSection.tun => _tun(l),
@@ -1826,6 +1830,28 @@ class _SettingsPageState extends State<SettingsPage> {
       ['network', 'warp_always']: mode == 'always',
       ['network', 'warp_only']: mode == 'only',
     });
+  }
+
+  /// The public engine (the app's عمومی): the connection through servers
+  /// the user brings — subscriptions and pasted links of ss, vmess, vless,
+  /// and trojan — instead of Mozilla's relay. The engine switch and the
+  /// servers live in the one widget, which reads its own state.
+  Widget _public(AppLocalizations l) {
+    return Panel(
+      title: l.publicEngine,
+      icon: Icons.public_rounded,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l.publicEngineHint,
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 14),
+          PublicEngine(core: _core),
+        ],
+      ),
+    );
   }
 
   /// How the TLS connections to Mozilla and the relay start, for a network
