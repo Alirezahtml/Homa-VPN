@@ -1102,5 +1102,7 @@
   "pubDown": "injoignable",
 
   "xrayTitle": "X-ray",
-  "xrayEntryHint": "La page propre de la connexion publique : la source par défaut est prête — ajoutez vos abonnements ou vos liens, testez les serveurs et choisissez le plus rapide."
+  "xrayEntryHint": "La page propre de la connexion publique : la source par défaut est prête — ajoutez vos abonnements ou vos liens, testez les serveurs et choisissez le plus rapide.",
+
+  "engineFirefoxNote": "La connexion passe par le moteur Public ; les options de cette section ne concernent que la connexion Firefox et ne s'appliquent pas au moteur Public."
 }

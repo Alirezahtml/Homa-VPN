@@ -3243,6 +3243,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The public connection\'s own page: the default source is ready — add your own subscriptions or links, test the servers, and pick the fastest.';
 
   @override
+  String get engineFirefoxNote =>
+      'The connection rides the Public engine now; the options in this section shape the Firefox relay only and do not apply to it.';
+
+  @override
   String get urTransports => 'Transports';
 
   @override

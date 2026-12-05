@@ -3238,6 +3238,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Trang riêng của kết nối công khai: nguồn mặc định đã sẵn sàng — thêm đăng ký hoặc liên kết của bạn, thử nghiệm các máy chủ và chọn nhanh nhất.';
 
   @override
+  String get engineFirefoxNote =>
+      'Kết nối hiện đi bằng máy công khai; các tùy chọn trong mục này chỉ định hình kết nối Firefox và không áp dụng cho máy công khai.';
+
+  @override
   String get urTransports => 'Giao thức vận chuyển';
 
   @override

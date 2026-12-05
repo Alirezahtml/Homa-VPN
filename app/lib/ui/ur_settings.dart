@@ -443,13 +443,28 @@ class UrSettingsPage extends StatelessWidget {
           ),
           const SizedBox(height: 32),
 
-          // Bypass: what helps when the way is blocked — the relays, the
-          // TLS fragment, the proxy the traffic rides first.
+          // Bypass: what helps when the way is blocked — the same entries
+          // every design's settings carry: WARP first, the relays, the
+          // TLS fragment, the upstream proxy, and the عمومی connection
+          // last — no design's list a row short.
           UrEntrance(index: 6, child: _SectionLabel(l.sectionBypass)),
           UrEntrance(
             index: 6,
             child: _Card(
               children: [
+                _NavRow(
+                  icon: Icons.cloud_outlined,
+                  label: l.warp,
+                  onTap: () => push(
+                    l.warp,
+                    SettingsPage(
+                      core: core,
+                      settings: settings,
+                      section: SettingsSection.warp,
+                    ),
+                  ),
+                ),
+                _HairLine(),
                 _NavRow(
                   icon: Icons.cloud_outlined,
                   label: l.apiRelay,
@@ -485,6 +500,19 @@ class UrSettingsPage extends StatelessWidget {
                       core: core,
                       settings: settings,
                       section: SettingsSection.upstreamProxy,
+                    ),
+                  ),
+                ),
+                _HairLine(),
+                _NavRow(
+                  icon: Icons.public_rounded,
+                  label: l.publicEngine,
+                  onTap: () => push(
+                    l.publicEngine,
+                    SettingsPage(
+                      core: core,
+                      settings: settings,
+                      section: SettingsSection.public,
                     ),
                   ),
                 ),

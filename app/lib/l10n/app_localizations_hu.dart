@@ -3255,6 +3255,10 @@ class AppLocalizationsHu extends AppLocalizations {
       'A nyilvános kapcsolat saját oldala: az alapértelmezett forrás készen áll — add hozzá saját feliratkozásaidat vagy linkjeidet, teszteld a kiszolgálókat, és válaszd a leggyorsabbat.';
 
   @override
+  String get engineFirefoxNote =>
+      'A kapcsolat most a Nyilvános motort használja; e szakasz beállításai csak a Firefox-kapcsolatot alakítják, a Nyilvános motorra nem hatnak.';
+
+  @override
   String get urTransports => 'Szállítások';
 
   @override

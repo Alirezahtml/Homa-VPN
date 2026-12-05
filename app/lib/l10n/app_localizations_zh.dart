@@ -3046,6 +3046,10 @@ class AppLocalizationsZh extends AppLocalizations {
       '公共连接的专属页面：默认来源已就绪——添加你自己的订阅或链接，测试服务器，选择最快的。';
 
   @override
+  String get engineFirefoxNote =>
+      '当前连接使用“公共”引擎；本节选项只作用于 Firefox 连接，对公共引擎无效。';
+
+  @override
   String get urTransports => '传输层';
 
   @override
@@ -3598,6 +3602,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get xrayEntryHint =>
       '公共連線的專屬頁面：預設來源已就緒——新增你自己的訂閱或連結，測試伺服器，選擇最快的。';
+
+  @override
+  String get engineFirefoxNote =>
+      '目前連線使用「公共」引擎；本節選項只作用於 Firefox 連線，對公共引擎無效。';
 
   @override
   String get appTitle => 'Homa VPN';

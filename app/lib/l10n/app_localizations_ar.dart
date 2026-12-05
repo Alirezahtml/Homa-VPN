@@ -3239,6 +3239,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'صفحة الاتصال العام المخصصة: المصدر الافتراضي جاهز — أضف اشتراكاتك أو روابطك، واختبر الخوادم، واختر الأسرع.';
 
   @override
+  String get engineFirefoxNote =>
+      'الاتصال الحالي يعمل عبر المحرك العام؛ خيارات هذا القسم خاصة بالاتصال عبر فايرفوكس ولا تؤثر في المحرك العام.';
+
+  @override
   String get urTransports => 'النقل';
 
   @override

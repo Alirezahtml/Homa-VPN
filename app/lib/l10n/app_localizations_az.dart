@@ -3238,6 +3238,10 @@ class AppLocalizationsAz extends AppLocalizations {
       'İctimai qoşulmanın öz səhifəsi: standart mənbə hazırdır — öz abunəliklərinizi və ya linklərinizi əlavə edin, serverləri sınayın və ən sürətlini seçin.';
 
   @override
+  String get engineFirefoxNote =>
+      'Hazırkı bağlantı «Ümumi» mühərriki ilə gedir; bu bölmənin seçimləri yalnız Firefox bağlantısına aiddir və Ümumi mühərrikə təsir etmir.';
+
+  @override
   String get urTransports => 'Daşımalar';
 
   @override

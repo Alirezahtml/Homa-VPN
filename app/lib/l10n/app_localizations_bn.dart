@@ -3229,6 +3229,10 @@ class AppLocalizationsBn extends AppLocalizations {
       'পাবলিক সংযোগের নিজস্ব পাতা: ডিফল্ট উৎস প্রস্তুত — নিজের সাবস্ক্রিপশন বা লিংক যোগ করুন, সার্ভারগুলো পরীক্ষা করুন এবং দ্রুততমটি বেছে নিন।';
 
   @override
+  String get engineFirefoxNote =>
+      'বর্তমান সংযোগ "পাবলিক" ইঞ্জিনে চলছে; এই বিভাগের বিকল্পগুলি শুধু Firefox সংযোগের জন্য এবং পাবলিক ইঞ্জিনে প্রযোজ্য নয়।';
+
+  @override
   String get urTransports => 'ট্রান্সপোর্ট';
 
   @override

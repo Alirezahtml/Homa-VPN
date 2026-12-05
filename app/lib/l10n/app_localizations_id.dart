@@ -3241,6 +3241,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Halaman khusus koneksi publik: sumber bawaan sudah siap — tambahkan langganan atau tautanmu sendiri, uji servernya, dan pilih yang tercepat.';
 
   @override
+  String get engineFirefoxNote =>
+      'Koneksi kini berjalan dengan mesin Publik; opsi di bagian ini hanya membentuk koneksi Firefox dan tidak berlaku untuk mesin Publik.';
+
+  @override
   String get urTransports => 'Transport';
 
   @override

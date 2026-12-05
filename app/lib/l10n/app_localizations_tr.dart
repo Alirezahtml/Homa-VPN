@@ -3236,6 +3236,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Genel bağlantının kendi sayfası: varsayılan kaynak hazır — kendi aboneliklerinizi veya bağlantılarınızı ekleyin, sunucuları test edin ve en hızlıyı seçin.';
 
   @override
+  String get engineFirefoxNote =>
+      'Bağlantı şu anda "Genel" motoruyla gidiyor; bu bölümün seçenekleri yalnızca Firefox bağlantısını biçimlendirir ve Genel motoru etkilemez.';
+
+  @override
   String get urTransports => 'Taşımalar';
 
   @override

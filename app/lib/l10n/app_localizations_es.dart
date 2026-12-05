@@ -3259,6 +3259,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'La página propia de la conexión pública: la fuente predeterminada está lista; añade tus suscripciones o enlaces, prueba los servidores y elige el más rápido.';
 
   @override
+  String get engineFirefoxNote =>
+      'La conexión va ahora con el motor Público; las opciones de esta sección moldean solo la conexión de Firefox y no se aplican al motor Público.';
+
+  @override
   String get urTransports => 'Transportes';
 
   @override

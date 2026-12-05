@@ -1102,5 +1102,7 @@
   "pubDown": "tak terjangkau",
 
   "xrayTitle": "X-ray",
-  "xrayEntryHint": "Halaman khusus koneksi publik: sumber bawaan sudah siap — tambahkan langganan atau tautanmu sendiri, uji servernya, dan pilih yang tercepat."
+  "xrayEntryHint": "Halaman khusus koneksi publik: sumber bawaan sudah siap — tambahkan langganan atau tautanmu sendiri, uji servernya, dan pilih yang tercepat.",
+
+  "engineFirefoxNote": "Koneksi kini berjalan dengan mesin Publik; opsi di bagian ini hanya membentuk koneksi Firefox dan tidak berlaku untuk mesin Publik."
 }

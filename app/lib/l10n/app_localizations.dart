@@ -5564,6 +5564,12 @@ abstract class AppLocalizations {
   /// **'The public connection's own page: the default source is ready — add your own subscriptions or links, test the servers, and pick the fastest.'**
   String get xrayEntryHint;
 
+  /// A note that stands while the connection engine is the public one: the options around it shape the Firefox relay's connection, and the public engine reads none of them.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection rides the Public engine now; the options in this section shape the Firefox relay only and do not apply to it.'**
+  String get engineFirefoxNote;
+
   /// No description provided for @urTransports.
   ///
   /// In en, this message translates to:

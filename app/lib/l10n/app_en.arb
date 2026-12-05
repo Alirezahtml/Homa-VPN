@@ -1829,5 +1829,7 @@
   "pubDown": "unreachable",
 
   "xrayTitle": "X-ray",
-  "xrayEntryHint": "The public connection's own page: the default source is ready — add your own subscriptions or links, test the servers, and pick the fastest."
+  "xrayEntryHint": "The public connection's own page: the default source is ready — add your own subscriptions or links, test the servers, and pick the fastest.",
+
+  "engineFirefoxNote": "The connection rides the Public engine now; the options in this section shape the Firefox relay only and do not apply to it."
 }
