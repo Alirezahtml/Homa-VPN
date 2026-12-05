@@ -3158,7 +3158,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get publicEngineHint =>
-      'اتصال از راه سرورهای خودت به‌جای رلهٔ موزیلا: نشانی یک اشتراک اضافه کن یا پیوند سرورها را بچسبان (ss، vmess، vless، trojan)، بعد یکی را انتخاب کن.';
+      'اتصال از راه سرورهای خودت به‌جای رله موزیلا: نشانی یک اشتراک اضافه کن یا پیوند سرورها را بچسبان (ss، vmess، vless، trojan)، بعد یکی را انتخاب کن.';
 
   @override
   String get pubEngineFirefox =>
