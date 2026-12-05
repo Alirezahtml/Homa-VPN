@@ -583,15 +583,14 @@ jobs:
             exit 1
           fi
           go run ./tools/sign ../release/SHA256SUMS.txt
-      # The notes are the README's download table only, linking to the
-      # newest release's files (releases/latest/download), so an old
-      # release's table also fetches the newest.
+      # The notes are the README's download table only, linking to this
+      # release's own files under their versioned names.
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          bash scripts/release-notes.sh > notes.md
+          bash scripts/release-notes.sh "$GITHUB_REF_NAME" > notes.md
           gh release create "$GITHUB_REF_NAME" release/* \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Arman VPN ${{ needs.test.outputs.version }}" \
+            --title "Homa VPN ${{ needs.test.outputs.version }}" \
             --notes-file notes.md
