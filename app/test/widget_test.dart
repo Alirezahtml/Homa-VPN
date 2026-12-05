@@ -1835,6 +1835,8 @@ void main() {
       await settle(tester);
       await tester.tap(find.text('Settings'));
       await settle(tester);
+      // The Public connection entry above pushed the relay below the fold.
+      await tester.ensureVisible(find.text('Relay server'));
       await tester.tap(find.text('Relay server'));
       await settle(tester);
       final button = find.text('Test relay health');
