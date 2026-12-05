@@ -244,6 +244,16 @@ func (s *dashboardServer) handler() http.Handler {
 	mux.HandleFunc("GET /api/warp", s.handleWarp)
 	mux.HandleFunc("POST /api/warp/test", s.handleWarpTest)
 	mux.HandleFunc("POST /api/warp/clear", s.handleWarpClear)
+	// The public engine (proxy.engine "public"): the user's own servers
+	// through sing-box, named عمومی in the app.
+	mux.HandleFunc("GET /api/public", s.handlePublic)
+	mux.HandleFunc("PUT /api/public/subscriptions", s.handlePublicSubscriptions)
+	mux.HandleFunc("POST /api/public/import", s.handlePublicImport)
+	mux.HandleFunc("DELETE /api/public/server/{id}", s.handlePublicServerDelete)
+	mux.HandleFunc("POST /api/public/select", s.handlePublicSelect)
+	mux.HandleFunc("POST /api/public/ping", s.handlePublicPing)
+	mux.HandleFunc("POST /api/public/engine", s.handlePublicEngine)
+	mux.HandleFunc("POST /api/public/probe", s.handlePublicProbe)
 	mux.HandleFunc("GET /api/edges", s.handleEdges)
 	mux.HandleFunc("POST /api/speedtest", s.handleSpeedTest)
 	mux.HandleFunc("POST /api/location", s.handleSetLocation)

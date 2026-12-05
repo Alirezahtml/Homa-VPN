@@ -23,6 +23,7 @@ import (
 
 	"github.com/armanlife/arman-vpn-client/core/internal/guardian"
 	"github.com/armanlife/arman-vpn-client/core/internal/hellosplit"
+	"github.com/armanlife/arman-vpn-client/core/internal/pubengine"
 	"github.com/armanlife/arman-vpn-client/core/internal/resolver"
 	"github.com/armanlife/arman-vpn-client/core/internal/routing"
 	"github.com/armanlife/arman-vpn-client/core/internal/securefile"
@@ -73,11 +74,50 @@ type Config struct {
 	Network   Network   `json:"network"`
 	DNS       DNS       `json:"dns"`
 	Routing   Routing   `json:"routing"`
+	// Public is the "public" (عمومی) engine's data: the servers the user
+	// brings (subscriptions and pasted links), carried by sing-box instead
+	// of Mozilla's relay while proxy.engine is "public".
+	Public Public `json:"public"`
 	// SystemProxy is separate from Proxy so that switching it does not
 	// restart the proxy.
 	SystemProxy SystemProxy `json:"system_proxy"`
 	Tun         Tun         `json:"tun"`
 	Logging     Logging     `json:"logging"`
+}
+
+// Engine names the upstream the proxy's connections leave through: ""
+// (or "firefox") is Mozilla's relay through the core's own engine;
+// "public" is the user's own servers (pubengine).
+const (
+	EngineFirefox = "firefox"
+	EnginePublic  = "public"
+)
+
+// EngineName normalizes an engine name; empty keeps the Firefox engine.
+func EngineName(name string) string {
+	switch strings.ToLower(strings.TrimSpace(name)) {
+	case EnginePublic:
+		return EnginePublic
+	default:
+		return EngineFirefox
+	}
+}
+
+// Public is the public engine's saved state: subscription URLs, the
+// servers they and pasted links produced, and which server connects.
+type Public struct {
+	// Subscriptions are the URLs whose bodies are refetched on request,
+	// each fetch replacing the servers it produced.
+	Subscriptions []string `json:"subscriptions,omitempty"`
+	// Servers is everything known: subscription servers and pasted links,
+	// keyed by ID (a stable hash of a server's identity).
+	Servers []pubengine.Server `json:"servers,omitempty"`
+	// Selected is the ID of the server the engine connects through; empty
+	// picks the fastest by the last ping, or the first server.
+	Selected string `json:"selected,omitempty"`
+	// Subscription states, by URL, from the last fetch (its name, whether
+	// it produced servers, and its error).
+	States []pubengine.Subscription `json:"states,omitempty"`
 }
 
 // Tun is the TUN mode's own settings (system_proxy.mode "tun").
@@ -246,6 +286,10 @@ type Proxy struct {
 	// Transport is "h2" (HTTP/2 over TCP), "h3" (HTTP/3 over QUIC), or "h1"
 	// (HTTP/1.1 over TLS, a connection per tunnel).
 	Transport string `json:"transport"`
+	// Engine names the upstream: "" or "firefox" (Mozilla's relay), or
+	// "public" (the user's own servers through sing-box). config.EngineName
+	// normalizes what arrives.
+	Engine string `json:"engine,omitempty"`
 	// IPVersion is the IP version of the connections to Mozilla's servers
 	// alone (not the sign-in, the DNS, or the API): "auto" tries IPv4 first
 	// and IPv6 when IPv4 does not connect; "dual" both at once (dual-stack);
@@ -834,6 +878,24 @@ func (c Config) Validate() error {
 	}
 	if p.Transport != "h2" && p.Transport != "h3" && p.Transport != "h1" {
 		return fmt.Errorf("proxy.transport must be \"h2\", \"h3\", or \"h1\", not %q", p.Transport)
+	}
+	switch p.Engine {
+	case "", EngineFirefox, EnginePublic:
+	default:
+		return fmt.Errorf("proxy.engine must be \"firefox\" or \"public\", not %q", p.Engine)
+	}
+	for _, s := range c.Public.Servers {
+		if strings.TrimSpace(s.Host) == "" {
+			return errors.New("public.servers holds a server without an address")
+		}
+		if s.Port <= 0 || s.Port > 65535 {
+			return fmt.Errorf("public.servers holds %q with an invalid port %d", s.Name, s.Port)
+		}
+	}
+	for _, u := range c.Public.Subscriptions {
+		if !strings.HasPrefix(u, "http://") && !strings.HasPrefix(u, "https://") {
+			return fmt.Errorf("public.subscriptions holds %q, which is not an http or https URL", u)
+		}
 	}
 	switch p.IPVersion {
 	case "", "auto", "dual", "ipv6_first", "ipv4", "ipv6":

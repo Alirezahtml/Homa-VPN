@@ -437,7 +437,11 @@ func (d *Daemon) superviseEngine() {
 			d.mu.Unlock()
 			d.setState(PhaseRunning, "Proxy running", time.Time{})
 			engineStopped := make(chan struct{})
-			go d.sleepWhenIdle(engine, engineStopped)
+			if engine.pub == nil {
+				// Only the Firefox engine sleeps when idle: the public
+				// engine's sing-box stays up while the engine runs.
+				go d.sleepWhenIdle(engine, engineStopped)
+			}
 			stopping := false
 			select {
 			case <-d.restart:
@@ -642,6 +646,13 @@ func (d *Daemon) networkChange(up bool) {
 		d.endIdleWarp(d.warpIdle.Load(), "the network changed while the proxy is off")
 	}
 	if !up {
+		return
+	}
+	// The public engine holds no Mozilla session: its sing-box instance is
+	// rebuilt on the new network by an ordinary restart, whose start also
+	// re-picks the fastest server.
+	if engine := d.currentEngine(); engine != nil && engine.pub != nil {
+		d.RequestRestart()
 		return
 	}
 	// Another network: Mozilla's server's own address and the user's

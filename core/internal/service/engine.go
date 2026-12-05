@@ -12,6 +12,7 @@ import (
 	"github.com/armanlife/arman-vpn-client/core/internal/config"
 	"github.com/armanlife/arman-vpn-client/core/internal/logx"
 	"github.com/armanlife/arman-vpn-client/core/internal/proxy"
+	"github.com/armanlife/arman-vpn-client/core/internal/pubengine"
 	"github.com/armanlife/arman-vpn-client/core/internal/serverlist"
 	"github.com/armanlife/arman-vpn-client/core/internal/warp"
 )
@@ -55,6 +56,9 @@ type proxyEngine struct {
 	// starts. Nil before the first connection and after a network change.
 	lastController atomic.Pointer[proxy.Controller]
 	startedAt      time.Time
+	// pub is the public engine's running sing-box instance; nil for the
+	// Firefox engine, whose tunnels the controller carries instead.
+	pub *pubengine.Runtime
 	// selected and selectionSource are guarded by idle.mu: before the
 	// first wake they show the expected choice (expectedSelection), which
 	// the first wake replaces with the real one.
@@ -79,6 +83,11 @@ func (d *Daemon) startEngine() (*proxyEngine, error) {
 	ln, err := listenTCP(ListenerProxy, cfg.Proxy.Listen)
 	if err != nil {
 		return nil, err
+	}
+	// The public engine runs on the user's own servers and needs no
+	// account; its SOCKS entries are built the same way.
+	if pubEngineOn(cfg) {
+		return d.startPublicEngine(cfg, ln)
 	}
 	if d.mgr.Len() == 0 {
 		_ = ln.Close()
@@ -464,6 +473,7 @@ func (e *proxyEngine) stop() {
 	} else if err := proxy.WriteIdleStatus(e.statusFile, proxy.StatusClosed); err != nil {
 		logx.Warn("writing status file failed path=%s err=%s", e.statusFile, logx.Err(err))
 	}
+	e.stopPubRuntime()
 	e.routed.Close()
 }
 
