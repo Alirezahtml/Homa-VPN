@@ -42,6 +42,23 @@ fi
 goflags="-s -w -X $module/internal/version.Current=$version"
 [ -z "$public" ] || goflags="$goflags -X $module/internal/signing.Key=$public"
 
+# Optional local build settings (scripts/build-local.sh), for a machine or a
+# runner put together with its own build profile; absent, as in a plain
+# checkout, this builds the ordinary public client. It sets local_tags and
+# local_ldflags, which the core's build below uses. The TUN service does
+# not use the seam, so its own build keeps the plain goflags.
+local_tags=''
+local_ldflags=''
+if [ -f "$root/scripts/build-local.sh" ]; then
+  # shellcheck source=/dev/null
+  . "$root/scripts/build-local.sh"
+fi
+core_goflags="$goflags$local_ldflags"
+# Used unquoted below on purpose: tags are comma-separated and never contain
+# spaces, so this is one argument pair or nothing at all.
+core_tags=''
+[ -z "$local_tags" ] || core_tags="-tags $local_tags"
+
 (cd "$root/app" && flutter pub get)
 
 # The sounds' own backend on Linux is GStreamer (audioplayers_linux).
@@ -67,11 +84,20 @@ if [ -n "${CORE:-}" ]; then
   install -D -m 0755 "$CORE" "$app/core/arman-vpn-core"
 else
   (cd "$root/core" && CGO_ENABLED=0 GOOS=linux GOARCH="$arch" go build -trimpath \
-    -ldflags "$goflags" -o "$app/core/arman-vpn-core" ./cmd/arman-vpn-core)
+    $core_tags -ldflags "$core_goflags" -o "$app/core/arman-vpn-core" ./cmd/arman-vpn-core)
 fi
 (cd "$root/core" && CGO_ENABLED=0 GOOS=linux GOARCH="$arch" go build -tags with_gvisor -trimpath \
   -ldflags "$goflags" -o "$app/core/arman-vpn-tun" ./cmd/arman-vpn-tun)
 [ -z "$public" ] || (cd "$root/core" && go run ./tools/sign "$app/core/arman-vpn-tun")
+# The WARP engine (core/internal/warp), when this checkout has it:
+# third_party/aether/linux-<arch>/aether, which CI puts there
+# (.github/actions/warp-engine). Without it the build has no WARP.
+engine="$root/third_party/aether/linux-$arch/aether"
+if [ -f "$engine" ]; then
+  install -m 0755 "$engine" "$app/core/aether"
+else
+  echo "No WARP engine at $engine; the build has no WARP" >&2
+fi
 install -m 0644 "$root/LICENSE" "$app/LICENSE"
 # Links under the app's and the core's names before 1.0.9, which the update
 # of those versions checks for and starts; the app removes them

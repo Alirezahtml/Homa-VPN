@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -16,10 +17,20 @@ const appVersion = String.fromEnvironment('APP_VERSION', defaultValue: '0.0.0');
 /// check: Homa VPN's own releases.
 const githubRepo = 'Alirezahtml/Homa-VPN';
 
-const updateManifestUrl =
-    'https://raw.githubusercontent.com/Alirezahtml/Homa-VPN/main/.github/updates.json';
-const updateManifestMirror =
-    'https://cdn.jsdelivr.net/gh/Alirezahtml/Homa-VPN@main/.github/updates.json';
+/// The update manifest and its mirror. A build may name others
+/// (--dart-define=UPDATE_MANIFEST_URL=..., UPDATE_MANIFEST_MIRROR=...) to
+/// show a manifest that is not published yet on a device, without touching
+/// the one every installed app reads.
+const updateManifestUrl = String.fromEnvironment(
+  'UPDATE_MANIFEST_URL',
+  defaultValue:
+      'https://raw.githubusercontent.com/Alirezahtml/Homa-VPN/main/.github/updates.json',
+);
+const updateManifestMirror = String.fromEnvironment(
+  'UPDATE_MANIFEST_MIRROR',
+  defaultValue:
+      'https://cdn.jsdelivr.net/gh/Alirezahtml/Homa-VPN@main/.github/updates.json',
+);
 
 /// A release server used instead of GitHub, to try updates with a local
 /// test release: it serves [updatesFile] at `<server>/updates.json`, answers
@@ -78,6 +89,9 @@ Future<Release?> checkForUpdate({
     ..connectionTimeout = const Duration(seconds: 15)
     ..findProxy = (_) =>
         proxy == null || srv.isNotEmpty ? 'DIRECT' : 'PROXY $proxy; DIRECT';
+  // A manifest that could not be fetched for want of a network, kept so
+  // that a failed check says so instead of only "unavailable".
+  final offline = <Exception>[];
   try {
     final system = os ?? Platform.operatingSystem;
     var metadata = await _updateMetadata(
@@ -88,6 +102,7 @@ Future<Release?> checkForUpdate({
       repo,
       check,
       current,
+      offline,
     );
     final mirror =
         updatesMirror ??
@@ -101,10 +116,12 @@ Future<Release?> checkForUpdate({
         repo,
         check,
         current,
+        offline,
       );
     }
     if (metadata == null) {
       if (system == 'android') {
+        if (offline.isNotEmpty) throw offline.last;
         throw const HttpException('Android update metadata is unavailable');
       }
       return await _latestRelease(client, srv, repo, current, system);
@@ -154,6 +171,7 @@ Future<({Release release, List<Announcement> announcements})?> _updateMetadata(
   String repo,
   UpdateCheck check,
   String current,
+  List<Exception> offline,
 ) async {
   try {
     final (status, body) = await _get(client, url);
@@ -187,10 +205,18 @@ Future<({Release release, List<Announcement> announcements})?> _updateMetadata(
       release: Release(version, '$base/releases/tag/v$version'),
       announcements: <Announcement>[],
     );
+  } on Exception catch (e) {
+    if (isNetworkError(e)) offline.add(e);
+    return null;
   } catch (_) {
     return null;
   }
 }
+
+/// Whether [e] is a missing network rather than a bad answer: no
+/// connection, a timeout, or a refused handshake.
+bool isNetworkError(Object e) =>
+    e is SocketException || e is TimeoutException || e is TlsException;
 
 /// The latest release on GitHub (GitHub's API), when newer than [current].
 Future<Release?> _latestRelease(

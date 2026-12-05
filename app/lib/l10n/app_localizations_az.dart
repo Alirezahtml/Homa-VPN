@@ -741,6 +741,13 @@ class AppLocalizationsAz extends AppLocalizations {
   String get noLogs => 'Hələ log yoxdur.';
 
   @override
+  String get logsCoreOff =>
+      'Nüvə cavab vermir — onun jurnalı yalnız tunel işləyəndə yaşayır. Sessiyanın son sətirləri göstərilir.';
+
+  @override
+  String get logsShare => 'Paylaş';
+
+  @override
   String get sectionAccounts => 'Avtomatik hesab dəyişmə';
 
   @override
@@ -1000,7 +1007,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get upstreamProxyOn => 'Yuxarı proksi aktivdir';
 
   @override
-  String get upstreamProxyAddress => 'SOCKS5 proksi ünvanı';
+  String get upstreamProxyAddress => 'Proksi ünvanı';
 
   @override
   String get upstreamProxyPort => 'Port';
@@ -1079,7 +1086,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get speedInNotification => 'Bildirişdə sürəti göstər';
 
   @override
-  String get liveTraffic => 'Canlı trafik';
+  String get liveTraffic => 'Cari sürət';
 
   @override
   String get totalTraffic => 'Ümumi trafik';
@@ -2368,6 +2375,27 @@ class AppLocalizationsAz extends AppLocalizations {
       'Android hər tətbiqin istifadəsini “İstifadəyə giriş” icazəsi arxasında saxlayır. Düymənin açdığı səhifə sistemin özüdür; bu tətbiq yalnız ədədləri oxuyur.';
 
   @override
+  String get usageRestrictedStepTitle => 'Addım 1 — məhdud parametrə icazə ver';
+
+  @override
+  String get usageRestrictedStepBody =>
+      'Android, mağazadan kənar quraşdırılmış tətbiqlərin icazələrini bir dəfə icazə verənədək rədd edir. Bu tətbiqin məlumat səhifəsini açın, yuxarı sağdakı üç nöqtə menyusuna toxunun və \"Məhdud parametrlərə icazə ver\"i seçin.';
+
+  @override
+  String get usageAccessStepTitle => 'Addım 2 — istifadəyə girişi aç';
+
+  @override
+  String get usageAccessStepBody =>
+      'Açılan siyahıda Homa VPN-ə toxunun və açarını yandırın. Geri qayıtdığınız anda səhifə icazəni özü oxuyur.';
+
+  @override
+  String get usageOpenAppInfo => 'Tətbiq məlumatlarını aç';
+
+  @override
+  String get usageGrantReturn =>
+      'İcazə verildikdə siyahı özü açılır — səhifə hər qayıtışınızda icazəni yenidən oxuyur.';
+
+  @override
   String get usageEmpty => 'Bu dövrdə istifadə qeydə alınmadı.';
 
   @override
@@ -2378,6 +2406,14 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get usageMonth => 'Keçən 30 gün';
+
+  @override
+  String get usageTotal => 'Ümumi trafik';
+
+  @override
+  String usageAppsCount(int count) {
+    return 'Tətbiqlər: $count';
+  }
 
   @override
   String get playProtectTitle => 'Google Play Protect';
@@ -2960,102 +2996,104 @@ class AppLocalizationsAz extends AppLocalizations {
       'Qoşulma yenidən yerindədir — qalan hər şey 1.0.65-in qoyduğu yerdədir: beş dizayn, radar xəritəsi və sabit tunnel';
 
   @override
-  String get designUr =>
-      'URnetwork';
+  String get designUr => 'URnetwork';
 
   @override
   String get designUrDesc =>
       'URnetwork üzü: dairəvi qoşulma düyməsi, yer kartı və yuxarı çəkilən canlı statistika paneli';
 
   @override
-  String get urConnect =>
-      'Qoşul';
+  String get urConnect => 'Qoşul';
 
   @override
-  String get urDisconnect =>
-      'Ayır';
+  String get urDisconnect => 'Ayır';
 
   @override
-  String get urChangeLocation =>
-      'Dəyiş';
+  String get urChangeLocation => 'Dəyiş';
 
   @override
-  String get urStatsTitle =>
-      'Canlı statistika';
+  String get urStatsTitle => 'Canlı statistika';
 
   @override
-  String get urStatsHint =>
-      'Yuxarı çəkin';
+  String get urStatsHint => 'Yuxarı çəkin';
 
   @override
-  String get urSpeedUp =>
-      'Yuxarı';
+  String get urSpeedUp => 'Yuxarı';
 
   @override
-  String get urSpeedDown =>
-      'Aşağı';
+  String get urSpeedDown => 'Aşağı';
 
   @override
-  String get urSessionTime =>
-      'Qoşulma müddəti';
+  String get urSessionTime => 'Qoşulma müddəti';
 
   @override
-  String get urSessionData =>
-      'Sessiya datası';
+  String get urSessionData => 'Sessiya datası';
 
   @override
-  String get urExitLocation =>
-      'Çıxış yeri';
+  String get urExitLocation => 'Çıxış yeri';
 
   @override
-  String get urLastTest =>
-      'Son test';
+  String get urLastTest => 'Son test';
 
   @override
-  String get urNoData =>
-      'Hələ data yoxdur';
+  String get urNoData => 'Hələ data yoxdur';
 
   @override
-  String get urSectionGeneral =>
-      'Ümumi';
+  String get wn68Ur =>
+      'URnetwork dizaynı seçicinə qoşulur: nöqtələri tunel gələndə toplanan dairəvi qoşulma düyməsi, yer kartı və enli «Qoşul» düyməsi — Görünüş bölməsindən seçin';
 
   @override
-  String get urSectionConnections =>
-      'Bağlantılar';
+  String get wn68Stats =>
+      'Əsas səhifənin alt kənarını yuxarı çəkin: canlı sürətlər, sessiya qrafiki, çıxış yeri, IP və son test — nüvədən onsuz da olmayan bir şey istəmir';
 
   @override
-  String get urSectionAppearance =>
-      'Görünüş';
+  String get wn68Toast =>
+      'Üzən bildirişlər bulanıq effekti buraxdı: hər bildirişdə bir ağır effekt az, zəif telefonlar kadrlarını saxlayır';
 
   @override
-  String get urSectionAbout =>
-      'Haqqında';
+  String get changeUi => 'UI/UX dəyiş';
 
+  @override
+  String get urReadyToConnect => 'Qoşulmağa hazır';
 
+  @override
+  String get urConnectFailed => 'Qoşulma alınmadı';
 
+  @override
+  String get wn69Ur =>
+      'URnetwork ekranı olduğu kimi köçürülüb: pilləli kvadrat qoşulma üzü, «Başlamaq üçün toxun» pulsu, tunel qurularkən nöqtə şəbəkəsi və bitəndə yerləşən rəng sahələri';
 
+  @override
+  String get wn69Stats =>
+      'Çəkil originalın həndəsəsini saxlayır: kənarda yer sətri və «Qoşul», altında isə canlı sürətlər, sessiya rəqəmləri, çıxış yeri və son test';
 
+  @override
+  String get urSectionGeneral => 'Ümumi';
 
+  @override
+  String get urSectionConnections => 'Bağlantılar';
+
+  @override
+  String get urSectionAppearance => 'Görünüş';
+
+  @override
+  String get urSectionAbout => 'Haqqında';
 
   @override
   String get urBatterySaverNote =>
       'Qoşulmuş ikən ana səhifənin hərəkətini sakitləşdirir.';
 
   @override
-  String get urUsageTitle =>
-      'Sessiya istifadəsi';
+  String get urUsageTitle => 'Sessiya istifadəsi';
 
   @override
-  String get urUsageTotal =>
-      'Cəmi';
+  String get urUsageTotal => 'Cəmi';
 
   @override
-  String get urWhatsNew =>
-      'Yeniliklər';
+  String get urWhatsNew => 'Yeniliklər';
 
   @override
-  String get urAboutUpdates =>
-      'Tətbiq və yeniləmələr';
+  String get urAboutUpdates => 'Tətbiq və yeniləmələr';
 
   @override
   String get wn70UrNav =>
@@ -3066,32 +3104,26 @@ class AppLocalizationsAz extends AppLocalizations {
       'URnetwork parametrlər ekranı: bölmələr və kartlar, dil, naviqasiya üslubu və çekmecədə sessiya istifadəsi zolağı';
 
   @override
-  String get urQuickTitle =>
-      'Sürətli seçimlər';
+  String get urQuickTitle => 'Sürətli seçimlər';
 
   @override
-  String get urShare =>
-      'Hotspot paylaşımı';
+  String get urShare => 'Hotspot paylaşımı';
 
   @override
   String get urShareDesc =>
       'Bu telefonu keçidə çevirin: hotspotundakı cihazlar VPN-dən ona keçə bilər. Hotspotu yandırın, digər cihazı qoşun, sonra onun proksisini aşağıdakı ünvana qoyun.';
 
   @override
-  String get urShareProxy =>
-      'Proksi ünvanı';
+  String get urShareProxy => 'Proksi ünvanı';
 
   @override
-  String get urShareCopied =>
-      'Kopyalandı';
+  String get urShareCopied => 'Kopyalandı';
 
   @override
-  String get urShareOpenHotspot =>
-      'Hotspot parametrlərini aç';
+  String get urShareOpenHotspot => 'Hotspot parametrlərini aç';
 
   @override
-  String get urShareOn =>
-      'Paylaşım açıqdır — proksi hotspotda cavab verir.';
+  String get urShareOn => 'Paylaşım açıqdır — proksi hotspotda cavab verir.';
 
   @override
   String get urShareNeedsVpn =>
@@ -3099,7 +3131,6 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get urShareSteps =>
-  String get urShareFailed => 'Paylaşım qurulmadı — nüvə cavab vermədi. VPN-i qoşub yenidən cəhd edin.';
       '1. Telefonun hotspotunu yandırın\n2. Digər cihazı hotspota qoşun\n3. O cihazda Wi-Fi şəbəkəsinin proksisini açıb Manual seçin\n4. Serverə yuxarıdakı ünvanı qoyun — eyni ünvan SOCKS5-ə də cavab verir';
 
   @override
@@ -3125,6 +3156,10 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get wn72Sheet =>
       'Yuxarı çəkilən çekməcə ilə alt zolaq arasındakı qara qat gedib: çekməc indi zolağa toxunur, yer kartı isə kənarın arxasında gizlənmək əvəzinə tam yerində dayanır.';
+
+  @override
+  String get wn72Settings =>
+      'Parametrlər səhifəsi indi bütün seçimləri daşıyır: qoruma sətirləri (kill açarı və sistemin daimi rejimi), telefonun açılmasında qoşulma və avtomatik quraşdırma, sürət vahidi, fəaliyyətsizlikdə kəsmə və data limiti, diaqnostika, şəbəkə və keçmə bölmələri, hər tətbiqin istifadəsi və batareya bələdçisi.';
 
   @override
   String get wn73Appearance =>
@@ -3153,11 +3188,11 @@ class AppLocalizationsAz extends AppLocalizations {
   String get urSplitStarter => '0 bölünmüş tətbiq';
 
   @override
-  String urSplitRulesCount(int count) {
+  String urSplitRulesCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '{count} bölmə qaydası',
+      other: '$count bölmə qaydası',
       one: '1 bölmə qaydası',
     );
     return '$_temp0';
@@ -3197,16 +3232,15 @@ class AppLocalizationsAz extends AppLocalizations {
   String get urDnsBlocker => 'Reklam və izləyici bloklayıcısı';
 
   @override
-  String get urDnsBlockerNote => 'Hər adı blok siyahısı ilə yoxlayır, istənilən DNS seçimi ilə birlikdə.';
+  String get urDnsBlockerNote =>
+      'Hər adı blok siyahısı ilə yoxlayır, istənilən DNS seçimi ilə birlikdə.';
 
   @override
-  String get wn74 => 'Çəkmə cədvəli orijinalın statistika bölmələrini daşıyır: canlı qrafik altında daşıyma zolağı və ünvan ailələri, bölünmüş tətbiqlər sətri, yerli trafik kartı və öz səhifəsi olan xüsusi DNS kartı — hazır seçimlər, əl ilə siyahı və reklam bloklayıcısı.';
+  String get wn74 =>
+      'Çəkmə cədvəli orijinalın statistika bölmələrini daşıyır: canlı qrafik altında daşıyma zolağı və ünvan ailələri, bölünmüş tətbiqlər sətri, yerli trafik kartı və öz səhifəsi olan xüsusi DNS kartı — hazır seçimlər, əl ilə siyahı və reklam bloklayıcısı.';
 
   @override
   String get urNotConnectedMap => 'Qoşulu deyil';
-
-
-
 
   @override
   String get urProfile => 'Hesab';
@@ -3218,150 +3252,197 @@ class AppLocalizationsAz extends AppLocalizations {
   String get urUsageAvailable => 'Qalan';
 
   @override
-  String get wn75 => 'Ur dizayn artıq tətbiqin öz üzüdür: üzən şüşə kapsul susmaya görə naviqasiyanı daşıyır, parametrlərdə yanında sürüşən kapsul və klassik zolaq durur; kürə, tunelin durduğu ölkəyə döner; cədvəl hesabı istifadə zolağı ilə geyinir; və hər kartın yazısı tam oxunur — artıq kəsilmiş söz yoxdur.';
+  String get wn75 =>
+      'Ur dizayn artıq tətbiqin öz üzüdür: üzən şüşə kapsul susmaya görə naviqasiyanı daşıyır, parametrlərdə yanında sürüşən kapsul və klassik zolaq durur; kürə, tunelin durduğu ölkəyə döner; cədvəl hesabı istifadə zolağı ilə geyinir; və hər kartın yazısı tam oxunur — artıq kəsilmiş söz yoxdur.';
+
   @override
-  String get wn76Mark => 'Tətbiqin yeni nişanı: piksel kürə — ur dizaynının dünyanı çəkdiyi kvadrat şəbəkə üstündə, tunelin dayandığı yerdə bir mavi piksel — başladıcı ikonunda, masaüstü ikonlarında və «Haqqında» səhifəsində.';
+  String get wn76Mark =>
+      'Tətbiqin yeni nişanı: piksel kürə — ur dizaynının dünyanı çəkdiyi kvadrat şəbəkə üstündə, tunelin dayandığı yerdə bir mavi piksel — başladıcı ikonunda, masaüstü ikonlarında və «Haqqında» səhifəsində.';
+
   @override
-  String get wn76Nav => 'Naviqasiya klassik zolağa qayıdır, əvvəldən təmiz: zolağın üst kənarının altında incə çəhrayı xal seçilmiş vərəqə sürüşür. Üzən görüntülər gedib, öz ayarlar sırası ilə birlikdə.';
+  String get wn76Nav =>
+      'Naviqasiya klassik zolağa qayıdır, əvvəldən təmiz: zolağın üst kənarının altında incə çəhrayı xal seçilmiş vərəqə sürüşür. Üzən görüntülər gedib, öz ayarlar sırası ilə birlikdə.';
+
   @override
-  String get wn76Button => 'Qoşulma düyməsi formasını saxlayır və təfərrüatlarını qazanır: dolğun üst kənarında bir qıraş işıq, altında yumşaq halə, vəziyyətlər arasında hamar keçid, və tunel dayanarkən sözün yanında canlı yaşıl nöqtə.';
+  String get wn76Button =>
+      'Qoşulma düyməsi formasını saxlayır və təfərrüatlarını qazanır: dolğun üst kənarında bir qıraş işıq, altında yumşaq halə, vəziyyətlər arasında hamar keçid, və tunel dayanarkən sözün yanında canlı yaşıl nöqtə.';
+
   @override
-  String get wn77Mark => 'Tətbiqin öz rəsmi nişanı qayıtdı: bir buraxılış piksel kürə onun yerində durmuşdu, yenidən yazı işarəsi gecə daşının üstündə — başladıcıda, masaüstü ikonalarında və sənədlərdə.';
+  String get wn77Mark =>
+      'Tətbiqin öz rəsmi nişanı qayıtdı: bir buraxılış piksel kürə onun yerində durmuşdu, yenidən yazı işarəsi gecə daşının üstündə — başladıcıda, masaüstü ikonalarında və sənədlərdə.';
+
   @override
-  String get wn77Notes => 'Tətbiqin bildirişləri yenə bildiriş kimi oxunur: nişan öz sakit dairəsində, sözlər tətbiqin öz şriftində mərkəzdə, altdan nə altxəttir nə yad üslub sızır.';
+  String get wn77Notes =>
+      'Tətbiqin bildirişləri yenə bildiriş kimi oxunur: nişan öz sakit dairəsində, sözlər tətbiqin öz şriftində mərkəzdə, altdan nə altxəttir nə yad üslub sızır.';
+
   @override
-  String get wn77Button => 'Qoşma düyməsi tunel qalxdığı anda cavab verir: artıq təsdiq testinin arxasında gözləmir. Bloklanıb qayıdan yol yenə «qoşulur» deyir.';
+  String get wn77Button =>
+      'Qoşma düyməsi tunel qalxdığı anda cavab verir: artıq təsdiq testinin arxasında gözləmir. Bloklanıb qayıdan yol yenə «qoşulur» deyir.';
+
   @override
-  String get wn77Globe => 'Kürə indi kamerasını tunelin ölkəsinə aparır: kiçik ölkə dərin yaxınlaşır, geniş ölkə yerində qalır, tunel sönəndə kamera geri çəkilir.';
+  String get wn77Globe =>
+      'Kürə indi kamerasını tunelin ölkəsinə aparır: kiçik ölkə dərin yaxınlaşır, geniş ölkə yerində qalır, tunel sönəndə kamera geri çəkilir.';
+
   @override
-  String get wn77Bar => 'Klassik panelin işığı seçilmiş vərəqin arxasınca gedir: ikonanın arxasında yumşaq bir işığ sürüşür, ikona öz haləsində qalxır.';
+  String get wn77Bar =>
+      'Klassik panelin işığı seçilmiş vərəqin arxasınca gedir: ikonanın arxasında yumşaq bir işığ sürüşür, ikona öz haləsində qalxır.';
+
   @override
-  String get wn78Globe => 'Kürə yenə özüdür: tam kürə, tunelın ölkəsi üzükli nöqtəsinin altında — onu düz xəritəyə çevirən dərin yaxınlaşma getdi.';
+  String get wn78Globe =>
+      'Kürə yenə özüdür: tam kürə, tunelın ölkəsi üzükli nöqtəsinin altında — onu düz xəritəyə çevirən dərin yaxınlaşma getdi.';
+
   @override
-  String get wn78Sections => 'Ana çekmecenin hər bölməsi öz gedişi ilə gəlir: hər kart üstündəkindən bir vuruş sonra öz yerinə oturur.';
+  String get wn78Sections =>
+      'Ana çekmecenin hər bölməsi öz gedişi ilə gəlir: hər kart üstündəkindən bir vuruş sonra öz yerinə oturur.';
+
   @override
-  String get wn78Servers => 'Serverlər səhifəsi dizaynın öz kartlarını geyir: saç xətti kənarlı yaxın-qara plitələr, seçilmiş ölkə ətrafında çəhrayı üzük, iki avtomatik seçim isə təmiz vektor işarələri ilə.';
+  String get wn78Servers =>
+      'Serverlər səhifəsi dizaynın öz kartlarını geyir: saç xətti kənarlı yaxın-qara plitələr, seçilmiş ölkə ətrafında çəhrayı üzük, iki avtomatik seçim isə təmiz vektor işarələri ilə.';
+
   @override
-  String get wn78Notes => 'Üzən bildirişlər özünü çəkən iki yeni işarə aldı: yeniləmənin bir-birini qovan oxları və yadda saxlama səbətinə enən ox.';
+  String get wn78Notes =>
+      'Üzən bildirişlər özünü çəkən iki yeni işarə aldı: yeniləmənin bir-birini qovan oxları və yadda saxlama səbətinə enən ox.';
+
   @override
-  String get wn78Nav => 'Panelin işığı nəfəs alır: seçilmiş yerin haləsi şişib sakinləşir, ikona xəttini dolmasına təhvil verir, çəhrayı saç yumşaq yayla sürüşür.';
+  String get wn78Nav =>
+      'Panelin işığı nəfəs alır: seçilmiş yerin haləsi şişib sakinləşir, ikona xəttini dolmasına təhvil verir, çəhrayı saç yumşaq yayla sürüşür.';
+
   @override
   String get urWifiGuard => 'Wi-Fi qarovçusu';
+
   @override
-  String get urWifiGuardDesc => 'Tunel telefonun öz şəbəkələrinə uyar: icazə verdiyiniz yerlərdə özü qoşulur, etibar etdiyiniz şəbəkələrdə kənarlaşır.';
+  String get urWifiGuardDesc =>
+      'Tunel telefonun öz şəbəkələrinə uyar: icazə verdiyiniz yerlərdə özü qoşulur, etibar etdiyiniz şəbəkələrdə kənarlaşır.';
+
   @override
   String get urWifiGuardNow => 'İndiki şəbəkə';
+
   @override
   String get urWifiGuardNetCell => 'Mobil data';
+
   @override
   String get urWifiGuardHidden => 'Adı sistem gizlədib';
+
   @override
   String get urWifiGuardTunnelOn => 'Tunel yanandır';
+
   @override
   String get urWifiGuardTunnelOff => 'Tunel sönülüdür';
+
   @override
   String get urWifiGuardWillConnect => 'Qarovçu burada özü qoşulacaq.';
+
   @override
   String get urWifiGuardOn => 'Tunel burada dayanıb.';
+
   @override
   String get urWifiGuardLeaving => 'Qarovçu tuneli burada söndürəcək.';
+
   @override
   String get urWifiGuardStaysOff => 'Tunel bu şəbəkədən kənar durur.';
+
   @override
   String get urWifiGuardIdle => 'Heç bir qayda burada iş istəmir.';
+
   @override
   String get urWifiGuardRules => 'Qaydalar';
+
   @override
   String get urWifiRuleWifi => 'Wi-Fi-də qoşulmaq';
+
   @override
-  String get urWifiRuleWifiHint => 'Telefon etibarlanmamış Wi-Fi-yə qoşulanda tunel özü qalxır.';
+  String get urWifiRuleWifiHint =>
+      'Telefon etibarlanmamış Wi-Fi-yə qoşulanda tunel özü qalxır.';
+
   @override
   String get urWifiRuleCell => 'Mobil datada qoşulmaq';
+
   @override
-  String get urWifiRuleCellHint => 'Telefon mobil dataya qayıtanda tunel özü qalxır.';
+  String get urWifiRuleCellHint =>
+      'Telefon mobil dataya qayıtanda tunel özü qalxır.';
+
   @override
   String get urWifiRuleLeave => 'Etibarlı şəbəkələrdə kənarlaşmaq';
+
   @override
-  String get urWifiRuleLeaveHint => 'Aşağıda etibarlı işarəsi alan şəbəkədə tunel kənarlaşır — ev evdir.';
+  String get urWifiRuleLeaveHint =>
+      'Aşağıda etibarlı işarəsi alan şəbəkədə tunel kənarlaşır — ev evdir.';
+
   @override
   String get urWifiGuardTrusted => 'Etibarlı şəbəkələr';
+
   @override
-  String get urWifiGuardTrustedEmpty => 'Hələ heç nə etibarlı deyil. Güvəndiyiniz Wi-Fi-yə qoşulub burada işarələyin.';
+  String get urWifiGuardTrustedEmpty =>
+      'Hələ heç nə etibarlı deyil. Güvəndiyiniz Wi-Fi-yə qoşulub burada işarələyin.';
+
   @override
   String get urWifiGuardAdd => 'Bu şəbəkə etibarlıdır';
+
   @override
-  String get urWifiGuardLocation => 'Android icazə olmayanda şəbəkənin adını gizlədir — qarovçu şəbəkələri ayırd etmək üçün ona ehtiyac duyur. Məkan heç vaxt oxunmur.';
+  String get urWifiGuardLocation =>
+      'Android icazə olmayanda şəbəkənin adını gizlədir — qarovçu şəbəkələri ayırd etmək üçün ona ehtiyac duyur. Məkan heç vaxt oxunmur.';
+
   @override
   String get urWifiGuardAllow => 'Məkana icazə';
-  String get urWifiGuardLocationOff => 'İcazə var, amma sistemin məkan xidmətləri söndür — Android Wi-Fi-nin adını onlar yanana qədər gizlədir. Məkanı yandırıb geri qayıdın.';
+
+  @override
+  String get urWifiGuardNote =>
+      'Qarovçu tətbiq yaşadıqca dinləyir: tunel yananda həmişə oyaqdır, tunel sönülü olanda tətbiq açıq və ya son işlərdə qalanda cavab verir. Tətbiqin yenidən açılışı qaydaları indiki şəbəkəyə bağlayır. Tətbiqin öz əli ilə söndürmə yarım saat eyni şəbəkədə qoşulma qaydalarını sakit saxlayır.';
+
+  @override
+  String get wn79Guard =>
+      'Wi-Fi qarovçusu: tunel telefonun öz şəbəkələrinə uyar — işarələnməmiş Wi-Fi-də özü qoşulur, mobil datada istəyinizlə qalxır, etibarlı şəbəkələrdə kənarlaşır.';
+
+  @override
+  String get wn79Nav =>
+      'Panel yürüyür: seçim saçı komet kimi öz yerindən yollanır — yolda uzanan çəhrayı lent kimi gəlib düz saç kimi qonur — ev sekmesində tunelin öz nöqtəsi deyir (yaşıl oturanda, kəhrəba yolda), səhifələr isə indi barmağın seçdiyi tərəfdən gəlir.';
+
+  @override
+  String get wn80Charts =>
+      'Sessiyanın qrafikləri yenidən hərəkət edir: göndərmə-qəbul pəncərəsi və birbaşa ötürmənin öz qrafiki indi saniyələrlə irəliləyir — əvvəllər ilk çərçivədə donmuşdular.';
+
+  @override
+  String get wn80Home =>
+      'Ana səhifə yüngül oxunur və hamar gəzir: vəziyyət nöqtəsi bağlantı qurularkən nəfəs alır, canlı sürətlər işarələri arasında sürüşür, kvota zolağı öz yerinə yürüyür, qrafiklər gedən dolğu və işıqlı kənar geyir, hər səhifə bir yumşaq hərəkətlə açılır.';
+
+  @override
+  String get wn81Fixes =>
+      'Batareya bələdçisi və tətbiq istifadəsi artıq qayıdışı eşidir: icazəni verin, qayıdın və səhifə dərhal deyir — səhifəni yenidən açmaq lazım deyil. Jurnal səhifəsi nüvə uzaqda olanda boş qutu əvəzinə bunu deyir, sessiyanın son sətirlərini saxlayır, və jurnalı telefondan bütöv paylaşmaq olar.';
+
+  @override
+  String get wn81Nav =>
+      'Zolaq enmə qığılcımı qazandı: seçim kometası seçilmiş oturacağa toxunanda kiçik halqa şüaları ilə açılıb sönür. Və sağdan-sola dillərdə komet indi barmağın əsl seçdiyi oturacağa enir — saç və işıq orada razı deyildi.';
+
+  @override
+  String get wn81About =>
+      '«Haqqında» səhifəsi öz otağını geyindi: loqo temanın rəngində halqanın içində nəfəs alır, ad nümayişin səsi ilə oxunur, buraxılış nişanda oturur, Play Protect qeydi öz qalxanı arxasında dayanıb.';
+
+  @override
+  String get wn81Font =>
+      'Sözlər yeni səs geyindi: Rubik yuvarlaq səsi ilə latın dillərini və rus dilini daşıyır, Lalezar isə — plakatın səsi — fars və ərəb başlıqlarını. Hər dil yenə tətbiqin özü ilə gətirdiyi şriftlə tam oxunur.';
+
+  @override
+  String get urShareFailed =>
+      'Paylaşım qurulmadı — nüvə cavab vermədi. VPN-i qoşub yenidən cəhd edin.';
+
+  @override
+  String get urWifiGuardLocationOff =>
+      'İcazə var, amma sistemin məkan xidmətləri söndür — Android Wi-Fi-nin adını onlar yanana qədər gizlədir. Məkanı yandırıb geri qayıdın.';
+
+  @override
   String get urWifiGuardOpenLocation => 'Məkan parametrlərini aç';
-  @override
-  String get urWifiGuardNote => 'Qarovçu tətbiq yaşadıqca dinləyir: tunel yananda həmişə oyaqdır, tunel sönülü olanda tətbiq açıq və ya son işlərdə qalanda cavab verir. Tətbiqin yenidən açılışı qaydaları indiki şəbəkəyə bağlayır. Tətbiqin öz əli ilə söndürmə yarım saat eyni şəbəkədə qoşulma qaydalarını sakit saxlayır.';
-  @override
-  String get wn79Guard => 'Wi-Fi qarovçusu: tunel telefonun öz şəbəkələrinə uyar — işarələnməmiş Wi-Fi-də özü qoşulur, mobil datada istəyinizlə qalxır, etibarlı şəbəkələrdə kənarlaşır.';
-  @override
-  String get wn79Nav => 'Panel yürüyür: seçim saçı komet kimi öz yerindən yollanır — yolda uzanan çəhrayı lent kimi gəlib düz saç kimi qonur — ev sekmesində tunelin öz nöqtəsi deyir (yaşıl oturanda, kəhrəba yolda), səhifələr isə indi barmağın seçdiyi tərəfdən gəlir.';
-  @override
-  String get wn80Charts => 'Sessiyanın qrafikləri yenidən hərəkət edir: göndərmə-qəbul pəncərəsi və birbaşa ötürmənin öz qrafiki indi saniyələrlə irəliləyir — əvvəllər ilk çərçivədə donmuşdular.';
-  @override
-  String get wn80Home => 'Ana səhifə yüngül oxunur və hamar gəzir: vəziyyət nöqtəsi bağlantı qurularkən nəfəs alır, canlı sürətlər işarələri arasında sürüşür, kvota zolağı öz yerinə yürüyür, qrafiklər gedən dolğu və işıqlı kənar geyir, hər səhifə bir yumşaq hərəkətlə açılır.';,
-  @override
-  String get logsCoreOff => 'Nüvə cavab vermir — onun jurnalı yalnız tunel işləyəndə yaşayır. Sessiyanın son sətirləri göstərilir.';
-  @override
-  String get logsShare => 'Paylaş';
-  @override
-  String get usageTotal => 'Ümumi trafik';
-  @override
-  String usageAppsCount(int count) {
-    return 'Tətbiqlər: $count';
-  }
-  @override
-  String get wn81Fixes => 'Batareya bələdçisi və tətbiq istifadəsi artıq qayıdışı eşidir: icazəni verin, qayıdın və səhifə dərhal deyir — səhifəni yenidən açmaq lazım deyil. Jurnal səhifəsi nüvə uzaqda olanda boş qutu əvəzinə bunu deyir, sessiyanın son sətirlərini saxlayır, və jurnalı telefondan bütöv paylaşmaq olar.';
-  @override
-  String get wn81Nav => 'Zolaq enmə qığılcımı qazandı: seçim kometası seçilmiş oturacağa toxunanda kiçik halqa şüaları ilə açılıb sönür. Və sağdan-sola dillərdə komet indi barmağın əsl seçdiyi oturacağa enir — saç və işıq orada razı deyildi.';
-  @override
-  String get wn81About => '«Haqqında» səhifəsi öz otağını geyindi: loqo temanın rəngində halqanın içində nəfəs alır, ad nümayişin səsi ilə oxunur, buraxılış nişanda oturur, Play Protect qeydi öz qalxanı arxasında dayanıb.';
-  @override
-  String get wn81Font => 'Sözlər yeni səs geyindi: Rubik yuvarlaq səsi ilə latın dillərini və rus dilini daşıyır, Lalezar isə — plakatın səsi — fars və ərəb başlıqlarını. Hər dil yenə tətbiqin özü ilə gətirdiyi şriftlə tam oxunur.';
-  String get wn82Fixes => 'İstifadə səhifəsi artıq sistemin öz siyahısında dayanır: manifest İstifadəyə giriş icazəsini bəyan edir, ona görə tətbiq «İstifadəyə giriş olan tətbiqlər» siyahısında görünür və açarı nəhayət keçirmək olar. Hotspot paylaşımı və Wi-Fi qoruyucusu istisna mətnləri əvəzinə sözlə danışır, qoruyucu Wi-Fi adı arxasında gizləndikdə məkan xidmətlərinin qapısını da saxlayır.';
-  String get wn82Improved => 'Haqqında səhifəsi yaradıcının öz düzümünü geyinir: ağ lövhə üstündə söz nişanı — halə halqası getdi — ad, versiya çipi və qeyd bir təmiz sütunda. Naviqasiya indi üzən: ekranın dibi üstündə dok, seçilmiş oturacaq tətbiqin öz qradiyentinin halqasını geyir.';
-  String get wn82Added => 'İşıq rejimi hər səhifəyə çatır: ur dizaynının gündüzü gecesinin kağızda yenidən oxunuşudur — solğun zəmin üstündə ağ kartlar, eyni çəhrayı və göy oxunuşu saxlamaq üçün kifayət qədər dərinləşib. Tema parametrlərindəki İşıq seçimi indi dediyini edir.';
 
   @override
-  String get wn72Settings =>
-      'Parametrlər səhifəsi indi bütün seçimləri daşıyır: qoruma sətirləri (kill açarı və sistemin daimi rejimi), telefonun açılmasında qoşulma və avtomatik quraşdırma, sürət vahidi, fəaliyyətsizlikdə kəsmə və data limiti, diaqnostika, şəbəkə və keçmə bölmələri, hər tətbiqin istifadəsi və batareya bələdçisi.';
+  String get wn82Fixes =>
+      'İstifadə səhifəsi artıq sistemin öz siyahısında dayanır: manifest İstifadəyə giriş icazəsini bəyan edir, ona görə tətbiq «İstifadəyə giriş olan tətbiqlər» siyahısında görünür və açarı nəhayət keçirmək olar. Hotspot paylaşımı və Wi-Fi qoruyucusu istisna mətnləri əvəzinə sözlə danışır, qoruyucu Wi-Fi adı arxasında gizləndikdə məkan xidmətlərinin qapısını da saxlayır. İstifadə səhifəsi indi icazəni addım-addım aparır — mağazadan kənar quraşdırılmış tətbiqlər üçün Android-un məhdud parametrlər divarının öz iki addımlı bələdçisi var və sistemin qapıları bir toxunuş qədər yaxındadır. Wi-Fi qarovulunun qeydləri sıxılmış sütun əvəzinə kartın bütün enində oxunur, seçim halqası tablar arasında yol alır və ana səhifə vərəqi ondan bir nəfəs uzaq durur, haqqında səhifəsi isə hər şeyə öz sakit kartını geyindirir.';
 
   @override
-  String get changeUi =>
-      'UI/UX dəyiş';
+  String get wn82Improved =>
+      'Haqqında səhifəsi yaradıcının öz düzümünü geyinir: ağ lövhə üstündə söz nişanı — halə halqası getdi — ad, versiya çipi və qeyd bir təmiz sütunda. Naviqasiya indi üzən: ekranın dibi üstündə dok, seçilmiş oturacaq tətbiqin öz qradiyentinin halqasını geyir.';
 
   @override
-  String get wn68Toast =>
-      'Üzən bildirişlər bulanıq effekti buraxdı: hər bildirişdə bir ağır effekt az, zəif telefonlar kadrlarını saxlayır';
-
-  @override
-  String get urReadyToConnect =>
-      'Qoşulmağa hazır';
-
-  @override
-  String get urConnectFailed =>
-      'Qoşulma alınmadı';
-
-  @override
-  String get wn69Ur =>
-      'URnetwork ekranı olduğu kimi köçürülüb: pilləli kvadrat qoşulma üzü, «Başlamaq üçün toxun» pulsu, tunel qurularkən nöqtə şəbəkəsi və bitəndə yerləşən rəng sahələri';
-
-  @override
-  String get wn69Stats =>
-      'Çəkil originalın həndəsəsini saxlayır: kənarda yer sətri və «Qoşul», altında isə canlı sürətlər, sessiya rəqəmləri, çıxış yeri və son test';
-
-  @override
-  String get wn68Stats =>
-      'Əsas səhifənin alt kənarını yuxarı çəkin: canlı sürətlər, sessiya qrafiki, çıxış yeri, IP və son test — nüvədən onsuz da olmayan bir şey istəmir';
-
-  @override
-  String get wn68Ur =>
-      'URnetwork dizaynı seçicinə qoşulur: nöqtələri tunel gələndə toplanan dairəvi qoşulma düyməsi, yer kartı və enli «Qoşul» düyməsi — Görünüş bölməsindən seçin';
+  String get wn82Added =>
+      'İşıq rejimi hər səhifəyə çatır: ur dizaynının gündüzü gecesinin kağızda yenidən oxunuşudur — solğun zəmin üstündə ağ kartlar, eyni çəhrayı və göy oxunuşu saxlamaq üçün kifayət qədər dərinləşib. Tema parametrlərindəki İşıq seçimi indi dediyini edir.';
 
   @override
   String get urShareHint => 'Tuneli hotspotdakı cihazlara ötürün';
@@ -3387,4 +3468,276 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get urShareSend => 'Ünvanı göndərin';
+
+  @override
+  String get accountsGuideUnlimited =>
+      'Firefox hesablarının hal-hazırda limitsiz trafiki var.';
+
+  @override
+  String get delayFromLastTest => 'Əvvəlki testdən';
+
+  @override
+  String get signInDns =>
+      'DNS cavab vermədi. Ayarlarda sistem DNS-ini yandırın və ya ayarları sıfırlayın.';
+
+  @override
+  String get settingsNoMatch => 'Heç nə tapılmadı';
+
+  @override
+  String get noLocationAnswered =>
+      'Serverlər bu internetdə bloklanıb. Əsas səhifədə qoşulma düyməsinə basın; tətbiq bloku keçməyin yolunu özü tapacaq. Sonra yenidən yoxlayın.';
+
+  @override
+  String get dataUsage => 'Məlumat istifadəsi';
+
+  @override
+  String get usageYesterday => 'Dünən';
+
+  @override
+  String get usageNone => 'Hələ heç nə istifadə olunmayıb.';
+
+  @override
+  String get usageDown => 'Endirmə';
+
+  @override
+  String get usageUp => 'Yükləmə';
+
+  @override
+  String get usageVpn => 'VPN trafiki';
+
+  @override
+  String get usageDirect => 'Birbaşa trafik';
+
+  @override
+  String get usageReset => 'Məlumat istifadəsini sıfırla';
+
+  @override
+  String get usageResetTitle => 'Məlumat istifadəsini sıfırla';
+
+  @override
+  String get usageResetBody =>
+      'Bütün günlərin istifadə statistikası silinəcək və bunu geri qaytarmaq mümkün deyil.';
+
+  @override
+  String get usageResetConfirm => 'Sıfırla';
+
+  @override
+  String get usageAll => 'Hamısı';
+
+  @override
+  String usagePage(int page, int pages) {
+    return 'Səhifə $page / $pages';
+  }
+
+  @override
+  String get usageNewer => 'Daha yeni günlər';
+
+  @override
+  String get usageOlder => 'Daha köhnə günlər';
+
+  @override
+  String delayProgress(int done, int total) {
+    return '$total yerdən $done yoxlanıldı';
+  }
+
+  @override
+  String get stopDelayTest => 'Dayandır';
+
+  @override
+  String get showAppModeSwitch => 'Sürətli VPN rejimi dəyişimi';
+
+  @override
+  String get autostartShowsWindow => 'Proqramın pəncərəsini göstər';
+
+  @override
+  String get monthlyData => 'Trafik';
+
+  @override
+  String get appClipboardImport => 'Mübadilə buferindən idxal et';
+
+  @override
+  String get appClipboardExport => 'Mübadilə buferinə köçür';
+
+  @override
+  String get appClipboardUnavailable =>
+      'Mübadilə buferinə daxil olmaq mümkün olmadı.';
+
+  @override
+  String get appClipboardNoMatches =>
+      'Mübadilə buferindəki paket adlarına uyğun quraşdırılmış tətbiq yoxdur.';
+
+  @override
+  String get appClipboardMerge => 'Birləşdir';
+
+  @override
+  String get appClipboardReplace => 'Əvəz et';
+
+  @override
+  String appClipboardImportPrompt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Quraşdırılmış $count tətbiq tapıldı. Onları cari seçimə əlavə etmək, yoxsa seçimi əvəz etmək istəyirsiniz?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tətbiq idxal edildi.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count paket adı kopyalandı.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modeAllApps => 'Bütün tətbiqlər';
+
+  @override
+  String get modeAllAppsHint => 'Bütün tətbiqlər VPN-dən keçir';
+
+  @override
+  String get modeSelectedApps => 'Seçilmiş tətbiqlər';
+
+  @override
+  String get modeSelectedAppsHint => 'Yalnız seçilmiş tətbiqlər';
+
+  @override
+  String selectedAppsCount(String count) {
+    return 'Seçilmiş tətbiqlər  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn => 'Telefonun bütün trafiki VPN-dən keçir.';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint =>
+      'Şəbəkəniz Mozilla-nı bloklayanda bağlantı Cloudflare-in WARP-ı üzərindən gedir.';
+
+  @override
+  String get warpUnavailable => 'WARP bu versiyada yoxdur.';
+
+  @override
+  String get warpServer => 'WARP serveri';
+
+  @override
+  String get warpSitesSee => 'Saytların gördüyü';
+
+  @override
+  String get warpLog => 'WARP jurnalı';
+
+  @override
+  String get warpHelped => 'WARP vasitəsilə qoşulub';
+
+  @override
+  String get warpNetwork => 'Şəbəkəniz';
+
+  @override
+  String get warpTest => 'WARP-ı yoxla';
+
+  @override
+  String get warpTesting => 'Yoxlanılır…';
+
+  @override
+  String get warpTestFailed => 'İşləmədi';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'WARP-ın öz çıxışı';
+
+  @override
+  String get warpLogCopy => 'Jurnalı kopyala';
+
+  @override
+  String get warpLogClear => 'Jurnalı təmizlə';
+
+  @override
+  String get warpPath => 'Bağlantı yolu';
+
+  @override
+  String get warpOnlyWarnTitle => 'Yalnız WARP istifadə edilsin?';
+
+  @override
+  String get warpOnlyWarn =>
+      'Mozilla istifadə olunmayacaq və bütün bağlantılar WARP vasitəsilə gedəcək. Əminsiniz?';
+
+  @override
+  String get warpOnlyConfirm => 'Aç';
+
+  @override
+  String get failWarp => 'WARP qoşulma yolu axtarır. Zəhmət olmasa gözləyin.';
+
+  @override
+  String get upstreamProxyTest => 'Yoxla';
+
+  @override
+  String get upstreamProxyWorks => 'Proksi işləyir';
+
+  @override
+  String get upstreamProxyNoAnswer =>
+      'Bu proksi vasitəsilə heç bir cavab gəlmədi. Ünvanı, portu və girişi yoxlayın.';
+
+  @override
+  String get warpMode => 'WARP rejimi';
+
+  @override
+  String get warpModeAuto => 'Avtomatik';
+
+  @override
+  String get warpModeAutoHint =>
+      'Əvvəlcə Mozilla-ya birbaşa qoşulur, alınmasa WARP vasitəsilə.';
+
+  @override
+  String get warpModeAlways => 'Həmişə WARP vasitəsilə';
+
+  @override
+  String get warpModeAlwaysHint =>
+      'Mozilla-ya qoşulma həmişə WARP vasitəsilə gedir.';
+
+  @override
+  String get warpModeOnly => 'Yalnız WARP';
+
+  @override
+  String get warpModeOnlyHint =>
+      'Mozilla kənarda qalır və hər şey WARP vasitəsilə gedir.';
+
+  @override
+  String get warpModeOff => 'Söndürülüb';
+
+  @override
+  String get warpModeOffHint => 'WARP istifadə olunmur.';
+
+  @override
+  String get failWarpGaveUp => 'WARP qoşula bilmədi. Yenidən cəhd edin.';
+
+  @override
+  String get resetSettings => 'Ayarları sıfırla';
+
+  @override
+  String get resetSettingsText =>
+      'Standart ayarlara qayıtmaq istədiyinizə əminsiniz?';
+
+  @override
+  String get reset => 'Sıfırla';
+
+  @override
+  String get resetSettingsDone => 'Ayarlar sıfırlandı';
 }

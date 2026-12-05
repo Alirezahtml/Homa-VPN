@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -264,6 +264,54 @@ class FakeApi implements CoreApi {
   }) async {
     pings++;
     return locations();
+  }
+
+  /// When set, a delay test sends what this sends, as it sends it.
+  StreamController<PingEvent>? liveEvents;
+
+  @override
+  Stream<PingEvent> pingLocationsLive(
+    List<String> codes, {
+    bool fresh = false,
+  }) async* {
+    pings++;
+    if (liveEvents case final live?) {
+      yield* live.stream;
+      return;
+    }
+    final list = await locations();
+    yield PingEvent.fromJson({
+      'type': 'start',
+      'codes': [for (final l in list.locations) l.code],
+    });
+    for (final l in list.locations) {
+      yield PingEvent.fromJson({
+        'type': 'location',
+        'location': {
+          'code': l.code,
+          'name': l.name,
+          'ping_ms': l.pingMs,
+          'error': l.pingError,
+        },
+      });
+    }
+    yield PingEvent.fromJson({
+      'type': 'result',
+      'result': {
+        'locations': [
+          for (final l in list.locations)
+            {
+              'code': l.code,
+              'name': l.name,
+              'city': l.city,
+              'recommended': l.recommended,
+              'ping_ms': l.pingMs,
+              'error': l.pingError,
+            },
+        ],
+        'pinged_at': '2026-11-25T12:00:00Z',
+      },
+    });
   }
 
   /// The proxy's connections, in the order they started; clearing keeps
@@ -564,7 +612,10 @@ void main() {
     core.start();
     await tester.pumpWidget(
       MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
         supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
           builder: (context) => TextButton(
@@ -658,7 +709,10 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('en'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
         supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
           builder: (context) => TextButton(
@@ -711,7 +765,10 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('en'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
         supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
           builder: (context) => TextButton(
@@ -766,7 +823,10 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('fa'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
         supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
           builder: (context) => TextButton(
@@ -816,7 +876,10 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('fa'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
         supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
           builder: (context) => TextButton(
@@ -861,7 +924,10 @@ void main() {
     core.start();
     await tester.pumpWidget(
       MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
         supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
           builder: (context) => TextButton(
@@ -934,7 +1000,10 @@ void main() {
     CloseChoice? choice;
     await tester.pumpWidget(
       MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
         supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
           builder: (context) => TextButton(
@@ -1458,10 +1527,10 @@ void main() {
     expect(texts(0), 'General, General, Appearance, Connection, Routing, DNS');
     expect(
       texts(1),
-      'If Mozilla is blocked, Relay server, TLS fragmentation, '
+      'If Mozilla is blocked, WARP, Relay server, TLS fragmentation, '
       'Upstream proxy',
     );
-    expect(texts(2), 'App, Advanced, Logs');
+    expect(texts(2), 'App, Data usage, Logs, Advanced, Reset settings');
 
     // Logs, in the side menu too, open that same page.
     await tester.tap(
@@ -1920,7 +1989,7 @@ void main() {
     await tester.tap(find.text('Upstream proxy'));
     await settle(tester);
 
-    final address = find.widgetWithText(TextField, 'SOCKS5 proxy address');
+    final address = find.widgetWithText(TextField, 'Proxy address');
     final port = find.widgetWithText(TextField, 'Port');
     final username = find.widgetWithText(TextField, 'Proxy username');
     final password = find.widgetWithText(TextField, 'Proxy password');
@@ -2072,7 +2141,7 @@ void main() {
       await settle(tester);
       await tester.tap(find.text('پروکسی بالادستی'));
       await settle(tester);
-      final address = find.widgetWithText(TextField, 'آدرس پروکسی SOCKS5');
+      final address = find.widgetWithText(TextField, 'آدرس پروکسی');
       final port = find.widgetWithText(TextField, 'پورت');
       expect(tester.getCenter(address).dx, lessThan(tester.getCenter(port).dx));
       for (final field in [address, port]) {
@@ -2150,7 +2219,7 @@ void main() {
     await tester.tap(mark);
     await settle(tester);
     expect(
-      find.widgetWithText(TextField, 'SOCKS5 proxy address'),
+      find.widgetWithText(TextField, 'Proxy address'),
       findsOneWidget,
     );
 
@@ -2418,7 +2487,12 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await settle(tester);
     expect(find.text('Listen on'), findsNothing);
-    await tester.tap(find.text('Advanced'));
+    // The group gained rows (data usage, reset): the tile may sit below
+    // the fold on the test's window, so bring it in before the tap.
+    final advanced = find.text('Advanced');
+    await tester.ensureVisible(advanced);
+    await settle(tester);
+    await tester.tap(advanced);
     await settle(tester);
     // Only the computer's app port and web dashboard.
     expect(find.text('App port'), findsOneWidget);
@@ -2633,8 +2707,19 @@ void main() {
     expect((control.center.dy - label.center.dy).abs(), lessThan(24));
     await tester.binding.handlePopRoute();
     await settle(tester);
-    await tester.scrollUntilVisible(find.text('سرور رله'), 200);
-    await tester.tap(find.text('سرور رله'));
+    final relay = find.text('سرور رله').first;
+    await tester.scrollUntilVisible(
+      relay,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    // The floating nav covers the list's last rows: the tile barely in
+    // view sits under it, so clear it with one more drag.
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -140));
+    await settle(tester);
+    await tester.ensureVisible(relay);
+    await settle(tester);
+    await tester.tap(relay);
     await settle(tester);
     // A text setting's Save goes under its field, which keeps the width.
     final field = tester.getRect(find.byType(TextField).first);

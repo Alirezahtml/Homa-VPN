@@ -3,11 +3,9 @@
 # else, linking to this release's own files (their versioned names,
 # Homa-VPN-1.2.3-...).
 #
-#   bash scripts/release-notes.sh v1.1.1
+#   bash scripts/release-notes.sh
 set -euo pipefail
 
-tag="${1:?usage: release-notes.sh <tag>}"
-version="${tag#v}"
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 echo "## Download"

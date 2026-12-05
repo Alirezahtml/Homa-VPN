@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// What the window's close button does.
 enum CloseAction { ask, tray, quit }
@@ -36,6 +36,11 @@ class AppSettings extends ChangeNotifier {
   /// location is shown by its country either way.
   bool showPublicIp = false;
 
+  /// Android: the per-app mode switch on the home screen (all apps,
+  /// selected apps, proxy). Off by default: most people never change it,
+  /// and it takes the room the location and quota cards want.
+  bool showAppModeSwitch = false;
+
   /// How a new account signs in (the accounts page's row).
   SignInMethod signInMethod = SignInMethod.api;
 
@@ -43,8 +48,25 @@ class AppSettings extends ChangeNotifier {
   /// for a day after.
   DateTime? lowQuotaDismissedAt;
 
-  /// The newer version whose notice the user closed; a later one shows.
+  /// The newer version whose notice the user closed, and when: it stays
+  /// away for [updateNoticeSnooze], a later version shows at once
+  /// (updateNoticeHidden).
   String dismissedUpdate = '';
+  DateTime? dismissedUpdateAt;
+
+  /// How long a closed update notice stays away before it reminds again.
+  static const updateNoticeSnooze = Duration(days: 3);
+
+  /// Whether the notice of [version] stays away now: the user closed it
+  /// less than [updateNoticeSnooze] ago. A required update always shows,
+  /// and so does a version newer than the one closed.
+  bool updateNoticeHidden(String version, bool mandatory, {DateTime? now}) {
+    final at = dismissedUpdateAt;
+    return !mandatory &&
+        version == dismissedUpdate &&
+        at != null &&
+        (now ?? DateTime.now()).difference(at) < updateNoticeSnooze;
+  }
 
   /// The newer version the phone's own notification already announced, so
   /// one release says itself once: the hourly look that finds the same
@@ -65,6 +87,10 @@ class AppSettings extends ChangeNotifier {
   /// Starts the app in the tray when the user signs in to Windows; on
   /// unless the user turned it off.
   bool autostart = true;
+
+  /// Whether a start with the computer ([autostart]) opens the window, or
+  /// waits in the tray as it always has.
+  bool autostartShowsWindow = false;
 
   /// Connects by itself when started with the computer ([autostart]); off
   /// until the user turns it on. The core decides how (Daemon.AutoConnect).
@@ -342,12 +368,16 @@ class AppSettings extends ChangeNotifier {
             CloseAction.values.asNameMap()[j['close']] ?? CloseAction.ask;
         s.firstRun = j['welcome_done'] != true;
         s.showPublicIp = j['show_public_ip'] == true;
+        s.showAppModeSwitch = j['show_app_mode_switch'] == true;
         s.signInMethod =
             SignInMethod.values.asNameMap()[j['signin_method']] ??
             s.signInMethod;
         if (j['dismissed_update'] case final String v) s.dismissedUpdate = v;
         if (j['update_notified'] case final String v) {
           s.updateNotifiedVersion = v;
+        }
+        if (j['dismissed_update_at'] case final String v) {
+          s.dismissedUpdateAt = DateTime.tryParse(v);
         }
         if (j['update_version'] case final String v) s.updateVersion = v;
         if (j['update_url'] case final String v) s.updateUrl = v;
@@ -374,6 +404,7 @@ class AppSettings extends ChangeNotifier {
           _ => null,
         };
         s.autostart = j['autostart'] != false;
+        s.autostartShowsWindow = j['autostart_shows_window'] == true;
         s.autoConnect = j['auto_connect'] == true;
         s.hapticFeedback = j['haptic_feedback'] != false;
         s.soundFeedback = j['sound_feedback'] != false;
@@ -450,8 +481,10 @@ class AppSettings extends ChangeNotifier {
     SignInMethod? signInMethod,
     bool? firstRun,
     bool? showPublicIp,
+    bool? showAppModeSwitch,
     DateTime? lowQuotaDismissedAt,
     String? dismissedUpdate,
+    DateTime? dismissedUpdateAt,
     DateTime? updateCheckedAt,
     String? updateNotifiedVersion,
     String? updateVersion,
@@ -461,6 +494,7 @@ class AppSettings extends ChangeNotifier {
     Map<String, int>? announcementSeen,
     Map<String, int>? announcementAcknowledged,
     bool? autostart,
+    bool? autostartShowsWindow,
     bool? autoConnect,
     bool? hapticFeedback,
     bool? soundFeedback,
@@ -501,6 +535,8 @@ class AppSettings extends ChangeNotifier {
     this.gamingProfile = gamingProfile ?? this.gamingProfile;
     this.udpNotice = udpNotice ?? this.udpNotice;
     this.autostart = autostart ?? this.autostart;
+    this.autostartShowsWindow =
+        autostartShowsWindow ?? this.autostartShowsWindow;
     this.autoConnect = autoConnect ?? this.autoConnect;
     this.hapticFeedback = hapticFeedback ?? this.hapticFeedback;
     this.soundFeedback = soundFeedback ?? this.soundFeedback;
@@ -556,10 +592,12 @@ class AppSettings extends ChangeNotifier {
     this.dataLimit = dataLimit ?? this.dataLimit;
     this.dataLimitMb = dataLimitMb ?? this.dataLimitMb;
     this.showPublicIp = showPublicIp ?? this.showPublicIp;
+    this.showAppModeSwitch = showAppModeSwitch ?? this.showAppModeSwitch;
     this.lowQuotaDismissedAt = lowQuotaDismissedAt ?? this.lowQuotaDismissedAt;
     this.dismissedUpdate = dismissedUpdate ?? this.dismissedUpdate;
     this.updateNotifiedVersion =
         updateNotifiedVersion ?? this.updateNotifiedVersion;
+    this.dismissedUpdateAt = dismissedUpdateAt ?? this.dismissedUpdateAt;
     this.updateCheckedAt = updateCheckedAt ?? this.updateCheckedAt;
     this.updateVersion = updateVersion ?? this.updateVersion;
     this.updateUrl = updateUrl ?? this.updateUrl;
@@ -590,8 +628,10 @@ class AppSettings extends ChangeNotifier {
           'signin_method': signInMethod.name,
           'welcome_done': !firstRun,
           'show_public_ip': showPublicIp,
+          'show_app_mode_switch': showAppModeSwitch,
           'low_quota_dismissed_at': lowQuotaDismissedAt?.toIso8601String(),
           'dismissed_update': dismissedUpdate,
+          'dismissed_update_at': dismissedUpdateAt?.toIso8601String(),
           'update_checked_at': updateCheckedAt?.toIso8601String(),
           'update_notified': updateNotifiedVersion,
           'update_version': updateVersion,
@@ -601,6 +641,7 @@ class AppSettings extends ChangeNotifier {
           'announcement_seen': announcementSeen,
           'announcement_acknowledged': announcementAcknowledged,
           'autostart': autostart,
+          'autostart_shows_window': autostartShowsWindow,
           'auto_connect': autoConnect,
           'haptic_feedback': hapticFeedback,
           'sound_feedback': soundFeedback,

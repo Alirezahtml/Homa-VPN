@@ -151,11 +151,6 @@ class MainActivity : FlutterActivity() {
                 "dataDir" -> result.success(CoreService.dataDir(this).absolutePath)
                 "startCore" -> result.success(CoreService.startCore(this, on = false))
                 "dashboardAddress" -> result.success(mobile.Mobile.dashboardAddress())
-                "routingEnabled" -> result.success(CoreService.routingEnabled(this))
-                "setRoutingEnabled" -> {
-                    CoreService.setRoutingEnabled(this, call.argument<Boolean>("on") == true)
-                    result.success(null)
-                }
                 "setOn" -> {
                     if (call.argument<Boolean>("on") != true) {
                         CoreService.turnOff(this)
@@ -251,6 +246,11 @@ class MainActivity : FlutterActivity() {
                     } else {
                         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                     }
+                    result.success(null)
+                }
+                "routingEnabled" -> result.success(CoreService.routingEnabled(this))
+                "setRoutingEnabled" -> {
+                    CoreService.setRoutingEnabled(this, call.argument<Boolean>("on") == true)
                     result.success(null)
                 }
                 "setConnectionMode" -> {
@@ -844,6 +844,11 @@ class MainActivity : FlutterActivity() {
         contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
             if (it.moveToFirst()) it.getString(0) else null
         } ?: uri.lastPathSegment ?: ""
+
+    override fun onTrimMemory(level: Int) {
+        CrashReport.noteTrim("the app", level)
+        super.onTrimMemory(level)
+    }
 
     override fun onDestroy() {
         // Off, nothing needs the core once the UI is gone.

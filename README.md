@@ -107,6 +107,7 @@ For **Android, Windows, macOS, and Linux**; completely free, with no ads.
 - **Android:** if you are not sure, take **Universal**; it installs on every phone. **ARMv8** is for most of today's phones and is smaller.
 - **Windows:** **Setup** is a normal installer; **Portable** needs no install and runs from any folder.
 - **Linux:** **App** for a Linux desktop (with a graphical environment); **Core** for a server (without a graphical environment, with a web panel).
+- **A server, in Docker:** the core image from the same release tag. See [Docker](#docker).
 
 ## 💻 Install and update on Linux and macOS
 
@@ -164,6 +165,19 @@ $ sudo homa-vpn
 
 To install on an OpenWrt router, see the [OpenWrt guide](docs/OPENWRT.md).
 
+## Docker
+
+The Linux core (the proxy and the web panel) is also a container image. A release tag `vX.Y.Z`, the same tag as the downloads above, publishes `ghcr.io/<owner>/<repository>:<version>`, plus the `v` form, the major and minor, and `latest`. The owner and repository are the GitHub repository that runs the workflow. The example uses the upstream name.
+
+```bash
+docker run -d --name homa-vpn --restart unless-stopped \
+  -p 10820:10820 -p 127.0.0.1:10810:10810 \
+  -v homa-vpn:/var/lib/homa-vpn \
+  ghcr.io/armanlife/arman-vpn-client:latest
+```
+
+The first start prints a panel login and a proxy login. Accounts and settings stay in the `homa-vpn` volume. See the [Docker guide](docs/DOCKER.md).
+
 ## Known limitations
 
 <details>
@@ -173,6 +187,28 @@ To install on an OpenWrt router, see the [OpenWrt guide](docs/OPENWRT.md).
 - **UDP:** ports 80, 443, 3478, 8080, 8443, and 49152-65534 only. Calls and games on other ports do not go through. Browsers and most apps work normally.
 
 </details>
+
+## Special thanks
+
+Our sincere thanks to **Mozilla** and **Fastly**. Mozilla has always stood for a free, open, and private internet, and Fastly's fast and reliable network reaches people all over the world. This project stands on their work, and we are deeply grateful for it. Neither is involved in this project; see the [disclaimer](#disclaimer).
+
+## Acknowledgements
+
+Homa VPN is built on the work of these open-source projects:
+
+- [Flutter](https://flutter.dev)
+- [Go](https://go.dev)
+- [quic-go](https://github.com/quic-go/quic-go)
+- [uTLS](https://github.com/refraction-networking/utls)
+- [sing-tun](https://github.com/SagerNet/sing-tun)
+- [gVisor](https://gvisor.dev)
+- [Aether](https://github.com/CluvexStudio/Aether)
+- [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel)
+- [Iran-v2ray-rules](https://github.com/Chocolate4U/Iran-v2ray-rules)
+- [v2ray-rules-dat](https://github.com/Loyalsoldier/v2ray-rules-dat)
+- [iran-hosted-domains](https://github.com/bootmortis/iran-hosted-domains)
+
+Thanks also to everyone who has contributed to this project, by reporting a problem, testing a build, sharing an idea, or helping other users.
 
 ## Disclaimer
 

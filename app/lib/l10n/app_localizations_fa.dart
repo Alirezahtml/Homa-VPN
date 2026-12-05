@@ -176,7 +176,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get delayTestFailed =>
-      'تأخیر سرورها اندازه‌گیری نشد. اینترنت را بررسی کنید.';
+      'تاخیر سرورها اندازه‌گیری نشد. اینترنت را بررسی کنید.';
 
   @override
   String get createAccountTitle => 'حساب Firefox ندارید؟';
@@ -238,7 +238,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get reasonSignInConfirm =>
-      'Mozilla می‌خواهد ورود تأیید شود: «ورود دوباره» را بزنید (فقط کد لازم است).';
+      'موزیلا می‌خواهد ورود تایید شود: «ورود دوباره» را بزنید (فقط کد لازم است).';
 
   @override
   String reasonSignInFailed(String detail) {
@@ -257,7 +257,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get reasonNotEntitled =>
-      'Mozilla این حساب را نپذیرفت؛ بعداً دوباره تلاش می‌شود.';
+      'موزیلا این حساب را نپذیرفت؛ بعدا دوباره تلاش می‌شود.';
 
   @override
   String get more => 'بیشتر';
@@ -273,7 +273,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String removeBody(String name) {
-    return '$name و اطلاعات ورود ذخیره‌شده آن از این کامپیوتر حذف می‌شود. بعداً می‌توانید دوباره اضافه‌اش کنید.';
+    return '$name و اطلاعات ورود ذخیره‌شده آن از این کامپیوتر حذف می‌شود. بعدا می‌توانید دوباره اضافه‌اش کنید.';
   }
 
   @override
@@ -347,7 +347,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String stepEmailCode(String email) {
-    return 'Mozilla یک کد به $email فرستاد. آن را اینجا وارد کنید.';
+    return 'موزیلا یک کد به $email فرستاد. آن را اینجا وارد کنید.';
   }
 
   @override
@@ -355,7 +355,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String stepUnblockCode(String email) {
-    return 'Mozilla این ورود را غیرعادی می‌داند و یک کد رفع مسدودی به $email فرستاد. آن را اینجا وارد کنید.';
+    return 'موزیلا این ورود را غیرعادی می‌داند و یک کد رفع مسدودی به $email فرستاد. آن را اینجا وارد کنید.';
   }
 
   @override
@@ -363,7 +363,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String stepEmailLink(String email) {
-    return 'لینک تأییدی را که Mozilla به $email فرستاد باز کنید. ادامه کار خودکار است.';
+    return 'لینک تاییدی را که موزیلا به $email فرستاد باز کنید. ادامه کار خودکار است.';
   }
 
   @override
@@ -377,7 +377,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get signInNoAccountHint =>
-      'ایمیل را بررسی کنید، یا با همین ایمیل یک Firefox Account رایگان در سایت Mozilla بسازید، آن را از صندوق ایمیلتان تأیید کنید و بعد اینجا اضافه‌اش کنید.';
+      'ایمیل را بررسی کنید، یا با همین ایمیل یک Firefox Account رایگان در سایت موزیلا بسازید، آن را از صندوق ایمیلتان تایید کنید و بعد اینجا اضافه‌اش کنید.';
 
   @override
   String get createAccountButton => 'ساخت Firefox Account';
@@ -398,11 +398,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get signInUnblockRejected =>
-      'کد رفع مسدودی پذیرفته نشد. کد آخرین ایمیل Mozilla را وارد کنید.';
+      'کد رفع مسدودی پذیرفته نشد. کد آخرین ایمیل موزیلا را وارد کنید.';
 
   @override
   String get signInWrongCode =>
-      'کد اشتباه است یا منقضی شده. کد آخرین ایمیل Mozilla را وارد کنید؛ با ارسال کد جدید، کد قبلی دیگر کار نمی‌کند.';
+      'کد اشتباه است یا منقضی شده. کد آخرین ایمیل موزیلا را وارد کنید؛ با ارسال کد جدید، کد قبلی دیگر کار نمی‌کند.';
 
   @override
   String get signInWrongTotp =>
@@ -417,7 +417,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get signInNetwork =>
-      'به Mozilla وصل نشد. اینترنت را بررسی کنید و دوباره امتحان کنید.';
+      'به موزیلا وصل نشد. اینترنت را بررسی کنید و دوباره امتحان کنید.';
 
   @override
   String get coreConnecting => 'در حال اتصال به هسته…';
@@ -635,14 +635,14 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String routingSuggestBody(String country) {
-    return 'سایت‌ها و IP های $country مستقیم و بدون VPN باز می‌شوند. بعداً در بخش مسیریابی قابل تغییر است.';
+    return 'سایت‌ها و IP های $country مستقیم و بدون VPN باز می‌شوند. بعدا در بخش مسیریابی قابل تغییر است.';
   }
 
   @override
   String get yes => 'بله';
 
   @override
-  String get notNow => 'فعلاً نه';
+  String get notNow => 'فعلا نه';
 
   @override
   String get navServers => 'سرورها';
@@ -651,7 +651,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get navLogs => 'لاگ‌ها';
 
   @override
-  String get realDelay => 'تأخیر واقعی';
+  String get realDelay => 'تاخیر واقعی';
 
   @override
   String get statElapsed => 'مدت اتصال';
@@ -664,7 +664,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String noticePort(String port) {
-    return 'پروکسی Mozilla به پورت $port وصل نمی‌شود. فقط پورت‌های 80، 443، 8080 و 8443 از VPN عبور می‌کنند.';
+    return 'پروکسی موزیلا به پورت $port وصل نمی‌شود. فقط پورت‌های 80، 443، 8080 و 8443 از VPN عبور می‌کنند.';
   }
 
   @override
@@ -685,13 +685,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get modeFastest => 'سریع‌ترین';
 
   @override
-  String get modeRecommendedHint => 'Mozilla مکان را برایتان انتخاب می‌کند.';
+  String get modeRecommendedHint => 'موزیلا لوکیشن را برایتان انتخاب می‌کند.';
 
   @override
-  String get modeFastestHint => 'مکانی با کمترین تأخیر در هر اتصال.';
+  String get modeFastestHint => 'لوکیشنی با کمترین تاخیر در هر اتصال.';
 
   @override
-  String get testDelay => 'تست تأخیر واقعی';
+  String get testDelay => 'تست تاخیر واقعی';
 
   @override
   String get testingDelay => 'در حال اندازه‌گیری…';
@@ -714,7 +714,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get noServers =>
-      'هنوز سروری نیست. وقتی هسته به Mozilla وصل شود، سرورها نمایش داده می‌شوند.';
+      'هنوز سروری نیست. وقتی هسته به موزیلا وصل شود، سرورها نمایش داده می‌شوند.';
 
   @override
   String get levelAll => 'همه';
@@ -736,6 +736,13 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get noLogs => 'هنوز لاگی نیست.';
+
+  @override
+  String get logsCoreOff =>
+      'هسته پاسخ نمی‌دهد — گزارش هسته فقط وقتی تونل روشن است زنده است. خط‌های آخر همین نشست نشان داده می‌شود.';
+
+  @override
+  String get logsShare => 'هم‌رسانی';
 
   @override
   String get sectionAccounts => 'تعویض خودکار حساب';
@@ -876,7 +883,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get blockRulesHint =>
-      'سایت‌ها و آدرس‌های این فهرست اصلاً باز نمی‌شوند، نه مستقیم و نه از VPN: برای تبلیغات یا سایت‌هایی که نمی‌خواهید هیچ‌وقت باز شوند.';
+      'سایت‌ها و آدرس‌های این فهرست اصلا باز نمی‌شوند، نه مستقیم و نه از VPN: برای تبلیغات یا سایت‌هایی که نمی‌خواهید هیچ‌وقت باز شوند.';
 
   @override
   String get rulesTitle => 'قوانین';
@@ -931,7 +938,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get portRefusedNote => 'پروکسی Mozilla به این پورت وصل نمی‌شود.';
+  String get portRefusedNote => 'پروکسی موزیلا به این پورت وصل نمی‌شود.';
 
   @override
   String get sectionAdvanced => 'پیشرفته';
@@ -949,16 +956,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get tlsFragmentSni => 'نام سرور (SNI)';
 
   @override
-  String get tlsFragmentFirstByteHint => 'جدا شدن هدر TLS از بایت اول (0x16)';
+  String get tlsFragmentFirstByteHint => 'جدا کردن هدر TLS از بایت اول';
 
   @override
-  String get tlsFragmentSniHint => 'تقسیم نام سرور (SNI) بین چند بسته TCP';
+  String get tlsFragmentSniHint => 'نام سرور در چند بسته TCP';
 
   @override
   String get tlsFragmentRecord => 'دو تکه کردن TLS';
 
   @override
-  String get tlsFragmentRecordHint => 'ارسال نام سرور (SNI) در دو تکه TLS';
+  String get tlsFragmentRecordHint => 'نام سرور در دو تکه TLS';
 
   @override
   String get tlsFragmentOffHint => 'اتصال عادی TLS';
@@ -993,7 +1000,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get upstreamProxyOn => 'پروکسی بالادستی روشن است';
 
   @override
-  String get upstreamProxyAddress => 'آدرس پروکسی SOCKS5';
+  String get upstreamProxyAddress => 'آدرس پروکسی';
 
   @override
   String get upstreamProxyPort => 'پورت';
@@ -1004,7 +1011,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get upstreamProxyInvalid =>
-      'آدرس پروکسی را وارد کنید؛ مثلاً 127.0.0.1.';
+      'آدرس پروکسی را وارد کنید؛ مثلا 127.0.0.1.';
 
   @override
   String get upstreamProxyInvalidPort => 'پورتی بین 1 تا 65535 وارد کنید.';
@@ -1065,13 +1072,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get keepScreenOn => 'روشن ماندن صفحه هنگام اتصال';
 
   @override
-  String get showTraffic => 'نمایش ترافیک زنده در صفحهٔ اصلی';
+  String get showTraffic => 'نمایش ترافیک زنده در صفحه اصلی';
 
   @override
   String get speedInNotification => 'نمایش سرعت در اعلان';
 
   @override
-  String get liveTraffic => 'ترافیک لحظه‌ای';
+  String get liveTraffic => 'سرعت لحظه‌ای';
 
   @override
   String get totalTraffic => 'ترافیک کل';
@@ -1133,7 +1140,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String updateRequired(String version) {
-    return 'لطفاً به نسخه $version به‌روزرسانی کنید. این به‌روزرسانی ضروری است.';
+    return 'لطفا به نسخه $version به‌روزرسانی کنید. این به‌روزرسانی ضروری است.';
   }
 
   @override
@@ -1232,7 +1239,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get recommendedLocation => 'مکان پیشنهادی';
+  String get recommendedLocation => 'لوکیشن پیشنهادی';
 
   @override
   String dataLeftOf(String limit) {
@@ -1240,7 +1247,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get homeLocation => 'مکان';
+  String get homeLocation => 'لوکیشن';
 
   @override
   String get connectedTo => 'متصل به';
@@ -1260,11 +1267,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get failUnreachable =>
-      'اتصال به سرورهای Mozilla برقرار نشد. اینترنت دیگری را امتحان کنید.';
+      'اتصال به سرورهای موزیلا برقرار نشد. اینترنت دیگری را امتحان کنید.';
 
   @override
   String get failUpstreamProxy =>
-      'اتصال به Mozilla از طریق پروکسی بالادستی برقرار نشد. روشن بودن پروکسی را بررسی کنید.';
+      'اتصال به موزیلا از طریق پروکسی بالادستی برقرار نشد. روشن بودن پروکسی را بررسی کنید.';
 
   @override
   String get failInsideVpn =>
@@ -1272,14 +1279,14 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get failRefused =>
-      'سرور Mozilla اتصال را رد کرد. چند دقیقه دیگر دوباره امتحان کنید.';
+      'سرور موزیلا اتصال را رد کرد. چند دقیقه دیگر دوباره امتحان کنید.';
 
   @override
   String get failLocationRefused =>
       'این کشور برای حساب شما باز نیست. کشور دیگری انتخاب کنید.';
 
   @override
-  String get useRecommendedLocation => 'استفاده از مکان پیشنهادی';
+  String get useRecommendedLocation => 'استفاده از لوکیشن پیشنهادی';
 
   @override
   String exitMismatch(String exit, String chosen) {
@@ -1295,14 +1302,14 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get failNotEntitled =>
-      'این حساب از طرف Mozilla اجازه VPN ندارد. حساب دیگری اضافه کنید.';
+      'این حساب از طرف موزیلا اجازه VPN ندارد. حساب دیگری اضافه کنید.';
 
   @override
-  String get failRegion => 'سرویس Mozilla در کشور شما ارائه نمی‌شود.';
+  String get failRegion => 'سرویس موزیلا در کشور شما ارائه نمی‌شود.';
 
   @override
   String get failServer =>
-      'سرویس Mozilla موقتاً مشکل دارد. برنامه خودش دوباره تلاش می‌کند.';
+      'سرویس موزیلا موقتا مشکل دارد. برنامه خودش دوباره تلاش می‌کند.';
 
   @override
   String get failNoAccount => 'هیچ حسابی آماده نیست. صفحه حساب‌ها را باز کنید.';
@@ -1337,7 +1344,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get appModeExcludeHint =>
-      'برنامه‌های انتخاب‌شده مستقیم وصل می‌شوند، نه از VPN؛ مثلاً اپ‌های بانکی که آدرس خارجی را نمی‌پذیرند.';
+      'برنامه‌های انتخاب‌شده مستقیم وصل می‌شوند، نه از VPN؛ مثلا اپ‌های بانکی که آدرس خارجی را نمی‌پذیرند.';
 
   @override
   String get appModeIncludeHint =>
@@ -1387,7 +1394,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get autoSection => 'خودکار';
 
   @override
-  String get locationsSection => 'مکان‌ها';
+  String get locationsSection => 'لوکیشن‌ها';
 
   @override
   String get dnsSummaryOk => 'DNS رمزنگاری‌شده کار می‌کند';
@@ -1434,7 +1441,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get ruleDomain => 'سایت و زیردامنه‌هایش';
 
   @override
-  String get ruleFull => 'دقیقاً همین نام';
+  String get ruleFull => 'دقیقا همین نام';
 
   @override
   String get ruleKeyword => 'نام‌هایی که این کلمه را دارند';
@@ -1689,13 +1696,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get relayTestPassed => 'رله آماده است';
 
   @override
-  String get relayTestFailed => 'سلامت رله تأیید نشد';
+  String get relayTestFailed => 'سلامت رله تایید نشد';
 
   @override
   String get relayTestCopy => 'کپی گزارش';
 
   @override
-  String get relayTestInterrupted => 'تست پیش از دریافت نتیجهٔ کامل متوقف شد.';
+  String get relayTestInterrupted => 'تست پیش از دریافت نتیجه کامل متوقف شد.';
 
   @override
   String get searchLocations => 'جستجوی مکان‌ها';
@@ -1723,7 +1730,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get updateAllowInstall =>
-      'برای نصب به‌روزرسانی، اجازهٔ نصب برنامه را به این برنامه بدهید.';
+      'برای نصب به‌روزرسانی، اجازه نصب برنامه را به این برنامه بدهید.';
 
   @override
   String get allowInstall => 'اجازه دادن';
@@ -1794,10 +1801,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get minutes60 => '۱ ساعت';
 
   @override
-  String get dataLimit => 'محدودیت دادهٔ جلسه';
+  String get dataLimit => 'محدودیت داده جلسه';
 
   @override
-  String get dataLimitHint => 'وقتی دادهٔ جلسه به سقف رسید، آن را تمام می‌کند.';
+  String get dataLimitHint => 'وقتی داده جلسه به سقف رسید، آن را تمام می‌کند.';
 
   @override
   String get dataLimitAmount => 'سقف داده';
@@ -1827,7 +1834,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String autoStoppedData(int mb) {
-    return 'دادهٔ جلسه به سقف $mb مگابایت رسید و اتصال قطع شد.';
+    return 'داده جلسه به سقف $mb مگابایت رسید و اتصال قطع شد.';
   }
 
   @override
@@ -1988,7 +1995,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get designBentoDesc =>
-      'طرح جعبهٔ بنتو: پرچم‌ها روی تختهٔ کاشی‌هایشان، کاشی اتصال، و اعداد و مکان به‌عنوان کاشی‌های یک جعبهٔ گرم';
+      'طرح جعبه بنتو: پرچم‌ها روی تخته کاشی‌هایشان، کاشی اتصال، و اعداد و مکان به‌عنوان کاشی‌های یک جعبه گرم';
 
   @override
   String get designPixel => 'Material You';
@@ -2020,7 +2027,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wnColorRemoved =>
-      'صفحه رنگ دلخواه حذف شد؛ فهرست رنگ تأکیدی کد HEX را دارد';
+      'صفحه رنگ دلخواه حذف شد؛ فهرست رنگ تاکیدی کد HEX را دارد';
 
   @override
   String get whatsNewRemoved => 'حذف‌شده';
@@ -2045,26 +2052,26 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wnPolishImproved =>
-      'چرخ پرچم‌ها و صفحهٔ سرورها مرتب‌تر نشسته‌اند؛ متن‌ها فشرده‌ترند و تونل اندروید با سرعت بیشتری ترافیک را می‌برد.';
+      'چرخ پرچم‌ها و صفحه سرورها مرتب‌تر نشسته‌اند؛ متن‌ها فشرده‌ترند و تونل اندروید با سرعت بیشتری ترافیک را می‌برد.';
 
   @override
   String get valueSmart => 'هوشمند';
 
   @override
   String get wnSmartAdded =>
-      'اتصال هوشمند: اندازهٔ MTU، پروتکل و نسخهٔ IP بر اساس شبکه و با پاسخ‌های واقعی برای سرعت انتخاب می‌شوند.';
+      'اتصال هوشمند: اندازه MTU، پروتکل و نسخه IP بر اساس شبکه و با پاسخ‌های واقعی برای سرعت انتخاب می‌شوند.';
 
   @override
   String get wnToastAdded =>
-      'پیام‌های تأیید حالا نرم و به سبک iOS می‌آیند، با نشانه‌ای که خودش را می‌کشد.';
+      'پیام‌های تایید حالا نرم و به سبک iOS می‌آیند، با نشانه‌ای که خودش را می‌کشد.';
 
   @override
   String get wnFlagsImproved =>
-      'چرخ پرچم‌ها تمیز نشسته: هیچ پرچمی لبهٔ صفحه نصف نمی‌شود، پرچم‌ها کامل دیده می‌شوند و انتخاب با فنری نرم می‌نشیند.';
+      'چرخ پرچم‌ها تمیز نشسته: هیچ پرچمی لبه صفحه نصف نمی‌شود، پرچم‌ها کامل دیده می‌شوند و انتخاب با فنری نرم می‌نشیند.';
 
   @override
   String get wnMapImproved =>
-      'نقشهٔ جهان بزرگ‌تر و واضح‌تر کشیده می‌شود: بدون قاره‌های فشرده، با ساحل‌های صاف و هالهٔ درخشان روی مقصد.';
+      'نقشه جهان بزرگ‌تر و واضح‌تر کشیده می‌شود: بدون قاره‌های فشرده، با ساحل‌های صاف و هاله درخشان روی مقصد.';
 
   @override
   String get dnsManual => 'DNS دستی';
@@ -2088,31 +2095,31 @@ class AppLocalizationsFa extends AppLocalizations {
   String get accountsCountLabel => 'حساب';
 
   @override
-  String get accountsUsageAverage => 'میانگین سهم مصرف‌شدهٔ حساب‌ها';
+  String get accountsUsageAverage => 'میانگین سهم مصرف‌شده حساب‌ها';
 
   @override
   String get wnDesignsAdded =>
-      'طرح‌های برنامه: حالا کل برنامه می‌تواند نئومورفیسم نرم یا شیشهٔ شفق را بپوشد — همهٔ صفحه‌ها، همهٔ کارت‌ها — از تنظیمات ← همگانی.';
+      'طرح‌های برنامه: حالا کل برنامه می‌تواند نئومورفیسم نرم یا شیشه شفق را بپوشد — همه صفحه‌ها، همه کارت‌ها — از تنظیمات ← همگانی.';
 
   @override
   String get wnWheelFixed =>
-      'نیمه‌پرچمِ چرخ از بین رفت: قفسهٔ زیر پرچم انتخاب‌شده یک حوضچهٔ نور است، نه پرچمی دوم، و هیچ پرچمی لبهٔ صفحه نصف نمی‌شود.';
+      'نیمه‌پرچمِ چرخ از بین رفت: قفسه زیر پرچم انتخاب‌شده یک حوضچه نور است، نه پرچمی دوم، و هیچ پرچمی لبه صفحه نصف نمی‌شود.';
 
   @override
   String get wnMapReal =>
-      'نقشهٔ جهان با مرزهای رسمی کشورها بازکشیده شد — هر ساحل، جزیره و هم‌محوری با وفاداری کامل و در تناسب واقعی.';
+      'نقشه جهان با مرزهای رسمی کشورها بازکشیده شد — هر ساحل، جزیره و هم‌محوری با وفاداری کامل و در تناسب واقعی.';
 
   @override
   String get wnGlobeAdded =>
-      'جهان حالا کره است: کرهٔ نقره‌ای به سمت کشور انتخاب‌شده می‌چرخد، یک پین نورانی و یک کارت شناور آن را نشان می‌دهند و راه‌های اتصال به سمت مراکز اصلی می‌روند.';
+      'جهان حالا کره است: کره نقره‌ای به سمت کشور انتخاب‌شده می‌چرخد، یک پین نورانی و یک کارت شناور آن را نشان می‌دهند و راه‌های اتصال به سمت مراکز اصلی می‌روند.';
 
   @override
   String get wnWheelGlowImproved =>
-      'پرچم انتخاب‌شده بزرگ‌تر در قابی شیشه‌ای با هالهٔ آبی خودش می‌ایستد، همسایه‌ها آشکارا کوچک‌ترند و نشانگرهای زیر چرخ جایتان را نشان می‌دهند.';
+      'پرچم انتخاب‌شده بزرگ‌تر در قابی شیشه‌ای با هاله آبی خودش می‌ایستد، همسایه‌ها آشکارا کوچک‌ترند و نشانگرهای زیر چرخ جایتان را نشان می‌دهند.';
 
   @override
   String get wnDesignsRemoved =>
-      'انتخاب‌گر «طرح برنامه» حذف شد: برنامه دوباره ظاهر تک‌رنگ خودش را می‌پوشد — رنگ تأکید و پوستهٔ شما سر جایشان‌اند.';
+      'انتخاب‌گر «طرح برنامه» حذف شد: برنامه دوباره ظاهر تک‌رنگ خودش را می‌پوشد — رنگ تاکید و پوسته شما سر جایشان‌اند.';
 
   @override
   String get wnDnsAdded =>
@@ -2120,15 +2127,15 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wnSmartImproved =>
-      'اتصال هوشمند حالا نشان می‌دهد شبکه چه پاسخی داد: تراکنشی که برگزیده و نسخهٔ IP که نگه داشته، زنده.';
+      'اتصال هوشمند حالا نشان می‌دهد شبکه چه پاسخی داد: تراکنشی که برگزیده و نسخه IP که نگه داشته، زنده.';
 
   @override
   String get wnProtectionImproved =>
-      'کلید قطع، وقتی پاسداری برقرار است می‌گوید و صفحهٔ برنامه‌ها نشان می‌دهد چند برنامه انتخاب کرده‌اید.';
+      'کلید قطع، وقتی پاسداری برقرار است می‌گوید و صفحه برنامه‌ها نشان می‌دهد چند برنامه انتخاب کرده‌اید.';
 
   @override
   String get wnWelcomeImproved =>
-      'صفحهٔ خوش‌آمد با سپری نفس‌کش بر شفقی روان باز می‌شود و صفحهٔ حساب‌ها ماه را در یک نگاه جمع می‌کند.';
+      'صفحه خوش‌آمد با سپری نفس‌کش بر شفقی روان باز می‌شود و صفحه حساب‌ها ماه را در یک نگاه جمع می‌کند.';
 
   @override
   String bypassAppsCount(String n) {
@@ -2143,7 +2150,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get mapStyleHint =>
-      'کرهٔ صفحهٔ اصلی، همان‌طور که انتخاب می‌کنید رنگ می‌شود. نور اتصال همان می‌ماند.';
+      'کره صفحه اصلی، همان‌طور که انتخاب می‌کنید رنگ می‌شود. نور اتصال همان می‌ماند.';
 
   @override
   String get mapSilver => 'نقره‌ای';
@@ -2161,11 +2168,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mapAurora => 'شفق';
 
   @override
-  String get batterySaver => 'ذخیرهٔ باتری';
+  String get batterySaver => 'ذخیره باتری';
 
   @override
   String get batterySaverHint =>
-      'حرکت نقشه را در حال اتصال به سکون می‌برد — نفس کره و درخشش چرخ. خود اتصال دقیقاً همان می‌ماند.';
+      'حرکت نقشه را در حال اتصال به سکون می‌برد — نفس کره و درخشش چرخ. خود اتصال دقیقا همان می‌ماند.';
 
   @override
   String get connectOnOpen => 'اتصال هنگام باز شدن برنامه';
@@ -2215,7 +2222,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn38MapStylesAdded =>
-      'پنج طرح برای نقشه: نقره‌ای، نیمه‌شب، اقیانوس، تک‌رنگ و شفق — صفحهٔ تازهٔ «ظاهر» در تنظیمات انتخابشان می‌کند، با پیش‌نمای هر یک.';
+      'پنج طرح برای نقشه: نقره‌ای، نیمه‌شب، اقیانوس، تک‌رنگ و شفق — صفحه تازه «ظاهر» در تنظیمات انتخابشان می‌کند، با پیش‌نمای هر یک.';
 
   @override
   String get wn38ZoomAdded =>
@@ -2223,7 +2230,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn38OptionsAdded =>
-      'گزینه‌های کاربردی: تونل‌های موازی برای سرعت بیشتر، سقف اتصال‌ها، ذخیرهٔ باتری، اتصال هنگام باز شدن برنامه و تشخیص کامل.';
+      'گزینه‌های کاربردی: تونل‌های موازی برای سرعت بیشتر، سقف اتصال‌ها، ذخیره باتری، اتصال هنگام باز شدن برنامه و تشخیص کامل.';
 
   @override
   String get wn38SocialAdded =>
@@ -2235,22 +2242,22 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn38EffectsImproved =>
-      'نقشه پرجزئیات‌تر خوانده می‌شود: ستاره‌ها پشت کره، شبکهٔ مختصات، نورهای خود مراکز، هاله دور لبه و سایهٔ خشکی.';
+      'نقشه پرجزئیات‌تر خوانده می‌شود: ستاره‌ها پشت کره، شبکه مختصات، نورهای خود مراکز، هاله دور لبه و سایه خشکی.';
 
   @override
   String get wn38SpeedImproved =>
-      'گزینهٔ سرعت واقعی شد: تونل‌های موازی چند اتصال را هم‌زمان باز می‌کنند و هسته ترافیک را میان‌شان می‌بخشد.';
+      'گزینه سرعت واقعی شد: تونل‌های موازی چند اتصال را هم‌زمان باز می‌کنند و هسته ترافیک را میان‌شان می‌بخشد.';
 
   @override
   String get wn38NameFixed =>
-      'نام کشور انتخاب‌شده یک بار نشان داده می‌شود — روی کارت شناور نقشه؛ نسخهٔ زیر پرچم‌ها حذف شده است.';
+      'نام کشور انتخاب‌شده یک بار نشان داده می‌شود — روی کارت شناور نقشه؛ نسخه زیر پرچم‌ها حذف شده است.';
 
   @override
   String get mapKind => 'نوع نقشه';
 
   @override
   String get mapKindHint =>
-      'جهان صفحهٔ اصلی چگونه نشان داده شود: نقشهٔ تخت مثل همیشه (پیش‌فرض)، حالت مدرن آن، زمین شب، زمین زمین‌شناسی، کرهٔ فلزی، یا زمین ماهواره‌ای. مرزها در هر حالتی همان مرزهای واقعی و رسمی‌اند.';
+      'جهان صفحه اصلی چگونه نشان داده شود: نقشه تخت مثل همیشه (پیش‌فرض)، حالت مدرن آن، زمین شب، زمین زمین‌شناسی، کره فلزی، یا زمین ماهواره‌ای. مرزها در هر حالتی همان مرزهای واقعی و رسمی‌اند.';
 
   @override
   String get mapKindClassic => 'اصلی';
@@ -2269,7 +2276,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get mapStyleGlobeHint =>
-      'رنگ‌هایی که کرهٔ سه‌بعدی می‌پوشد. ماهواره زمین خودش را دارد و نقشه‌های تخت مرکب خودشان را.';
+      'رنگ‌هایی که کره سه‌بعدی می‌پوشد. ماهواره زمین خودش را دارد و نقشه‌های تخت مرکب خودشان را.';
 
   @override
   String get aboutVersions => 'نسخه';
@@ -2279,7 +2286,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get checkUpdatesHint =>
-      'جست‌وجوی نسخهٔ تازه‌تر؛ نسخهٔ پیدا‌شده دانلود می‌شود و نصب‌کننده می‌پرسد.';
+      'جست‌وجوی نسخه تازه‌تر؛ نسخه پیدا‌شده دانلود می‌شود و نصب‌کننده می‌پرسد.';
 
   @override
   String get speedTestTitle => 'تست سرعت';
@@ -2298,10 +2305,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get speedTestHint =>
-      'یک دانلود و یک آپلود از درون تونل می‌گویند واقعاً چه چیزی حمل می‌کند. نمودار صفحهٔ خانه هم اینجا را باز می‌کند.';
+      'یک دانلود و یک آپلود از درون تونل می‌گویند واقعا چه چیزی حمل می‌کند. نمودار صفحه خانه هم اینجا را باز می‌کند.';
 
   @override
-  String get speedGraphHint => 'دقیقهٔ گذشتهٔ تونل · برای اندازه بزنید';
+  String get speedGraphHint => 'دقیقه گذشته تونل · برای اندازه بزنید';
 
   @override
   String get favoritePinned => 'سنجاق شد. برای برداشتن دوباره ممول کنید.';
@@ -2324,7 +2331,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get batteryWizardSteps =>
-      'در تنظیمات خود سازنده هم اجازهٔ اجرای خودکار بدهید و اپ را بر «بدون محدودیت» (شیائومی)، «حذف از برنامه‌های خواب» (سامسونگ) یا «اجرا دستی» (هوآوی) بگذارید.';
+      'در تنظیمات خود سازنده هم اجازه اجرای خودکار بدهید و اپ را بر «بدون محدودیت» (شیائومی)، «حذف از برنامه‌های خواب» (سامسونگ) یا «اجرا دستی» (هوآوی) بگذارید.';
 
   @override
   String get batteryWizardState =>
@@ -2346,11 +2353,32 @@ class AppLocalizationsFa extends AppLocalizations {
   String get usageRowHint => 'مصرف هر اپ چقدر بود';
 
   @override
-  String get usageGrant => 'بازکردن اجازهٔ مصرف';
+  String get usageGrant => 'بازکردن اجازه مصرف';
 
   @override
   String get usageGrantHint =>
-      'اندروید مصرف هر اپ را پشت اجازهٔ «دسترسی به مصرف» نگه می‌دارد. صفحه‌ای که دکمه باز می‌کند مال خود سیستم است؛ این اپ تنها عددها را می‌خواند.';
+      'اندروید مصرف هر اپ را پشت اجازه «دسترسی به مصرف» نگه می‌دارد. صفحه‌ای که دکمه باز می‌کند مال خود سیستم است؛ این اپ تنها عددها را می‌خواند.';
+
+  @override
+  String get usageRestrictedStepTitle => 'گام ۱ — اجازه تنظیمات محدود';
+
+  @override
+  String get usageRestrictedStepBody =>
+      'اندروید تا وقتی یک‌بار اجازه ندهید، دسترسی‌های برنامه‌هایی که بیرون از فروشگاه نصب شده‌اند را رد می‌کند. صفحه اطلاعات برنامه را باز کنید، روی منوی سه‌نقطه در بالای صفحه بزنید و «اجازه تنظیمات محدود» را انتخاب کنید.';
+
+  @override
+  String get usageAccessStepTitle => 'گام ۲ — روشن‌کردن دسترسی به مصرف';
+
+  @override
+  String get usageAccessStepBody =>
+      'در فهرستی که باز می‌شود روی Homa VPN بزنید و کلیدش را روشن کنید. همین که برگردید، صفحه خودش اجازه را می‌خواند.';
+
+  @override
+  String get usageOpenAppInfo => 'باز کردن اطلاعات برنامه';
+
+  @override
+  String get usageGrantReturn =>
+      'همین که اجازه برقرار شود، فهرست خودش باز می‌شود — صفحه هر بار که برگردید اجازه را دوباره می‌خواند.';
 
   @override
   String get usageEmpty => 'در این بازه مصرفی ثبت نشده.';
@@ -2365,6 +2393,14 @@ class AppLocalizationsFa extends AppLocalizations {
   String get usageMonth => '۳۰ روز گذشته';
 
   @override
+  String get usageTotal => 'مجموع ترافیک';
+
+  @override
+  String usageAppsCount(int count) {
+    return 'اپ‌ها: $count';
+  }
+
+  @override
   String get playProtectTitle => 'گوگل پلی پروتکت';
 
   @override
@@ -2376,7 +2412,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get smartLocationHint =>
-      'هر بار اتصال، روی سروری می‌نشیند که آزمون تأخیر خود هسته سریع‌ترین می‌خواند.';
+      'هر بار اتصال، روی سروری می‌نشیند که آزمون تاخیر خود هسته سریع‌ترین می‌خواند.';
 
   @override
   String get quicPass => 'گذر QUIC';
@@ -2448,7 +2484,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn39MapKinds =>
-      'نقشه دوباره نوع‌های خودش را دارد: نقشهٔ تخت مثل همیشه (پیش‌فرض)، کرهٔ سه‌بعدی، زمین ماهواره‌ای، و دوبعدی مدرن.';
+      'نقشه دوباره نوع‌های خودش را دارد: نقشه تخت مثل همیشه (پیش‌فرض)، کره سه‌بعدی، زمین ماهواره‌ای، و دوبعدی مدرن.';
 
   @override
   String get wn39EyeIp =>
@@ -2460,11 +2496,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn39Smart =>
-      'اتصال هوشمند کامل‌تر شد: سریع‌ترین لوکیشن با تأخیر واقعی، و گذر QUIC برای تماس‌ها و بازی‌ها.';
+      'اتصال هوشمند کامل‌تر شد: سریع‌ترین لوکیشن با تاخیر واقعی، و گذر QUIC برای تماس‌ها و بازی‌ها.';
 
   @override
   String get wn39Flight =>
-      'تغییر کشور نرم‌تر پرواز می‌کند — دوربین روی دایرهٔ بزرگ می‌نشیند — و نشانگرهای چرخ پرچم به پرچم‌ها نزدیک‌ترند.';
+      'تغییر کشور نرم‌تر پرواز می‌کند — دوربین روی دایره بزرگ می‌نشیند — و نشانگرهای چرخ پرچم به پرچم‌ها نزدیک‌ترند.';
 
   @override
   String get wn39ToastEverywhere =>
@@ -2472,7 +2508,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn39Updates =>
-      'به‌روزرسانی‌ها حافظه را تمیز نگه می‌دارند: نصب‌کننده نسخهٔ قبلی را جایگزین می‌کند و هیچ بسته‌ای جا نمی‌ماند.';
+      'به‌روزرسانی‌ها حافظه را تمیز نگه می‌دارند: نصب‌کننده نسخه قبلی را جایگزین می‌کند و هیچ بسته‌ای جا نمی‌ماند.';
 
   @override
   String get mapKindNight => 'شب';
@@ -2481,12 +2517,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mapKindTerrain => 'زمین';
 
   @override
-  String get wn40MapKindsNew =>
-      'دو حالت تازهٔ نقشه: زمین شب و زمین زمین‌شناسی.';
+  String get wn40MapKindsNew => 'دو حالت تازه نقشه: زمین شب و زمین زمین‌شناسی.';
 
   @override
   String get wn40Flight =>
-      'کرهٔ سه‌بعدی با یک چرخش نرم و روان به کشور تازه می‌رود — دیگر هیچ پرشی نیست.';
+      'کره سه‌بعدی با یک چرخش نرم و روان به کشور تازه می‌رود — دیگر هیچ پرشی نیست.';
 
   @override
   String get wn40Mercator =>
@@ -2502,10 +2537,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn40LockFixed =>
-      'قفل دکمهٔ اتصال دیگر بین حالت‌ها چشمک نمی‌زند و ناپدید نمی‌شود.';
+      'قفل دکمه اتصال دیگر بین حالت‌ها چشمک نمی‌زند و ناپدید نمی‌شود.';
 
   @override
-  String get wn40IpRemoved => 'پنجرهٔ آی‌پی روی کارت مکان حذف شد.';
+  String get wn40IpRemoved => 'پنجره آی‌پی روی کارت مکان حذف شد.';
 
   @override
   String get soundFeedback => 'جلوه‌های صوتی';
@@ -2547,7 +2582,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn41RateUnit =>
-      'سرعت با واحدی که انتخاب می‌کنید خوانده می‌شود: همان کیلوبایت بر ثانیهٔ آشنا یا مگابیت بر ثانیهٔ خود اتصال.';
+      'سرعت با واحدی که انتخاب می‌کنید خوانده می‌شود: همان کیلوبایت بر ثانیه آشنا یا مگابیت بر ثانیه خود اتصال.';
 
   @override
   String get wn41BackgroundLock =>
@@ -2555,15 +2590,15 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn41BiggerLimits =>
-      'سقف دادهٔ نشست تا ۲۵، ۵۰ یا ۱۰۰ گیگابایت بالا می‌رود.';
+      'سقف داده نشست تا ۲۵، ۵۰ یا ۱۰۰ گیگابایت بالا می‌رود.';
 
   @override
   String get wn41Motion =>
-      'حرکت‌های تازه: گرهٔ متصل نفس می‌کشد، تیک خودش را می‌کشد، واژهٔ حالت میان حالت‌هایش سُر می‌خورد، و رمز اشتباه کادر را می‌لرزاند.';
+      'حرکت‌های تازه: گره متصل نفس می‌کشد، تیک خودش را می‌کشد، واژه حالت میان حالت‌هایش سُر می‌خورد، و رمز اشتباه کادر را می‌لرزاند.';
 
   @override
   String get wn41AboutFixed =>
-      'صفحهٔ درباره مرتب نشست: دو صفحه کنار هم، هر توضیح در سطر خودش، بدون هیچ فشردگی.';
+      'صفحه درباره مرتب نشست: دو صفحه کنار هم، هر توضیح در سطر خودش، بدون هیچ فشردگی.';
 
   @override
   String get wn41HapticFixed =>
@@ -2582,11 +2617,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn42AboutFixed =>
-      'صفحهٔ درباره لوگو، نام و توضیحش را در وسط می‌نشاند و نشانی‌های تماس در هر عرضی سالم و در یک سطر می‌مانند.';
+      'صفحه درباره لوگو، نام و توضیحش را در وسط می‌نشاند و نشانی‌های تماس در هر عرضی سالم و در یک سطر می‌مانند.';
 
   @override
   String get wn42Gaming =>
-      'نیم‌رخ گیمینگ حالا واقعی است: صفحهٔ سرورها تأخیرها را هر نیم دقیقه تازه می‌سنجد و سریع‌ترین را با رنگ تأکید نشان می‌دهد.';
+      'نیم‌رخ گیمینگ حالا واقعی است: صفحه سرورها تاخیرها را هر نیم دقیقه تازه می‌سنجد و سریع‌ترین را با رنگ تاکید نشان می‌دهد.';
 
   @override
   String get avatarPhoto => 'عکس دلخواه';
@@ -2606,15 +2641,15 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn45Designs =>
-      'چهار طرح تازهٔ خانه — اورورا، نئون، غروب و مریم‌گلی — هر یک همهٔ صفحه‌ها را با پالت خودش می‌پوشاند';
+      'چهار طرح تازه خانه — اورورا، نئون، غروب و مریم‌گلی — هر یک همه صفحه‌ها را با پالت خودش می‌پوشاند';
 
   @override
   String get wn45HelloAuto =>
-      'شکافندهٔ TLS یاد گرفت: شبکه‌ای که پیوسته دست‌دادن را می‌کشد، نام را خودکار می‌بُرد و تونل می‌گذرد';
+      'شکافنده TLS یاد گرفت: شبکه‌ای که پیوسته دست‌دادن را می‌کشد، نام را خودکار می‌بُرد و تونل می‌گذرد';
 
   @override
   String get wn45RelayRace =>
-      'بازیابی رله حالا سه لبه را هم‌زمان می‌آزماید، تا شبکهٔ فیلترشده زودتر راهش را پیدا کند';
+      'بازیابی رله حالا سه لبه را هم‌زمان می‌آزماید، تا شبکه فیلترشده زودتر راهش را پیدا کند';
 
   @override
   String get wn45AccentFixed =>
@@ -2622,7 +2657,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn45WhatsNewFixed =>
-      'صفحهٔ «چه چیزی تازه» باز هم متنش را نشان می‌دهد — پیش‌تر خالی باز می‌شد';
+      'صفحه «چه چیزی تازه» باز هم متنش را نشان می‌دهد — پیش‌تر خالی باز می‌شد';
 
   @override
   String get wn46Designs =>
@@ -2642,7 +2677,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn48Bars =>
-      'نوارهای پایین دو طرح سر جایشان نشستند: دایرهٔ آبی طرح aether در فرورفتگی تب خودش می‌ایستد و دایرهٔ طرح zed دیگر روی نامِ زیرش نمی‌افتد.';
+      'نوارهای پایین دو طرح سر جایشان نشستند: دایره آبی طرح aether در فرورفتگی تب خودش می‌ایستد و دایره طرح zed دیگر روی نامِ زیرش نمی‌افتد.';
 
   @override
   String get wn48Fit =>
@@ -2650,15 +2685,15 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn48Wheel =>
-      'چرخ پرچم‌ها هر کارت را پیش از آنکه لبهٔ صفحه نصفش کند محو می‌کند، مکان پیشنهادی نشان Mozilla را در اندازه‌ای خوانا می‌پوشد، و لبهٔ جنوب نقشهٔ تخت در صفحه ذوب می‌شود، نه اینکه به یک خط ختم شود.';
+      'چرخ پرچم‌ها هر کارت را پیش از آنکه لبه صفحه نصفش کند محو می‌کند، مکان پیشنهادی نشان Mozilla را در اندازه‌ای خوانا می‌پوشد، و لبه جنوب نقشه تخت در صفحه ذوب می‌شود، نه اینکه به یک خط ختم شود.';
 
   @override
   String get wn49States =>
-      'دو طرح مرجع جزئیات خودشان را پوشیدند: کارت طرح aether نرخ‌های همین نشست را مثل کارت AetherST نشان می‌دهد، دکمهٔ پاورش با هالهٔ مرجع نفس می‌کشد و زیر انگشت می‌نشیند، و حباب طرح zed میان شکل‌های خودش دگرگون می‌شود و محتوای مرکزش با محو‌شدن جابه‌جا می‌شود.';
+      'دو طرح مرجع جزئیات خودشان را پوشیدند: کارت طرح aether نرخ‌های همین نشست را مثل کارت AetherST نشان می‌دهد، دکمه پاورش با هاله مرجع نفس می‌کشد و زیر انگشت می‌نشیند، و حباب طرح zed میان شکل‌های خودش دگرگون می‌شود و محتوای مرکزش با محو‌شدن جابه‌جا می‌شود.';
 
   @override
   String get wn49Words =>
-      'برای «در حال اتصال» حالا همه‌جا واژه‌ای هست: در حال ساخته‌شدن تونل، ریل کلید واژهٔ «در حال اتصال…» را حمل می‌کند، نشان دستگیره میان حالت‌هایش محو می‌شود و ریل با نفسِ خودِ اتصال می‌تراود — چیزی زیر انگشت ناپدید نمی‌شود.';
+      'برای «در حال اتصال» حالا همه‌جا واژه‌ای هست: در حال ساخته‌شدن تونل، ریل کلید واژه «در حال اتصال…» را حمل می‌کند، نشان دستگیره میان حالت‌هایش محو می‌شود و ریل با نفسِ خودِ اتصال می‌تراود — چیزی زیر انگشت ناپدید نمی‌شود.';
 
   @override
   String get wn49Sooner =>
@@ -2670,19 +2705,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn50Notch =>
-      'پوشش دو طرح از بهم‌ریختگی‌اش بیرون می‌آید: نوار فرورفتگی طرح aether مرکز خودِ دایره را می‌خواند، نام تبِ انتخاب‌شده در هر دو طرح جوهرِ خودِ صفحه را می‌پوشد، و هالهٔ دایره به خودِ دایره می‌ماند و دیگر نام را نمی‌شوید.';
+      'پوشش دو طرح از بهم‌ریختگی‌اش بیرون می‌آید: نوار فرورفتگی طرح aether مرکز خودِ دایره را می‌خواند، نام تبِ انتخاب‌شده در هر دو طرح جوهرِ خودِ صفحه را می‌پوشد، و هاله دایره به خودِ دایره می‌ماند و دیگر نام را نمی‌شوید.';
 
   @override
   String get wn50Cards =>
-      'خانهٔ طرح zed نرخ‌هایش را در بنتو جمع می‌کند: کارتِ نرخ به دو خانهٔ بنتو و ردیف نشست می‌پیوندد، آخرین کارت‌های صفحه صندلی داک را باز می‌گذارند، و وقتی صفحه تا پایانش می‌لغزد چیزی نصفه زیر داک نمی‌ماند.';
+      'خانه طرح zed نرخ‌هایش را در بنتو جمع می‌کند: کارتِ نرخ به دو خانه بنتو و ردیف نشست می‌پیوندد، آخرین کارت‌های صفحه صندلی داک را باز می‌گذارند، و وقتی صفحه تا پایانش می‌لغزد چیزی نصفه زیر داک نمی‌ماند.';
 
   @override
   String get wn50Veil =>
-      'نوار وضعیت پردهٔ خودش را می‌پوشد: محتوای در حال لغزش زیر ساعت محو می‌شود و با آن برخورد نمی‌کند، صفحه‌های رانده‌شدهٔ طرح zed دیگر زیر ساعت شروع نمی‌شوند، و ابزارهای شناورش از صندلی داک فاصله می‌گیرند.';
+      'نوار وضعیت پرده خودش را می‌پوشد: محتوای در حال لغزش زیر ساعت محو می‌شود و با آن برخورد نمی‌کند، صفحه‌های رانده‌شده طرح zed دیگر زیر ساعت شروع نمی‌شوند، و ابزارهای شناورش از صندلی داک فاصله می‌گیرند.';
 
   @override
   String get wn50Ping =>
-      'تراشهٔ پینگ طرح aether دوباره با یک ضربه اندازه می‌گیرد، همان‌گونه که تراشهٔ خودِ مرجع پاسخ می‌دهد.';
+      'تراشه پینگ طرح aether دوباره با یک ضربه اندازه می‌گیرد، همان‌گونه که تراشه خودِ مرجع پاسخ می‌دهد.';
 
   @override
   String get tapToChangeServer => 'برای تغییر سرور بزنید';
@@ -2693,19 +2728,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn51Zed =>
-      'خانهٔ طرح zed ساختار خودِ مرجع را پوشید: دو کارت نرخ زیر نام برنامه می‌ایستند (وقتی تونل خاموش است در صفرهایشان می‌آرمند)، واژهٔ وضعیت با چهرهٔ بزرگ display زیر گوی می‌آید، و مکان روی کارت سرور روشن بالای داک زندگی می‌کند — چیپ کوچک و نام تکراری رفته‌اند.';
+      'خانه طرح zed ساختار خودِ مرجع را پوشید: دو کارت نرخ زیر نام برنامه می‌ایستند (وقتی تونل خاموش است در صفرهایشان می‌آرمند)، واژه وضعیت با چهره بزرگ display زیر گوی می‌آید، و مکان روی کارت سرور روشن بالای داک زندگی می‌کند — چیپ کوچک و نام تکراری رفته‌اند.';
 
   @override
   String get wn51Aether =>
-      'خانهٔ طرح aether مکان را یک‌بار می‌گوید: خط نام تکراری نوار می‌آرمَد، کارت وضعیت و دکمهٔ پاور سر جایشان می‌مانند، و صفحه مثل یک ستون تمیز خوانده می‌شود.';
+      'خانه طرح aether مکان را یک‌بار می‌گوید: خط نام تکراری نوار می‌آرمَد، کارت وضعیت و دکمه پاور سر جایشان می‌مانند، و صفحه مثل یک ستون تمیز خوانده می‌شود.';
 
   @override
   String get wn51Veil =>
-      'پردهٔ ساعت یک نفس قد کشید و رنگش را سراسر باند ساعت نگه می‌دارد: محتوایی که زیرش می‌لغزد یکجا محو می‌شود و واژه‌هایش دیگر به ساعت نمی‌رسند.';
+      'پرده ساعت یک نفس قد کشید و رنگش را سراسر باند ساعت نگه می‌دارد: محتوایی که زیرش می‌لغزد یکجا محو می‌شود و واژه‌هایش دیگر به ساعت نمی‌رسند.';
 
   @override
   String get wn52Speed =>
-      'تانل دوباره با سرعتِ خود شبکه می‌دود: رابط VPN اندازهٔ بستهٔ خط (MTU ۱۵۰۰) را به‌جای اندازهٔ بزرگ‌تر سخن می‌گوید، پس دانلودها سرعت کاملشان را می‌گیرند و مکالمه‌ها پایدار می‌مانند — روی دیتای موبایل بیشتر از همه.';
+      'تانل دوباره با سرعتِ خود شبکه می‌دود: رابط VPN اندازه بسته خط (MTU ۱۵۰۰) را به‌جای اندازه بزرگ‌تر سخن می‌گوید، پس دانلودها سرعت کاملشان را می‌گیرند و مکالمه‌ها پایدار می‌مانند — روی دیتای موبایل بیشتر از همه.';
 
   @override
   String get wn52Smart =>
@@ -2713,19 +2748,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn52Motion =>
-      'سی انیمیشن تازه، در سراسر برنامه: هر صفحه و هر کارت نرم فرود می‌آید، کاشی‌های فشرده‌شده فرو می‌روند و بازمی‌گردند، نقطهٔ حالت «در حال اتصال» نفس می‌کشد، و صفحه‌های باز‌شده نرم سرازیر می‌شوند — هر یک با درخواستِ «کاهش حرکت» سیستم آرام می‌ایستند.';
+      'سی انیمیشن تازه، در سراسر برنامه: هر صفحه و هر کارت نرم فرود می‌آید، کاشی‌های فشرده‌شده فرو می‌روند و بازمی‌گردند، نقطه حالت «در حال اتصال» نفس می‌کشد، و صفحه‌های باز‌شده نرم سرازیر می‌شوند — هر یک با درخواستِ «کاهش حرکت» سیستم آرام می‌ایستند.';
 
   @override
   String get wn52Pages =>
-      'صفحه‌های باز‌شده با یک لغزش نرم می‌آیند و عنوان صفحه از لبهٔ خودش؛ وقتی تنظیمی ذخیره می‌شود، خطی آرام در بخش می‌دود.';
+      'صفحه‌های باز‌شده با یک لغزش نرم می‌آیند و عنوان صفحه از لبه خودش؛ وقتی تنظیمی ذخیره می‌شود، خطی آرام در بخش می‌دود.';
 
   @override
   String get wn56Button =>
-      'کلید کشیدنیِ اتصال واژه‌اش را در تمام مسیر نگه می‌دارد — دیگر هیچ لحظهٔ خالی میان «در حال اتصال» و «متصل شد» نیست: واژه حالا میان حالت‌هایش می‌لغزد و کم‌نور شدنِ حالت کار با یک نفس دنبال می‌شود.';
+      'کلید کشیدنیِ اتصال واژه‌اش را در تمام مسیر نگه می‌دارد — دیگر هیچ لحظه خالی میان «در حال اتصال» و «متصل شد» نیست: واژه حالا میان حالت‌هایش می‌لغزد و کم‌نور شدنِ حالت کار با یک نفس دنبال می‌شود.';
 
   @override
   String get wn56Capsule =>
-      'خانهٔ چرخ هر حالت را یک بار می‌گوید: واژهٔ وضعیتِ تکراری بالای کلید حذف شد — خودِ مسیرِ کلید آن را حمل می‌کند و صفحه یک خط آرام‌تر خوانده می‌شود.';
+      'خانه چرخ هر حالت را یک بار می‌گوید: واژه وضعیتِ تکراری بالای کلید حذف شد — خودِ مسیرِ کلید آن را حمل می‌کند و صفحه یک خط آرام‌تر خوانده می‌شود.';
 
   @override
   String get wn56Door =>
@@ -2740,10 +2775,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get designGazetteDesc =>
-      'روزنامه: سرلوحه، ستون‌های خط‌کشی‌شده و مُهر جوهر — آرامش صفحهٔ اول، با کاغذ و مرکب';
+      'روزنامه: سرلوحه، ستون‌های خط‌کشی‌شده و مُهر جوهر — آرامش صفحه اول، با کاغذ و مرکب';
 
   @override
-  String get speedTestSizesTitle => 'اندازهٔ آزمون';
+  String get speedTestSizesTitle => 'اندازه آزمون';
 
   @override
   String get wn61Gta =>
@@ -2787,7 +2822,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String gazetteEdition(int n) {
-    return 'شمارهٔ $n';
+    return 'شماره $n';
   }
 
   @override
@@ -2798,25 +2833,25 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn56Speed =>
-      'تست سرعت جان گرفت: هر لگ روی اتصال خودش و با HTTP/1.1 ساده اندازه می‌گیرد، پس آپلود با بسته‌شدن پنجرهٔ دانلود نمی‌میرد — و پنل، تأخیر مسیر، لرزش و اندازهٔ آزمون را هم می‌دهد.';
+      'تست سرعت جان گرفت: هر لگ روی اتصال خودش و با HTTP/1.1 ساده اندازه می‌گیرد، پس آپلود با بسته‌شدن پنجره دانلود نمی‌میرد — و پنل، تاخیر مسیر، لرزش و اندازه آزمون را هم می‌دهد.';
 
   @override
   String get wn56Gazette =>
-      'خانهٔ تازه: روزنامه — صفحهٔ اول با سرلوحه، ستون‌های خط‌کشی‌شده، نوار اخبار زنده و مُهر جوهر که با برقراری تونل کوبیده می‌شود.';
+      'خانه تازه: روزنامه — صفحه اول با سرلوحه، ستون‌های خط‌کشی‌شده، نوار اخبار زنده و مُهر جوهر که با برقراری تونل کوبیده می‌شود.';
 
   @override
   String get designIos => 'iOS';
 
   @override
   String get designIosDesc =>
-      'حال‌وهوای سیستم: جدول‌های گروهی، خط مویی نوار پایین، کارت وضعیت و دکمهٔ کپسولی — شفافیت به زبان خود سیستم';
+      'حال‌وهوای سیستم: جدول‌های گروهی، خط مویی نوار پایین، کارت وضعیت و دکمه کپسولی — شفافیت به زبان خود سیستم';
 
   @override
   String get gazetteSection => 'بخش';
 
   @override
   String get wn58Lock =>
-      'قفل دستگیره وقتی تونل برقرار است رنگ خودش را نگه می‌دارد: نشانه حالا سطح زیر پایش را می‌خواند — روی دستگیرهٔ روشن تیره، روی تیره سفید — پس دیگر آیکون غرق نمی‌شود.';
+      'قفل دستگیره وقتی تونل برقرار است رنگ خودش را نگه می‌دارد: نشانه حالا سطح زیر پایش را می‌خواند — روی دستگیره روشن تیره، روی تیره سفید — پس دیگر آیکون غرق نمی‌شود.';
 
   @override
   String get wn58Enter =>
@@ -2824,11 +2859,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn58Speed =>
-      'تست سرعت سبک‌تر می‌دود: پنل حداکثر ده بار در ثانیه رنگ می‌شود، عقربهٔ زمان‌سنج خطی کوتاه و روان می‌پیماید، و چهره‌های پنل به‌جای پرش، محو‌به‌م هم می‌روند.';
+      'تست سرعت سبک‌تر می‌دود: پنل حداکثر ده بار در ثانیه رنگ می‌شود، عقربه زمان‌سنج خطی کوتاه و روان می‌پیماید، و چهره‌های پنل به‌جای پرش، محو‌به‌م هم می‌روند.';
 
   @override
   String get wn58Ios =>
-      'طرح تازه: iOS — حال‌وهوای خود سیستم، از جدول‌های گروهی و خط مویی نوار پایین تا کارت وضعیت با دکمهٔ کپسولی. هر صفحه، کارت، پنجره و آیکون به زبان سیستم، در هر دو حالت.';
+      'طرح تازه: iOS — حال‌وهوای خود سیستم، از جدول‌های گروهی و خط مویی نوار پایین تا کارت وضعیت با دکمه کپسولی. هر صفحه، کارت، پنجره و آیکون به زبان سیستم، در هر دو حالت.';
 
   @override
   String get wn58Pixel =>
@@ -2836,15 +2871,15 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn58Paper =>
-      'روزنامه حالا یک روزنامهٔ کامل است: نوار بخش‌های مخصوص خودش با نشان چاپی و خط زیر عنوان، سرصفحهٔ بخش برای هر صفحهٔ جدا، و جعبهٔ کاغذی خط‌کشی‌شده برای هر گروه تنظیمات — خطوط چاپ به کل اپ رسیده است.';
+      'روزنامه حالا یک روزنامه کامل است: نوار بخش‌های مخصوص خودش با نشان چاپی و خط زیر عنوان، سرصفحه بخش برای هر صفحه جدا، و جعبه کاغذی خط‌کشی‌شده برای هر گروه تنظیمات — خطوط چاپ به کل اپ رسیده است.';
 
   @override
   String get wn59Flags =>
-      'پرچم‌ها برش مخصوص هر طرح را می‌پوشند: مدال گرد در iOS و اثیر، اسکویرکل در زد، بشقاب خط‌کشی‌شده در روزنامه، و گوشه‌های نرم درشت پیکسل — چرخ، نوار و پرچم کوچک همهٔ ردیف‌ها پیروی می‌کنند.';
+      'پرچم‌ها برش مخصوص هر طرح را می‌پوشند: مدال گرد در iOS و اثیر، اسکویرکل در زد، بشقاب خط‌کشی‌شده در روزنامه، و گوشه‌های نرم درشت پیکسل — چرخ، نوار و پرچم کوچک همه ردیف‌ها پیروی می‌کنند.';
 
   @override
   String get wn59Map =>
-      'نقشهٔ جهان با مرکب مخصوص هر طرح کشیده می‌شود: قهوه‌ای گرم کاغذ در روزنامه، خاکستری شب بنفش در زد، آبی‌خاکستری رنگی در پیکسل — جهانِ هر طرح متعلق به صفحهٔ خودش است.';
+      'نقشه جهان با مرکب مخصوص هر طرح کشیده می‌شود: قهوه‌ای گرم کاغذ در روزنامه، خاکستری شب بنفش در زد، آبی‌خاکستری رنگی در پیکسل — جهانِ هر طرح متعلق به صفحه خودش است.';
 
   @override
   String get wn59Buttons =>
@@ -2855,22 +2890,22 @@ class AppLocalizationsFa extends AppLocalizations {
       'چرخ‌ها و نوارها با فیزیک مخصوص هر طرح می‌لغزند: جهش سیستم، توقف سریع متریال، و وزن کاغذ که در برابر تاخوردن می‌ایستد.';
 
   @override
-  String get flagAllPlaces => 'همهٔ مقصدها';
+  String get flagAllPlaces => 'همه مقصدها';
 
   @override
   String get gazetteRegions => 'مقصدها';
 
   @override
   String get wn60Flags =>
-      'هر طرح حالا کشورها را به شکل خودش نشان می‌دهد: تختهٔ کاشی‌های بنتو، تراشه‌های فیلتری پیکسل، کپسول‌های گزینه‌ای اثیر، دستهٔ مدال‌های iOS، تختهٔ صفحه‌صفحه‌ای زد، و نمایهٔ مقصدهای روزنامه مثل چاپ خود روزنامه — چرخ، چرخِ خودش را نگه می‌دارد.';
+      'هر طرح حالا کشورها را به شکل خودش نشان می‌دهد: تخته کاشی‌های بنتو، تراشه‌های فیلتری پیکسل، کپسول‌های گزینه‌ای اثیر، دسته مدال‌های iOS، تخته صفحه‌صفحه‌ای زد، و نمایه مقصدهای روزنامه مثل چاپ خود روزنامه — چرخ، چرخِ خودش را نگه می‌دارد.';
 
   @override
   String get wn60Bento =>
-      'طرح بنتو کامل ایستاده: پالت گرم خودش از چینی و زغال، نور نارنجی، سکوی کاشی‌ها، سرصفحه‌های چهارگوشِ صفحه‌ها، کارت‌های رنگ‌گرفته و تختهٔ پرچم‌ها — همهٔ صفحه‌ها، در هر دو حالت.';
+      'طرح بنتو کامل ایستاده: پالت گرم خودش از چینی و زغال، نور نارنجی، سکوی کاشی‌ها، سرصفحه‌های چهارگوشِ صفحه‌ها، کارت‌های رنگ‌گرفته و تخته پرچم‌ها — همه صفحه‌ها، در هر دو حالت.';
 
   @override
   String get wn60Spacing =>
-      'خانه‌ها با یک ریتم قدم می‌زنند: نوارهای مردهٔ میان بخش‌ها رفته‌اند، کارت‌های پایانی ردیف‌هایشان را پر می‌کنند و هر فاصله با فاصله‌گذاری‌ای که طرح نگه می‌دارد نفس می‌کشد.';
+      'خانه‌ها با یک ریتم قدم می‌زنند: نوارهای مرده میان بخش‌ها رفته‌اند، کارت‌های پایانی ردیف‌هایشان را پر می‌کنند و هر فاصله با فاصله‌گذاری‌ای که طرح نگه می‌دارد نفس می‌کشد.';
 
   @override
   String get wn63Retired =>
@@ -2890,7 +2925,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn63Wheel =>
-      'چرخ اسلحه با اندازه خود بازی بازسازی شد: دایرهٔ کامل خط‌های جداکننده، برش روشن دولایه، کمان گیج شمارنده، پرشِ باز شدن، و تپش خود انتخاب';
+      'چرخ اسلحه با اندازه خود بازی بازسازی شد: دایره کامل خط‌های جداکننده، برش روشن دولایه، کمان گیج شمارنده، پرشِ باز شدن، و تپش خود انتخاب';
 
   @override
   String get wn63Ios =>
@@ -2898,19 +2933,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn64Wheel =>
-      'مدال‌های چرخ جی‌تی‌ای حالا داخل صفحه‌دل می‌نشینند — دوازده جایگاه با چیدمان خود بازی، نه مدالی روی لبه و نه کسی بیرون از لبهٔ صفحه، و هیچ دو مدالی به هم نمی‌رسند';
+      'مدال‌های چرخ جی‌تی‌ای حالا داخل صفحه‌دل می‌نشینند — دوازده جایگاه با چیدمان خود بازی، نه مدالی روی لبه و نه کسی بیرون از لبه صفحه، و هیچ دو مدالی به هم نمی‌رسند';
 
   @override
   String get wn64Glass =>
-      'چرخ شیشهٔ خود بازی را پوشید: جهان زیر صفحه‌دل نرم مات می‌شود، صفحه کمی شفاف است و درخششش در بالا جمع شده';
+      'چرخ شیشه خود بازی را پوشید: جهان زیر صفحه‌دل نرم مات می‌شود، صفحه کمی شفاف است و درخششش در بالا جمع شده';
 
   @override
   String get wn64Groups =>
-      'گروه‌های خودِ صفحهٔ اصلی iOS: جدول نشست — نشانی تونل با یک ضربه در کلیپ‌بورد — و کنش‌های سریع: تست سرعت، تنظیمات اتصال و حساب‌ها';
+      'گروه‌های خودِ صفحه اصلی iOS: جدول نشست — نشانی تونل با یک ضربه در کلیپ‌بورد — و کنش‌های سریع: تست سرعت، تنظیمات اتصال و حساب‌ها';
 
   @override
   String get wn64Headers =>
-      'سرصفحهٔ هر صفحه دوباره به اندازهٔ صفحه کشیده می‌شود — فلش بازگشت سر جایش در لبه است، نه وسط صفحه';
+      'سرصفحه هر صفحه دوباره به اندازه صفحه کشیده می‌شود — فلش بازگشت سر جایش در لبه است، نه وسط صفحه';
 
   @override
   String get wn64Pill =>
@@ -2918,7 +2953,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn64Map =>
-      'مرزهای نقشهٔ جی‌تی‌ای به لباس اول خود برگشتند — ساحل نئونش را نگه داشت و خشکی لبهٔ خطِ نازک خود را';
+      'مرزهای نقشه جی‌تی‌ای به لباس اول خود برگشتند — ساحل نئونش را نگه داشت و خشکی لبه خطِ نازک خود را';
 
   @override
   String get wn64Name =>
@@ -2930,11 +2965,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn65Tight =>
-      'خانه در همهٔ طرح‌ها جمع‌وجورتر شد: نوارهای خالی‌ای که بقیهٔ صفحه میان کارت‌ها باز می‌کرد از میان رفت — چرخ، کاشی‌ها، روزنامه، مدال‌ها و چیپ‌ها با یک نفس فاصله پشت هم می‌آیند و صفحه به‌جای کش آمدن، اسکرول می‌خورد';
+      'خانه در همه طرح‌ها جمع‌وجورتر شد: نوارهای خالی‌ای که بقیه صفحه میان کارت‌ها باز می‌کرد از میان رفت — چرخ، کاشی‌ها، روزنامه، مدال‌ها و چیپ‌ها با یک نفس فاصله پشت هم می‌آیند و صفحه به‌جای کش آمدن، اسکرول می‌خورد';
 
   @override
   String get wn65Radar =>
-      'نقشه‌ای که طرح GTA با خود می‌آورد حالا به نام خودش می‌ایستد: رادار — همان آب عمیق، شبکهٔ کهربایی و خط پویش، این بار با نام خودش در انتخابگر نقشه';
+      'نقشه‌ای که طرح GTA با خود می‌آورد حالا به نام خودش می‌ایستد: رادار — همان آب عمیق، شبکه کهربایی و خط پویش، این بار با نام خودش در انتخابگر نقشه';
 
   @override
   String get wn67Port =>
@@ -2945,102 +2980,103 @@ class AppLocalizationsFa extends AppLocalizations {
       'اتصال دوباره سر جایش است — بقیه‌ی چیزها همان‌جاست که 1.0.65 گذاشت: پنج طرح، نقشه‌ی رادار و تانلِ پایدار';
 
   @override
-  String get designUr =>
-      'URnetwork';
+  String get designUr => 'URnetwork';
 
   @override
   String get designUrDesc =>
       'چهره‌ی URnetwork: دکمه‌ی اتصال گرد، کارت مکان و پنل آمار زنده که با کشیدن بالا باز می‌شود';
 
   @override
-  String get urConnect =>
-      'اتصال';
+  String get urConnect => 'اتصال';
 
   @override
-  String get urDisconnect =>
-      'قطع اتصال';
+  String get urDisconnect => 'قطع اتصال';
 
   @override
-  String get urChangeLocation =>
-      'تغییر';
+  String get urChangeLocation => 'تغییر';
 
   @override
-  String get urStatsTitle =>
-      'آمار زنده';
+  String get urStatsTitle => 'آمار زنده';
 
   @override
-  String get urStatsHint =>
-      'بالا بکشید';
+  String get urStatsHint => 'بالا بکشید';
 
   @override
-  String get urSpeedUp =>
-      'بالا';
+  String get urSpeedUp => 'بالا';
 
   @override
-  String get urSpeedDown =>
-      'پایین';
+  String get urSpeedDown => 'پایین';
 
   @override
-  String get urSessionTime =>
-      'مدت اتصال';
+  String get urSessionTime => 'مدت اتصال';
 
   @override
-  String get urSessionData =>
-      'داده جلسه';
+  String get urSessionData => 'داده جلسه';
 
   @override
-  String get urExitLocation =>
-      'مکان خروج';
+  String get urExitLocation => 'مکان خروج';
 
   @override
-  String get urLastTest =>
-      'آخرین تست';
+  String get urLastTest => 'آخرین تست';
 
   @override
-  String get urNoData =>
-      'هنوز داده‌ای نیست';
+  String get urNoData => 'هنوز داده‌ای نیست';
 
   @override
-  String get urSectionGeneral =>
-      'عمومی';
+  String get wn68Ur =>
+      'طرح URnetwork به انتخابگر پیوست: دکمه‌ی اتصالِ گرد که نقاطش با بالا آمدن تانل جمع می‌شوند، کارت مکان و دکمه‌ی «اتصال» — از بخش ظاهر انتخابش کنید';
 
   @override
-  String get urSectionConnections =>
-      'اتصال‌ها';
+  String get wn68Stats =>
+      'لبه‌ی پایین صفحه‌ی اصلی را بالا بکشید: سرعت‌های زنده، نمودار جلسه، مکان خروج، IP و آخرین تست — چیزی که هسته از قبل نمی‌گوید نمی‌خواهد';
 
   @override
-  String get urSectionAppearance =>
-      'ظاهر';
+  String get wn68Toast =>
+      'اعلان‌های شناور افکت مات را کنار گذاشتند: یک افکت سنگین کمتر در هر اعلان، گوشی‌های ضعیف فریم‌هایشان را نگه می‌دارند';
 
   @override
-  String get urSectionAbout =>
-      'درباره';
-
-
-
-
-
-
+  String get changeUi => 'تغییر UI/UX';
 
   @override
-  String get urBatterySaverNote =>
-      'حرکت صفحه اصلی هنگام اتصال آرام می‌شود.';
+  String get urReadyToConnect => 'آماده برای اتصال';
 
   @override
-  String get urUsageTitle =>
-      'مصرف جلسه';
+  String get urConnectFailed => 'اتصال ناموفق بود';
 
   @override
-  String get urUsageTotal =>
-      'جمع';
+  String get wn69Ur =>
+      'صفحه‌ی URnetwork همان‌طور که خودش دارد منتقل شد: وجه اتصالِ مربعِ پله‌ای، ضربان «برای اتصال بزنید»، شبکه‌ی نقاط در حال ساخته شدن تانل و میدان‌های رنگی که با برقراری می‌نشینند';
 
   @override
-  String get urWhatsNew =>
-      'تازه‌ها';
+  String get wn69Stats =>
+      'کشو، هندسه‌ی اصلی را نگه می‌دارد: ردیف مکان و «اتصال» در لبه، و زیر لبه سرعت‌های زنده، اعداد جلسه، مکان خروج و آخرین تست';
 
   @override
-  String get urAboutUpdates =>
-      'برنامه و به‌روزرسانی‌ها';
+  String get urSectionGeneral => 'عمومی';
+
+  @override
+  String get urSectionConnections => 'اتصال‌ها';
+
+  @override
+  String get urSectionAppearance => 'ظاهر';
+
+  @override
+  String get urSectionAbout => 'درباره';
+
+  @override
+  String get urBatterySaverNote => 'حرکت صفحه اصلی هنگام اتصال آرام می‌شود.';
+
+  @override
+  String get urUsageTitle => 'مصرف جلسه';
+
+  @override
+  String get urUsageTotal => 'جمع';
+
+  @override
+  String get urWhatsNew => 'تازه‌ها';
+
+  @override
+  String get urAboutUpdates => 'برنامه و به‌روزرسانی‌ها';
 
   @override
   String get wn70UrNav =>
@@ -3051,32 +3087,26 @@ class AppLocalizationsFa extends AppLocalizations {
       'صفحه تنظیمات URnetwork: بخش‌ها و کارت‌ها، زبان، سبک ناوبری و نوار مصرف جلسه در کشو';
 
   @override
-  String get urQuickTitle =>
-      'گزینه‌های سریع';
+  String get urQuickTitle => 'گزینه‌های سریع';
 
   @override
-  String get urShare =>
-      'اشتراک هات‌اسپات';
+  String get urShare => 'اشتراک هات‌اسپات';
 
   @override
   String get urShareDesc =>
       'گوشی‌تان را تبدیل به دروازه کنید: دستگاه‌های روی هات‌اسپاتش می‌توانند از VPN بگذرند. هات‌اسپات را روشن کنید، دستگاه دیگر را وصل کنید، و پروکسی آن را روی نشانی زیر بگذارید.';
 
   @override
-  String get urShareProxy =>
-      'نشانی پروکسی';
+  String get urShareProxy => 'نشانی پروکسی';
 
   @override
-  String get urShareCopied =>
-      'کپی شد';
+  String get urShareCopied => 'کپی شد';
 
   @override
-  String get urShareOpenHotspot =>
-      'باز کردن تنظیمات هات‌اسپات';
+  String get urShareOpenHotspot => 'باز کردن تنظیمات هات‌اسپات';
 
   @override
-  String get urShareOn =>
-      'اشتراک روشن است — پروکسی روی هات‌اسپات پاسخ می‌دهد.';
+  String get urShareOn => 'اشتراک روشن است — پروکسی روی هات‌اسپات پاسخ می‌دهد.';
 
   @override
   String get urShareNeedsVpn =>
@@ -3084,7 +3114,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get urShareSteps =>
-  String get urShareFailed => 'اشتراک تنظیم نشد — هسته پاسخ نداد. وی‌پی‌ان را وصل کنید و دوباره بکوشید.';
       '۱. هات‌اسپات گوشی را روشن کنید\n۲. دستگاه دیگر را به هات‌اسپات وصل کنید\n۳. روی آن دستگاه، تنظیمات پروکسی شبکه وای‌فای را باز کنید و Manual را انتخاب کنید\n۴. نشانی بالا را در قسمت سرور بگذارید — همان نشانی به SOCKS5 هم پاسخ می‌دهد';
 
   @override
@@ -3112,8 +3141,12 @@ class AppLocalizationsFa extends AppLocalizations {
       'لایه‌ی مشکی میان کشوی بالا کشیده‌شده و نوار پایین حذف شد: کشو حالا خودش به نوار می‌رسد و کارت محل، کامل و سرِ جای خودش، دیگر پشت لبه پنهان نمی‌شود.';
 
   @override
+  String get wn72Settings =>
+      'برگه‌ی تنظیمات حالا همه‌ی گزینه‌ها را دارد: ردیف‌های محافظت (کلید قطع اضطراری و همیشه‌روشنِ سیستم)، اتصال هنگام روشن‌شدن گوشی و نصب خودکار به‌روزرسانی، واحد سرعت، قطع در بیکاری و محدودیت حجم، عیب‌یابی، بخش‌های شبکه و دورزدن فیلترشکن، مصرف هر اپ، و راهنمای باتری.';
+
+  @override
   String get wn73Appearance =>
-      'تنظیمات حالا بخش «ظاهر» دارد: طراحی صفحهٔ اصلی — چیدمان‌های کلاسیک و چهرهٔ URnetwork، هر یک با یک ضربه از دیگری فاصله دارد —، حالت تم، رنگ تأکید، و نوع و سبک نقشه.';
+      'تنظیمات حالا بخش «ظاهر» دارد: طراحی صفحه اصلی — چیدمان‌های کلاسیک و چهره URnetwork، هر یک با یک ضربه از دیگری فاصله دارد —، حالت تم، رنگ تاکید، و نوع و سبک نقشه.';
 
   @override
   String get wn73Notifications =>
@@ -3138,11 +3171,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get urSplitStarter => '۰ برنامه تفکیک‌شده';
 
   @override
-  String urSplitRulesCount(int count) {
+  String urSplitRulesCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '{count} قانون تقسیم',
+      other: '$count قانون تقسیم',
       one: '۱ قانون تقسیم',
     );
     return '$_temp0';
@@ -3182,16 +3215,15 @@ class AppLocalizationsFa extends AppLocalizations {
   String get urDnsBlocker => 'مسدودکننده تبلیغات و ردیاب‌ها';
 
   @override
-  String get urDnsBlockerNote => 'هر نام را با فهرست مسدود بررسی می‌کند، در کنار هر انتخاب DNS.';
+  String get urDnsBlockerNote =>
+      'هر نام را با فهرست مسدود بررسی می‌کند، در کنار هر انتخاب DNS.';
 
   @override
-  String get wn74 => 'کشوی صفحه، بخش‌های آمار خودِ اصلی را برد: نوار ترنسپورت‌ها و خانواده‌های نشانی زیر نمودار زنده، ردیف برنامه‌های تفکیک‌شده، کارت ترافیک محلی، و کارت DNS سفارشی با صفحهٔ خودش — پیش‌تنظیم‌ها، فهرست دستی، و مسدودکننده تبلیغات.';
+  String get wn74 =>
+      'کشوی صفحه، بخش‌های آمار خودِ اصلی را برد: نوار ترنسپورت‌ها و خانواده‌های نشانی زیر نمودار زنده، ردیف برنامه‌های تفکیک‌شده، کارت ترافیک محلی، و کارت DNS سفارشی با صفحه خودش — پیش‌تنظیم‌ها، فهرست دستی، و مسدودکننده تبلیغات.';
 
   @override
   String get urNotConnectedMap => 'متصل نیست';
-
-
-
 
   @override
   String get urProfile => 'حساب';
@@ -3203,150 +3235,197 @@ class AppLocalizationsFa extends AppLocalizations {
   String get urUsageAvailable => 'باقی‌مانده';
 
   @override
-  String get wn75 => 'طرح ur خانهٔ خودِ برنامه می‌شود: کپسول شیشه‌ای شناور به‌صورت پیش‌فرض ناوبری را می‌برد، با کپسول لغزان و نوار کلاسیک در کنارش در تنظیمات؛ کرهٔ زمین به کشوری می‌چرخد که تونل در آن ایستاده؛ کشوی صفحه، حساب را با نوار مصرفش نشان می‌دهد؛ و متن هر کارت کامل خوانده می‌شود، دیگر کلمه‌ای بریده نمی‌ماند.';
+  String get wn75 =>
+      'طرح ur خانه خودِ برنامه می‌شود: کپسول شیشه‌ای شناور به‌صورت پیش‌فرض ناوبری را می‌برد، با کپسول لغزان و نوار کلاسیک در کنارش در تنظیمات؛ کره زمین به کشوری می‌چرخد که تونل در آن ایستاده؛ کشوی صفحه، حساب را با نوار مصرفش نشان می‌دهد؛ و متن هر کارت کامل خوانده می‌شود، دیگر کلمه‌ای بریده نمی‌ماند.';
+
   @override
-  String get wn76Mark => 'نشان تازهٔ برنامه: کرهٔ پیکسلی — جهان روی شبکهٔ مربعی، همان‌طور که طرح ur می‌کشد، با یک پیکسل آبی در جایی که تونل ایستاده — روی آیکون لانچر، آیکون‌های رومیزی و صفحهٔ درباره.';
+  String get wn76Mark =>
+      'نشان تازه برنامه: کره پیکسلی — جهان روی شبکه مربعی، همان‌طور که طرح ur می‌کشد، با یک پیکسل آبی در جایی که تونل ایستاده — روی آیکون لانچر، آیکون‌های رومیزی و صفحه درباره.';
+
   @override
-  String get wn76Nav => 'ناوبری به نوار کلاسیک برمی‌گردد، تمیزتر از پیش: مویی صورتیِ باریک زیر لبهٔ بالای نوار به زبانهٔ انتخاب‌شده می‌لغزد. نمای‌های شناور رفته‌اند، با سطر تنظیماتشان.';
+  String get wn76Nav =>
+      'ناوبری به نوار کلاسیک برمی‌گردد، تمیزتر از پیش: مویی صورتیِ باریک زیر لبه بالای نوار به زبانه انتخاب‌شده می‌لغزد. نمای‌های شناور رفته‌اند، با سطر تنظیماتشان.';
+
   @override
-  String get wn76Button => 'دکمهٔ اتصال شکل خود را نگه می‌دارد و جزئیات می‌گیرد: شاخه‌ای نور روی لبهٔ بالای دکمه، هاله‌ای نرم زیرش، گذاری نرم میان حالت‌ها، و نقطهٔ سبز زندهٔ کنار واژه وقتی تونل برپاست.';
+  String get wn76Button =>
+      'دکمه اتصال شکل خود را نگه می‌دارد و جزئیات می‌گیرد: شاخه‌ای نور روی لبه بالای دکمه، هاله‌ای نرم زیرش، گذاری نرم میان حالت‌ها، و نقطه سبز زنده کنار واژه وقتی تونل برپاست.';
+
   @override
-  String get wn77Mark => 'آیکون رسمی برنامه برگشت: همان وردمارک روی کاشی شبش، جایی که یک نسخه کرهٔ پیکسلی ایستاده بود — روی آیکون لانچر، آیکون‌های رومیزی و مستندات.';
+  String get wn77Mark =>
+      'آیکون رسمی برنامه برگشت: همان وردمارک روی کاشی شبش، جایی که یک نسخه کره پیکسلی ایستاده بود — روی آیکون لانچر، آیکون‌های رومیزی و مستندات.';
+
   @override
-  String get wn77Notes => 'اعلان‌های برنامه دوباره مثل اعلان خوانده می‌شوند: نشان در صفحهٔ آرام خودش می‌نشیند، واژه‌ها وسط‌چین با قلم خود برنامه‌اند، و نه زیرخطی از صفحهٔ زیرین می‌لغزد نه قلمی غریبه.';
+  String get wn77Notes =>
+      'اعلان‌های برنامه دوباره مثل اعلان خوانده می‌شوند: نشان در صفحه آرام خودش می‌نشیند، واژه‌ها وسط‌چین با قلم خود برنامه‌اند، و نه زیرخطی از صفحه زیرین می‌لغزد نه قلمی غریبه.';
+
   @override
-  String get wn77Button => 'دکمهٔ اتصال همان لحظه‌ای که تونل برپا جواب می‌دهد: دیگر پشت تست تأیید منتظر نمی‌ماند. راهی که بلاک برگردد همچنان «در حال اتصال» می‌گوید.';
+  String get wn77Button =>
+      'دکمه اتصال همان لحظه‌ای که تونل برپا جواب می‌دهد: دیگر پشت تست تایید منتظر نمی‌ماند. راهی که بلاک برگردد همچنان «در حال اتصال» می‌گوید.';
+
   @override
-  String get wn77Globe => 'کرهٔ زمین حالا دوربینش را روی کشور تونل می‌برد: کشور کوچک عمیق‌تر نزدیک می‌شود، کشور پهن سر جایش می‌ماند، و وقتی تونل بخوابد دوربین برمی‌گردد بیرون.';
+  String get wn77Globe =>
+      'کره زمین حالا دوربینش را روی کشور تونل می‌برد: کشور کوچک عمیق‌تر نزدیک می‌شود، کشور پهن سر جایش می‌ماند، و وقتی تونل بخوابد دوربین برمی‌گردد بیرون.';
+
   @override
-  String get wn77Bar => 'نور نوار کلاسیک دنبال زبانهٔ انتخاب‌شده می‌رود: نوری نرم پشت آیکون می‌لغزد و آیکون در هالهٔ خودش بلند می‌شود.';
+  String get wn77Bar =>
+      'نور نوار کلاسیک دنبال زبانه انتخاب‌شده می‌رود: نوری نرم پشت آیکون می‌لغزد و آیکون در هاله خودش بلند می‌شود.';
+
   @override
-  String get wn78Globe => 'کرهٔ زمین دوباره خودش است: کرهٔ کامل، با کشورِ تونل زیر نقطهٔ حلقه‌دارش — همان زومِ عمیق که آن را به نقشه‌ای تخت بدل کرده بود، رفته است.';
+  String get wn78Globe =>
+      'کره زمین دوباره خودش است: کره کامل، با کشورِ تونل زیر نقطه حلقه‌دارش — همان زومِ عمیق که آن را به نقشه‌ای تخت بدل کرده بود، رفته است.';
+
   @override
-  String get wn78Sections => 'هر بخش از کشوی خانه با راه‌رفتن خودش می‌آید: هر کارت یکی‌یکی، با فاصله‌ای کوتاه از کارتِ بالای خود، در جایش می‌نشیند.';
+  String get wn78Sections =>
+      'هر بخش از کشوی خانه با راه‌رفتن خودش می‌آید: هر کارت یکی‌یکی، با فاصله‌ای کوتاه از کارتِ بالای خود، در جایش می‌نشیند.';
+
   @override
-  String get wn78Servers => 'صفحهٔ سرورها کارت‌های خودِ طرح را می‌پوشد: کاشی‌های نزدیک به سیاه با لبهٔ مویی، حلقهٔ صورتی دور کشورِ انتخاب‌شده، و دو انتخابِ خودکار با نشان‌های برداریِ تمیز.';
+  String get wn78Servers =>
+      'صفحه سرورها کارت‌های خودِ طرح را می‌پوشد: کاشی‌های نزدیک به سیاه با لبه مویی، حلقه صورتی دور کشورِ انتخاب‌شده، و دو انتخابِ خودکار با نشان‌های برداریِ تمیز.';
+
   @override
-  String get wn78Notes => 'اعلان‌های شناور دو نشانِ تازه گرفتند که خودشان را می‌کشند: پیکان‌های دنبال‌هم‌رفتهٔ تازه‌سازی و پیکانی که در سبد ذخیره می‌نشیند.';
+  String get wn78Notes =>
+      'اعلان‌های شناور دو نشانِ تازه گرفتند که خودشان را می‌کشند: پیکان‌های دنبال‌هم‌رفته تازه‌سازی و پیکانی که در سبد ذخیره می‌نشیند.';
+
   @override
-  String get wn78Nav => 'نور نوار نفس می‌کشد: هالهٔ جایگاهِ انتخاب‌شده برمی‌آید و آرام می‌گیرد، آیکون خطِ خود را به پرشدنش می‌سپارد، و مویی صورتی با فنر نرم می‌لغزد.';
+  String get wn78Nav =>
+      'نور نوار نفس می‌کشد: هاله جایگاهِ انتخاب‌شده برمی‌آید و آرام می‌گیرد، آیکون خطِ خود را به پرشدنش می‌سپارد، و مویی صورتی با فنر نرم می‌لغزد.';
+
   @override
   String get urWifiGuard => 'نگهبان وای‌فای';
+
   @override
-  String get urWifiGuardDesc => 'تونل از شبکه‌های خودِ گوشی پیروی می‌کند: آنجا که شما اجازه داده‌اید خودش وصل می‌شود، و روی شبکه‌های مطمئن شما کنار می‌کشد.';
+  String get urWifiGuardDesc =>
+      'تونل از شبکه‌های خودِ گوشی پیروی می‌کند: آنجا که شما اجازه داده‌اید خودش وصل می‌شود، و روی شبکه‌های مطمئن شما کنار می‌کشد.';
+
   @override
-  String get urWifiGuardNow => 'شبکهٔ همین حالا';
+  String get urWifiGuardNow => 'شبکه همین حالا';
+
   @override
-  String get urWifiGuardNetCell => 'دادهٔ همراه';
+  String get urWifiGuardNetCell => 'داده همراه';
+
   @override
   String get urWifiGuardHidden => 'نام را سیستم پنهان کرده';
+
   @override
   String get urWifiGuardTunnelOn => 'تونل روشن';
+
   @override
   String get urWifiGuardTunnelOff => 'تونل خاموش';
+
   @override
   String get urWifiGuardWillConnect => 'نگهبان همین‌جا خودش وصل می‌شود.';
+
   @override
   String get urWifiGuardOn => 'تونل همین‌جا برقرار است.';
+
   @override
   String get urWifiGuardLeaving => 'نگهبان تونل را همین‌جا خاموش می‌کند.';
+
   @override
   String get urWifiGuardStaysOff => 'تونل از این شبکه فاصله می‌گیرد.';
+
   @override
   String get urWifiGuardIdle => 'هیچ قاعده‌ای این‌جا کاری نمی‌خواهد.';
+
   @override
   String get urWifiGuardRules => 'قاعده‌ها';
+
   @override
   String get urWifiRuleWifi => 'وصل شدن روی وای‌فای';
+
   @override
-  String get urWifiRuleWifiHint => 'وقتی گوشی به وای‌فایِ مطمئن‌نشده‌ای می‌رسد، تونل خودش بالا می‌آید.';
+  String get urWifiRuleWifiHint =>
+      'وقتی گوشی به وای‌فایِ مطمئن‌نشده‌ای می‌رسد، تونل خودش بالا می‌آید.';
+
   @override
-  String get urWifiRuleCell => 'وصل شدن روی دادهٔ همراه';
+  String get urWifiRuleCell => 'وصل شدن روی داده همراه';
+
   @override
-  String get urWifiRuleCellHint => 'وقتی گوشی به دادهٔ همراه برمی‌گردد، تونل خودش بالا می‌آید.';
+  String get urWifiRuleCellHint =>
+      'وقتی گوشی به داده همراه برمی‌گردد، تونل خودش بالا می‌آید.';
+
   @override
   String get urWifiRuleLeave => 'کنار کشیدن روی شبکه‌های مطمئن';
+
   @override
-  String get urWifiRuleLeaveHint => 'روی شبکه‌ای که پایین نشانِ «مطمئن» خورده، تونل کنار می‌کشد — خانه، خانه است.';
+  String get urWifiRuleLeaveHint =>
+      'روی شبکه‌ای که پایین نشانِ «مطمئن» خورده، تونل کنار می‌کشد — خانه، خانه است.';
+
   @override
   String get urWifiGuardTrusted => 'شبکه‌های مطمئن';
+
   @override
-  String get urWifiGuardTrustedEmpty => 'هنوز شبکه‌ای مطمئن نشده. به وای‌فایِ مورد اعتمادتان وصل شوید و همین‌جا نشانش دهید.';
+  String get urWifiGuardTrustedEmpty =>
+      'هنوز شبکه‌ای مطمئن نشده. به وای‌فایِ مورد اعتمادتان وصل شوید و همین‌جا نشانش دهید.';
+
   @override
   String get urWifiGuardAdd => 'این شبکه مطمئن است';
+
   @override
-  String get urWifiGuardLocation => 'اندروید نام شبکه را تا وقتی مجوز مکان نباشد پنهان می‌کند — نگهبان برای شناختن شبکه‌ها به آن نیاز دارد. مکان هرگز خوانده نمی‌شود.';
+  String get urWifiGuardLocation =>
+      'اندروید نام شبکه را تا وقتی مجوز مکان نباشد پنهان می‌کند — نگهبان برای شناختن شبکه‌ها به آن نیاز دارد. مکان هرگز خوانده نمی‌شود.';
+
   @override
-  String get urWifiGuardAllow => 'اجازهٔ مکان';
-  String get urWifiGuardLocationOff => 'اجازه هست، اما سرویس‌های موقعیت مکانی سیستم خاموش‌اند — اندروید نام وای‌فای را تا روشن‌شدن آن‌ها پنهان می‌کند. موقعیت را روشن کنید و برگردید.';
+  String get urWifiGuardAllow => 'اجازه مکان';
+
+  @override
+  String get urWifiGuardNote =>
+      'نگهبان وقتی گوش می‌دهد که برنامه زنده است: با تونلِ روشن همیشه بیدار است، و با تونلِ خاموش تا وقتی برنامه باز است یا در کارهای اخیر مانده جواب می‌دهد. باز شدن دوباره برنامه، قاعده‌ها را روی شبکه فعلی به کار می‌بندد. خاموش‌کردنِ دستی از خود برنامه، نیم‌ساعت قواعدِ وصل‌شدن را روی همان شبکه آرام نگه می‌دارد.';
+
+  @override
+  String get wn79Guard =>
+      'نگهبان وای‌فای: تونل از شبکه‌های خودِ گوشی پیروی می‌کند — روی وای‌فایِ نشان‌نخورده خودش وصل می‌شود، روی داده همراه به خواست شما بالا می‌آید، و روی شبکه‌های مطمئن کنار می‌کشد.';
+
+  @override
+  String get wn79Nav =>
+      'نوار می‌راند: موی انتخاب مثل یک ستاره دنباله‌دار از جایگاهش راه می‌افتد — روبانی صورتی که با مسیر کش می‌آید و به‌شکل موی آرامش فرود می‌آید — زبانه خانه نقطه خودِ تونل را می‌گوید (سبز وقتی نشست برقرار است، کهربایی وقتی در راه است)، و صفحه‌ها حالا از سمتی می‌آیند که انگشت انتخاب کرده.';
+
+  @override
+  String get wn80Charts =>
+      'نمودارهای نشست دوباره حرکت می‌کنند: پنجره ارسال‌و‌دریافت و نمودار خودِ ترافیک مستقیم حالا با ثانیه‌ها پیش می‌روند، در حالی که در فریم اولشان می‌ایستادند.';
+
+  @override
+  String get wn80Home =>
+      'خانه سبک‌تر می‌خوانَد و نرم‌تر می‌راند: نقطه وضعیت وقتی اتصال در راه است نفس می‌کشد، نرخ‌های زنده میان تیک‌هایشان سُر می‌خورند، نوار سهمیه به جای خودش می‌رود، نمودارها پرشدگیِ محوشونده با لبه‌ای روشن می‌پوشند، و هر صفحه با یک حرکت نرم باز می‌شود.';
+
+  @override
+  String get wn81Fixes =>
+      'راهنمای باتری و مصرف هر اپ حالا برگشت را می‌شنوند: اجازه را بدهید، برگردید، و صفحه همان دم می‌گوید — دیگر نیازی به بستن و بازکردن صفحه نیست. صفحه لاگ هم وقتی هسته دور است به‌جای جعبه خالی حالت را می‌گوید، خط‌های آخر نشست را نگه می‌دارد، و از گوشی می‌شود لاگ را یک‌جا هم‌رسانی کرد.';
+
+  @override
+  String get wn81Nav =>
+      'نوار صاحب جرقه فرود شد: وقتی دنباله انتخاب به صندلی برگزیده می‌رسد، حلقه‌ای کوچک با پرتوهایش باز می‌شود و محو می‌شود. و در زبان‌های راست‌به‌چپ دنباله حالا زیر صندلی‌ای فرود می‌آید که انگشت واقعا انتخاب کرده — موی و نور آنجا با هم ناهم‌نظر بودند.';
+
+  @override
+  String get wn81About =>
+      'صفحه درباره لباس اتاق خودش را پوشید: لوگو داخل حلقه‌ای به رنگ خود تم نفس می‌کشد، نام به صدای نمایش می‌خواند، نسخه یک چیپ نشسته، و یادداشت Play Protect پشت سپری از خودش ایستاده.';
+
+  @override
+  String get wn81Font =>
+      'واژه‌ها صدای تازه‌ای پوشیدند: Rubik با صدای گردش، زبان‌های لاتین و روسی را می‌برد، و Lalezar — صدای پوستر — تیترهای فارسی و عربی را. هر زبان همچنان سر‌به‌سر در صدایی می‌خواند که خود برنامه همراه دارد.';
+
+  @override
+  String get urShareFailed =>
+      'اشتراک تنظیم نشد — هسته پاسخ نداد. وی‌پی‌ان را وصل کنید و دوباره بکوشید.';
+
+  @override
+  String get urWifiGuardLocationOff =>
+      'اجازه هست، اما سرویس‌های موقعیت مکانی سیستم خاموش‌اند — اندروید نام وای‌فای را تا روشن‌شدن آن‌ها پنهان می‌کند. موقعیت را روشن کنید و برگردید.';
+
+  @override
   String get urWifiGuardOpenLocation => 'تنظیمات موقعیت مکانی';
-  @override
-  String get urWifiGuardNote => 'نگهبان وقتی گوش می‌دهد که برنامه زنده است: با تونلِ روشن همیشه بیدار است، و با تونلِ خاموش تا وقتی برنامه باز است یا در کارهای اخیر مانده جواب می‌دهد. باز شدن دوبارهٔ برنامه، قاعده‌ها را روی شبکهٔ فعلی به کار می‌بندد. خاموش‌کردنِ دستی از خود برنامه، نیم‌ساعت قواعدِ وصل‌شدن را روی همان شبکه آرام نگه می‌دارد.';
-  @override
-  String get wn79Guard => 'نگهبان وای‌فای: تونل از شبکه‌های خودِ گوشی پیروی می‌کند — روی وای‌فایِ نشان‌نخورده خودش وصل می‌شود، روی دادهٔ همراه به خواست شما بالا می‌آید، و روی شبکه‌های مطمئن کنار می‌کشد.';
-  @override
-  String get wn79Nav => 'نوار می‌راند: موی انتخاب مثل یک ستارهٔ دنباله‌دار از جایگاهش راه می‌افتد — روبانی صورتی که با مسیر کش می‌آید و به‌شکل موی آرامش فرود می‌آید — زبانهٔ خانه نقطهٔ خودِ تونل را می‌گوید (سبز وقتی نشست برقرار است، کهربایی وقتی در راه است)، و صفحه‌ها حالا از سمتی می‌آیند که انگشت انتخاب کرده.';
-  @override
-  String get wn80Charts => 'نمودارهای نشست دوباره حرکت می‌کنند: پنجرهٔ ارسال‌و‌دریافت و نمودار خودِ ترافیک مستقیم حالا با ثانیه‌ها پیش می‌روند، در حالی که در فریم اولشان می‌ایستادند.';
-  @override
-  String get wn80Home => 'خانه سبک‌تر می‌خوانَد و نرم‌تر می‌راند: نقطهٔ وضعیت وقتی اتصال در راه است نفس می‌کشد، نرخ‌های زنده میان تیک‌هایشان سُر می‌خورند، نوار سهمیه به جای خودش می‌رود، نمودارها پرشدگیِ محوشونده با لبه‌ای روشن می‌پوشند، و هر صفحه با یک حرکت نرم باز می‌شود.';,
-  @override
-  String get logsCoreOff => 'هسته پاسخ نمی‌دهد — گزارش هسته فقط وقتی تونل روشن است زنده است. خط‌های آخر همین نشست نشان داده می‌شود.';
-  @override
-  String get logsShare => 'هم‌رسانی';
-  @override
-  String get usageTotal => 'مجموع ترافیک';
-  @override
-  String usageAppsCount(int count) {
-    return 'اپ‌ها: $count';
-  }
-  @override
-  String get wn81Fixes => 'راهنمای باتری و مصرف هر اپ حالا برگشت را می‌شنوند: اجازه را بدهید، برگردید، و صفحه همان دم می‌گوید — دیگر نیازی به بستن و بازکردن صفحه نیست. صفحهٔ لاگ هم وقتی هسته دور است به‌جای جعبهٔ خالی حالت را می‌گوید، خط‌های آخر نشست را نگه می‌دارد، و از گوشی می‌شود لاگ را یک‌جا هم‌رسانی کرد.';
-  @override
-  String get wn81Nav => 'نوار صاحب جرقهٔ فرود شد: وقتی دنبالهٔ انتخاب به صندلی برگزیده می‌رسد، حلقه‌ای کوچک با پرتوهایش باز می‌شود و محو می‌شود. و در زبان‌های راست‌به‌چپ دنباله حالا زیر صندلی‌ای فرود می‌آید که انگشت واقعاً انتخاب کرده — موی و نور آنجا با هم ناهم‌نظر بودند.';
-  @override
-  String get wn81About => 'صفحهٔ درباره لباس اتاق خودش را پوشید: لوگو داخل حلقه‌ای به رنگ خود تم نفس می‌کشد، نام به صدای نمایش می‌خواند، نسخه یک چیپ نشسته، و یادداشت Play Protect پشت سپری از خودش ایستاده.';
-  @override
-  String get wn81Font => 'واژه‌ها صدای تازه‌ای پوشیدند: Rubik با صدای گردش، زبان‌های لاتین و روسی را می‌برد، و Lalezar — صدای پوستر — تیترهای فارسی و عربی را. هر زبان همچنان سر‌به‌سر در صدایی می‌خواند که خود برنامه همراه دارد.';
-  String get wn82Fixes => 'صفحهٔ استفاده حالا در لیست خود سیستم می‌ایستد: مانیفست اجازهٔ دسترسی استفاده را اعلان می‌کند، پس اپ در «اپ‌های با دسترسی استفاده» دیده می‌شود و کلیدش بالاخره روشن می‌شود. اشتراک هات‌اسپات و نگهبان وای‌فای به‌جای متن استثناها با کلمه‌ها حرف می‌زنند، و نگهبان وقتی نام وای‌فای پشت سرویس‌های موقعیت پنهان است، درِ آن‌ها را هم می‌آورد.';
-  String get wn82Improved => 'صفحهٔ درباره چیدمان خودِ سازنده را پوشید: واژه‌نگاره روی کاشی سفیدش — حلقهٔ هاله رفت — نام، چیپ نسخه و یادداشت در یک ستون تمیز. ناوبری حالا شناور است: داکی بر فراز پای صفحه، و صندلی برگزیده حلقه‌ای از گرادیان خود اپ بر تن دارد.';
-  String get wn82Added => 'حالت روشن به همهٔ صفحات می‌رسد: روزِ طراحی ur همان شبِ آن است که بر کاغذ بازخوانی شده — کارت‌های سفید روی زمینِ رنگ‌پریده، همان صورتی و آبی که به‌اندازهٔ کافی عمیق‌تر شده‌اند تا خوانا بمانند. انتخاب Light در تنظیمات تم حالا همان کاری را می‌کند که می‌گوید.';
 
   @override
-  String get wn72Settings =>
-      'برگه‌ی تنظیمات حالا همه‌ی گزینه‌ها را دارد: ردیف‌های محافظت (کلید قطع اضطراری و همیشه‌روشنِ سیستم)، اتصال هنگام روشن‌شدن گوشی و نصب خودکار به‌روزرسانی، واحد سرعت، قطع در بیکاری و محدودیت حجم، عیب‌یابی، بخش‌های شبکه و دورزدن فیلترشکن، مصرف هر اپ، و راهنمای باتری.';
+  String get wn82Fixes =>
+      'صفحه استفاده حالا در لیست خود سیستم می‌ایستد: مانیفست اجازه دسترسی استفاده را اعلان می‌کند، پس اپ در «اپ‌های با دسترسی استفاده» دیده می‌شود و کلیدش بالاخره روشن می‌شود. اشتراک هات‌اسپات و نگهبان وای‌فای به‌جای متن استثناها با کلمه‌ها حرف می‌زنند، و نگهبان وقتی نام وای‌فای پشت سرویس‌های موقعیت پنهان است، درِ آن‌ها را هم می‌آورد. صفحه استفاده حالا راهنمای گام‌به‌گام خودش را دارد — دیوار «تنظیمات محدود» اندروید برای اپ‌های بیرون از فروشگاه با دو گام روشن رد می‌شود و درهای سیستم یک لمس فاصله دارند. یادداشت‌های نگهبان وای‌فای در تمام عرض کارت خوانده می‌شوند نه در ستونی فشرده، حلقه انتخاب نوار میان صندلی‌ها سفر می‌کند و برگه خانه از آن فاصله می‌گیرد، و صفحه درباره هر چیز را در یک کارت آرام می‌بیند.';
 
   @override
-  String get changeUi =>
-      'تغییر UI/UX';
+  String get wn82Improved =>
+      'صفحه درباره چیدمان خودِ سازنده را پوشید: واژه‌نگاره روی کاشی سفیدش — حلقه هاله رفت — نام، چیپ نسخه و یادداشت در یک ستون تمیز. ناوبری حالا شناور است: داکی بر فراز پای صفحه، و صندلی برگزیده حلقه‌ای از گرادیان خود اپ بر تن دارد.';
 
   @override
-  String get wn68Toast =>
-      'اعلان‌های شناور افکت مات را کنار گذاشتند: یک افکت سنگین کمتر در هر اعلان، گوشی‌های ضعیف فریم‌هایشان را نگه می‌دارند';
-
-  @override
-  String get urReadyToConnect =>
-      'آماده برای اتصال';
-
-  @override
-  String get urConnectFailed =>
-      'اتصال ناموفق بود';
-
-  @override
-  String get wn69Ur =>
-      'صفحه‌ی URnetwork همان‌طور که خودش دارد منتقل شد: وجه اتصالِ مربعِ پله‌ای، ضربان «برای اتصال بزنید»، شبکه‌ی نقاط در حال ساخته شدن تانل و میدان‌های رنگی که با برقراری می‌نشینند';
-
-  @override
-  String get wn69Stats =>
-      'کشو، هندسه‌ی اصلی را نگه می‌دارد: ردیف مکان و «اتصال» در لبه، و زیر لبه سرعت‌های زنده، اعداد جلسه، مکان خروج و آخرین تست';
-
-  @override
-  String get wn68Stats =>
-      'لبه‌ی پایین صفحه‌ی اصلی را بالا بکشید: سرعت‌های زنده، نمودار جلسه، مکان خروج، IP و آخرین تست — چیزی که هسته از قبل نمی‌گوید نمی‌خواهد';
-
-  @override
-  String get wn68Ur =>
-      'طرح URnetwork به انتخابگر پیوست: دکمه‌ی اتصالِ گرد که نقاطش با بالا آمدن تانل جمع می‌شوند، کارت مکان و دکمه‌ی «اتصال» — از بخش ظاهر انتخابش کنید';
+  String get wn82Added =>
+      'حالت روشن به همه صفحات می‌رسد: روزِ طراحی ur همان شبِ آن است که بر کاغذ بازخوانی شده — کارت‌های سفید روی زمینِ رنگ‌پریده، همان صورتی و آبی که به‌اندازه کافی عمیق‌تر شده‌اند تا خوانا بمانند. انتخاب Light در تنظیمات تم حالا همان کاری را می‌کند که می‌گوید.';
 
   @override
   String get urShareHint => 'تونل را به دستگاه‌های روی هات‌اسپات برسانید';
@@ -3372,4 +3451,272 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get urShareSend => 'فرستادن نشانی';
+
+  @override
+  String get accountsGuideUnlimited =>
+      'حجم ماهانه حساب‌های Firefox در حال حاضر نامحدود است.';
+
+  @override
+  String get delayFromLastTest => 'از تست قبلی';
+
+  @override
+  String get signInDns =>
+      'DNS جواب نداد. در تنظیمات، DNS سیستم را روشن کنید یا تنظیمات را به حالت پیش‌فرض برگردانید.';
+
+  @override
+  String get settingsNoMatch => 'چیزی پیدا نشد';
+
+  @override
+  String get noLocationAnswered =>
+      'سرورها روی این اینترنت فیلتر هستند. در صفحه اصلی دکمه اتصال را بزنید؛ برنامه خودش راه دور زدن فیلتر را پیدا می‌کند. بعد دوباره تست کنید.';
+
+  @override
+  String get dataUsage => 'مصرف داده';
+
+  @override
+  String get usageYesterday => 'دیروز';
+
+  @override
+  String get usageNone => 'هنوز مصرفی ثبت نشده است.';
+
+  @override
+  String get usageDown => 'دانلود';
+
+  @override
+  String get usageUp => 'آپلود';
+
+  @override
+  String get usageVpn => 'ترافیک VPN';
+
+  @override
+  String get usageDirect => 'ترافیک مستقیم';
+
+  @override
+  String get usageReset => 'ریست مصرف داده';
+
+  @override
+  String get usageResetTitle => 'ریست مصرف داده';
+
+  @override
+  String get usageResetBody =>
+      'آمار مصرف همه روزها پاک می‌شود و قابل برگشت نیست.';
+
+  @override
+  String get usageResetConfirm => 'ریست';
+
+  @override
+  String get usageAll => 'همه';
+
+  @override
+  String usagePage(int page, int pages) {
+    return 'صفحه $page از $pages';
+  }
+
+  @override
+  String get usageNewer => 'روزهای جدیدتر';
+
+  @override
+  String get usageOlder => 'روزهای قدیمی‌تر';
+
+  @override
+  String delayProgress(int done, int total) {
+    return '$done از $total تست شد';
+  }
+
+  @override
+  String get stopDelayTest => 'توقف';
+
+  @override
+  String get showAppModeSwitch => 'تغییر سریع حالت VPN';
+
+  @override
+  String get autostartShowsWindow => 'نمایش پنجره برنامه';
+
+  @override
+  String get monthlyData => 'حجم';
+
+  @override
+  String get appClipboardImport => 'وارد کردن از کلیپ‌بورد';
+
+  @override
+  String get appClipboardExport => 'کپی در کلیپ‌بورد';
+
+  @override
+  String get appClipboardUnavailable => 'دسترسی به کلیپ‌بورد ممکن نبود.';
+
+  @override
+  String get appClipboardNoMatches =>
+      'نام‌های بسته در کلیپ‌بورد با هیچ برنامه نصب‌شده‌ای مطابقت ندارند.';
+
+  @override
+  String get appClipboardMerge => 'ادغام';
+
+  @override
+  String get appClipboardReplace => 'جایگزینی';
+
+  @override
+  String appClipboardImportPrompt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count برنامه نصب‌شده پیدا شد.',
+    );
+    return '$_temp0 به فهرست فعلی اضافه شوند یا جای آن را بگیرند؟';
+  }
+
+  @override
+  String appClipboardImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count برنامه وارد شد.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نام بسته کپی شد.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modeAllApps => 'تمام برنامه‌ها';
+
+  @override
+  String get modeAllAppsHint => 'عبور تمام برنامه‌ها از VPN';
+
+  @override
+  String get modeSelectedApps => 'برنامه‌های انتخابی';
+
+  @override
+  String get modeSelectedAppsHint => 'فقط برنامه‌های انتخاب‌شده';
+
+  @override
+  String selectedAppsCount(String count) {
+    return 'برنامه‌های انتخاب‌شده  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn => 'کل ترافیک گوشی از VPN عبور می‌کند.';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint =>
+      'وقتی موزیلا در اینترنت شما مسدود شده باشد، اتصال از طریق WARP کلودفلر برقرار می‌شود.';
+
+  @override
+  String get warpUnavailable => 'WARP در این نسخه نیست.';
+
+  @override
+  String get warpServer => 'سرور WARP';
+
+  @override
+  String get warpSitesSee => 'کشوری که سایت‌ها می‌بینند';
+
+  @override
+  String get warpLog => 'لاگ WARP';
+
+  @override
+  String get warpHelped => 'با کمک WARP وصل شد';
+
+  @override
+  String get warpNetwork => 'اینترنت شما';
+
+  @override
+  String get warpTest => 'تست WARP';
+
+  @override
+  String get warpTesting => 'در حال تست…';
+
+  @override
+  String get warpTestFailed => 'کار نکرد';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'خروجی خود WARP';
+
+  @override
+  String get warpLogCopy => 'کپی لاگ';
+
+  @override
+  String get warpLogClear => 'پاک کردن لاگ';
+
+  @override
+  String get warpPath => 'مسیر اتصال';
+
+  @override
+  String get warpOnlyWarnTitle => 'فقط WARP روشن شود؟';
+
+  @override
+  String get warpOnlyWarn =>
+      'از موزیلا استفاده نمی‌شود و همه کانکشن‌ها از WARP می‌روند. مطمئن هستید؟';
+
+  @override
+  String get warpOnlyConfirm => 'روشن شود';
+
+  @override
+  String get failWarp => 'WARP در حال پیدا کردن راه اتصال است. لطفا صبر کنید.';
+
+  @override
+  String get upstreamProxyTest => 'تست';
+
+  @override
+  String get upstreamProxyWorks => 'پروکسی کار می‌کند';
+
+  @override
+  String get upstreamProxyNoAnswer =>
+      'از این پروکسی جوابی نیامد. آدرس، پورت و نام کاربری و رمز را بررسی کنید.';
+
+  @override
+  String get warpMode => 'حالت WARP';
+
+  @override
+  String get warpModeAuto => 'خودکار';
+
+  @override
+  String get warpModeAutoHint =>
+      'اول مستقیم به موزیلا وصل می‌شود؛ اگر نشد، از WARP.';
+
+  @override
+  String get warpModeAlways => 'همیشه از WARP';
+
+  @override
+  String get warpModeAlwaysHint => 'اتصال به موزیلا همیشه از WARP می‌گذرد.';
+
+  @override
+  String get warpModeOnly => 'فقط WARP';
+
+  @override
+  String get warpModeOnlyHint => 'موزیلا کنار می‌رود و همه چیز از WARP می‌رود.';
+
+  @override
+  String get warpModeOff => 'خاموش';
+
+  @override
+  String get warpModeOffHint => 'از WARP استفاده نمی‌شود.';
+
+  @override
+  String get failWarpGaveUp => 'WARP وصل نشد. دوباره امتحان کنید.';
+
+  @override
+  String get resetSettings => 'تنظیم مجدد به حالت پیش‌فرض';
+
+  @override
+  String get resetSettingsText =>
+      'آیا مطمئن هستید که می‌خواهید به تنظیمات پیش‌فرض برگردید؟';
+
+  @override
+  String get reset => 'تنظیم مجدد';
+
+  @override
+  String get resetSettingsDone => 'تنظیمات به حالت پیش‌فرض برگشت';
 }

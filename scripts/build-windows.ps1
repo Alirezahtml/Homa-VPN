@@ -70,12 +70,34 @@ try {
     $env:APP_VERSION = $version
     go generate ./cmd/arman-vpn-core
     if ($LASTEXITCODE -ne 0) { throw 'go generate failed' }
-    $ldflags = "-s -w -X github.com/Alirezahtml/Homa-VPN/core/internal/version.Current=$version"
-    if ($public) { $ldflags += " -X github.com/Alirezahtml/Homa-VPN/core/internal/signing.Key=$public" }
-    go build -trimpath -ldflags $ldflags -o "$out\core\arman-vpn-core.exe" ./cmd/arman-vpn-core
+    $ldflags = "-s -w -X github.com/armanlife/arman-vpn-client/core/internal/version.Current=$version"
+    if ($public) { $ldflags += " -X github.com/armanlife/arman-vpn-client/core/internal/signing.Key=$public" }
+    # Optional local build settings (scripts\build-local.ps1), for a machine
+    # that is set up to add its own. Without that file the ordinary client is
+    # built, which is what this repository's sources make on their own.
+    $local = @{ Tags = @(); Ldflags = '' }
+    if (Test-Path "$PSScriptRoot\build-local.ps1") {
+        $local = & "$PSScriptRoot\build-local.ps1"
+    }
+    $ldflags += $local.Ldflags
+    if ($local.Tags.Count -gt 0) {
+        go build -trimpath -tags ($local.Tags -join ',') -ldflags $ldflags -o "$out\core\arman-vpn-core.exe" ./cmd/arman-vpn-core
+    } else {
+        go build -trimpath -ldflags $ldflags -o "$out\core\arman-vpn-core.exe" ./cmd/arman-vpn-core
+    }
     if ($LASTEXITCODE -ne 0) { throw 'go build failed' }
     & "$PSScriptRoot\build-windows-tun.ps1" -Version $version -Out "$out\core" -PublicKey $public
 } finally { Pop-Location }
+
+# The WARP engine (core/internal/warp), when this checkout has it:
+# third_party\aether\windows-x64\aether.exe, which CI builds and a local
+# build may put there. Without it the build has no WARP.
+$warpEngine = "$root\third_party\aether\windows-x64\aether.exe"
+if (Test-Path $warpEngine) {
+    Copy-Item $warpEngine "$out\core\aether.exe" -Force
+} else {
+    Write-Host "No WARP engine at $warpEngine; the build has no WARP"
+}
 
 # A clean copy named as the user sees it, for the zip and the installer.
 $stage = "$root\dist\.stage-$version"

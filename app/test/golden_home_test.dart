@@ -15,7 +15,7 @@ import 'dart:io' show Platform;
 import 'package:arman_vpn/app_settings.dart';
 import 'package:arman_vpn/core/core_controller.dart';
 import 'package:arman_vpn/ui/app.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 

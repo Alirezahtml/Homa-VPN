@@ -3,7 +3,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 
@@ -435,6 +435,12 @@ class _DesktopHome extends StatelessWidget {
     final failure = failing ? failureText(l, proxy, test) : null;
     // The last connect was given up: why, until the next one.
     final gaveUp = !on && status.connectFailure.isNotEmpty;
+    // WARP still looking is a wait; a connect through it that was given
+    // up is said as such.
+    final warpWait = !noNetwork && failure?.code == Failure.warp;
+    final warpBusy = on && !noNetwork && status.warpSearching;
+    // WARP still looking is a wait; a connect through it that was given
+    // up is said as such.
     final connected = on && _running && !confirming;
     final accent = _accent(p);
     final ip = !showIp
@@ -530,6 +536,15 @@ class _DesktopHome extends StatelessWidget {
                 ),
             ],
           )
+        else if (warpBusy)
+          // WARP coming up, or looking for a new tunnel: a wait, said
+          // before any test fails.
+          _ProblemBox(
+            text: l.failWarp,
+            color: warpOrange,
+            icon: Icons.hourglass_top_rounded,
+            tooltip: '',
+          )
         else if (failing || noNetwork || gaveUp)
           // Not connecting stands out from the ordinary hints.
           _ProblemBox(
@@ -537,9 +552,14 @@ class _DesktopHome extends StatelessWidget {
                 ? l.noNetwork
                 : failure != null
                 ? failure.text
+                : status.connectFailure == Failure.warp
+                ? l.failWarpGaveUp
                 : failureCodeText(l, status.connectFailure),
-            color: p.error,
-            icon: Icons.error_outline_rounded,
+            // WARP still looking for a way through is a wait, not an error.
+            color: warpWait ? warpOrange : p.error,
+            icon: warpWait
+                ? Icons.hourglass_top_rounded
+                : Icons.error_outline_rounded,
             tooltip: noNetwork ? '' : failure?.detail ?? '',
           )
         else if (core.autoStopReason == 'idle' && !noNetwork)
@@ -820,6 +840,8 @@ class _ModeSwitch extends StatelessWidget {
 
   /// Null while a change is under way.
   final ValueChanged<String>? onSelected;
+
+  /// Called when the already-chosen mode is tapped (e.g. to open its settings).
 
   @override
   Widget build(BuildContext context) {
@@ -1240,19 +1262,13 @@ class _PhoneHome extends StatelessWidget {
   final VoidCallback? onOpenConnection;
   final VoidCallback? onOpenUpstreamProxy;
 
-  bool get _switchSystemProxy =>
-      status.systemProxySupported &&
-      !status.connectPending &&
-      status.connectFailure.isEmpty;
-
   Future<void> _toggle(bool on) async {
-    if (_switchSystemProxy) {
-      await core.setSystemProxy(on ? 'clear' : 'set');
-    } else {
-      await core.setOn(!on);
-    }
+    await core.setOn(!on);
     if (!on) _testAfterPowerOn(core);
   }
+
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -1396,24 +1412,27 @@ class _PhoneHome extends StatelessWidget {
     final running = status.state.phase == Phase.running;
     final canSwitch = status.systemProxySupported;
     final width = box.maxWidth;
-    // A wide, low screen (a TV, 960 x 540): a smaller switch and the two
-    // cards side by side, so that all of it shows without scrolling.
-    final short = box.maxHeight < 560 && width >= 600;
+    // Not enough height for the switch at its full size: it shrinks and
+    // the spacing tightens, so the location and the quota still show
+    // without scrolling. A window pinned to the side of a screen is as
+    // short as a TV is (960 x 540), and narrower.
+    final short = box.maxHeight < 700;
+    // The two cards fit beside each other only when the width is there;
+    // narrower, each would be too narrow for its own name and would break
+    // the words. They stay one above the other then, which the smaller
+    // switch has made room for.
+    final sideBySide = short && width >= 600;
     // On a tablet the content keeps about a phone's width in the middle (the
     // colors still reach the edges), and the problem boxes their own limit.
     // Both as padding, since IntrinsicHeight measures through padding but
     // not through a width limit.
-    final side = math.max(20.0, (width - (short ? 720 : 560)) / 2);
+    final side = math.max(20.0, (width - (sideBySide ? 720 : 560)) / 2);
     final boxSide = math.max(0.0, (width - 2 * side - _problemBoxWidth) / 2);
     Widget problem(Widget box) => Padding(
       padding: EdgeInsets.symmetric(horizontal: boxSide),
       child: box,
     );
-    // A computer's narrow window: on while the system proxy or TUN mode
-    // carries the apps.
-    final on = _switchSystemProxy
-        ? status.systemProxySet || status.tunMode
-        : status.proxyOn;
+    final on = status.proxyOn;
     final proxy = status.proxy;
     // The phone's VPN is "Connecting", in orange, until a test confirms it
     // works (the controller tests again meanwhile): with no internet it
@@ -1431,6 +1450,8 @@ class _PhoneHome extends StatelessWidget {
     final failure = failing ? failureText(l, proxy, test) : null;
     // The last connect was given up: why, until the next one.
     final gaveUp = !on && status.connectFailure.isNotEmpty;
+    // WARP still looking is a wait; a connect through it that was given
+    // up is said as such.
     final connected =
         on && running && (status.computerUsesVpn || !canSwitch) && !confirming;
     final ip = !showIp
@@ -2485,12 +2506,15 @@ class _HomeDelay extends StatelessWidget {
     final theme = Theme.of(context);
     final test = core.lastTest;
     final showMs = test != null && test.ok;
+    // The core settles a figure taken during the apps' rush before it
+    // reports one (proxy.settledResponseMS), so what arrives here is
+    // already the figure that holds and is shown as it is.
     final (text, color) = switch (test) {
       null => (l.testConnection, palette.muted),
       final t when !t.ok => (l.testFailed, palette.error),
       final t => (l.milliseconds(t.responseMs), delayColor(t.responseMs)),
     };
-    return RadarPing(
+    final pill = RadarPing(
       active: core.testing,
       color: color,
       child: Tooltip(
@@ -2541,6 +2565,32 @@ class _HomeDelay extends StatelessWidget {
           ),
         ),
       ),
+    );
+    final status = core.status;
+    // Mozilla through WARP: said under the delay, in WARP's orange. Through
+    // WARP alone the location card says it already.
+    final viaWarp = status != null && status.warpActive && !status.warpOnly;
+    if (!viaWarp) return pill;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        pill,
+        const SizedBox(height: 6),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const CloudflareLogo(height: 11),
+            const SizedBox(width: 6),
+            Text(
+              l.warpHelped,
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: warpOrange,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -3606,12 +3656,15 @@ class _UpdateNotice extends StatelessWidget {
         );
       }
       if (release == null ||
-          (!release.mandatory && release.version == settings.dismissedUpdate)) {
+          settings.updateNoticeHidden(release.version, release.mandatory)) {
         return const SizedBox.shrink();
       }
       final VoidCallback? dismiss = release.mandatory
           ? null
-          : () => settings.update(dismissedUpdate: release.version);
+          : () => settings.update(
+              dismissedUpdate: release.version,
+              dismissedUpdateAt: DateTime.now(),
+            );
       // Android updates the app itself: the package downloads in the
       // background, then the system's installer asks. No page of the
       // release, no repository — only the version and what happens.

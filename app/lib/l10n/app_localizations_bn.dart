@@ -741,6 +741,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get noLogs => 'এখনও কোনো লগ নেই।';
 
   @override
+  String get logsCoreOff =>
+      'কোর সাড়া দিচ্ছে না — এর লগ ততক্ষণই বাঁচে যতক্ষণ টানেল চালু থাকে। সেশনের শেষ লাইনগুলো দেখানো হচ্ছে।';
+
+  @override
+  String get logsShare => 'শেয়ার';
+
+  @override
   String get sectionAccounts => 'স্বয়ংক্রিয় অ্যাকাউন্ট বদল';
 
   @override
@@ -998,7 +1005,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get upstreamProxyOn => 'আপস্ট্রিম প্রক্সি চালু আছে';
 
   @override
-  String get upstreamProxyAddress => 'SOCKS5 প্রক্সির ঠিকানা';
+  String get upstreamProxyAddress => 'প্রক্সির ঠিকানা';
 
   @override
   String get upstreamProxyPort => 'পোর্ট';
@@ -1075,7 +1082,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get speedInNotification => 'বিজ্ঞপ্তিতে গতি দেখান';
 
   @override
-  String get liveTraffic => 'লাইভ ট্রাফিক';
+  String get liveTraffic => 'বর্তমান গতি';
 
   @override
   String get totalTraffic => 'মোট ট্রাফিক';
@@ -2360,6 +2367,27 @@ class AppLocalizationsBn extends AppLocalizations {
       'অ্যান্ড্রয়েড প্রতি-অ্যাপ ডেটা ব্যবহার Usage access অনুমতির পিছনে রাখে। বোতাম যে পাতা খোলে সেটি সিস্টেমের নিজের; অ্যাপ শুধু সংখ্যাগুলো পড়ে।';
 
   @override
+  String get usageRestrictedStepTitle => 'ধাপ ১ — সীমিত সেটিং অনুমতি দিন';
+
+  @override
+  String get usageRestrictedStepBody =>
+      'স্টোরের বাইরে ইনস্টল করা অ্যাপের অনুমতিগুলি Android একবার অনুমতি না দেওয়া পর্যন্ত প্রত্যাখ্যান করে। এই অ্যাপের তথ্য পাতা খুলুন, ডানে উপরের তিন-বিন্দুর মেনুতে ট্যাপ করুন এবং \"সীমিত সেটিং অনুমতি দিন\" বেছে নিন।';
+
+  @override
+  String get usageAccessStepTitle => 'ধাপ ২ — ব্যবহারের অ্যাক্সেস চালু করুন';
+
+  @override
+  String get usageAccessStepBody =>
+      'খোলা তালিকায় Homa VPN-এ ট্যাপ করে সুইচটি চালু করুন। ফিরে আসার সাথে সাথেই পাতা অনুমতিটি নিজেই পড়ে নেয়।';
+
+  @override
+  String get usageOpenAppInfo => 'অ্যাপের তথ্য খুলুন';
+
+  @override
+  String get usageGrantReturn =>
+      'অনুমতি হয়ে গেলে তালিকা নিজেই খোলে — প্রতিবার ফিরে এলে পাতা অনুমতিটি আবার পড়ে।';
+
+  @override
   String get usageEmpty => 'এই সময়ে কোনো ব্যবহার নেই।';
 
   @override
@@ -2370,6 +2398,14 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get usageMonth => 'গত ৩০ দিন';
+
+  @override
+  String get usageTotal => 'মোট ট্রাফিক';
+
+  @override
+  String usageAppsCount(int count) {
+    return 'অ্যাপ: $count';
+  }
 
   @override
   String get playProtectTitle => 'Google Play Protect';
@@ -2952,102 +2988,103 @@ class AppLocalizationsBn extends AppLocalizations {
       'সংযোগ আবার তার জায়গায় — বাকি সব 1.0.65 যেখানে রেখেছিল সেখানেই: পাঁচটি ডিজাইন, রাডার ম্যাপ ও স্থিতিশীল টানেল';
 
   @override
-  String get designUr =>
-      'URnetwork';
+  String get designUr => 'URnetwork';
 
   @override
   String get designUrDesc =>
       'URnetwork মুখ: গোল সংযোগ বোতাম, লোকেশন কার্ড এবং উপরে টানলে খোলা লাইভ পরিসংখ্যান শিট';
 
   @override
-  String get urConnect =>
-      'সংযোগ';
+  String get urConnect => 'সংযোগ';
 
   @override
-  String get urDisconnect =>
-      'বিচ্ছিন্ন';
+  String get urDisconnect => 'বিচ্ছিন্ন';
 
   @override
-  String get urChangeLocation =>
-      'পরিবর্তন';
+  String get urChangeLocation => 'পরিবর্তন';
 
   @override
-  String get urStatsTitle =>
-      'লাইভ পরিসংখ্যান';
+  String get urStatsTitle => 'লাইভ পরিসংখ্যান';
 
   @override
-  String get urStatsHint =>
-      'উপরে টানুন';
+  String get urStatsHint => 'উপরে টানুন';
 
   @override
-  String get urSpeedUp =>
-      'আপ';
+  String get urSpeedUp => 'আপ';
 
   @override
-  String get urSpeedDown =>
-      'ডাউন';
+  String get urSpeedDown => 'ডাউন';
 
   @override
-  String get urSessionTime =>
-      'সংযুক্ত সময়';
+  String get urSessionTime => 'সংযুক্ত সময়';
 
   @override
-  String get urSessionData =>
-      'সেশন ডেটা';
+  String get urSessionData => 'সেশন ডেটা';
 
   @override
-  String get urExitLocation =>
-      'এক্সিট লোকেশন';
+  String get urExitLocation => 'এক্সিট লোকেশন';
 
   @override
-  String get urLastTest =>
-      'শেষ পরীক্ষা';
+  String get urLastTest => 'শেষ পরীক্ষা';
 
   @override
-  String get urNoData =>
-      'এখনও ডেটা নেই';
+  String get urNoData => 'এখনও ডেটা নেই';
 
   @override
-  String get urSectionGeneral =>
-      'সাধারণ';
+  String get wn68Ur =>
+      'URnetwork ডিজাইন পিকারে যোগ দিল: গোল সংযোগ বোতাম যার বিন্দুগুলো টানেল আসার সাথে জড়ো হয়, লোকেশন কার্ড এবং চওড়া «সংযোগ» — চেহারা থেকে বেছে নিন';
 
   @override
-  String get urSectionConnections =>
-      'সংযোগ';
+  String get wn68Stats =>
+      'হোমের নিচের ধারা উপরে টানুন: লাইভ গতি, সেশনের স্পার্কলাইন, এক্সিট লোকেশন, IP এবং শেষ পরীক্ষা — কোর যা আগেই বলে তার বাইরে কিছু নয়';
 
   @override
-  String get urSectionAppearance =>
-      'চেহারা';
+  String get wn68Toast =>
+      'ভাসমান নোটিফিকেশন ব্লার ছেড়ে দিয়েছে: প্রতিটি টোস্টে একটি ভারী ইফেক্ট কম, দুর্বল ফোনগুলো তাদের ফ্রেম ধরে রাখে';
 
   @override
-  String get urSectionAbout =>
-      'সম্পর্কে';
-
-
-
-
-
-
+  String get changeUi => 'UI/UX পরিবর্তন';
 
   @override
-  String get urBatterySaverNote =>
-      'সংযুক্ত থাকলে হোম পেজের গতি শান্ত রাখে।';
+  String get urReadyToConnect => 'সংযোগের জন্য প্রস্তুত';
 
   @override
-  String get urUsageTitle =>
-      'সেশন ব্যবহার';
+  String get urConnectFailed => 'সংযোগ ব্যর্থ হয়েছে';
 
   @override
-  String get urUsageTotal =>
-      'মোট';
+  String get wn69Ur =>
+      'URnetwork স্ক্রিন যেমন আছে তেমন পোর্ট করা: ধাপে ধাপে কোণার বর্গ সংযোগ ফেস, ট্যাপ-টু-কানেক্ট পালস, টানেল তৈরি হওয়ার সময় প্রোভাইডার গ্রিড, এবং স্থির হলে বসে যাওয়া রঙের ক্ষেত্র';
 
   @override
-  String get urWhatsNew =>
-      'নতুন কী আছে';
+  String get wn69Stats =>
+      'ড্রয়ার মূলের জ্যামিতি ধরে রাখে: পিকে লোকেশন সারি ও সংযোগ, ভাঁজের নিচে লাইভ গতি, সেশনের সংখ্যা, এক্সিট এবং শেষ পরীক্ষা';
 
   @override
-  String get urAboutUpdates =>
-      'অ্যাপ ও আপডেট';
+  String get urSectionGeneral => 'সাধারণ';
+
+  @override
+  String get urSectionConnections => 'সংযোগ';
+
+  @override
+  String get urSectionAppearance => 'চেহারা';
+
+  @override
+  String get urSectionAbout => 'সম্পর্কে';
+
+  @override
+  String get urBatterySaverNote => 'সংযুক্ত থাকলে হোম পেজের গতি শান্ত রাখে।';
+
+  @override
+  String get urUsageTitle => 'সেশন ব্যবহার';
+
+  @override
+  String get urUsageTotal => 'মোট';
+
+  @override
+  String get urWhatsNew => 'নতুন কী আছে';
+
+  @override
+  String get urAboutUpdates => 'অ্যাপ ও আপডেট';
 
   @override
   String get wn70UrNav =>
@@ -3058,32 +3095,26 @@ class AppLocalizationsBn extends AppLocalizations {
       'URnetwork সেটিংস স্ক্রিন: সেকশন ও কার্ড, ভাষা, নেভিগেশন স্টাইল এবং ড্রয়ারে সেশন ব্যবহারের বার';
 
   @override
-  String get urQuickTitle =>
-      'দ্রুত বিকল্প';
+  String get urQuickTitle => 'দ্রুত বিকল্প';
 
   @override
-  String get urShare =>
-      'হটস্পট শেয়ার';
+  String get urShare => 'হটস্পট শেয়ার';
 
   @override
   String get urShareDesc =>
       'এই ফোনটিকে গেটওয়ে বানান: এর হটস্পটের ডিভাইসগুলো এর মাধ্যমে VPN ব্যবহার করতে পারে। হটস্পট চালু করুন, অন্য ডিভাইসটি সংযুক্ত করুন, তারপর তার প্রক্সি নিচের ঠিকানায় দিন।';
 
   @override
-  String get urShareProxy =>
-      'প্রক্সি ঠিকানা';
+  String get urShareProxy => 'প্রক্সি ঠিকানা';
 
   @override
-  String get urShareCopied =>
-      'কপি হয়েছে';
+  String get urShareCopied => 'কপি হয়েছে';
 
   @override
-  String get urShareOpenHotspot =>
-      'হটস্পট সেটিংস খুলুন';
+  String get urShareOpenHotspot => 'হটস্পট সেটিংস খুলুন';
 
   @override
-  String get urShareOn =>
-      'শেয়ার চালু — প্রক্সি হটস্পটে সাড়া দেয়।';
+  String get urShareOn => 'শেয়ার চালু — প্রক্সি হটস্পটে সাড়া দেয়।';
 
   @override
   String get urShareNeedsVpn =>
@@ -3091,7 +3122,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get urShareSteps =>
-  String get urShareFailed => 'শেয়ার সেট করা গেল না — কোর সাড়া দিল না। ভিপিএন সংযুক্ত করে আবার চেষ্টা করুন।';
       '1. ফোনের হটস্পট চালু করুন\n2. অন্য ডিভাইসটি হটস্পটে সংযুক্ত করুন\n3. সেই ডিভাইসে Wi-Fi নেটওয়ার্কের প্রক্সি খুলে Manual বেছে নিন\n4. সার্ভারে উপরের ঠিকানাটি দিন — একই ঠিকানা SOCKS5-ও সাড়া দেয়';
 
   @override
@@ -3117,6 +3147,10 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get wn72Sheet =>
       'উপরে টানা ড্রয়ার আর নিচের বারের মাঝের কালো অংশ চলে গেছে: ড্রয়ার এখন বারেই ছোঁয়, আর লোকেশন কার্ড কিনারার আড়ালে লুকিয়ে না থেকে পুরোটা জায়গায় বসে।';
+
+  @override
+  String get wn72Settings =>
+      'সেটিংস পৃষ্ঠায় এখন সব অপশন আছে: প্রোটেকশনের সারি (কিল সুইচ ও সিস্টেমের always-on গার্ড), ফোন চালু হলে সংযোগ ও অটো-ইনস্টল, স্পিড ইউনিট, অলস অবস্থায় বিচ্ছিন্নতা ও ডেটা লিমিট, ডায়াগনস্টিকস, নেটওয়ার্ক ও বাইপাস সেকশন, প্রতি-অ্যাপ ব্যবহার, এবং ব্যাটারি গাইড।';
 
   @override
   String get wn73Appearance =>
@@ -3145,11 +3179,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get urSplitStarter => '০টি বিভক্ত অ্যাপ';
 
   @override
-  String urSplitRulesCount(int count) {
+  String urSplitRulesCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '{count}টি বিভাজন নিয়ম',
+      other: '$countটি বিভাজন নিয়ম',
       one: '১টি বিভাজন নিয়ম',
     );
     return '$_temp0';
@@ -3189,16 +3223,15 @@ class AppLocalizationsBn extends AppLocalizations {
   String get urDnsBlocker => 'বিজ্ঞাপন ও ট্র্যাকার অবরোধকারী';
 
   @override
-  String get urDnsBlockerNote => 'প্রতিটি নাম ব্লক তালিকার সাথে মিলিয়ে দেখে, যেকোনো DNS পছন্দের পাশাপাশি।';
+  String get urDnsBlockerNote =>
+      'প্রতিটি নাম ব্লক তালিকার সাথে মিলিয়ে দেখে, যেকোনো DNS পছন্দের পাশাপাশি।';
 
   @override
-  String get wn74 => 'ড্রয়ারটি মূলটির পরিসংখ্যান বিভাগগুলি বহন করে: লাইভ চার্টের নিচে ট্রান্সপোর্ট বার ও ঠিকানা পরিবার, বিভক্ত অ্যাপের সারি, স্থানীয় ট্রাফিক কার্ড, এবং নিজস্ব পাতাসহ কাস্টম DNS কার্ড — প্রিসেট, ম্যানুয়াল তালিকা ও বিজ্ঞাপন অবরোধকারী।';
+  String get wn74 =>
+      'ড্রয়ারটি মূলটির পরিসংখ্যান বিভাগগুলি বহন করে: লাইভ চার্টের নিচে ট্রান্সপোর্ট বার ও ঠিকানা পরিবার, বিভক্ত অ্যাপের সারি, স্থানীয় ট্রাফিক কার্ড, এবং নিজস্ব পাতাসহ কাস্টম DNS কার্ড — প্রিসেট, ম্যানুয়াল তালিকা ও বিজ্ঞাপন অবরোধকারী।';
 
   @override
   String get urNotConnectedMap => 'সংযুক্ত নয়';
-
-
-
 
   @override
   String get urProfile => 'অ্যাকাউন্ট';
@@ -3210,150 +3243,197 @@ class AppLocalizationsBn extends AppLocalizations {
   String get urUsageAvailable => 'বাকি';
 
   @override
-  String get wn75 => 'ur ডিজাইন এখন অ্যাপের নিজের চেহারা: ভাসমান কাচের ক্যাপসুল স্বতঃসিদ্ধভাবে নেভিগেশন বইয়ে যায়, সেটিংসে পাশে স্লাইডিং ক্যাপসুল ও ক্লাসিক বার; গ্লোব ঘুরে যায় সেই দেশে যেখানে টানেল দাঁড়িয়ে; ড্রয়ার ব্যবহারের বারসহ অ্যাকাউন্টকে পরিয়ে ধরে; আর প্রতিটি কার্ডের লেখা সম্পূর্ণ পড়া যায়, আর কোনো কাটা শব্দ নেই।';
+  String get wn75 =>
+      'ur ডিজাইন এখন অ্যাপের নিজের চেহারা: ভাসমান কাচের ক্যাপসুল স্বতঃসিদ্ধভাবে নেভিগেশন বইয়ে যায়, সেটিংসে পাশে স্লাইডিং ক্যাপসুল ও ক্লাসিক বার; গ্লোব ঘুরে যায় সেই দেশে যেখানে টানেল দাঁড়িয়ে; ড্রয়ার ব্যবহারের বারসহ অ্যাকাউন্টকে পরিয়ে ধরে; আর প্রতিটি কার্ডের লেখা সম্পূর্ণ পড়া যায়, আর কোনো কাটা শব্দ নেই।';
+
   @override
-  String get wn76Mark => 'অ্যাপের নতুন চিহ্ন: পিক্সেল গ্লোব — ur ডিজাইন যেভাবে পৃথিবী আঁকে, সেই বর্গাকার গ্রিডে, যেখানে টানেল দাঁড়িয়ে সেখানে একটি নীল পিক্সেল — লঞ্চার আইকনে, ডেস্কটপ আইকনে এবং সম্পর্কে পাতায়।';
+  String get wn76Mark =>
+      'অ্যাপের নতুন চিহ্ন: পিক্সেল গ্লোব — ur ডিজাইন যেভাবে পৃথিবী আঁকে, সেই বর্গাকার গ্রিডে, যেখানে টানেল দাঁড়িয়ে সেখানে একটি নীল পিক্সেল — লঞ্চার আইকনে, ডেস্কটপ আইকনে এবং সম্পর্কে পাতায়।';
+
   @override
-  String get wn76Nav => 'নেভিগেশন ক্লাসিক বারে ফিরে যায়, আগের চেয়ে পরিষ্কার: বারের উপরের কিনারার নিচে সরু গোলাপি রেখাটি নির্বাচিত ট্যাবে স্লাইড করে। ভাসমান চেহারাগুলি চলে গেছে, তাদের সেটিংস সারিসহ।';
+  String get wn76Nav =>
+      'নেভিগেশন ক্লাসিক বারে ফিরে যায়, আগের চেয়ে পরিষ্কার: বারের উপরের কিনারার নিচে সরু গোলাপি রেখাটি নির্বাচিত ট্যাবে স্লাইড করে। ভাসমান চেহারাগুলি চলে গেছে, তাদের সেটিংস সারিসহ।';
+
   @override
-  String get wn76Button => 'সংযোগ বোতাম তার আকৃতি ধরে রাখে এবং খুঁটিনাটি পায়: ভরাটের উপরের কিনারায় এক ফোঁটা আলো, নিচে নরম আভা, অবস্থার মাঝে মসৃণ রূপান্তর, এবং টানেল দাঁড়িয়ে থাকলে শব্দের পাশে জীবন্ত সবুজ বিন্দু।';
+  String get wn76Button =>
+      'সংযোগ বোতাম তার আকৃতি ধরে রাখে এবং খুঁটিনাটি পায়: ভরাটের উপরের কিনারায় এক ফোঁটা আলো, নিচে নরম আভা, অবস্থার মাঝে মসৃণ রূপান্তর, এবং টানেল দাঁড়িয়ে থাকলে শব্দের পাশে জীবন্ত সবুজ বিন্দু।';
+
   @override
-  String get wn77Mark => 'অ্যাপের নিজের আইকন ফিরে এসেছে: এক সংস্করণ পিক্সেল গ্লোব দাঁড়িয়ে থাকা জায়গায় আবার ওয়ার্ডমার্ক তার নাইট টাইলের ওপর — লঞ্চারে, ডেস্কটপ আইকনে ও ডকুমেন্টে।';
+  String get wn77Mark =>
+      'অ্যাপের নিজের আইকন ফিরে এসেছে: এক সংস্করণ পিক্সেল গ্লোব দাঁড়িয়ে থাকা জায়গায় আবার ওয়ার্ডমার্ক তার নাইট টাইলের ওপর — লঞ্চারে, ডেস্কটপ আইকনে ও ডকুমেন্টে।';
+
   @override
-  String get wn77Notes => 'অ্যাপের নোটগুলো আবার নোটের মতো পড়া যায়: চিহ্ন তার নিজের শান্ত বৃত্তে, কথাগুলো অ্যাপের নিজের হরফে মাঝে, নিচের পাতা থেকে আর কোনো আন্ডারলাইন বা অচেনা হরফ ভেদ করে না।';
+  String get wn77Notes =>
+      'অ্যাপের নোটগুলো আবার নোটের মতো পড়া যায়: চিহ্ন তার নিজের শান্ত বৃত্তে, কথাগুলো অ্যাপের নিজের হরফে মাঝে, নিচের পাতা থেকে আর কোনো আন্ডারলাইন বা অচেনা হরফ ভেদ করে না।';
+
   @override
-  String get wn77Button => 'কানেক্ট বোতাম টানেল দাঁড়ামাত্র সাড়া দেয়: আর নিশ্চিতকরণ টেস্টের পেছনে অপেক্ষা করে না। ব্লক হয়ে ফিরলে তবু সংযোগ হচ্ছে-ই বলে।';
+  String get wn77Button =>
+      'কানেক্ট বোতাম টানেল দাঁড়ামাত্র সাড়া দেয়: আর নিশ্চিতকরণ টেস্টের পেছনে অপেক্ষা করে না। ব্লক হয়ে ফিরলে তবু সংযোগ হচ্ছে-ই বলে।';
+
   @override
-  String get wn77Globe => 'গ্লোব এখন তার ক্যামেরা টানেলের দেশে নিয়ে যায়: ছোট দেশ গভীরে যায়, বড় দেশ জায়গায় থাকে, টানেল নিভলে ক্যামেরা পেছনে তাকায়।';
+  String get wn77Globe =>
+      'গ্লোব এখন তার ক্যামেরা টানেলের দেশে নিয়ে যায়: ছোট দেশ গভীরে যায়, বড় দেশ জায়গায় থাকে, টানেল নিভলে ক্যামেরা পেছনে তাকায়।';
+
   @override
-  String get wn77Bar => 'ক্লাসিক বারের আলো নির্বাচিত ট্যাবের পেছনে যায়: আইকনের পেছনে নরম একটা আলো স্লাইড করে, আর আইকন তার নিজের দীপ্তিতে উঠে আসে।';
+  String get wn77Bar =>
+      'ক্লাসিক বারের আলো নির্বাচিত ট্যাবের পেছনে যায়: আইকনের পেছনে নরম একটা আলো স্লাইড করে, আর আইকন তার নিজের দীপ্তিতে উঠে আসে।';
+
   @override
-  String get wn78Globe => 'গ্লোব আবার নিজেই: পুরো গোলক, টানেলের দেশ তার বলয়ে ঘেরা বিন্দুর নিচে — যে গভীর জুম একে সমতল মানচিত্রে পরিণত করেছিল, সেটা চলে গেছে।';
+  String get wn78Globe =>
+      'গ্লোব আবার নিজেই: পুরো গোলক, টানেলের দেশ তার বলয়ে ঘেরা বিন্দুর নিচে — যে গভীর জুম একে সমতল মানচিত্রে পরিণত করেছিল, সেটা চলে গেছে।';
+
   @override
-  String get wn78Sections => 'হোম ড্রয়ারের প্রতিটি অংশ নিজের হাঁটায় আসে: প্রতিটি কার্ড ওপরের কার্ডের এক বিট পরে তার আসনে বসে।';
+  String get wn78Sections =>
+      'হোম ড্রয়ারের প্রতিটি অংশ নিজের হাঁটায় আসে: প্রতিটি কার্ড ওপরের কার্ডের এক বিট পরে তার আসনে বসে।';
+
   @override
-  String get wn78Servers => 'সার্ভার পেজ ডিজাইনের নিজের কার্ড পরে: চুলের ব্রিডের মতো প্রান্তওয়ালা প্রায়-কালো টাইল, নির্বাচিত দেশের চারপাশে গোলাপি বলয়, আর দুই স্বয়ংক্রিয় পছন্দ পরিষ্কার ভেক্টর চিহ্নে।';
+  String get wn78Servers =>
+      'সার্ভার পেজ ডিজাইনের নিজের কার্ড পরে: চুলের ব্রিডের মতো প্রান্তওয়ালা প্রায়-কালো টাইল, নির্বাচিত দেশের চারপাশে গোলাপি বলয়, আর দুই স্বয়ংক্রিয় পছন্দ পরিষ্কার ভেক্টর চিহ্নে।';
+
   @override
-  String get wn78Notes => 'ভাসমান নোটিফিকেশন নিজে নিজে আঁকা দুটি নতুন চিহ্ন পেল: রিফ্রেশের ধাওয়া করা তীর আর সেভের ট্রেতে নামা তীর।';
+  String get wn78Notes =>
+      'ভাসমান নোটিফিকেশন নিজে নিজে আঁকা দুটি নতুন চিহ্ন পেল: রিফ্রেশের ধাওয়া করা তীর আর সেভের ট্রেতে নামা তীর।';
+
   @override
-  String get wn78Nav => 'বারের আলো শ্বাস নেয়: নির্বাচিত আসনের দীপ্তি ফুলে ওঠে ও স্থির হয়, আইকন তার রেখা ভরাটে হস্তান্তর করে, আর গোলাপি সুতো নরম স্প্রিংয়ে স্লাইড করে।';
+  String get wn78Nav =>
+      'বারের আলো শ্বাস নেয়: নির্বাচিত আসনের দীপ্তি ফুলে ওঠে ও স্থির হয়, আইকন তার রেখা ভরাটে হস্তান্তর করে, আর গোলাপি সুতো নরম স্প্রিংয়ে স্লাইড করে।';
+
   @override
   String get urWifiGuard => 'ওয়াই-ফাই প্রহরী';
+
   @override
-  String get urWifiGuardDesc => 'টানেল ফোনের নিজের নেটওয়ার্কগুলোকে মানে: যেখানে অনুমতি দিয়েছেন সেখানে নিজে থেকে যুক্ত হয়, আর আপনার বিশ্বস্ত নেটওয়ার্কে সরে দাঁড়ায়।';
+  String get urWifiGuardDesc =>
+      'টানেল ফোনের নিজের নেটওয়ার্কগুলোকে মানে: যেখানে অনুমতি দিয়েছেন সেখানে নিজে থেকে যুক্ত হয়, আর আপনার বিশ্বস্ত নেটওয়ার্কে সরে দাঁড়ায়।';
+
   @override
   String get urWifiGuardNow => 'এখনকার নেটওয়ার্ক';
+
   @override
   String get urWifiGuardNetCell => 'মোবাইল ডেটা';
+
   @override
   String get urWifiGuardHidden => 'নামটি সিস্টেম লুকিয়েছে';
+
   @override
   String get urWifiGuardTunnelOn => 'টানেল চালু';
+
   @override
   String get urWifiGuardTunnelOff => 'টানেল বন্ধ';
+
   @override
   String get urWifiGuardWillConnect => 'প্রহরী এখানে নিজে থেকেই যুক্ত হবে।';
+
   @override
   String get urWifiGuardOn => 'টানেল এখানে দাঁড়িয়ে আছে।';
+
   @override
   String get urWifiGuardLeaving => 'প্রহরী এখানে টানেল বন্ধ করবে।';
+
   @override
   String get urWifiGuardStaysOff => 'টানেল এই নেটওয়ার্ক থেকে দূরে থাকে।';
+
   @override
   String get urWifiGuardIdle => 'এখানে কোনো নিয়ম কিছু চায় না।';
+
   @override
   String get urWifiGuardRules => 'নিয়ম';
+
   @override
   String get urWifiRuleWifi => 'ওয়াই-ফাইতে যুক্ত হওয়া';
+
   @override
-  String get urWifiRuleWifiHint => 'ফোন বিশ্বাস-করা-হয়নি ওয়াই-ফাইয়ে ঢুকলে টানেল নিজে থেকেই ওঠে।';
+  String get urWifiRuleWifiHint =>
+      'ফোন বিশ্বাস-করা-হয়নি ওয়াই-ফাইয়ে ঢুকলে টানেল নিজে থেকেই ওঠে।';
+
   @override
   String get urWifiRuleCell => 'মোবাইল ডেটায় যুক্ত হওয়া';
+
   @override
-  String get urWifiRuleCellHint => 'ফোন মোবাইল ডেটায় ফিরলে টানেল নিজে থেকেই ওঠে।';
+  String get urWifiRuleCellHint =>
+      'ফোন মোবাইল ডেটায় ফিরলে টানেল নিজে থেকেই ওঠে।';
+
   @override
   String get urWifiRuleLeave => 'বিশ্বস্ত নেটওয়ার্কে সরে দাঁড়ানো';
+
   @override
-  String get urWifiRuleLeaveHint => 'নিচে বিশ্বস্ত চিহ্নিত নেটওয়ার্কে টানেল সরে দাঁড়ায় — বাড়ি বাড়িই।';
+  String get urWifiRuleLeaveHint =>
+      'নিচে বিশ্বস্ত চিহ্নিত নেটওয়ার্কে টানেল সরে দাঁড়ায় — বাড়ি বাড়িই।';
+
   @override
   String get urWifiGuardTrusted => 'বিশ্বস্ত নেটওয়ার্ক';
+
   @override
-  String get urWifiGuardTrustedEmpty => 'এখনো কিছু বিশ্বস্ত হয়নি। আপনার আস্থার ওয়াই-ফাইয়ে ঢুকে এখানে চিহ্নিত করুন।';
+  String get urWifiGuardTrustedEmpty =>
+      'এখনো কিছু বিশ্বস্ত হয়নি। আপনার আস্থার ওয়াই-ফাইয়ে ঢুকে এখানে চিহ্নিত করুন।';
+
   @override
   String get urWifiGuardAdd => 'এই নেটওয়ার্ক বিশ্বস্ত';
+
   @override
-  String get urWifiGuardLocation => 'অনুমতি না থাকলে অ্যান্ড্রয়েড নেটওয়ার্কের নাম লুকায় — নেটওয়ার্কগুলো আলাদা করতে প্রহরীর তা দরকার। অবস্থান কখনো পড়া হয় না।';
+  String get urWifiGuardLocation =>
+      'অনুমতি না থাকলে অ্যান্ড্রয়েড নেটওয়ার্কের নাম লুকায় — নেটওয়ার্কগুলো আলাদা করতে প্রহরীর তা দরকার। অবস্থান কখনো পড়া হয় না।';
+
   @override
   String get urWifiGuardAllow => 'অবস্থানের অনুমতি';
-  String get urWifiGuardLocationOff => 'অনুমতি আছে, কিন্তু সিস্টেমের লোকেশন সার্ভিস বন্ধ — সেগুলো চালু না হওয়া পর্যন্ত অ্যান্ড্রয়েড ওয়াই-ফাইয়ের নাম লুকিয়ে রাখে। লোকেশন চালু করে ফিরে আসুন।';
+
+  @override
+  String get urWifiGuardNote =>
+      'প্রহরী শোনে যখন অ্যাপ জীবিত থাকে: টানেল চালু থাকলে সবসময় জাগ্রত, টানেল বন্ধ থাকলে অ্যাপ খোলা বা সাম্প্রতিক তালিকায় থাকা পর্যন্ত উত্তর দেয়। অ্যাপ আবার খুললে নিয়মগুলো বর্তমান নেটওয়ার্কে প্রয়োগ হয়। অ্যাপের নিজের হাতে বন্ধ করলে আধা ঘণ্টা একই নেটওয়ার্কে যুক্ত-হওয়ার নিয়ম শান্ত থাকে।';
+
+  @override
+  String get wn79Guard =>
+      'ওয়াই-ফাই প্রহরী: টানেল ফোনের নিজের নেটওয়ার্ককে মানে — চিহ্নিত-না-করা ওয়াই-ফাইয়ে নিজে যুক্ত হয়, মোবাইল ডেটায় আপনার অনুরোধে ওঠে, বিশ্বস্ত নেটওয়ার্কে সরে দাঁড়ায়।';
+
+  @override
+  String get wn79Nav =>
+      'বার ছুটে যায়: নির্বাচনের চুল ধূমকেতুর মতো আসন ছেড়ে যাত্রা করে — পথে প্রসারিত গোলাপি ফিতা হয়ে সুন্দর চুলের মতো নামে — হোম ট্যাব টানেলের নিজের বিন্দু বহন করে (সেশন চালু থাকলে সবুজ, পথে থাকলে অ্যাম্বার), আর পৃষ্ঠাগুলো এখন আঙুল যে দিক বেছে নিয়েছে সেদিক থেকেই আসে।';
+
+  @override
+  String get wn80Charts =>
+      'সেশনের চার্টগুলো আবার চলে: পাঠানো-পাওয়ার জানালা আর সরাসরি ট্রাফিকের নিজের গ্রাফ এখন সেকেন্ডের সাথে এগোয় — আগে তারা প্রথম ফ্রেমেই থেমে ছিল।';
+
+  @override
+  String get wn80Home =>
+      'হোম পাতা হালকা হয়ে পড়ে এবং মসৃণভাবে চলে: সংযোগ চলাকালে স্ট্যাটাস বিন্দু নিঃশ্বাস নেয়, লাইভ রেটগুলো তাদের টিকের মাঝে পিছলে যায়, কোটার বার তার জায়গায় হাঁটে, চার্টগুলো মিলিয়ে যাওয়া ভরাট আর আলোকিত প্রান্ত পরে, আর প্রতিটি পাতা এক নরম গতিতে খোলে।';
+
+  @override
+  String get wn81Fixes =>
+      'ব্যাটারি গাইড ও প্রতি-অ্যাপ ব্যবহার এখন ফেরাকে শোনে: অনুমতি দিন, ফিরে আসুন, পাতা সঙ্গে সঙ্গে বলে — আবার খোলার দরকার নেই। লগ পাতা কোর দূরে থাকলে সে-ই বলে, সেশনের শেষ লাইনগুলো ধরে রাখে, আর ফোন থেকে লগ গোটা শেয়ার করা যায়।';
+
+  @override
+  String get wn81Nav =>
+      'বার নামার ঝিলিক পেল: নির্বাচনের ধূমকেতু বাছা আসনে ছুঁলে ছোট্ট এক বলয় তার রশ্মিসহ খুলে মিলিয়ে যায়। আর ডান-থেকে-বাম ভাষায় ধূমকেতু এখন সেই আসনেই নামে যেটা আঙুল সত্যিই বেছেছিল — চুল ও আলো সেখানে একমত ছিল না।';
+
+  @override
+  String get wn81About =>
+      'সম্পর্কে পাতা নিজের ঘর পরল: লোগো থিমের রঙের বলয়ে দম নেয়, নাম প্রদর্শনের কণ্ঠে পড়ে, সংস্করণ চিপে বসে, আর Play Protect-এর কথা নিজের ঢালের আড়ালে দাঁড়িয়ে।';
+
+  @override
+  String get wn81Font =>
+      'শব্দেরা নতুন কণ্ঠ পরল: Rubik তার গোলাকার স্বরে লাতিন ভাষা ও রুশ বহন করে, আর Lalezar — পোস্টারের কণ্ঠ — ফারসি ও আরবি শিরোনাম। প্রতিটি ভাষা আজও অ্যাপের নিজের বহন করা ফন্টেই পুরোপুরি পড়ে।';
+
+  @override
+  String get urShareFailed =>
+      'শেয়ার সেট করা গেল না — কোর সাড়া দিল না। ভিপিএন সংযুক্ত করে আবার চেষ্টা করুন।';
+
+  @override
+  String get urWifiGuardLocationOff =>
+      'অনুমতি আছে, কিন্তু সিস্টেমের লোকেশন সার্ভিস বন্ধ — সেগুলো চালু না হওয়া পর্যন্ত অ্যান্ড্রয়েড ওয়াই-ফাইয়ের নাম লুকিয়ে রাখে। লোকেশন চালু করে ফিরে আসুন।';
+
+  @override
   String get urWifiGuardOpenLocation => 'লোকেশন সেটিংস খুলুন';
-  @override
-  String get urWifiGuardNote => 'প্রহরী শোনে যখন অ্যাপ জীবিত থাকে: টানেল চালু থাকলে সবসময় জাগ্রত, টানেল বন্ধ থাকলে অ্যাপ খোলা বা সাম্প্রতিক তালিকায় থাকা পর্যন্ত উত্তর দেয়। অ্যাপ আবার খুললে নিয়মগুলো বর্তমান নেটওয়ার্কে প্রয়োগ হয়। অ্যাপের নিজের হাতে বন্ধ করলে আধা ঘণ্টা একই নেটওয়ার্কে যুক্ত-হওয়ার নিয়ম শান্ত থাকে।';
-  @override
-  String get wn79Guard => 'ওয়াই-ফাই প্রহরী: টানেল ফোনের নিজের নেটওয়ার্ককে মানে — চিহ্নিত-না-করা ওয়াই-ফাইয়ে নিজে যুক্ত হয়, মোবাইল ডেটায় আপনার অনুরোধে ওঠে, বিশ্বস্ত নেটওয়ার্কে সরে দাঁড়ায়।';
-  @override
-  String get wn79Nav => 'বার ছুটে যায়: নির্বাচনের চুল ধূমকেতুর মতো আসন ছেড়ে যাত্রা করে — পথে প্রসারিত গোলাপি ফিতা হয়ে সুন্দর চুলের মতো নামে — হোম ট্যাব টানেলের নিজের বিন্দু বহন করে (সেশন চালু থাকলে সবুজ, পথে থাকলে অ্যাম্বার), আর পৃষ্ঠাগুলো এখন আঙুল যে দিক বেছে নিয়েছে সেদিক থেকেই আসে।';
-  @override
-  String get wn80Charts => 'সেশনের চার্টগুলো আবার চলে: পাঠানো-পাওয়ার জানালা আর সরাসরি ট্রাফিকের নিজের গ্রাফ এখন সেকেন্ডের সাথে এগোয় — আগে তারা প্রথম ফ্রেমেই থেমে ছিল।';
-  @override
-  String get wn80Home => 'হোম পাতা হালকা হয়ে পড়ে এবং মসৃণভাবে চলে: সংযোগ চলাকালে স্ট্যাটাস বিন্দু নিঃশ্বাস নেয়, লাইভ রেটগুলো তাদের টিকের মাঝে পিছলে যায়, কোটার বার তার জায়গায় হাঁটে, চার্টগুলো মিলিয়ে যাওয়া ভরাট আর আলোকিত প্রান্ত পরে, আর প্রতিটি পাতা এক নরম গতিতে খোলে।';,
-  @override
-  String get logsCoreOff => 'কোর সাড়া দিচ্ছে না — এর লগ ততক্ষণই বাঁচে যতক্ষণ টানেল চালু থাকে। সেশনের শেষ লাইনগুলো দেখানো হচ্ছে।';
-  @override
-  String get logsShare => 'শেয়ার';
-  @override
-  String get usageTotal => 'মোট ট্রাফিক';
-  @override
-  String usageAppsCount(int count) {
-    return 'অ্যাপ: $count';
-  }
-  @override
-  String get wn81Fixes => 'ব্যাটারি গাইড ও প্রতি-অ্যাপ ব্যবহার এখন ফেরাকে শোনে: অনুমতি দিন, ফিরে আসুন, পাতা সঙ্গে সঙ্গে বলে — আবার খোলার দরকার নেই। লগ পাতা কোর দূরে থাকলে সে-ই বলে, সেশনের শেষ লাইনগুলো ধরে রাখে, আর ফোন থেকে লগ গোটা শেয়ার করা যায়।';
-  @override
-  String get wn81Nav => 'বার নামার ঝিলিক পেল: নির্বাচনের ধূমকেতু বাছা আসনে ছুঁলে ছোট্ট এক বলয় তার রশ্মিসহ খুলে মিলিয়ে যায়। আর ডান-থেকে-বাম ভাষায় ধূমকেতু এখন সেই আসনেই নামে যেটা আঙুল সত্যিই বেছেছিল — চুল ও আলো সেখানে একমত ছিল না।';
-  @override
-  String get wn81About => 'সম্পর্কে পাতা নিজের ঘর পরল: লোগো থিমের রঙের বলয়ে দম নেয়, নাম প্রদর্শনের কণ্ঠে পড়ে, সংস্করণ চিপে বসে, আর Play Protect-এর কথা নিজের ঢালের আড়ালে দাঁড়িয়ে।';
-  @override
-  String get wn81Font => 'শব্দেরা নতুন কণ্ঠ পরল: Rubik তার গোলাকার স্বরে লাতিন ভাষা ও রুশ বহন করে, আর Lalezar — পোস্টারের কণ্ঠ — ফারসি ও আরবি শিরোনাম। প্রতিটি ভাষা আজও অ্যাপের নিজের বহন করা ফন্টেই পুরোপুরি পড়ে।';
-  String get wn82Fixes => 'ব্যবহারের পাতা এখন সিস্টেমের নিজের তালিকায় দাঁড়ায়: ম্যানিফেস্ট ব্যবহারে-প্রবেশের অনুমতি ঘোষণা করে, ফলে অ্যাপ «ব্যবহারে-প্রবেশসহ অ্যাপ» তালিকায় দেখা যায় এবং অবশেষে তার সুইচ টগল করা যায়। হটস্পট শেয়ার ও ওয়াই-ফাই গার্ড এখন এক্সেপশনের লেখার বদলে শব্দে কথা বলে, আর ওয়াই-ফাইয়ের নাম লুকালে গার্ড লোকেশন সার্ভিসের দরজাও ধরে রাখে।';
-  String get wn82Improved => 'সম্পর্কে পাতা নির্মাতার নিজের বিন্যাস পরে: সাদা পাটাতনে ওয়ার্ডমার্ক — হালোর বলয় চলে গেছে — নাম, সংস্করণের চিপ ও নোট এক পরিষ্কার স্তম্ভে। নেভিগেশন এখন ভাসমান: স্ক্রিনের নিচের উপরে একটি ডক, নির্বাচিত আসনে অ্যাপের নিজের গ্রেডিয়েন্টের বলয়।';
-  String get wn82Added => 'লাইট মোড প্রতিটি পাতায় পৌঁছায়: ur ডিজাইনের দিন হলো তার রাতেরই কাগজে নতুন পাঠ — ফ্যাকাশে ভূমিতে সাদা কার্ড, একই গোলাপি ও নীল পড়া যায় এমন গভীরতায়। থিম সেটিংসের Light নির্বাচন এখন যা বলে তাই করে।';
 
   @override
-  String get wn72Settings =>
-      'সেটিংস পৃষ্ঠায় এখন সব অপশন আছে: প্রোটেকশনের সারি (কিল সুইচ ও সিস্টেমের always-on গার্ড), ফোন চালু হলে সংযোগ ও অটো-ইনস্টল, স্পিড ইউনিট, অলস অবস্থায় বিচ্ছিন্নতা ও ডেটা লিমিট, ডায়াগনস্টিকস, নেটওয়ার্ক ও বাইপাস সেকশন, প্রতি-অ্যাপ ব্যবহার, এবং ব্যাটারি গাইড।';
+  String get wn82Fixes =>
+      'ব্যবহারের পাতা এখন সিস্টেমের নিজের তালিকায় দাঁড়ায়: ম্যানিফেস্ট ব্যবহারে-প্রবেশের অনুমতি ঘোষণা করে, ফলে অ্যাপ «ব্যবহারে-প্রবেশসহ অ্যাপ» তালিকায় দেখা যায় এবং অবশেষে তার সুইচ টগল করা যায়। হটস্পট শেয়ার ও ওয়াই-ফাই গার্ড এখন এক্সেপশনের লেখার বদলে শব্দে কথা বলে, আর ওয়াই-ফাইয়ের নাম লুকালে গার্ড লোকেশন সার্ভিসের দরজাও ধরে রাখে। ব্যবহারের পাতা এখন অনুমতির পথ ধাপে ধাপে দেখায় — স্টোরের বাইরে ইনস্টল করা অ্যাপের জন্য Android-এর সীমিত সেটিং-এর প্রাচীরের নিজস্ব দুই-ধাপের দিকনির্দেশ আছে, আর সিস্টেমের দরজাগুলি এক ট্যাপের দূরত্বে। Wi-Fi প্রহরীর নোটগুলি চাপা স্তম্ভে নয়, কার্ডের পুরো প্রস্থে পড়া যায়, নেভিগেশন বারের রিং ট্যাবের মাঝে ভ্রমণ করে এবং হোম শিট থেকে এক নিঃশ্বাসের দূরত্ব রাখে, আর \"সম্পর্কে\" পাতা প্রতিটি জিনিসের জন্য একটি করে শান্ত কার্ড পরে।';
 
   @override
-  String get changeUi =>
-      'UI/UX পরিবর্তন';
+  String get wn82Improved =>
+      'সম্পর্কে পাতা নির্মাতার নিজের বিন্যাস পরে: সাদা পাটাতনে ওয়ার্ডমার্ক — হালোর বলয় চলে গেছে — নাম, সংস্করণের চিপ ও নোট এক পরিষ্কার স্তম্ভে। নেভিগেশন এখন ভাসমান: স্ক্রিনের নিচের উপরে একটি ডক, নির্বাচিত আসনে অ্যাপের নিজের গ্রেডিয়েন্টের বলয়।';
 
   @override
-  String get wn68Toast =>
-      'ভাসমান নোটিফিকেশন ব্লার ছেড়ে দিয়েছে: প্রতিটি টোস্টে একটি ভারী ইফেক্ট কম, দুর্বল ফোনগুলো তাদের ফ্রেম ধরে রাখে';
-
-  @override
-  String get urReadyToConnect =>
-      'সংযোগের জন্য প্রস্তুত';
-
-  @override
-  String get urConnectFailed =>
-      'সংযোগ ব্যর্থ হয়েছে';
-
-  @override
-  String get wn69Ur =>
-      'URnetwork স্ক্রিন যেমন আছে তেমন পোর্ট করা: ধাপে ধাপে কোণার বর্গ সংযোগ ফেস, ট্যাপ-টু-কানেক্ট পালস, টানেল তৈরি হওয়ার সময় প্রোভাইডার গ্রিড, এবং স্থির হলে বসে যাওয়া রঙের ক্ষেত্র';
-
-  @override
-  String get wn69Stats =>
-      'ড্রয়ার মূলের জ্যামিতি ধরে রাখে: পিকে লোকেশন সারি ও সংযোগ, ভাঁজের নিচে লাইভ গতি, সেশনের সংখ্যা, এক্সিট এবং শেষ পরীক্ষা';
-
-  @override
-  String get wn68Stats =>
-      'হোমের নিচের ধারা উপরে টানুন: লাইভ গতি, সেশনের স্পার্কলাইন, এক্সিট লোকেশন, IP এবং শেষ পরীক্ষা — কোর যা আগেই বলে তার বাইরে কিছু নয়';
-
-  @override
-  String get wn68Ur =>
-      'URnetwork ডিজাইন পিকারে যোগ দিল: গোল সংযোগ বোতাম যার বিন্দুগুলো টানেল আসার সাথে জড়ো হয়, লোকেশন কার্ড এবং চওড়া «সংযোগ» — চেহারা থেকে বেছে নিন';
+  String get wn82Added =>
+      'লাইট মোড প্রতিটি পাতায় পৌঁছায়: ur ডিজাইনের দিন হলো তার রাতেরই কাগজে নতুন পাঠ — ফ্যাকাশে ভূমিতে সাদা কার্ড, একই গোলাপি ও নীল পড়া যায় এমন গভীরতায়। থিম সেটিংসের Light নির্বাচন এখন যা বলে তাই করে।';
 
   @override
   String get urShareHint => 'আপনার হটস্পটের ডিভাইসগুলিকে টানেলটি দিন';
@@ -3379,4 +3459,273 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get urShareSend => 'ঠিকানা শেয়ার করুন';
+
+  @override
+  String get accountsGuideUnlimited =>
+      'Firefox অ্যাকাউন্টে এখন আনলিমিটেড ডাটা আছে।';
+
+  @override
+  String get delayFromLastTest => 'আগের পরীক্ষা থেকে';
+
+  @override
+  String get signInDns =>
+      'DNS সাড়া দেয়নি। সেটিংসে সিস্টেম DNS চালু করুন, অথবা সেটিংস রিসেট করুন।';
+
+  @override
+  String get settingsNoMatch => 'কিছু মেলেনি';
+
+  @override
+  String get noLocationAnswered =>
+      'এই ইন্টারনেটে সার্ভারগুলো ব্লক করা। প্রধান পাতায় সংযোগ বোতাম চাপুন; অ্যাপ নিজেই ব্লক এড়ানোর পথ খুঁজে নেবে। তারপর আবার পরীক্ষা করুন।';
+
+  @override
+  String get dataUsage => 'ডেটা ব্যবহার';
+
+  @override
+  String get usageYesterday => 'গতকাল';
+
+  @override
+  String get usageNone => 'এখনও কিছু ব্যবহার হয়নি।';
+
+  @override
+  String get usageDown => 'ডাউনলোড';
+
+  @override
+  String get usageUp => 'আপলোড';
+
+  @override
+  String get usageVpn => 'VPN ট্রাফিক';
+
+  @override
+  String get usageDirect => 'সরাসরি ট্রাফিক';
+
+  @override
+  String get usageReset => 'ডেটা ব্যবহার রিসেট করুন';
+
+  @override
+  String get usageResetTitle => 'ডেটা ব্যবহার রিসেট করুন';
+
+  @override
+  String get usageResetBody =>
+      'সব দিনের ব্যবহারের হিসাব মুছে যাবে এবং তা ফিরিয়ে আনা যাবে না।';
+
+  @override
+  String get usageResetConfirm => 'রিসেট';
+
+  @override
+  String get usageAll => 'সব';
+
+  @override
+  String usagePage(int page, int pages) {
+    return 'পৃষ্ঠা $page / $pages';
+  }
+
+  @override
+  String get usageNewer => 'নতুন দিনগুলো';
+
+  @override
+  String get usageOlder => 'পুরোনো দিনগুলো';
+
+  @override
+  String delayProgress(int done, int total) {
+    return '$totalটির মধ্যে $doneটি পরীক্ষা হয়েছে';
+  }
+
+  @override
+  String get stopDelayTest => 'থামান';
+
+  @override
+  String get showAppModeSwitch => 'দ্রুত VPN মোড পরিবর্তন';
+
+  @override
+  String get autostartShowsWindow => 'অ্যাপের উইন্ডো দেখান';
+
+  @override
+  String get monthlyData => 'ডেটা';
+
+  @override
+  String get appClipboardImport => 'ক্লিপবোর্ড থেকে আমদানি';
+
+  @override
+  String get appClipboardExport => 'ক্লিপবোর্ডে রপ্তানি';
+
+  @override
+  String get appClipboardUnavailable => 'ক্লিপবোর্ডে অ্যাক্সেস করা যায়নি।';
+
+  @override
+  String get appClipboardNoMatches =>
+      'ক্লিপবোর্ডের প্যাকেজ নামের সঙ্গে ইনস্টল করা কোনো অ্যাপ মেলেনি।';
+
+  @override
+  String get appClipboardMerge => 'একত্র করুন';
+
+  @override
+  String get appClipboardReplace => 'প্রতিস্থাপন করুন';
+
+  @override
+  String appClipboardImportPrompt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'ইনস্টল করা $countটি অ্যাপ মিলেছে। সেগুলো বর্তমান নির্বাচনে যোগ করবেন, নাকি নির্বাচন প্রতিস্থাপন করবেন?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি অ্যাপ আমদানি করা হয়েছে।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি প্যাকেজ নাম কপি করা হয়েছে।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modeAllApps => 'সব অ্যাপ';
+
+  @override
+  String get modeAllAppsHint => 'সব অ্যাপ VPN দিয়ে যায়';
+
+  @override
+  String get modeSelectedApps => 'নির্বােবিত অ্যাপ';
+
+  @override
+  String get modeSelectedAppsHint => 'শুধু নির্বােবিত অ্যাপ';
+
+  @override
+  String selectedAppsCount(String count) {
+    return 'নির্বােবিত অ্যাপ  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn => 'ফোনের সব ট্রাফিক VPN দিয়ে যায়।';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint =>
+      'আপনার নেটওয়ার্ক Mozilla ব্লক করলে সংযোগ Cloudflare-এর WARP দিয়ে যায়।';
+
+  @override
+  String get warpUnavailable => 'এই সংস্করণে WARP নেই।';
+
+  @override
+  String get warpServer => 'WARP সার্ভার';
+
+  @override
+  String get warpSitesSee => 'সাইট যা দেখে';
+
+  @override
+  String get warpLog => 'WARP লগ';
+
+  @override
+  String get warpHelped => 'WARP দিয়ে সংযুক্ত';
+
+  @override
+  String get warpNetwork => 'আপনার নেটওয়ার্ক';
+
+  @override
+  String get warpTest => 'WARP পরীক্ষা';
+
+  @override
+  String get warpTesting => 'পরীক্ষা হচ্ছে…';
+
+  @override
+  String get warpTestFailed => 'কাজ করেনি';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'WARP-এর নিজস্ব প্রস্থান';
+
+  @override
+  String get warpLogCopy => 'লগ কপি করুন';
+
+  @override
+  String get warpLogClear => 'লগ মুছুন';
+
+  @override
+  String get warpPath => 'সংযোগের পথ';
+
+  @override
+  String get warpOnlyWarnTitle => 'শুধু WARP চালু করবেন?';
+
+  @override
+  String get warpOnlyWarn =>
+      'Mozilla ব্যবহার হবে না, আর সব সংযোগ WARP দিয়ে যাবে। আপনি কি নিশ্চিত?';
+
+  @override
+  String get warpOnlyConfirm => 'চালু করুন';
+
+  @override
+  String get failWarp => 'WARP সংযোগের পথ খুঁজছে। অনুগ্রহ করে অপেক্ষা করুন।';
+
+  @override
+  String get upstreamProxyTest => 'পরীক্ষা';
+
+  @override
+  String get upstreamProxyWorks => 'প্রক্সি কাজ করছে';
+
+  @override
+  String get upstreamProxyNoAnswer =>
+      'এই প্রক্সি দিয়ে কোনো উত্তর আসেনি। ঠিকানা, পোর্ট ও লগইন যাচাই করুন।';
+
+  @override
+  String get warpMode => 'WARP মোড';
+
+  @override
+  String get warpModeAuto => 'স্বয়ংক্রিয়';
+
+  @override
+  String get warpModeAutoHint =>
+      'প্রথমে সরাসরি Mozilla-তে যুক্ত হয়, না হলে WARP দিয়ে।';
+
+  @override
+  String get warpModeAlways => 'সবসময় WARP দিয়ে';
+
+  @override
+  String get warpModeAlwaysHint => 'Mozilla-র সংযোগ সবসময় WARP দিয়ে যায়।';
+
+  @override
+  String get warpModeOnly => 'শুধু WARP';
+
+  @override
+  String get warpModeOnlyHint => 'Mozilla বাদ পড়ে এবং সবকিছু WARP দিয়ে যায়।';
+
+  @override
+  String get warpModeOff => 'বন্ধ';
+
+  @override
+  String get warpModeOffHint => 'WARP ব্যবহার হয় না।';
+
+  @override
+  String get failWarpGaveUp => 'WARP সংযুক্ত হতে পারেনি। আবার চেষ্টা করুন।';
+
+  @override
+  String get resetSettings => 'সেটিংস রিসেট করুন';
+
+  @override
+  String get resetSettingsText =>
+      'আপনি কি নিশ্চিত যে ডিফল্ট সেটিংসে ফিরে যেতে চান?';
+
+  @override
+  String get reset => 'রিসেট';
+
+  @override
+  String get resetSettingsDone => 'সেটিংস রিসেট হয়েছে';
 }

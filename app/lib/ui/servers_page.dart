@@ -1,6 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 
 import '../app_settings.dart';
 import '../core/core_api.dart';
@@ -48,6 +49,13 @@ class _ServersPageState extends State<ServersPage> {
   bool _testing = false;
   bool _refreshing = false;
 
+  /// The running delay test, which [_stop] cancels; [_runId] tells its
+  /// late events from those of a newer one.
+  StreamSubscription<PingEvent>? _run;
+  int _runId = 0;
+
+  /// The locations the running test measures and has no result for yet.
+  Set<String> _pending = {};
   /// The choice being saved ('' recommended, 'fastest', or a code).
   String? _busy;
   String? _summary;
@@ -73,6 +81,12 @@ class _ServersPageState extends State<ServersPage> {
   /// answer only an account's pass), so the page says to add one instead.
   bool get _noAccounts => _core.status?.totalAccounts == 0;
 
+  /// Through WARP alone no location is used: none is measured (the core
+  /// refuses it).
+  bool get _warpOnly => _core.status?.warpOnly ?? false;
+
+  /// The last measurement reached no location: the network kept it from
+
   @override
   void initState() {
     super.initState();
@@ -86,6 +100,7 @@ class _ServersPageState extends State<ServersPage> {
   @override
   void dispose() {
     _search.dispose();
+    _run?.cancel();
     super.dispose();
   }
 
@@ -108,6 +123,7 @@ class _ServersPageState extends State<ServersPage> {
       // window is the short one.
       final at = _pingedAt;
       if (!_noAccounts &&
+          !_warpOnly &&
           (at == null ||
               DateTime.now().difference(at) > _pingStaleOf(widget.settings))) {
         unawaited(_test());
@@ -280,36 +296,99 @@ class _ServersPageState extends State<ServersPage> {
     });
   }
 
-  Future<void> _test() async {
+  /// [fresh]: the button was pressed, so every location is measured; a
+  /// test the page starts by itself keeps slow locations' last figures.
+  /// Each location's result shows as it comes.
+  Future<void> _test({bool fresh = false}) async {
     final l = AppLocalizations.of(context);
     final codes = [
       for (final loc in _locations ?? const <Location>[]) loc.code,
     ];
+    final id = ++_runId;
+    await _run?.cancel();
+    if (!mounted) return;
     setState(() {
       _testing = true;
       _summary = null;
+      _pending = codes.toSet();
     });
     try {
-      final result = await _core.call((api) => api.pingLocations(codes));
-      final tested = {for (final loc in result.locations) loc.code: loc};
-      if (!mounted) return;
-      setState(() {
-        _locations = [
-          for (final loc in _locations ?? const <Location>[])
-            tested[loc.code] ?? loc,
-        ];
+      final events = await _core.call(
+        (api) async => api.pingLocationsLive(codes, fresh: fresh),
+      );
+      if (!mounted || id != _runId) return;
+      _run = events.listen(
+        (event) {
+          if (!mounted || id != _runId) return;
+          setState(() => _apply(l, event));
+        },
+        onError: (Object error) {
+          if (!mounted || id != _runId) return;
+          setState(_finish);
+          // The core's own words are for the log; the user gets what to do.
+          showError(
+            context,
+            error is CoreUnavailable
+                ? describeProblem(l, error)
+                : l.delayTestFailed,
+          );
+        },
+        onDone: () {
+          if (mounted && id == _runId && _testing) setState(_finish);
+        },
+      );
+    } on CoreUnavailable catch (e) {
+      if (!mounted || id != _runId) return;
+      setState(_finish);
+      showError(context, describeProblem(l, e));
+    }
+  }
+
+  /// Takes one record of the running test into the list.
+  void _apply(AppLocalizations l, PingEvent event) {
+    switch (event.type) {
+      case 'start':
+        // The locations measured now; the others keep their last figure.
+        _pending = event.codes.toSet();
+      case 'location':
+        final loc = event.location;
+        if (loc == null) return;
+        _replace({loc.code: loc});
+        _pending = {..._pending}..remove(loc.code);
+      case 'result':
+        final result = event.result;
+        if (result == null) return;
+        _replace({for (final loc in result.locations) loc.code: loc});
         _pingedAt = result.pingedAt ?? DateTime.now();
         final answered = result.locations.where((loc) => loc.answered).length;
         _summary = l.delaySummary(answered, result.locations.length);
-      });
-    } on CoreApiException {
-      // The core's own words are for the log; the user gets what to do.
-      if (mounted) showError(context, l.delayTestFailed);
-    } on CoreUnavailable catch (e) {
-      if (mounted) showError(context, describeProblem(l, e));
-    } finally {
-      if (mounted) setState(() => _testing = false);
+        _finish();
+      case 'error':
+        _finish();
+        showError(context, l.delayTestFailed);
     }
+  }
+
+  /// Puts the measured locations in place of their rows.
+  void _replace(Map<String, Location> tested) {
+    _locations = [
+      for (final loc in _locations ?? const <Location>[])
+        tested[loc.code] ?? loc,
+    ];
+  }
+
+  /// Ends the running test in the page: no row waits any more.
+  void _finish() {
+    _testing = false;
+    _pending = {};
+  }
+
+  /// Stops the running test; the results that came stay.
+  void _stop() {
+    _runId++;
+    unawaited(_run?.cancel());
+    _run = null;
+    setState(_finish);
   }
 
   /// Fetches Mozilla's server list again — the app from the source itself
@@ -558,9 +637,9 @@ class _ServersPageState extends State<ServersPage> {
             ),
             Expanded(
               child: TextButton.icon(
-                onPressed: !_testing && _locations != null && !noAccounts
-                    ? _test
-                    : null,
+                onPressed: _testing
+                    ? _stop
+                    : (_locations != null && !noAccounts ? _test : null),
                 icon: _testing
                     ? const SizedBox.square(
                         dimension: 16,
@@ -1056,14 +1135,42 @@ class _Delay extends StatelessWidget {
     final theme = Theme.of(context);
     final muted = theme.colorScheme.onSurfaceVariant;
     final loc = location;
-    final (text, color) = testing
-        ? ('', muted)
-        : loc.answered
+    final (text, color) = loc.answered
         ? (l.milliseconds(loc.pingMs), delayColor(loc.pingMs))
         : loc.pingError.isNotEmpty
         ? (l.noAnswer, muted)
         : ('—', muted);
-    return Container(
+    final label = Text(
+      text,
+      style: theme.textTheme.labelMedium?.copyWith(
+        color: color,
+        fontWeight: FontWeight.w700,
+      ),
+    );
+    if (testing) {
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        decoration: BoxDecoration(
+          color: muted.withValues(alpha: 0.10),
+          borderRadius: BorderRadius.circular(999),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox.square(
+              dimension: 12,
+              child: CircularProgressIndicator(strokeWidth: 1.5, color: muted),
+            ),
+            if (loc.answered) ...[
+              const SizedBox(width: 6),
+              Opacity(opacity: 0.45, child: label),
+            ],
+          ],
+        ),
+      );
+    }
+    // A figure from an earlier test reads as one: faded, and saying so.
+    final chip = Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.12),
@@ -1101,5 +1208,6 @@ class _Delay extends StatelessWidget {
               ),
       ),
     );
+    return chip;
   }
 }

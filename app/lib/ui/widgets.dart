@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show listEquals;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../app_info.dart';
@@ -51,6 +51,15 @@ class AppLogo extends StatelessWidget {
     );
   }
 }
+
+/// Status colors that read in both themes.
+/// Download and upload wherever traffic is shown: a cool teal and a warm
+/// olive, told apart at a glance and quiet beside the app's violet.
+/// Cloudflare WARP's orange, for what WARP does.
+const warpOrange = Color(0xFFF38020);
+
+const downloadColor = Color(0xFF00A3A8);
+const uploadColor = Color(0xFF9CAF00);
 
 /// The brand's wordmark alone — the eagle head and the HOMA letters —
 /// without a tile, for the pages' headers: [height] logical pixels tall.
@@ -356,6 +365,23 @@ Color delayColor(int ms) {
 /// REC (named "Recomended Location").
 bool isRecommendedPlace(String code) => code.toUpperCase() == 'REC';
 
+/// Cloudflare's cloud, its own logo, which stands for WARP.
+class CloudflareLogo extends StatelessWidget {
+  const CloudflareLogo({super.key, this.height});
+
+  final double? height;
+
+  @override
+  Widget build(BuildContext context) => SvgPicture.asset(
+    'assets/brand/cloudflare.svg',
+    height: height,
+    fit: BoxFit.contain,
+  );
+}
+
+/// The flag code of WARP alone, which has no country until a test.
+const warpPlace = 'WARP';
+
 /// A location's name for people: the recommended location in the user's
 /// language, otherwise the country's name ([countryName]).
 String locationName(AppLocalizations l, String code, String name) =>
@@ -522,6 +548,7 @@ String failureCodeText(AppLocalizations l, String code) {
     Failure.noNetwork => l.failNoInternet,
     Failure.unreachable => l.failUnreachable,
     Failure.upstreamProxy => l.failUpstreamProxy,
+    Failure.warp => l.failWarp,
     Failure.insideVpn => l.failInsideVpn,
     Failure.refused => l.failRefused,
     Failure.locationRefused => l.failLocationRefused,
@@ -586,6 +613,18 @@ HomePlace homeLocation(
 }) {
   final proxy = status.proxy;
   final exit = status.exit;
+  // Through WARP alone no location is chosen: where WARP leaves, once a
+  // test found it.
+  if (status.warpOnly) {
+    if (connected && exit != null && exit.countryCode.length == 2) {
+      return HomePlace(
+        exit.countryCode,
+        countryName(l, exit.countryCode, exit.countryName),
+        l.warp,
+      );
+    }
+    return HomePlace(warpPlace, l.warp, l.homeLocation);
+  }
   final selection = status.selection.toLowerCase();
   final auto = switch (selection) {
     '' => l.recommendedLocation,
@@ -662,7 +701,16 @@ class CountryFlag extends StatelessWidget {
     Widget art() => SizedBox(
       width: boxWidth,
       height: height,
-      child: isRecommendedPlace(code)
+      child: code == warpPlace
+          ? Container(
+              width: boxWidth,
+              height: height,
+              alignment: Alignment.center,
+              color: Colors.white,
+              padding: EdgeInsets.symmetric(horizontal: boxWidth * 0.12),
+              child: const CloudflareLogo(),
+            )
+          : isRecommendedPlace(code)
             ? Container(
                 alignment: Alignment.center,
                 color: scheme.primaryContainer,
@@ -783,6 +831,52 @@ const languageNames = {
   'bn': 'বাংলা',
 };
 
+/// The flag shown beside each language in the language menus: the country
+/// most of its speakers live in (Brazil for the app's Brazilian
+/// Portuguese, Taiwan for Traditional Chinese).
+const languageFlags = {
+  'en': 'us',
+  'fa': 'ir',
+  'ar': 'sa',
+  'zh': 'cn',
+  'zh_Hant': 'tw',
+  'ru': 'ru',
+  'es': 'es',
+  'pt': 'br',
+  'tr': 'tr',
+  'fr': 'fr',
+  'hu': 'hu',
+  'id': 'id',
+  'az': 'az',
+  'vi': 'vn',
+  'bn': 'bd',
+};
+
+/// A language's name in its own words and font, after its flag.
+class LanguageLabel extends StatelessWidget {
+  const LanguageLabel(this.code, {super.key});
+
+  final String code;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      CountryFlag(code: languageFlags[code] ?? '', width: 24),
+      const SizedBox(width: 12),
+      Flexible(
+        child: Text(
+          languageNames[code]!,
+          style: languageStyle(code),
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
+    ],
+  );
+}
+
+/// Bundled UI fonts for English and the Arabic script; other languages
+/// keep the platform typography and its script-specific fallbacks.
 /// Bundled UI fonts for every language the app speaks: Vazirmatn for
 /// the Persian and the Arabic, Noto Sans SC for Simplified Chinese,
 /// Noto Sans TC for Traditional, Noto Sans Bengali for Bengali, and
@@ -1094,16 +1188,25 @@ Color quotaColor(double usedPercent, double thresholdPercent) {
 
 /// A usage bar with the account-switch threshold marked.
 class QuotaBar extends StatelessWidget {
-  const QuotaBar({super.key, required this.percent, this.threshold = 0});
+  const QuotaBar({
+    super.key,
+    required this.percent,
+    this.threshold = 0,
+    this.unlimited = false,
+  });
 
   final double percent;
   final double threshold;
 
+  /// An account with no limit: the bar is full and in the accent colour, and
+  /// the threshold marker is left off, since there is nothing to run out of.
+  final bool unlimited;
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final value = (percent / 100).clamp(0.0, 1.0);
-    final color = quotaColor(percent, threshold);
+    final value = unlimited ? 1.0 : (percent / 100).clamp(0.0, 1.0);
+    final color = unlimited ? scheme.primary : quotaColor(percent, threshold);
     return SizedBox(
       height: 8,
       child: LayoutBuilder(
@@ -1120,7 +1223,7 @@ class QuotaBar extends StatelessWidget {
                 ),
               ),
             ),
-            if (threshold > 0 && threshold < 100)
+            if (!unlimited && threshold > 0 && threshold < 100)
               PositionedDirectional(
                 start: box.maxWidth * threshold / 100 - 1,
                 top: -3,

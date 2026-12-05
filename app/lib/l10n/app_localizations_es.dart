@@ -746,6 +746,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get noLogs => 'Aún no hay líneas de registro.';
 
   @override
+  String get logsCoreOff =>
+      'El núcleo no responde — su registro vive solo mientras el túnel está en pie. Se muestran las últimas líneas de la sesión.';
+
+  @override
+  String get logsShare => 'Compartir';
+
+  @override
   String get sectionAccounts => 'Cambio automático de cuenta';
 
   @override
@@ -1008,7 +1015,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get upstreamProxyOn => 'Proxy ascendente activado';
 
   @override
-  String get upstreamProxyAddress => 'Dirección SOCKS5';
+  String get upstreamProxyAddress => 'Dirección del proxy';
 
   @override
   String get upstreamProxyPort => 'Puerto';
@@ -1087,7 +1094,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get speedInNotification => 'Mostrar la velocidad en la notificación';
 
   @override
-  String get liveTraffic => 'Tráfico en vivo';
+  String get liveTraffic => 'Velocidad actual';
 
   @override
   String get totalTraffic => 'Tráfico total';
@@ -2384,6 +2391,28 @@ class AppLocalizationsEs extends AppLocalizations {
       'Android guarda el uso de datos por app tras el permiso de acceso de uso. La página que abre el botón es del sistema; la app solo lee los números.';
 
   @override
+  String get usageRestrictedStepTitle =>
+      'Paso 1 — permitir el ajuste restringido';
+
+  @override
+  String get usageRestrictedStepBody =>
+      'Android rechaza los permisos de las aplicaciones instaladas fuera de una tienda hasta que las permitas una vez. Abre la página de información de esta app, toca el menú de tres puntos de la esquina superior derecha y elige \"Permitir ajuste restringido\".';
+
+  @override
+  String get usageAccessStepTitle => 'Paso 2 — activar el acceso al uso';
+
+  @override
+  String get usageAccessStepBody =>
+      'En la lista que se abre, toca Homa VPN y activa el interruptor. En cuanto vuelvas, la página lee el permiso por sí sola.';
+
+  @override
+  String get usageOpenAppInfo => 'Abrir información de la app';
+
+  @override
+  String get usageGrantReturn =>
+      'Cuando el acceso esté concedido, la lista se abre sola — la página vuelve a leer el permiso cada vez que regresas.';
+
+  @override
   String get usageEmpty => 'Sin uso registrado en este periodo.';
 
   @override
@@ -2394,6 +2423,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get usageMonth => 'Últimos 30 días';
+
+  @override
+  String get usageTotal => 'Tráfico total';
+
+  @override
+  String usageAppsCount(int count) {
+    return 'Apps: $count';
+  }
 
   @override
   String get playProtectTitle => 'Google Play Protect';
@@ -2979,102 +3016,104 @@ class AppLocalizationsEs extends AppLocalizations {
       'La conexión vuelve a su sitio — todo lo demás queda donde lo dejó 1.0.65: los cinco diseños, el mapa radar y el túnel estable';
 
   @override
-  String get designUr =>
-      'URnetwork';
+  String get designUr => 'URnetwork';
 
   @override
   String get designUrDesc =>
       'Cara de URnetwork: botón de conexión redondo, tarjeta de ubicación y panel de estadísticas en vivo deslizable';
 
   @override
-  String get urConnect =>
-      'Conectar';
+  String get urConnect => 'Conectar';
 
   @override
-  String get urDisconnect =>
-      'Desconectar';
+  String get urDisconnect => 'Desconectar';
 
   @override
-  String get urChangeLocation =>
-      'Cambiar';
+  String get urChangeLocation => 'Cambiar';
 
   @override
-  String get urStatsTitle =>
-      'Estadísticas en vivo';
+  String get urStatsTitle => 'Estadísticas en vivo';
 
   @override
-  String get urStatsHint =>
-      'Desliza hacia arriba';
+  String get urStatsHint => 'Desliza hacia arriba';
 
   @override
-  String get urSpeedUp =>
-      'Subida';
+  String get urSpeedUp => 'Subida';
 
   @override
-  String get urSpeedDown =>
-      'Bajada';
+  String get urSpeedDown => 'Bajada';
 
   @override
-  String get urSessionTime =>
-      'Tiempo conectado';
+  String get urSessionTime => 'Tiempo conectado';
 
   @override
-  String get urSessionData =>
-      'Datos de la sesión';
+  String get urSessionData => 'Datos de la sesión';
 
   @override
-  String get urExitLocation =>
-      'Ubicación de salida';
+  String get urExitLocation => 'Ubicación de salida';
 
   @override
-  String get urLastTest =>
-      'Última prueba';
+  String get urLastTest => 'Última prueba';
 
   @override
-  String get urNoData =>
-      'Aún no hay datos';
+  String get urNoData => 'Aún no hay datos';
 
   @override
-  String get urSectionGeneral =>
-      'General';
+  String get wn68Ur =>
+      'El diseño URnetwork entra en el selector: el botón de conexión redondo cuyos puntos se reúnen cuando llega el túnel, la tarjeta de ubicación y el «Conectar» ancho — elígelo en Apariencia';
 
   @override
-  String get urSectionConnections =>
-      'Conexiones';
+  String get wn68Stats =>
+      'Arrastra hacia arriba el borde inferior del inicio: velocidades en vivo, la línea de la sesión, la ubicación de salida, la IP y la última prueba — nada que el núcleo no diga ya';
 
   @override
-  String get urSectionAppearance =>
-      'Apariencia';
+  String get wn68Toast =>
+      'Las notas flotantes dejan el desenfoque: un efecto pesado menos en cada aviso, los teléfonos débiles conservan sus fotogramas';
 
   @override
-  String get urSectionAbout =>
-      'Acerca de';
+  String get changeUi => 'Cambiar UI/UX';
 
+  @override
+  String get urReadyToConnect => 'Listo para conectar';
 
+  @override
+  String get urConnectFailed => 'Error de conexión';
 
+  @override
+  String get wn69Ur =>
+      'La pantalla de URnetwork tal y como se envía: la cara de conexión cuadrada de esquinas escalonadas, el pulso de toca para conectar, la cuadrícula de proveedores mientras el túnel se abre y los campos de color que aterrizan cuando se sostiene';
 
+  @override
+  String get wn69Stats =>
+      'El panel conserva la geometría del original: la fila de ubicación y Conectar en el borde, y bajo el pliegue las velocidades en vivo, los números de la sesión, la salida y la última prueba';
 
+  @override
+  String get urSectionGeneral => 'General';
 
+  @override
+  String get urSectionConnections => 'Conexiones';
+
+  @override
+  String get urSectionAppearance => 'Apariencia';
+
+  @override
+  String get urSectionAbout => 'Acerca de';
 
   @override
   String get urBatterySaverNote =>
       'Calma el movimiento de la página de inicio mientras estás conectado.';
 
   @override
-  String get urUsageTitle =>
-      'Uso de la sesión';
+  String get urUsageTitle => 'Uso de la sesión';
 
   @override
-  String get urUsageTotal =>
-      'Total';
+  String get urUsageTotal => 'Total';
 
   @override
-  String get urWhatsNew =>
-      'Novedades';
+  String get urWhatsNew => 'Novedades';
 
   @override
-  String get urAboutUpdates =>
-      'Aplicación y actualizaciones';
+  String get urAboutUpdates => 'Aplicación y actualizaciones';
 
   @override
   String get wn70UrNav =>
@@ -3085,28 +3124,23 @@ class AppLocalizationsEs extends AppLocalizations {
       'La pantalla de ajustes de URnetwork: secciones y tarjetas, el idioma, el estilo de navegación y la barra de uso de la sesión en el panel';
 
   @override
-  String get urQuickTitle =>
-      'Opciones rápidas';
+  String get urQuickTitle => 'Opciones rápidas';
 
   @override
-  String get urShare =>
-      'Compartir por hotspot';
+  String get urShare => 'Compartir por hotspot';
 
   @override
   String get urShareDesc =>
       'Convierte este teléfono en una puerta de enlace: los dispositivos de su hotspot pueden usar la VPN a través de él. Activa el hotspot, conecta el otro dispositivo y pon su proxy en la dirección de abajo.';
 
   @override
-  String get urShareProxy =>
-      'Dirección del proxy';
+  String get urShareProxy => 'Dirección del proxy';
 
   @override
-  String get urShareCopied =>
-      'Copiado';
+  String get urShareCopied => 'Copiado';
 
   @override
-  String get urShareOpenHotspot =>
-      'Abrir los ajustes del hotspot';
+  String get urShareOpenHotspot => 'Abrir los ajustes del hotspot';
 
   @override
   String get urShareOn =>
@@ -3118,7 +3152,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get urShareSteps =>
-  String get urShareFailed => 'No se pudo activar el recurso compartido: el núcleo no respondió. Conecta la VPN e inténtalo de nuevo.';
       '1. Activa el hotspot del teléfono\n2. Conecta el otro dispositivo al hotspot\n3. En ese dispositivo, abre el proxy de la red Wi-Fi y elige Manual\n4. Pon la dirección de arriba como servidor — la misma dirección también responde SOCKS5';
 
   @override
@@ -3144,6 +3177,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get wn72Sheet =>
       'La capa negra entre el panel deslizable y la barra inferior se fue: el panel ahora llega hasta la barra, y la tarjeta de ubicación se ve entera en su sitio, en vez de esconderse tras el borde.';
+
+  @override
+  String get wn72Settings =>
+      'La página de ajustes ahora lleva todas las opciones: las filas de protección (el interruptor de emergencia y el always-on del sistema), la conexión al arrancar el teléfono y la autoinstalación, la unidad de velocidad, el corte por inactividad y el límite de datos, el diagnóstico, las secciones de red y de esquive, el uso por aplicación y la guía de batería.';
 
   @override
   String get wn73Appearance =>
@@ -3172,11 +3209,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get urSplitStarter => '0 apps divididas';
 
   @override
-  String urSplitRulesCount(int count) {
+  String urSplitRulesCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '{count} reglas de división',
+      other: '$count reglas de división',
       one: '1 regla de división',
     );
     return '$_temp0';
@@ -3216,16 +3253,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get urDnsBlocker => 'Bloqueador de anuncios y rastreadores';
 
   @override
-  String get urDnsBlockerNote => 'Comprueba cada nombre contra la lista de bloqueo, junto a cualquier elección de DNS.';
+  String get urDnsBlockerNote =>
+      'Comprueba cada nombre contra la lista de bloqueo, junto a cualquier elección de DNS.';
 
   @override
-  String get wn74 => 'El cajón lleva las secciones de estadísticas del original: la barra de transportes y las familias de direcciones bajo la gráfica en vivo, la fila de apps divididas, la tarjeta de tráfico local, y la tarjeta de DNS personalizado con su propia página — preajustes, la lista manual y el bloqueador de anuncios.';
+  String get wn74 =>
+      'El cajón lleva las secciones de estadísticas del original: la barra de transportes y las familias de direcciones bajo la gráfica en vivo, la fila de apps divididas, la tarjeta de tráfico local, y la tarjeta de DNS personalizado con su propia página — preajustes, la lista manual y el bloqueador de anuncios.';
 
   @override
   String get urNotConnectedMap => 'Sin conexión';
-
-
-
 
   @override
   String get urProfile => 'Cuenta';
@@ -3237,150 +3273,198 @@ class AppLocalizationsEs extends AppLocalizations {
   String get urUsageAvailable => 'Disponible';
 
   @override
-  String get wn75 => 'El diseño ur abre como el propio de la app: la cápsula de cristal flotante guía la navegación por defecto, con la cápsula deslizante y la barra clásica junto a ella en los ajustes; el globo gira al país donde se para el túnel; el cajón viste la cuenta con su barra de uso; y el texto de cada tarjeta se lee entero, sin más palabras cortadas.';
+  String get wn75 =>
+      'El diseño ur abre como el propio de la app: la cápsula de cristal flotante guía la navegación por defecto, con la cápsula deslizante y la barra clásica junto a ella en los ajustes; el globo gira al país donde se para el túnel; el cajón viste la cuenta con su barra de uso; y el texto de cada tarjeta se lee entero, sin más palabras cortadas.';
+
   @override
-  String get wn76Mark => 'Un nuevo emblema: el globo de píxeles — el mundo en la cuadrícula cuadrada, como lo dibuja el diseño ur, con un píxel azul donde está el túnel — en el icono de la app, los iconos de escritorio y la página «Acerca de».';
+  String get wn76Mark =>
+      'Un nuevo emblema: el globo de píxeles — el mundo en la cuadrícula cuadrada, como lo dibuja el diseño ur, con un píxel azul donde está el túnel — en el icono de la app, los iconos de escritorio y la página «Acerca de».';
+
   @override
-  String get wn76Nav => 'La navegación vuelve a la barra clásica, más limpia que antes: una fina línea rosa se desliza bajo el borde superior de la barra hacia la pestaña elegida. Los aspectos flotantes se fueron, con su fila de ajustes.';
+  String get wn76Nav =>
+      'La navegación vuelve a la barra clásica, más limpia que antes: una fina línea rosa se desliza bajo el borde superior de la barra hacia la pestaña elegida. Los aspectos flotantes se fueron, con su fila de ajustes.';
+
   @override
-  String get wn76Button => 'El botón de conexión conserva su forma y gana detalles: un toque de luz en el borde superior del relleno, un brillo suave debajo, una transición suave entre estados y un punto verde vivo junto a la palabra mientras el túnel sigue en pie.';
+  String get wn76Button =>
+      'El botón de conexión conserva su forma y gana detalles: un toque de luz en el borde superior del relleno, un brillo suave debajo, una transición suave entre estados y un punto verde vivo junto a la palabra mientras el túnel sigue en pie.';
+
   @override
-  String get wn77Mark => 'El icono propio de la app vuelve: la marca sobre su tesela nocturna, donde el globo de píxeles estuvo parado una versión — en el lanzador, los iconos de escritorio y la documentación.';
+  String get wn77Mark =>
+      'El icono propio de la app vuelve: la marca sobre su tesela nocturna, donde el globo de píxeles estuvo parado una versión — en el lanzador, los iconos de escritorio y la documentación.';
+
   @override
-  String get wn77Notes => 'Las notas de la app vuelven a leerse como notas: la marca en su disco sereno, las palabras centradas en la letra propia de la app, sin subrayado ni letra ajena que se cuele de la página de abajo.';
+  String get wn77Notes =>
+      'Las notas de la app vuelven a leerse como notas: la marca en su disco sereno, las palabras centradas en la letra propia de la app, sin subrayado ni letra ajena que se cuele de la página de abajo.';
+
   @override
-  String get wn77Button => 'El botón de conexión responde en el momento en que el túnel se sostiene: ya no espera tras la prueba de confirmación. Un camino que vuelve bloqueado sigue diciendo «conectando».';
+  String get wn77Button =>
+      'El botón de conexión responde en el momento en que el túnel se sostiene: ya no espera tras la prueba de confirmación. Un camino que vuelve bloqueado sigue diciendo «conectando».';
+
   @override
-  String get wn77Globe => 'El globo lleva ahora su cámara hasta el país del túnel: el pequeño se acerca a lo hondo, el ancho se queda donde está, y la cámara retrocede cuando el túnel duerme.';
+  String get wn77Globe =>
+      'El globo lleva ahora su cámara hasta el país del túnel: el pequeño se acerca a lo hondo, el ancho se queda donde está, y la cámara retrocede cuando el túnel duerme.';
+
   @override
-  String get wn77Bar => 'La luz de la barra clásica sigue a la pestaña elegida: una luz suave se desliza tras el icono, y el icono se alza en su propio brillo.';
+  String get wn77Bar =>
+      'La luz de la barra clásica sigue a la pestaña elegida: una luz suave se desliza tras el icono, y el icono se alza en su propio brillo.';
+
   @override
-  String get wn78Globe => 'El globo vuelve a ser él mismo: la esfera entera, con el país del túnel bajo su punto anillado — se fue el zoom profundo que lo aplanaba en un mapa.';
+  String get wn78Globe =>
+      'El globo vuelve a ser él mismo: la esfera entera, con el país del túnel bajo su punto anillado — se fue el zoom profundo que lo aplanaba en un mapa.';
+
   @override
-  String get wn78Sections => 'Cada sección del cajón principal llega con su propio paso: cada tarjeta sube a su sitio un compás después de la anterior.';
+  String get wn78Sections =>
+      'Cada sección del cajón principal llega con su propio paso: cada tarjeta sube a su sitio un compás después de la anterior.';
+
   @override
-  String get wn78Servers => 'La página de servidores viste las tarjetas del propio diseño: teselas casi negras de borde filiforme, el país elegido aro en rosa, y las dos elecciones automáticas como marcas vectoriales limpias.';
+  String get wn78Servers =>
+      'La página de servidores viste las tarjetas del propio diseño: teselas casi negras de borde filiforme, el país elegido aro en rosa, y las dos elecciones automáticas como marcas vectoriales limpias.';
+
   @override
-  String get wn78Notes => 'Las notas flotantes ganaron dos marcas más que se dibujan solas: las flechas del refresco persiguiéndose y la flecha que aterriza en la bandeja de guardar.';
+  String get wn78Notes =>
+      'Las notas flotantes ganaron dos marcas más que se dibujan solas: las flechas del refresco persiguiéndose y la flecha que aterriza en la bandeja de guardar.';
+
   @override
-  String get wn78Nav => 'La luz de la barra respira: la aureola del asiento elegido se hincha y se posa, el icono entrega su contorno a su relleno, y el hilo rosa se desliza con un muelle suave.';
+  String get wn78Nav =>
+      'La luz de la barra respira: la aureola del asiento elegido se hincha y se posa, el icono entrega su contorno a su relleno, y el hilo rosa se desliza con un muelle suave.';
+
   @override
   String get urWifiGuard => 'Guardián Wi-Fi';
+
   @override
-  String get urWifiGuardDesc => 'El túnel sigue las redes propias del teléfono: se conecta solo donde tú lo permites y se aparta en las redes en las que confías.';
+  String get urWifiGuardDesc =>
+      'El túnel sigue las redes propias del teléfono: se conecta solo donde tú lo permites y se aparta en las redes en las que confías.';
+
   @override
   String get urWifiGuardNow => 'La red ahora';
+
   @override
   String get urWifiGuardNetCell => 'Datos móviles';
+
   @override
   String get urWifiGuardHidden => 'El sistema oculta el nombre';
+
   @override
   String get urWifiGuardTunnelOn => 'Túnel activo';
+
   @override
   String get urWifiGuardTunnelOff => 'Túnel apagado';
+
   @override
-  String get urWifiGuardWillConnect => 'El guardián se conectará aquí por sí solo.';
+  String get urWifiGuardWillConnect =>
+      'El guardián se conectará aquí por sí solo.';
+
   @override
   String get urWifiGuardOn => 'El túnel está de pie aquí.';
+
   @override
   String get urWifiGuardLeaving => 'El guardián apagará el túnel aquí.';
+
   @override
   String get urWifiGuardStaysOff => 'El túnel se mantiene fuera de esta red.';
+
   @override
   String get urWifiGuardIdle => 'Ninguna regla pide nada aquí.';
+
   @override
   String get urWifiGuardRules => 'Reglas';
+
   @override
   String get urWifiRuleWifi => 'Conectar en Wi-Fi';
+
   @override
-  String get urWifiRuleWifiHint => 'Cuando el teléfono entra en un Wi-Fi que no es de confianza, el túnel se levanta solo.';
+  String get urWifiRuleWifiHint =>
+      'Cuando el teléfono entra en un Wi-Fi que no es de confianza, el túnel se levanta solo.';
+
   @override
   String get urWifiRuleCell => 'Conectar con datos móviles';
+
   @override
-  String get urWifiRuleCellHint => 'Cuando el teléfono vuelve a los datos móviles, el túnel se levanta solo.';
+  String get urWifiRuleCellHint =>
+      'Cuando el teléfono vuelve a los datos móviles, el túnel se levanta solo.';
+
   @override
   String get urWifiRuleLeave => 'Apartarse en redes de confianza';
+
   @override
-  String get urWifiRuleLeaveHint => 'En una red marcada abajo como de confianza, el túnel se aparta: casa es casa.';
+  String get urWifiRuleLeaveHint =>
+      'En una red marcada abajo como de confianza, el túnel se aparta: casa es casa.';
+
   @override
   String get urWifiGuardTrusted => 'Redes de confianza';
+
   @override
-  String get urWifiGuardTrustedEmpty => 'Nada es de confianza todavía. Entra al Wi-Fi en el que confías y márcalo aquí.';
+  String get urWifiGuardTrustedEmpty =>
+      'Nada es de confianza todavía. Entra al Wi-Fi en el que confías y márcalo aquí.';
+
   @override
   String get urWifiGuardAdd => 'Confiar en esta red';
+
   @override
-  String get urWifiGuardLocation => 'Android esconde el nombre de la red mientras falte el permiso de ubicación — el guardián lo necesita para distinguir las redes. La posición jamás se lee.';
+  String get urWifiGuardLocation =>
+      'Android esconde el nombre de la red mientras falte el permiso de ubicación — el guardián lo necesita para distinguir las redes. La posición jamás se lee.';
+
   @override
   String get urWifiGuardAllow => 'Permitir ubicación';
-  String get urWifiGuardLocationOff => 'El permiso está concedido, pero los servicios de ubicación del sistema están apagados: Android oculta el nombre del wifi hasta que se enciendan. Activa la ubicación y vuelve.';
+
+  @override
+  String get urWifiGuardNote =>
+      'El guardián escucha mientras la app vive: con el túnel activo está siempre despierto, y con el túnel apagado responde mientras la app siga abierta o en las recientes. La próxima apertura de la app aplica las reglas a la red en la que el teléfono esté. El apagado a mano desde la propia app deja quietas las reglas de conexión media hora en la misma red.';
+
+  @override
+  String get wn79Guard =>
+      'El guardián Wi-Fi: el túnel sigue las redes propias del teléfono — se conecta solo en el Wi-Fi que no marcaste, sube con los datos móviles cuando lo pides y se aparta en las redes de confianza.';
+
+  @override
+  String get wn79Nav =>
+      'La barra cabalga: el pelo de la selección deja su asiento como un cometa — una cinta rosa que se estira con el viaje y aterriza como el pelo sereno — la pestaña de inicio lleva el punto propio del túnel (verde mientras la sesión dura, ámbar mientras camina), y las páginas ahora entran desde el lado que el dedo eligió.';
+
+  @override
+  String get wn80Charts =>
+      'Los gráficos de la sesión vuelven a moverse: la ventana de envío y recepción y el gráfico del tráfico directo avanzan ahora con los segundos, cuando antes se quedaban en su primer fotograma.';
+
+  @override
+  String get wn80Home =>
+      'La página de inicio se lee más ligera y se mueve con más suavidad: el punto de estado respira mientras la conexión se hace, las tasas en vivo se deslizan entre sus marcas, la barra de cuota camina hasta su sitio, los gráficos llevan un relleno que se desvanece con un borde encendido, y cada página abre con un solo gesto suave.';
+
+  @override
+  String get wn81Fixes =>
+      'La guía de batería y el uso por app oyen ya la vuelta: da el permiso, vuelve, y la página lo dice al instante — sin reabrirla. La página de registros avisa cuando el núcleo no está en vez de abrirse a una caja vacía, guarda las últimas líneas de la sesión, y comparte el registro entero desde el móvil.';
+
+  @override
+  String get wn81Nav =>
+      'La barra gana una chispa de aterrizaje: cuando el cometa de la selección toca el asiento elegido, un anillo pequeño y sus rayos se abren y se desvanecen. Y en las lenguas de derecha a izquierda el cometa aterriza bajo el asiento que el dedo eligió de verdad: el pelo y la luz no se ponían de acuerdo allí.';
+
+  @override
+  String get wn81About =>
+      'La página «Acerca de» viste su propia habitación: el logotipo respira dentro de un anillo del color del tema, el nombre lee con la voz del display, la versión se sienta como chip, y la nota de Play Protect se queda tras un escudo suyo.';
+
+  @override
+  String get wn81Font =>
+      'Las palabras visten una voz nueva: Rubik, la cara redondeada, carga las lenguas latinas y el ruso, y Lalezar — la voz del cartel — carga los títulos en persa y árabe. Cada lengua sigue leyéndose entera en una cara que la app lleva consigo.';
+
+  @override
+  String get urShareFailed =>
+      'No se pudo activar el recurso compartido: el núcleo no respondió. Conecta la VPN e inténtalo de nuevo.';
+
+  @override
+  String get urWifiGuardLocationOff =>
+      'El permiso está concedido, pero los servicios de ubicación del sistema están apagados: Android oculta el nombre del wifi hasta que se enciendan. Activa la ubicación y vuelve.';
+
+  @override
   String get urWifiGuardOpenLocation => 'Abrir ajustes de ubicación';
-  @override
-  String get urWifiGuardNote => 'El guardián escucha mientras la app vive: con el túnel activo está siempre despierto, y con el túnel apagado responde mientras la app siga abierta o en las recientes. La próxima apertura de la app aplica las reglas a la red en la que el teléfono esté. El apagado a mano desde la propia app deja quietas las reglas de conexión media hora en la misma red.';
-  @override
-  String get wn79Guard => 'El guardián Wi-Fi: el túnel sigue las redes propias del teléfono — se conecta solo en el Wi-Fi que no marcaste, sube con los datos móviles cuando lo pides y se aparta en las redes de confianza.';
-  @override
-  String get wn79Nav => 'La barra cabalga: el pelo de la selección deja su asiento como un cometa — una cinta rosa que se estira con el viaje y aterriza como el pelo sereno — la pestaña de inicio lleva el punto propio del túnel (verde mientras la sesión dura, ámbar mientras camina), y las páginas ahora entran desde el lado que el dedo eligió.';
-  @override
-  String get wn80Charts => 'Los gráficos de la sesión vuelven a moverse: la ventana de envío y recepción y el gráfico del tráfico directo avanzan ahora con los segundos, cuando antes se quedaban en su primer fotograma.';
-  @override
-  String get wn80Home => 'La página de inicio se lee más ligera y se mueve con más suavidad: el punto de estado respira mientras la conexión se hace, las tasas en vivo se deslizan entre sus marcas, la barra de cuota camina hasta su sitio, los gráficos llevan un relleno que se desvanece con un borde encendido, y cada página abre con un solo gesto suave.';,
-  @override
-  String get logsCoreOff => 'El núcleo no responde — su registro vive solo mientras el túnel está en pie. Se muestran las últimas líneas de la sesión.';
-  @override
-  String get logsShare => 'Compartir';
-  @override
-  String get usageTotal => 'Tráfico total';
-  @override
-  String usageAppsCount(int count) {
-    return 'Apps: $count';
-  }
-  @override
-  String get wn81Fixes => 'La guía de batería y el uso por app oyen ya la vuelta: da el permiso, vuelve, y la página lo dice al instante — sin reabrirla. La página de registros avisa cuando el núcleo no está en vez de abrirse a una caja vacía, guarda las últimas líneas de la sesión, y comparte el registro entero desde el móvil.';
-  @override
-  String get wn81Nav => 'La barra gana una chispa de aterrizaje: cuando el cometa de la selección toca el asiento elegido, un anillo pequeño y sus rayos se abren y se desvanecen. Y en las lenguas de derecha a izquierda el cometa aterriza bajo el asiento que el dedo eligió de verdad: el pelo y la luz no se ponían de acuerdo allí.';
-  @override
-  String get wn81About => 'La página «Acerca de» viste su propia habitación: el logotipo respira dentro de un anillo del color del tema, el nombre lee con la voz del display, la versión se sienta como chip, y la nota de Play Protect se queda tras un escudo suyo.';
-  @override
-  String get wn81Font => 'Las palabras visten una voz nueva: Rubik, la cara redondeada, carga las lenguas latinas y el ruso, y Lalezar — la voz del cartel — carga los títulos en persa y árabe. Cada lengua sigue leyéndose entera en una cara que la app lleva consigo.';
-  String get wn82Fixes => 'La página de uso ya aparece en la propia lista del sistema: el manifiesto declara el permiso de acceso al uso, así que la aplicación sale en «Aplicaciones con acceso al uso» y por fin se puede activar el interruptor. El recurso compartido por hotspot y el guardián del wifi hablan con palabras en vez de textos de excepción, y el guardián trae la puerta a los servicios de ubicación cuando el nombre del wifi se esconde tras ellos.';
-  String get wn82Improved => 'La página «Acerca de» viste el diseño del propio creador: la marca sobre su placa blanca — el anillo del halo se fue —, el nombre, la chapa de la versión y la nota en una sola columna limpia. La navegación ahora flota: un muelle sobre el pie de la pantalla y el asiento elegido lleva un anillo del degradado de la aplicación.';
-  String get wn82Added => 'El modo claro llega a todas las páginas: el día del diseño ur es su noche releída en papel — tarjetas blancas sobre un fondo pálido, el mismo rosa y azul profundizados lo justo para seguir leyéndose. La opción Claro de los ajustes de tema hace ahora lo que dice.';
 
   @override
-  String get wn72Settings =>
-      'La página de ajustes ahora lleva todas las opciones: las filas de protección (el interruptor de emergencia y el always-on del sistema), la conexión al arrancar el teléfono y la autoinstalación, la unidad de velocidad, el corte por inactividad y el límite de datos, el diagnóstico, las secciones de red y de esquive, el uso por aplicación y la guía de batería.';
+  String get wn82Fixes =>
+      'La página de uso ya aparece en la propia lista del sistema: el manifiesto declara el permiso de acceso al uso, así que la aplicación sale en «Aplicaciones con acceso al uso» y por fin se puede activar el interruptor. El recurso compartido por hotspot y el guardián del wifi hablan con palabras en vez de textos de excepción, y el guardián trae la puerta a los servicios de ubicación cuando el nombre del wifi se esconde tras ellos. La página de uso ahora guía el permiso paso a paso — el muro de ajustes restringidos de Android para apps instaladas fuera de una tienda tiene su propia guía de dos pasos, y las puertas del sistema quedan a un toque. Las notas del guardián de Wi-Fi se leen a todo el ancho de la tarjeta y no en una columna apretada, el anillo de la barra viaja entre las pestañas y la hoja del inicio guarda un respiro respecto a ella, y la página Acerca de lleva una tarjeta serena por cada cosa.';
 
   @override
-  String get changeUi =>
-      'Cambiar UI/UX';
+  String get wn82Improved =>
+      'La página «Acerca de» viste el diseño del propio creador: la marca sobre su placa blanca — el anillo del halo se fue —, el nombre, la chapa de la versión y la nota en una sola columna limpia. La navegación ahora flota: un muelle sobre el pie de la pantalla y el asiento elegido lleva un anillo del degradado de la aplicación.';
 
   @override
-  String get wn68Toast =>
-      'Las notas flotantes dejan el desenfoque: un efecto pesado menos en cada aviso, los teléfonos débiles conservan sus fotogramas';
-
-  @override
-  String get urReadyToConnect =>
-      'Listo para conectar';
-
-  @override
-  String get urConnectFailed =>
-      'Error de conexión';
-
-  @override
-  String get wn69Ur =>
-      'La pantalla de URnetwork tal y como se envía: la cara de conexión cuadrada de esquinas escalonadas, el pulso de toca para conectar, la cuadrícula de proveedores mientras el túnel se abre y los campos de color que aterrizan cuando se sostiene';
-
-  @override
-  String get wn69Stats =>
-      'El panel conserva la geometría del original: la fila de ubicación y Conectar en el borde, y bajo el pliegue las velocidades en vivo, los números de la sesión, la salida y la última prueba';
-
-  @override
-  String get wn68Stats =>
-      'Arrastra hacia arriba el borde inferior del inicio: velocidades en vivo, la línea de la sesión, la ubicación de salida, la IP y la última prueba — nada que el núcleo no diga ya';
-
-  @override
-  String get wn68Ur =>
-      'El diseño URnetwork entra en el selector: el botón de conexión redondo cuyos puntos se reúnen cuando llega el túnel, la tarjeta de ubicación y el «Conectar» ancho — elígelo en Apariencia';
+  String get wn82Added =>
+      'El modo claro llega a todas las páginas: el día del diseño ur es su noche releída en papel — tarjetas blancas sobre un fondo pálido, el mismo rosa y azul profundizados lo justo para seguir leyéndose. La opción Claro de los ajustes de tema hace ahora lo que dice.';
 
   @override
   String get urShareHint =>
@@ -3407,4 +3491,276 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get urShareSend => 'Compartir la dirección';
+
+  @override
+  String get accountsGuideUnlimited =>
+      'Las cuentas de Firefox tienen datos ilimitados en este momento.';
+
+  @override
+  String get delayFromLastTest => 'De la prueba anterior';
+
+  @override
+  String get signInDns =>
+      'El DNS no respondió. Active el DNS del sistema en Ajustes, o restablezca los ajustes.';
+
+  @override
+  String get settingsNoMatch => 'No hay coincidencias';
+
+  @override
+  String get noLocationAnswered =>
+      'Los servidores están bloqueados en este internet. Pulse el botón de conectar en la página principal; la app encontrará sola un camino para evitar el bloqueo. Después vuelva a probar.';
+
+  @override
+  String get dataUsage => 'Uso de datos';
+
+  @override
+  String get usageYesterday => 'Ayer';
+
+  @override
+  String get usageNone => 'Todavía no se ha usado nada.';
+
+  @override
+  String get usageDown => 'Descarga';
+
+  @override
+  String get usageUp => 'Subida';
+
+  @override
+  String get usageVpn => 'Tráfico VPN';
+
+  @override
+  String get usageDirect => 'Tráfico directo';
+
+  @override
+  String get usageReset => 'Restablecer el uso de datos';
+
+  @override
+  String get usageResetTitle => 'Restablecer el uso de datos';
+
+  @override
+  String get usageResetBody =>
+      'Se borrarán las estadísticas de uso de todos los días y no se podrá deshacer.';
+
+  @override
+  String get usageResetConfirm => 'Restablecer';
+
+  @override
+  String get usageAll => 'Todo';
+
+  @override
+  String usagePage(int page, int pages) {
+    return 'Página $page de $pages';
+  }
+
+  @override
+  String get usageNewer => 'Días más recientes';
+
+  @override
+  String get usageOlder => 'Días anteriores';
+
+  @override
+  String delayProgress(int done, int total) {
+    return '$done de $total probados';
+  }
+
+  @override
+  String get stopDelayTest => 'Detener';
+
+  @override
+  String get showAppModeSwitch => 'Cambio rápido de modo VPN';
+
+  @override
+  String get autostartShowsWindow => 'Mostrar la ventana de la app';
+
+  @override
+  String get monthlyData => 'Datos';
+
+  @override
+  String get appClipboardImport => 'Importar desde el portapapeles';
+
+  @override
+  String get appClipboardExport => 'Exportar al portapapeles';
+
+  @override
+  String get appClipboardUnavailable => 'No se pudo acceder al portapapeles.';
+
+  @override
+  String get appClipboardNoMatches =>
+      'Ninguna app instalada coincide con los nombres de paquete del portapapeles.';
+
+  @override
+  String get appClipboardMerge => 'Combinar';
+
+  @override
+  String get appClipboardReplace => 'Reemplazar';
+
+  @override
+  String appClipboardImportPrompt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Coincidencias entre las apps instaladas: $count. ¿Quieres añadirlas a la selección actual o reemplazarla?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Apps importadas: $count.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Nombres de paquete copiados: $count.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modeAllApps => 'Todas las apps';
+
+  @override
+  String get modeAllAppsHint => 'Todas las apps pasan por la VPN';
+
+  @override
+  String get modeSelectedApps => 'Apps seleccionadas';
+
+  @override
+  String get modeSelectedAppsHint => 'Solo las apps seleccionadas';
+
+  @override
+  String selectedAppsCount(String count) {
+    return 'Apps seleccionadas  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn =>
+      'Todo el tráfico del teléfono pasa por la VPN.';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint =>
+      'Cuando tu red bloquea Mozilla, la conexión pasa por WARP de Cloudflare.';
+
+  @override
+  String get warpUnavailable => 'WARP no está incluido en esta versión.';
+
+  @override
+  String get warpServer => 'Servidor de WARP';
+
+  @override
+  String get warpSitesSee => 'Los sitios ven';
+
+  @override
+  String get warpLog => 'Registro de WARP';
+
+  @override
+  String get warpHelped => 'Conectado mediante WARP';
+
+  @override
+  String get warpNetwork => 'Tu red';
+
+  @override
+  String get warpTest => 'Probar WARP';
+
+  @override
+  String get warpTesting => 'Probando…';
+
+  @override
+  String get warpTestFailed => 'No funcionó';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'Salida propia de WARP';
+
+  @override
+  String get warpLogCopy => 'Copiar el registro';
+
+  @override
+  String get warpLogClear => 'Borrar el registro';
+
+  @override
+  String get warpPath => 'Ruta de la conexión';
+
+  @override
+  String get warpOnlyWarnTitle => '¿Usar solo WARP?';
+
+  @override
+  String get warpOnlyWarn =>
+      'No se usará Mozilla y todas las conexiones pasarán por WARP. ¿Seguro?';
+
+  @override
+  String get warpOnlyConfirm => 'Activar';
+
+  @override
+  String get failWarp =>
+      'WARP está buscando una vía de conexión. Espere, por favor.';
+
+  @override
+  String get upstreamProxyTest => 'Probar';
+
+  @override
+  String get upstreamProxyWorks => 'El proxy funciona';
+
+  @override
+  String get upstreamProxyNoAnswer =>
+      'No llegó respuesta a través de este proxy. Revise la dirección, el puerto y el inicio de sesión.';
+
+  @override
+  String get warpMode => 'Modo WARP';
+
+  @override
+  String get warpModeAuto => 'Automático';
+
+  @override
+  String get warpModeAutoHint =>
+      'Primero se conecta a Mozilla directamente y, si falla, a través de WARP.';
+
+  @override
+  String get warpModeAlways => 'Siempre a través de WARP';
+
+  @override
+  String get warpModeAlwaysHint =>
+      'La conexión con Mozilla siempre pasa por WARP.';
+
+  @override
+  String get warpModeOnly => 'Solo WARP';
+
+  @override
+  String get warpModeOnlyHint => 'Se omite Mozilla y todo pasa por WARP.';
+
+  @override
+  String get warpModeOff => 'Desactivado';
+
+  @override
+  String get warpModeOffHint => 'No se usa WARP.';
+
+  @override
+  String get failWarpGaveUp => 'WARP no pudo conectarse. Inténtelo de nuevo.';
+
+  @override
+  String get resetSettings => 'Restablecer ajustes';
+
+  @override
+  String get resetSettingsText =>
+      '¿Seguro que quieres volver a los ajustes predeterminados?';
+
+  @override
+  String get reset => 'Restablecer';
+
+  @override
+  String get resetSettingsDone => 'Ajustes restablecidos';
 }

@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../app_settings.dart';
@@ -22,10 +22,13 @@ import 'connection_mode.dart';
 import '../core/diagnostics.dart';
 import 'design.dart';
 import 'design_style.dart';
+import 'data_usage.dart';
 import 'format.dart';
 import 'motion.dart';
 import 'port_dialog.dart';
 import 'relay_test_dialog.dart';
+import 'reset_settings.dart';
+import 'warp_details.dart';
 import 'widgets.dart';
 import 'world_map.dart' show GlobePalette, GlobeStyle, MapKind;
 
@@ -95,11 +98,13 @@ enum SettingsSection {
   general,
   appearance,
   connection,
+  warp,
   relay,
   upstreamProxy,
   fragment,
   dns,
   routing,
+  usage,
   tun,
   advanced,
 }
@@ -133,17 +138,154 @@ List<(String, List<SettingsEntry>)> settingsGroups(
   (
     l.sectionBypass,
     [
-      (SettingsSection.relay, Icons.cloud_outlined, l.apiRelay),
+      (SettingsSection.warp, Icons.cloud_outlined, l.warp),
+      (SettingsSection.relay, Icons.cloud_sync_outlined, l.apiRelay),
       (SettingsSection.fragment, Icons.content_cut_rounded, l.tlsFragment),
       (SettingsSection.upstreamProxy, Icons.lan_outlined, l.upstreamProxy),
     ],
   ),
-  // The app's port and the web dashboard: computers only.
-  if (!Platform.isAndroid)
-    (
-      l.groupApp,
-      [(SettingsSection.advanced, Icons.build_outlined, l.sectionAdvanced)],
-    ),
+  (
+    l.groupApp,
+    [
+      (SettingsSection.usage, Icons.data_usage_rounded, l.dataUsage),
+      // The app's port and the web dashboard: computers only; last of all,
+      // after the logs the computer's list adds.
+      if (!Platform.isAndroid)
+        (SettingsSection.advanced, Icons.build_outlined, l.sectionAdvanced),
+    ],
+  ),
+];
+
+/// Whether a setting the search found is on this platform at all. The
+/// index is shared, but a computer's settings are not on a phone and the
+/// other way round; these follow the `if (Platform...)` conditions in the
+/// sections' own code.
+bool settingOnThisPlatform(AppLocalizations l, String name) {
+  final computer = Platform.isWindows || Platform.isLinux || Platform.isMacOS;
+  final computerOnly = {
+    l.closeBehavior,
+    l.startOnBoot,
+    l.autostartShowsWindow,
+    l.connectOnStartup,
+  };
+  final androidOnly = {
+    l.showAppModeSwitch,
+    l.speedInNotification,
+    l.connectionMode,
+    l.bypassApps,
+  };
+  if (!computer && computerOnly.contains(name)) return false;
+  if (!Platform.isAndroid && androidOnly.contains(name)) return false;
+  return true;
+}
+
+/// A section's name as the list shows it, for saying where a setting that
+/// a search found lives.
+String settingsSectionName(AppLocalizations l, SettingsSection section) {
+  for (final (_, entries) in settingsGroups(l, tun: true)) {
+    for (final (which, _, name) in entries) {
+      if (which == section) return name;
+    }
+  }
+  return l.settingsTitle;
+}
+
+/// Every setting the list's search can find, with the section that holds
+/// it. test/settings_search_test.dart builds the same list from the
+/// sections' own code and fails when the two differ, so a setting added to
+/// a section cannot be left out of the search quietly.
+List<(SettingsSection, String)> settingsIndex(AppLocalizations l) => [
+  (SettingsSection.general, l.accentColor),
+  (SettingsSection.general, l.autoInstallApk),
+  (SettingsSection.general, l.autostartShowsWindow),
+  (SettingsSection.general, l.closeBehavior),
+  (SettingsSection.general, l.connectAtBoot),
+  (SettingsSection.general, l.connectOnStartup),
+  (SettingsSection.general, l.connectOnOpen),
+  (SettingsSection.general, l.dataLimit),
+  (SettingsSection.general, l.dataLimitAmount),
+  (SettingsSection.general, l.designTitle),
+  (SettingsSection.general, l.diagnosticsRun),
+  (SettingsSection.general, l.gamingProfile),
+  (SettingsSection.general, l.hapticFeedback),
+  (SettingsSection.general, l.idleDisconnect),
+  (SettingsSection.general, l.idleTimeout),
+  (SettingsSection.general, l.language),
+  (SettingsSection.general, l.lockInBackground),
+  (SettingsSection.general, l.notifFlag),
+  (SettingsSection.general, l.rateUnit),
+  (SettingsSection.general, l.sectionGeneral),
+  (SettingsSection.general, l.showAppModeSwitch),
+  (SettingsSection.general, l.showPublicIp),
+  (SettingsSection.general, l.showTraffic),
+  (SettingsSection.general, l.soundFeedback),
+  (SettingsSection.general, l.speedInNotification),
+  (SettingsSection.general, l.startOnBoot),
+  (SettingsSection.general, l.autoReconnect),
+  (SettingsSection.general, l.keepScreenOn),
+  (SettingsSection.general, l.theme),
+  (SettingsSection.general, l.verboseLogging),
+  (SettingsSection.connection, l.alwaysOnVpn),
+  (SettingsSection.connection, l.connectionCap),
+  (SettingsSection.connection, l.connectionMode),
+  (SettingsSection.connection, l.ipVersion),
+  (SettingsSection.connection, l.killSwitch),
+  (SettingsSection.connection, l.listenAddress),
+  (SettingsSection.connection, l.localProxy),
+  (SettingsSection.connection, l.parallelTunnels),
+  (SettingsSection.connection, l.protection),
+  (SettingsSection.connection, l.proxyLogin),
+  (SettingsSection.connection, l.proxyPort),
+  (SettingsSection.connection, l.quicPass),
+  (SettingsSection.connection, l.sectionConnection),
+  (SettingsSection.connection, l.smartLocation),
+  (SettingsSection.connection, l.speedTitle),
+  (SettingsSection.connection, l.transport),
+  (SettingsSection.connection, l.tunMtu),
+  (SettingsSection.connection, l.connectionMode),
+  (SettingsSection.connection, l.ipVersion),
+  (SettingsSection.connection, l.listenAddress),
+  (SettingsSection.connection, l.localProxy),
+  (SettingsSection.connection, l.proxyLogin),
+  (SettingsSection.connection, l.proxyPort),
+  (SettingsSection.connection, l.sectionConnection),
+  (SettingsSection.connection, l.transport),
+  (SettingsSection.connection, l.tunMtu),
+  (SettingsSection.relay, l.apiRelay),
+  (SettingsSection.relay, l.apiRelayUse),
+  (SettingsSection.relay, l.personalRelay),
+  (SettingsSection.relay, l.sharedRelay),
+  (SettingsSection.fragment, l.tlsFragment),
+  (SettingsSection.warp, l.warp),
+  (SettingsSection.warp, l.warpMode),
+  (SettingsSection.routing, l.blockAds),
+  (SettingsSection.routing, l.blockRules),
+  (SettingsSection.routing, l.bypassApps),
+  (SettingsSection.routing, l.directRules),
+  (SettingsSection.routing, l.region),
+  (SettingsSection.routing, l.removeTunService),
+  (SettingsSection.routing, l.resolveDomains),
+  (SettingsSection.routing, l.routingDirect),
+  (SettingsSection.routing, l.routingLists),
+  (SettingsSection.routing, l.ruleSyntaxTitle),
+  (SettingsSection.routing, l.rulesTitle),
+  (SettingsSection.routing, l.sectionRouting),
+  (SettingsSection.routing, l.testDestination),
+  (SettingsSection.tun, l.sectionTun),
+  (SettingsSection.tun, l.tunPrograms),
+  (SettingsSection.tun, l.udpNoticeSetting),
+  (SettingsSection.dns, l.dnsFallback),
+  (SettingsSection.dns, l.dnsManual),
+  (SettingsSection.dns, l.dnsPreset),
+  (SettingsSection.dns, l.sectionDns),
+  (SettingsSection.advanced, l.accentCustom),
+  (SettingsSection.advanced, l.addProgram),
+  (SettingsSection.advanced, l.appPort),
+  (SettingsSection.advanced, l.listSource),
+  (SettingsSection.advanced, l.removeTunService),
+  (SettingsSection.advanced, l.updateLists),
+  (SettingsSection.advanced, l.upstreamProxy),
+  (SettingsSection.advanced, l.webDashboard),
 ];
 
 /// A group in a list of settings: its title over a card of its rows.
@@ -270,6 +412,11 @@ class _SettingsPageState extends State<SettingsPage> {
   /// The section shown; null for the list of sections.
   late SettingsSection? _open = widget.section ?? widget.opening;
 
+  /// What was typed in the list's search field, already folded for
+  /// matching ([_fold]); empty means the whole list is shown.
+  String _query = '';
+  final _search = TextEditingController();
+
   /// The core's config.json as raw JSON; null until read.
   Map<String, Object?>? _config;
   bool _saving = false;
@@ -281,6 +428,12 @@ class _SettingsPageState extends State<SettingsPage> {
   void initState() {
     super.initState();
     _load();
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -466,19 +619,104 @@ class _SettingsPageState extends State<SettingsPage> {
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: onTap,
               );
+          // A section is shown when its name matches what was typed; an
+          // empty search shows them all.
+          bool matches(String name) =>
+              _query.isEmpty || foldForSearch(name).contains(_query);
+          final shown = [
+            for (final (title, entries) in groups)
+              (
+                title,
+                [
+                  for (final entry in entries)
+                    if (matches(entry.$3)) entry,
+                ],
+                onOpenLogs != null && title == l.groupApp && matches(l.navLogs),
+                title == l.groupApp && matches(l.resetSettings),
+              ),
+          ].where((g) => g.$2.isNotEmpty || g.$3 || g.$4).toList();
+          // The settings themselves, when something was typed: the name of
+          // each, under the section that holds it, so one tap opens it.
+          final hits = _query.isEmpty
+              ? const <(SettingsSection, String)>[]
+              : [
+                  for (final entry in settingsIndex(l))
+                    if (foldForSearch(entry.$2).contains(_query) &&
+                        sections.any((e) => e.$1 == entry.$1) &&
+                        settingOnThisPlatform(l, entry.$2) &&
+                        !shown.any(
+                          (g) => g.$2.any((e) => e.$1 == entry.$1 && e.$3 == entry.$2),
+                        ))
+                      entry,
+                ];
+
           return ListView(
             padding: pagePadding(context),
             children: [
               PageTitle(l.settingsTitle),
-              for (final (title, entries) in groups)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: TextField(
+                  controller: _search,
+                  onChanged: (v) => setState(() => _query = foldForSearch(v)),
+                  textInputAction: TextInputAction.search,
+                  decoration: InputDecoration(
+                    isDense: true,
+                    hintText: l.search,
+                    prefixIcon: const Icon(Icons.search_rounded),
+                    suffixIcon: _search.text.isEmpty
+                        ? null
+                        : IconButton(
+                            tooltip: MaterialLocalizations.of(context)
+                                .deleteButtonTooltip,
+                            icon: const Icon(Icons.close_rounded),
+                            onPressed: () => setState(() {
+                              _search.clear();
+                              _query = '';
+                            }),
+                          ),
+                    border: const OutlineInputBorder(),
+                  ),
+                ),
+              ),
+              if (shown.isEmpty && hits.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 32),
+                  child: Text(
+                    l.settingsNoMatch,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              for (final (title, entries, logs, reset) in shown)
                 SettingsGroup(
                   title: title,
                   tiles: [
+                    // Advanced after the logs; the reset last of all.
                     for (final (section, icon, name) in entries)
-                      row(icon, name, () => setState(() => _open = section)),
-                    if (onOpenLogs != null &&
-                        entries.last.$1 == SettingsSection.advanced)
-                      row(Icons.receipt_long_outlined, l.navLogs, onOpenLogs),
+                      if (section != SettingsSection.advanced)
+                        row(icon, name, () => setState(() => _open = section)),
+                    if (logs)
+                      row(Icons.receipt_long_outlined, l.navLogs, onOpenLogs!),
+                    for (final (section, icon, name) in entries)
+                      if (section == SettingsSection.advanced)
+                        row(icon, name, () => setState(() => _open = section)),
+                    if (reset) ResetSettingsTile(core: _core, onReset: _load),
+                  ],
+                ),
+              if (hits.isNotEmpty)
+                SettingsGroup(
+                  title: l.settingsTitle,
+                  tiles: [
+                    for (final (section, name) in hits)
+                      ListTile(
+                        leading: const Icon(Icons.chevron_right_rounded),
+                        title: Text(name),
+                        subtitle: Text(settingsSectionName(l, section)),
+                        onTap: () => setState(() => _open = section),
+                      ),
                   ],
                 ),
             ],
@@ -510,6 +748,8 @@ class _SettingsPageState extends State<SettingsPage> {
               _general(l, s)
             else if (open == SettingsSection.appearance)
               _appearance(l, s)
+            else if (open == SettingsSection.usage)
+              _usage(l, s)
             else if (_config == null)
               const LinearProgressIndicator()
             else
@@ -517,6 +757,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 SettingsSection.connection => _connection(l),
                 SettingsSection.relay => _bypass(l),
                 SettingsSection.upstreamProxy => _upstreamProxy(l),
+                SettingsSection.warp => _warp(l),
                 SettingsSection.fragment => _fragment(l),
                 SettingsSection.routing => _routing(l),
                 SettingsSection.tun => _tun(l),
@@ -548,6 +789,14 @@ class _SettingsPageState extends State<SettingsPage> {
           title: l.language,
           value: s.language,
           onChanged: _pickLanguage,
+          // Each language after its flag; the system's language after a
+          // globe the size of one.
+          leading: (code) => code.isEmpty
+              ? const SizedBox(
+                  width: 24,
+                  child: Icon(Icons.language_rounded, size: 20),
+                )
+              : CountryFlag(code: languageFlags[code]!, width: 24),
           options: [
             ('', l.languageSystem, null),
             for (final code in AppSettings.supportedLanguages)
@@ -666,6 +915,15 @@ class _SettingsPageState extends State<SettingsPage> {
             onChanged: (v) => s.update(showTraffic: v),
           ),
         ),
+        if (Platform.isAndroid)
+          _Row(
+            icon: Icons.apps_rounded,
+            label: l.showAppModeSwitch,
+            child: Switch(
+              value: s.showAppModeSwitch,
+              onChanged: (v) => s.update(showAppModeSwitch: v),
+            ),
+          ),
         if (Platform.isAndroid)
           ValueListenableBuilder(
             valueListenable: AndroidCore.showSpeed,
@@ -793,11 +1051,27 @@ class _SettingsPageState extends State<SettingsPage> {
               onChanged: (v) => s.update(autostart: v),
             ),
           ),
-        // Only with the start at sign-in: dimmed without it.
-        if (Platform.isWindows || Platform.isLinux || Platform.isMacOS)
+        // Only with the start at sign-in: dimmed without it. Both rows are
+        // under the one condition: an `if` covers only the element after it.
+        if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) ...[
           Opacity(
             opacity: s.autostart ? 1 : 0.5,
             child: _Row(
+              under: true,
+              icon: Icons.open_in_new_rounded,
+              label: l.autostartShowsWindow,
+              child: Switch(
+                value: s.autostartShowsWindow,
+                onChanged: s.autostart
+                    ? (v) => s.update(autostartShowsWindow: v)
+                    : null,
+              ),
+            ),
+          ),
+          Opacity(
+            opacity: s.autostart ? 1 : 0.5,
+            child: _Row(
+              under: true,
               icon: Icons.link_rounded,
               label: l.connectOnStartup,
               child: AppSwitch(
@@ -806,6 +1080,7 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
             ),
           ),
+        ],
         // The caretaker: it follows the switches below and only them.
         _Row(
           icon: Icons.auto_mode_rounded,
@@ -983,6 +1258,9 @@ class _SettingsPageState extends State<SettingsPage> {
       ],
     ],
   );
+
+  Widget _usage(AppLocalizations l, AppSettings s) =>
+      DataUsageView(core: _core);
 
   Widget _connection(AppLocalizations l) {
     final status = _core.status;
@@ -1444,8 +1722,19 @@ class _SettingsPageState extends State<SettingsPage> {
     username: _str(['network', 'upstream_proxy_username']),
     password: _str(['network', 'upstream_proxy_password']),
     ownListen: _str(['proxy', 'listen']),
+    onTest: (address, username, password) => _core.call(
+      (api) => api.upstreamProxyTest(
+        type: '',
+        address: address,
+        username: username,
+        password: password,
+      ),
+    ),
+    // The kind is found out (SOCKS5 or HTTP), unless a pasted socks5:// or
+    // http:// says it.
     onSave: (enabled, address, username, password) => _save({
       ['network', 'upstream_proxy_enabled']: enabled,
+      ['network', 'upstream_proxy_type']: '',
       ['network', 'upstream_proxy']: address,
       ['network', 'upstream_proxy_username']: username,
       ['network', 'upstream_proxy_password']: password,
@@ -1454,6 +1743,90 @@ class _SettingsPageState extends State<SettingsPage> {
       ['network', 'upstream_proxy_enabled']: false,
     }),
   );
+
+  /// Cloudflare's WARP as the way to Mozilla, for a network that blocks
+  /// Mozilla's servers (network.warp_enabled): the WARP engine beside the
+  /// core carries the connections, and the traffic still leaves through
+  /// Mozilla. Off where this build has no engine.
+  Widget _warp(AppLocalizations l) {
+    final available = _core.status?.warpAvailable ?? false;
+    // network.warp_enabled, warp_always, and warp_only, as one choice.
+    final mode = _bool(['network', 'warp_only'])
+        ? 'only'
+        : !_bool(['network', 'warp_enabled'])
+        ? 'off'
+        : _bool(['network', 'warp_always'])
+        ? 'always'
+        : 'auto';
+    return Panel(
+      title: l.warp,
+      icon: Icons.cloud_outlined,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l.warpHint, style: Theme.of(context).textTheme.bodyMedium),
+          const SizedBox(height: 8),
+          _Choice<String>(
+            icon: Icons.tune_rounded,
+            title: l.warpMode,
+            value: mode,
+            onChanged: _saving || !available ? null : _setWarpMode,
+            options: [
+              ('auto', l.warpModeAuto, null),
+              ('always', l.warpModeAlways, null),
+              ('only', l.warpModeOnly, null),
+              ('off', l.warpModeOff, null),
+            ],
+            hints: [
+              l.warpModeAutoHint,
+              l.warpModeAlwaysHint,
+              l.warpModeOnlyHint,
+              l.warpModeOffHint,
+            ],
+          ),
+          const SizedBox(height: 12),
+          WarpDetails(core: _core),
+        ],
+      ),
+    );
+  }
+
+  /// Saves a WARP mode; WARP alone, which leaves Mozilla out, after a
+  /// confirmation.
+  Future<void> _setWarpMode(String mode) async {
+    if (mode == 'only') {
+      final l = AppLocalizations.of(context);
+      // A question, not a setting: not in the settings search.
+      final question = l.warpOnlyWarnTitle;
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          icon: Icon(
+            Icons.warning_amber_rounded,
+            color: Theme.of(context).colorScheme.error,
+          ),
+          title: Text(question),
+          content: Text(l.warpOnlyWarn),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(l.cancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(l.warpOnlyConfirm),
+            ),
+          ],
+        ),
+      );
+      if (ok != true || !mounted) return;
+    }
+    await _save({
+      ['network', 'warp_enabled']: mode != 'off',
+      ['network', 'warp_always']: mode == 'always',
+      ['network', 'warp_only']: mode == 'only',
+    });
+  }
 
   /// How the TLS connections to Mozilla and the relay start, for a network
   /// that filters by server name (network.hello_split).
@@ -2214,6 +2587,7 @@ Future<T?> _pickOne<T>(
   required T value,
   required List<(T, String, TextStyle?)> options,
   List<String>? hints,
+  Widget Function(T value)? leading,
 }) => showDialog<T>(
   context: context,
   builder: (context) => AlertDialog(
@@ -2231,7 +2605,15 @@ Future<T?> _pickOne<T>(
               for (final (i, (v, label, style)) in options.indexed)
                 RadioListTile<T>(
                   value: v,
-                  title: Text(label, style: style),
+                  title: leading == null
+                      ? Text(label, style: style)
+                      : Row(
+                          children: [
+                            leading(v),
+                            const SizedBox(width: 12),
+                            Flexible(child: Text(label, style: style)),
+                          ],
+                        ),
                   subtitle: hints == null ? null : Text(hints[i]),
                 ),
             ],
@@ -2341,11 +2723,19 @@ class _Choice<T> extends StatelessWidget {
     required this.value,
     required this.options,
     required this.onChanged,
+    this.leading,
+    this.hints,
   });
 
   final IconData icon;
   final String title;
   final T value;
+
+  /// A line under each choice's label, in the list.
+  final List<String>? hints;
+
+  /// What goes before each choice's label in the list (a language's flag).
+  final Widget Function(T value)? leading;
 
   /// Each value with its label and the label's style (a language in its
   /// own font).
@@ -2358,6 +2748,8 @@ class _Choice<T> extends StatelessWidget {
       title: title,
       value: value,
       options: options,
+      leading: leading,
+      hints: hints,
     );
     if (picked != null && picked != value) onChanged?.call(picked);
   }
@@ -2374,7 +2766,7 @@ class _Choice<T> extends StatelessWidget {
   }
 }
 
-/// A setting as one row, as in Hiddify: its icon, its name with the
+/// A setting as one row: its icon, its name with the
 /// current value under it, and a switch (or nothing) at the end. A tap
 /// opens the choices, the port dialog, or the page it names.
 class _Row extends StatelessWidget {
@@ -2384,6 +2776,7 @@ class _Row extends StatelessWidget {
     this.value,
     this.child,
     this.onTap,
+    this.under = false,
   });
 
   final IconData icon;
@@ -2391,6 +2784,10 @@ class _Row extends StatelessWidget {
   final String? value;
   final Widget? child;
   final VoidCallback? onTap;
+
+  /// Belongs to the row above it: set in from the start edge, so the two
+  /// read as one setting and what it can do.
+  final bool under;
 
   @override
   Widget build(BuildContext context) {
@@ -2400,8 +2797,21 @@ class _Row extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+      child: Container(
+        padding: EdgeInsetsDirectional.fromSTEB(under ? 28 : 4, 10, 4, 10),
+        margin: EdgeInsetsDirectional.only(start: under ? 10 : 0),
+        // A line down the start edge ties the row to the one it belongs to,
+        // which an indent alone leaves to the eye to guess.
+        decoration: under
+            ? BoxDecoration(
+                border: BorderDirectional(
+                  start: BorderSide(
+                    width: 2,
+                    color: theme.colorScheme.primary.withValues(alpha: 0.35),
+                  ),
+                ),
+              )
+            : null,
         child: Row(
           children: [
             IconBox(icon: icon),
@@ -2891,6 +3301,7 @@ class _UpstreamProxy extends StatefulWidget {
     required this.ownListen,
     required this.onSave,
     required this.onTurnOff,
+    required this.onTest,
   });
 
   /// network.upstream_proxy_enabled.
@@ -2912,6 +3323,14 @@ class _UpstreamProxy extends StatefulWidget {
   onSave;
   final Future<void> Function() onTurnOff;
 
+  /// Tests the proxy as the form holds it.
+  final Future<UpstreamTest> Function(
+    String address,
+    String username,
+    String password,
+  )
+  onTest;
+
   @override
   State<_UpstreamProxy> createState() => _UpstreamProxyState();
 }
@@ -2927,6 +3346,10 @@ class _UpstreamProxyState extends State<_UpstreamProxy> {
   late final _pass = TextEditingController(text: widget.password);
   bool _show = false;
   bool _saving = false;
+  bool _testing = false;
+  UpstreamTest? _test;
+  String _testError = '';
+
   String? _hostError;
   String? _portError;
   String? _loginError;
@@ -3010,6 +3433,38 @@ class _UpstreamProxyState extends State<_UpstreamProxy> {
       pass,
     );
     if (mounted) setState(() => _saving = false);
+  }
+
+  /// Tests the proxy as the fields hold it, saved or not.
+  Future<void> _runTest() async {
+    final l = AppLocalizations.of(context);
+    final (host, withHost) = splitAddress(_host.text);
+    final port = withHost.isNotEmpty ? withHost : _port.text;
+    final number = int.tryParse(port);
+    if (host.isEmpty || number == null || number < 1 || number > 65535) {
+      setState(() {
+        _hostError = host.isEmpty ? l.upstreamProxyInvalid : null;
+        _portError = host.isEmpty ? null : l.upstreamProxyInvalidPort;
+      });
+      return;
+    }
+    setState(() {
+      _testing = true;
+      _test = null;
+      _testError = '';
+    });
+    try {
+      final result = await widget.onTest(
+        joinAddress(host, port),
+        _user.text.trim(),
+        _pass.text.trim(),
+      );
+      if (mounted) setState(() => _test = result);
+    } catch (e) {
+      if (mounted) setState(() => _testError = '$e');
+    } finally {
+      if (mounted) setState(() => _testing = false);
+    }
   }
 
   Future<void> _toggle(bool on) async {
@@ -3151,20 +3606,157 @@ class _UpstreamProxyState extends State<_UpstreamProxy> {
               onSubmitted: (_) => _submit(),
             ),
             const SizedBox(height: 12),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: _saving
-                  ? const SizedBox.square(
-                      dimension: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : FilledButton(
-                      onPressed: _dirty ? _submit : null,
-                      child: Text(l.save),
-                    ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                OutlinedButton.icon(
+                  onPressed: _testing ? null : _runTest,
+                  icon: _testing
+                      ? const SizedBox.square(
+                          dimension: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.network_check_rounded, size: 18),
+                  label: Text(l.upstreamProxyTest),
+                ),
+                const SizedBox(width: 8),
+                _saving
+                    ? const SizedBox.square(
+                        dimension: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : FilledButton(
+                        onPressed: _dirty ? _submit : null,
+                        child: Text(l.save),
+                      ),
+              ],
             ),
+            if (_test case final test?) ...[
+              const SizedBox(height: 12),
+              _UpstreamTestCard(test: test),
+            ] else if (_testError.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(
+                _testError,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The upstream proxy test's result: what the proxy speaks, where its
+/// traffic leaves (flag, country, address), and how fast; or that nothing
+/// came back, with why in a few words.
+class _UpstreamTestCard extends StatelessWidget {
+  const _UpstreamTestCard({required this.test});
+
+  final UpstreamTest test;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final color = test.ok ? Colors.green.shade600 : scheme.error;
+    final title = test.ok
+        ? l.upstreamProxyWorks
+        : test.stage == 'address'
+        ? l.upstreamProxyInvalid
+        : l.upstreamProxyNoAnswer;
+    // The protocols' own names, the same in every language.
+    final kinds = [
+      for (final k in test.kinds) k == 'http' ? 'HTTP' : 'SOCKS5',
+    ].join(' · ');
+    final facts = <(IconData, String)>[
+      if (kinds.isNotEmpty) (Icons.lan_outlined, kinds),
+      if (test.ip.isNotEmpty) (Icons.public_rounded, ltr(test.ip)),
+      if (test.ms > 0) (Icons.speed_rounded, l.milliseconds(test.ms)),
+    ];
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.08),
+        border: Border.all(color: color.withValues(alpha: 0.35)),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (test.ok && test.country.length == 2) ...[
+            CountryFlag(code: test.country, width: 40),
+            const SizedBox(width: 12),
+          ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      test.ok
+                          ? Icons.check_circle_rounded
+                          : Icons.error_outline_rounded,
+                      size: 18,
+                      color: color,
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: color,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                if (test.ok && test.country.length == 2) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    countryName(l, test.country),
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+                if (test.ok && facts.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 4,
+                    children: [
+                      for (final (icon, text) in facts)
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(icon, size: 14, color: scheme.onSurfaceVariant),
+                            const SizedBox(width: 4),
+                            Text(text, style: theme.textTheme.bodySmall),
+                          ],
+                        ),
+                    ],
+                  ),
+                ],
+                // Why, in the core's few English words.
+                if (!test.ok && test.error.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    test.error,
+                    textDirection: TextDirection.ltr,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

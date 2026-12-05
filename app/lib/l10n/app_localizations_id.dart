@@ -740,6 +740,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get noLogs => 'Belum ada baris log.';
 
   @override
+  String get logsCoreOff =>
+      'Inti tidak menjawab — lognya hanya hidup selama terowongan berdiri. Baris-baris terakhir sesi ditampilkan.';
+
+  @override
+  String get logsShare => 'Bagikan';
+
+  @override
   String get sectionAccounts => 'Ganti akun otomatis';
 
   @override
@@ -1000,7 +1007,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get upstreamProxyOn => 'Proxy upstream aktif';
 
   @override
-  String get upstreamProxyAddress => 'Alamat proxy SOCKS5';
+  String get upstreamProxyAddress => 'Alamat proxy';
 
   @override
   String get upstreamProxyPort => 'Port';
@@ -1078,7 +1085,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get speedInNotification => 'Tampilkan kecepatan di notifikasi';
 
   @override
-  String get liveTraffic => 'Lalu lintas langsung';
+  String get liveTraffic => 'Kecepatan saat ini';
 
   @override
   String get totalTraffic => 'Total lalu lintas';
@@ -2368,6 +2375,27 @@ class AppLocalizationsId extends AppLocalizations {
       'Android menyimpan pemakaian data per app di balik izin akses pemakaian. Halaman yang dibuka tombol milik sistem; aplikasi hanya membaca angkanya.';
 
   @override
+  String get usageRestrictedStepTitle => 'Langkah 1 — izinkan setelan terbatas';
+
+  @override
+  String get usageRestrictedStepBody =>
+      'Android menolak izin aplikasi yang dipasang di luar toko sampai Anda mengizinkannya sekali. Buka halaman info aplikasi ini, ketuk menu tiga titik di kanan atas, lalu pilih \"Izinkan setelan terbatas\".';
+
+  @override
+  String get usageAccessStepTitle => 'Langkah 2 — aktifkan akses penggunaan';
+
+  @override
+  String get usageAccessStepBody =>
+      'Pada daftar yang terbuka, ketuk Homa VPN dan nyalakan sakelarnya. Begitu Anda kembali, halaman membaca izinnya sendiri.';
+
+  @override
+  String get usageOpenAppInfo => 'Buka info aplikasi';
+
+  @override
+  String get usageGrantReturn =>
+      'Setelah izin aktif, daftar terbuka sendiri — halaman membaca ulang izin setiap kali Anda kembali.';
+
+  @override
   String get usageEmpty => 'Tidak ada pemakaian tercatat pada periode ini.';
 
   @override
@@ -2378,6 +2406,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get usageMonth => '30 hari terakhir';
+
+  @override
+  String get usageTotal => 'Total trafik';
+
+  @override
+  String usageAppsCount(int count) {
+    return 'Apl: $count';
+  }
 
   @override
   String get playProtectTitle => 'Google Play Protect';
@@ -2963,102 +2999,104 @@ class AppLocalizationsId extends AppLocalizations {
       'Koneksi kembali ke tempatnya — selebihnya tetap di tempat yang 1.0.65 tinggalkan: lima desain, peta radar, dan tunnel yang stabil';
 
   @override
-  String get designUr =>
-      'URnetwork';
+  String get designUr => 'URnetwork';
 
   @override
   String get designUrDesc =>
       'Wajah URnetwork: tombol sambung bulat, kartu lokasi, dan panel statistik langsung yang ditarik ke atas';
 
   @override
-  String get urConnect =>
-      'Sambungkan';
+  String get urConnect => 'Sambungkan';
 
   @override
-  String get urDisconnect =>
-      'Putuskan';
+  String get urDisconnect => 'Putuskan';
 
   @override
-  String get urChangeLocation =>
-      'Ganti';
+  String get urChangeLocation => 'Ganti';
 
   @override
-  String get urStatsTitle =>
-      'Statistik langsung';
+  String get urStatsTitle => 'Statistik langsung';
 
   @override
-  String get urStatsHint =>
-      'Tarik ke atas';
+  String get urStatsHint => 'Tarik ke atas';
 
   @override
-  String get urSpeedUp =>
-      'Naik';
+  String get urSpeedUp => 'Naik';
 
   @override
-  String get urSpeedDown =>
-      'Turun';
+  String get urSpeedDown => 'Turun';
 
   @override
-  String get urSessionTime =>
-      'Terhubung selama';
+  String get urSessionTime => 'Terhubung selama';
 
   @override
-  String get urSessionData =>
-      'Data sesi';
+  String get urSessionData => 'Data sesi';
 
   @override
-  String get urExitLocation =>
-      'Lokasi keluar';
+  String get urExitLocation => 'Lokasi keluar';
 
   @override
-  String get urLastTest =>
-      'Tes terakhir';
+  String get urLastTest => 'Tes terakhir';
 
   @override
-  String get urNoData =>
-      'Belum ada data';
+  String get urNoData => 'Belum ada data';
 
   @override
-  String get urSectionGeneral =>
-      'Umum';
+  String get wn68Ur =>
+      'Desain URnetwork bergabung ke pemilih: tombol sambung bulat yang titik-titiknya berkumpul saat tunnel datang, kartu lokasi, dan «Sambungkan» lebar — pilih di Tampilan';
 
   @override
-  String get urSectionConnections =>
-      'Koneksi';
+  String get wn68Stats =>
+      'Tarik tepi bawah beranda ke atas: kecepatan langsung, garis sesi, lokasi keluar, IP, dan tes terakhir — tidak meminta apa pun yang inti tidak sudah katakan';
 
   @override
-  String get urSectionAppearance =>
-      'Tampilan';
+  String get wn68Toast =>
+      'Notifikasi mengapung meninggalkan blur: satu efek berat lebih sedikit di setiap toast, ponsel lemah menyimpan bingkainya';
 
   @override
-  String get urSectionAbout =>
-      'Tentang';
+  String get changeUi => 'Ubah UI/UX';
 
+  @override
+  String get urReadyToConnect => 'Siap untuk tersambung';
 
+  @override
+  String get urConnectFailed => 'Koneksi gagal';
 
+  @override
+  String get wn69Ur =>
+      'Layar URnetwork dipindah apa adanya: wajah sambung persegi bersudut bertingkat, pulsa ketuk untuk menyambung, kisi penyedia saat terowongan terbentuk, dan medan warna yang mendarat saat stabil';
 
+  @override
+  String get wn69Stats =>
+      'Laci mempertahankan geometri aslinya: baris lokasi dan Sambungkan di tepian, dan di bawah lipatan kecepatan langsung, angka sesi, lokasi keluar, dan tes terakhir';
 
+  @override
+  String get urSectionGeneral => 'Umum';
 
+  @override
+  String get urSectionConnections => 'Koneksi';
+
+  @override
+  String get urSectionAppearance => 'Tampilan';
+
+  @override
+  String get urSectionAbout => 'Tentang';
 
   @override
   String get urBatterySaverNote =>
       'Menenangkan gerakan halaman beranda selagi terhubung.';
 
   @override
-  String get urUsageTitle =>
-      'Pemakaian sesi';
+  String get urUsageTitle => 'Pemakaian sesi';
 
   @override
-  String get urUsageTotal =>
-      'Total';
+  String get urUsageTotal => 'Total';
 
   @override
-  String get urWhatsNew =>
-      'Yang baru';
+  String get urWhatsNew => 'Yang baru';
 
   @override
-  String get urAboutUpdates =>
-      'Aplikasi dan pembaruan';
+  String get urAboutUpdates => 'Aplikasi dan pembaruan';
 
   @override
   String get wn70UrNav =>
@@ -3069,32 +3107,26 @@ class AppLocalizationsId extends AppLocalizations {
       'Layar pengaturan URnetwork: bagian dan kartu, bahasa, gaya navigasi, dan bilah pemakaian sesi di lemari tarik';
 
   @override
-  String get urQuickTitle =>
-      'Opsi cepat';
+  String get urQuickTitle => 'Opsi cepat';
 
   @override
-  String get urShare =>
-      'Berbagi hotspot';
+  String get urShare => 'Berbagi hotspot';
 
   @override
   String get urShareDesc =>
       'Ubah ponsel ini menjadi gerbang: perangkat di hotspotnya dapat memakai VPN melaluinya. Nyalakan hotspot, hubungkan perangkat lain, lalu atur proksinya ke alamat di bawah.';
 
   @override
-  String get urShareProxy =>
-      'Alamat proxy';
+  String get urShareProxy => 'Alamat proxy';
 
   @override
-  String get urShareCopied =>
-      'Tersalin';
+  String get urShareCopied => 'Tersalin';
 
   @override
-  String get urShareOpenHotspot =>
-      'Buka pengaturan hotspot';
+  String get urShareOpenHotspot => 'Buka pengaturan hotspot';
 
   @override
-  String get urShareOn =>
-      'Berbagi aktif — proxy menjawab di hotspot.';
+  String get urShareOn => 'Berbagi aktif — proxy menjawab di hotspot.';
 
   @override
   String get urShareNeedsVpn =>
@@ -3102,7 +3134,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get urShareSteps =>
-  String get urShareFailed => 'Berbagi gagal diatur — inti tidak menjawab. Sambungkan VPN lalu coba lagi.';
       '1. Nyalakan hotspot ponsel\n2. Hubungkan perangkat lain ke hotspot\n3. Di perangkat itu, buka proxy jaringan Wi-Fi dan pilih Manual\n4. Isi alamat di atas sebagai server — alamat yang sama juga menjawab SOCKS5';
 
   @override
@@ -3128,6 +3159,10 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get wn72Sheet =>
       'Lapisan hitam antara panel yang ditarik ke atas dan bilah bawah sudah hilang: panel kini menyentuh bilah, dan kartu lokasi tampil utuh di tempatnya, tak lagi tersembunyi di balik tepiannya.';
+
+  @override
+  String get wn72Settings =>
+      'Halaman pengaturan kini memuat semua opsi: baris proteksi (kill switch dan always-on sistem), menyambung saat telepon dinyalakan dan auto-install, satuan kecepatan, putus saat idle dan batas data, diagnostik, bagian jaringan dan bypass, pemakaian per aplikasi, dan panduan baterai.';
 
   @override
   String get wn73Appearance =>
@@ -3156,11 +3191,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get urSplitStarter => '0 aplikasi terpisah';
 
   @override
-  String urSplitRulesCount(int count) {
+  String urSplitRulesCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '{count} aturan pemisahan',
+      other: '$count aturan pemisahan',
       one: '1 aturan pemisahan',
     );
     return '$_temp0';
@@ -3200,16 +3235,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get urDnsBlocker => 'Pemblokir iklan dan pelacak';
 
   @override
-  String get urDnsBlockerNote => 'Memeriksa setiap nama dengan daftar blokir, di samping pilihan DNS apa pun.';
+  String get urDnsBlockerNote =>
+      'Memeriksa setiap nama dengan daftar blokir, di samping pilihan DNS apa pun.';
 
   @override
-  String get wn74 => 'Laci membawa bagian statistik milik aslinya: bilah transport dan keluarga alamat di bawah grafik langsung, baris aplikasi terpisah, kartu trafik lokal, dan kartu DNS khusus dengan halamannya sendiri — prasetel, daftar manual, dan pemblokir iklan.';
+  String get wn74 =>
+      'Laci membawa bagian statistik milik aslinya: bilah transport dan keluarga alamat di bawah grafik langsung, baris aplikasi terpisah, kartu trafik lokal, dan kartu DNS khusus dengan halamannya sendiri — prasetel, daftar manual, dan pemblokir iklan.';
 
   @override
   String get urNotConnectedMap => 'Tidak terhubung';
-
-
-
 
   @override
   String get urProfile => 'Akun';
@@ -3221,150 +3255,198 @@ class AppLocalizationsId extends AppLocalizations {
   String get urUsageAvailable => 'Tersedia';
 
   @override
-  String get wn75 => 'Desain ur kini menjadi milik aplikasi: kapsul kaca melayang memandu navigasi secara bawaan, dengan kapsul geser dan bilah klasik di sisinya pada pengaturan; bola berputar ke negara tempat terowongan berdiri; laci mengenakan akun dengan bilah pakainya; dan teks setiap kartu terbaca utuh, tak ada lagi kata terpotong.';
+  String get wn75 =>
+      'Desain ur kini menjadi milik aplikasi: kapsul kaca melayang memandu navigasi secara bawaan, dengan kapsul geser dan bilah klasik di sisinya pada pengaturan; bola berputar ke negara tempat terowongan berdiri; laci mengenakan akun dengan bilah pakainya; dan teks setiap kartu terbaca utuh, tak ada lagi kata terpotong.';
+
   @override
-  String get wn76Mark => 'Tanda baru aplikasi: bola dunia piksel — dunia pada kisi persegi, seperti yang digambar desain ur, dengan satu piksel biru tempat terowongan berdiri — pada ikon launcher, ikon desktop, dan halaman Tentang.';
+  String get wn76Mark =>
+      'Tanda baru aplikasi: bola dunia piksel — dunia pada kisi persegi, seperti yang digambar desain ur, dengan satu piksel biru tempat terowongan berdiri — pada ikon launcher, ikon desktop, dan halaman Tentang.';
+
   @override
-  String get wn76Nav => 'Navigasi kembali ke bilah klasik, lebih bersih dari sebelumnya: garis merah muda ramping meluncur di bawah tepi atas bilah ke tab yang dipilih. Tampilan melayang pergi, bersama baris pengaturannya.';
+  String get wn76Nav =>
+      'Navigasi kembali ke bilah klasik, lebih bersih dari sebelumnya: garis merah muda ramping meluncur di bawah tepi atas bilah ke tab yang dipilih. Tampilan melayang pergi, bersama baris pengaturannya.';
+
   @override
-  String get wn76Button => 'Tombol sambungkan mempertahankan bentuknya dan mendapat detail: seulas cahaya di tepi atas isian, cahaya lembut di bawahnya, peralihan halus antara keadaan, dan titik hijau hidup di samping kata selagi terowongan berdiri.';
+  String get wn76Button =>
+      'Tombol sambungkan mempertahankan bentuknya dan mendapat detail: seulas cahaya di tepi atas isian, cahaya lembut di bawahnya, peralihan halus antara keadaan, dan titik hijau hidup di samping kata selagi terowongan berdiri.';
+
   @override
-  String get wn77Mark => 'Ikon resmi aplikasi kembali: wordmark di atas ubin malamnya, tempat bola piksel berdiri satu versi — di launcher, ikon desktop, dan dokumen.';
+  String get wn77Mark =>
+      'Ikon resmi aplikasi kembali: wordmark di atas ubin malamnya, tempat bola piksel berdiri satu versi — di launcher, ikon desktop, dan dokumen.';
+
   @override
-  String get wn77Notes => 'Catatan aplikasi terbaca seperti catatan lagi: tanda di piringan tenangnya, kata di tengah dengan huruf aplikasi sendiri, tanpa garis bawah atau huruf asing yang menyala dari halaman di bawah.';
+  String get wn77Notes =>
+      'Catatan aplikasi terbaca seperti catatan lagi: tanda di piringan tenangnya, kata di tengah dengan huruf aplikasi sendiri, tanpa garis bawah atau huruf asing yang menyala dari halaman di bawah.';
+
   @override
-  String get wn77Button => 'Tombol sambung menjawab begitu terowongan berdiri: tak lagi menunggu di belakang uji konfirmasi. Jalan yang kembali terblokir tetap berkata \'menyambung\'.';
+  String get wn77Button =>
+      'Tombol sambung menjawab begitu terowongan berdiri: tak lagi menunggu di belakang uji konfirmasi. Jalan yang kembali terblokir tetap berkata \'menyambung\'.';
+
   @override
-  String get wn77Globe => 'Bola kini menggiring kameranya ke negara tempat terowongan: yang kecil mendekat dalam, yang lebar tinggal di tempat, dan kamera mundur saat terowongan tidur.';
+  String get wn77Globe =>
+      'Bola kini menggiring kameranya ke negara tempat terowongan: yang kecil mendekat dalam, yang lebar tinggal di tempat, dan kamera mundur saat terowongan tidur.';
+
   @override
-  String get wn77Bar => 'Cahaya bilah klasik mengikuti tab yang dipilih: cahaya lembut meluncur di belakang ikon, dan ikon naik dalam cahayanya sendiri.';
+  String get wn77Bar =>
+      'Cahaya bilah klasik mengikuti tab yang dipilih: cahaya lembut meluncur di belakang ikon, dan ikon naik dalam cahayanya sendiri.';
+
   @override
-  String get wn78Globe => 'Glob kembali menjadi dirinya: bola utuh dengan negara terowongan di bawah titik bercincinnya — zum dalam yang mengatakannya jadi peta datar sudah pergi.';
+  String get wn78Globe =>
+      'Glob kembali menjadi dirinya: bola utuh dengan negara terowongan di bawah titik bercincinnya — zum dalam yang mengatakannya jadi peta datar sudah pergi.';
+
   @override
-  String get wn78Sections => 'Setiap bagian laci utama datang dengan langkahnya sendiri: setiap kartu naik ke tempatnya satu ketukan setelah kartu di atasnya.';
+  String get wn78Sections =>
+      'Setiap bagian laci utama datang dengan langkahnya sendiri: setiap kartu naik ke tempatnya satu ketukan setelah kartu di atasnya.';
+
   @override
-  String get wn78Servers => 'Halaman server memakai kartu desain sendiri: ubin nyaris hitam bertepi rambut, negara pilihan dilingkari pink, dan dua pilihan otomatis sebagai tanda vektor yang bersih.';
+  String get wn78Servers =>
+      'Halaman server memakai kartu desain sendiri: ubin nyaris hitam bertepi rambut, negara pilihan dilingkari pink, dan dua pilihan otomatis sebagai tanda vektor yang bersih.';
+
   @override
-  String get wn78Notes => 'Notifikasi mengambang mendapat dua tanda baru yang menggambar dirinya: panah penyegaran yang saling mengejar dan panah yang mendarat di baki simpan.';
+  String get wn78Notes =>
+      'Notifikasi mengambang mendapat dua tanda baru yang menggambar dirinya: panah penyegaran yang saling mengejar dan panah yang mendarat di baki simpan.';
+
   @override
-  String get wn78Nav => 'Cahaya bilah bernapas: aura kursi terpilih mengembang dan tenang, ikon menyerahkan garisnya ke isian, dan helai pink meluncur dengan pegas lembut.';
+  String get wn78Nav =>
+      'Cahaya bilah bernapas: aura kursi terpilih mengembang dan tenang, ikon menyerahkan garisnya ke isian, dan helai pink meluncur dengan pegas lembut.';
+
   @override
   String get urWifiGuard => 'Penjaga Wi-Fi';
+
   @override
-  String get urWifiGuardDesc => 'Terowongan mengikuti jaringan milik ponsel sendiri: menyambung dirinya di mana Anda izinkan, dan mundur di jaringan yang Anda percayai.';
+  String get urWifiGuardDesc =>
+      'Terowongan mengikuti jaringan milik ponsel sendiri: menyambung dirinya di mana Anda izinkan, dan mundur di jaringan yang Anda percayai.';
+
   @override
   String get urWifiGuardNow => 'Jaringan sekarang';
+
   @override
   String get urWifiGuardNetCell => 'Data seluler';
+
   @override
   String get urWifiGuardHidden => 'Nama disembunyikan sistem';
+
   @override
   String get urWifiGuardTunnelOn => 'Terowongan nyala';
+
   @override
   String get urWifiGuardTunnelOff => 'Terowongan mati';
+
   @override
-  String get urWifiGuardWillConnect => 'Penjaga akan menyambung di sini sendiri.';
+  String get urWifiGuardWillConnect =>
+      'Penjaga akan menyambung di sini sendiri.';
+
   @override
   String get urWifiGuardOn => 'Terowongan berdiri di sini.';
+
   @override
   String get urWifiGuardLeaving => 'Penjaga akan mematikan terowongan di sini.';
+
   @override
   String get urWifiGuardStaysOff => 'Terowongan menjauh dari jaringan ini.';
+
   @override
   String get urWifiGuardIdle => 'Tidak ada aturan yang minta apa pun di sini.';
+
   @override
   String get urWifiGuardRules => 'Aturan';
+
   @override
   String get urWifiRuleWifi => 'Menyambung di Wi-Fi';
+
   @override
-  String get urWifiRuleWifiHint => 'Saat ponsel memasuki Wi-Fi yang tak dipercaya, terowongan bangun dengan sendirinya.';
+  String get urWifiRuleWifiHint =>
+      'Saat ponsel memasuki Wi-Fi yang tak dipercaya, terowongan bangun dengan sendirinya.';
+
   @override
   String get urWifiRuleCell => 'Menyambung di data seluler';
+
   @override
-  String get urWifiRuleCellHint => 'Saat ponsel kembali ke data seluler, terowongan bangun dengan sendirinya.';
+  String get urWifiRuleCellHint =>
+      'Saat ponsel kembali ke data seluler, terowongan bangun dengan sendirinya.';
+
   @override
   String get urWifiRuleLeave => 'Mundur di jaringan terpercaya';
+
   @override
-  String get urWifiRuleLeaveHint => 'Di jaringan yang ditandai terpercaya di bawah, terowongan mundur — rumah tetap rumah.';
+  String get urWifiRuleLeaveHint =>
+      'Di jaringan yang ditandai terpercaya di bawah, terowongan mundur — rumah tetap rumah.';
+
   @override
   String get urWifiGuardTrusted => 'Jaringan terpercaya';
+
   @override
-  String get urWifiGuardTrustedEmpty => 'Belum ada yang dipercaya. Masuki Wi-Fi yang Anda percayai lalu tandai di sini.';
+  String get urWifiGuardTrustedEmpty =>
+      'Belum ada yang dipercaya. Masuki Wi-Fi yang Anda percayai lalu tandai di sini.';
+
   @override
   String get urWifiGuardAdd => 'Percayai jaringan ini';
+
   @override
-  String get urWifiGuardLocation => 'Android menyembunyikan nama jaringan selama izin lokasi belum ada — penjaga memerlukannya untuk membedakan jaringan. Posisi tak pernah dibaca.';
+  String get urWifiGuardLocation =>
+      'Android menyembunyikan nama jaringan selama izin lokasi belum ada — penjaga memerlukannya untuk membedakan jaringan. Posisi tak pernah dibaca.';
+
   @override
   String get urWifiGuardAllow => 'Izinkan lokasi';
-  String get urWifiGuardLocationOff => 'Izin ada, tetapi layanan lokasi sistem mati — Android menyembunyikan nama Wi-Fi sampai layanan itu dinyalakan. Nyalakan lokasi, lalu kembali.';
+
+  @override
+  String get urWifiGuardNote =>
+      'Penjaga mendengar selama aplikasi hidup: dengan terowongan nyala ia selalu bangun, dan dengan terowongan mati ia menjawab selama aplikasi masih terbuka atau tinggal di terbaru. Kebukaan aplikasi berikutnya memasang aturan pada jaringan yang dihuni ponsel. Mematikan dengan tangan dari aplikasi sendiri menenangkan aturan sambung di jaringan yang sama selama setengah jam.';
+
+  @override
+  String get wn79Guard =>
+      'Penjaga Wi-Fi: terowongan mengikuti jaringan milik ponsel — menyambung sendiri di Wi-Fi yang tak Anda tandai, bangun di data seluler saat Anda minta, dan mundur di jaringan terpercaya.';
+
+  @override
+  String get wn79Nav =>
+      'Bilah berkuda: rambut pilihan meninggalkan kursinya sebagai komet — pita merah muda yang mengulur bersama perjalanan dan mendarat sebagai rambut yang rapi — tab beranda memikul titik milik terowongan (hijau selagi sesi berdiri, kuning kalau sedang berjalan), dan halaman kini masuk dari sisi yang dipilih jari.';
+
+  @override
+  String get wn80Charts =>
+      'Grafik sesi bergerak lagi: jendela kirim-terima dan grafik lalu lintas langsung kini maju mengikuti detik, padahal sebelumnya terpaku pada bingkai pertama.';
+
+  @override
+  String get wn80Home =>
+      'Halaman utama terasa lebih ringan dan bergerak lebih halus: titik status bernapas saat koneksi dibuat, laju langsung meluncur di antara tanda-tandanya, bilang kuota melangkah ke tempatnya, grafik memakai isian yang memudar dengan tepi bercahaya, dan setiap halaman terbuka dengan satu gerakan lembut.';
+
+  @override
+  String get wn81Fixes =>
+      'Panduan baterai dan pemakaian per-ap kini mendengar kepulangan: beri izin, kembali, dan halaman langsung bilang — tak perlu dibuka lagi. Halaman log mengatakan saat inti tiada alih-alih membuka kotak kosong, menyimpan baris terakhir sesi, dan log bisa dibagikan utuh dari ponsel.';
+
+  @override
+  String get wn81Nav =>
+      'Bilah mendapat percikan pendaratan: saat komet pemilihan menyentuh kursi pilihan, sebuah cincin kecil beserta sinarnya membuka lalu memudar. Dan pada bahasa kanan-ke-kiri, komet kini mendarat di bawah kursi yang jari benar-benar pilih — rambut dan cahaya dulu tak sepaham di sana.';
+
+  @override
+  String get wn81About =>
+      'Halaman Tentang memakai ruangnya sendiri: logo bernapas dalam cincin warna tema, nama dibaca dengan suara display, versi duduk sebagai chip, dan catatan Play Protect berdiri di belakang perisainya sendiri.';
+
+  @override
+  String get wn81Font =>
+      'Kata-kata memakai suara baru: Rubik, wajah bulatnya, membawa bahasa-bahasa Latin dan Rusia, dan Lalezar — suara poster — membawa judul Persia dan Arab. Setiap bahasa tetap terbaca utuh dalam wajah yang aplikasi bawa.';
+
+  @override
+  String get urShareFailed =>
+      'Berbagi gagal diatur — inti tidak menjawab. Sambungkan VPN lalu coba lagi.';
+
+  @override
+  String get urWifiGuardLocationOff =>
+      'Izin ada, tetapi layanan lokasi sistem mati — Android menyembunyikan nama Wi-Fi sampai layanan itu dinyalakan. Nyalakan lokasi, lalu kembali.';
+
+  @override
   String get urWifiGuardOpenLocation => 'Buka pengaturan lokasi';
-  @override
-  String get urWifiGuardNote => 'Penjaga mendengar selama aplikasi hidup: dengan terowongan nyala ia selalu bangun, dan dengan terowongan mati ia menjawab selama aplikasi masih terbuka atau tinggal di terbaru. Kebukaan aplikasi berikutnya memasang aturan pada jaringan yang dihuni ponsel. Mematikan dengan tangan dari aplikasi sendiri menenangkan aturan sambung di jaringan yang sama selama setengah jam.';
-  @override
-  String get wn79Guard => 'Penjaga Wi-Fi: terowongan mengikuti jaringan milik ponsel — menyambung sendiri di Wi-Fi yang tak Anda tandai, bangun di data seluler saat Anda minta, dan mundur di jaringan terpercaya.';
-  @override
-  String get wn79Nav => 'Bilah berkuda: rambut pilihan meninggalkan kursinya sebagai komet — pita merah muda yang mengulur bersama perjalanan dan mendarat sebagai rambut yang rapi — tab beranda memikul titik milik terowongan (hijau selagi sesi berdiri, kuning kalau sedang berjalan), dan halaman kini masuk dari sisi yang dipilih jari.';
-  @override
-  String get wn80Charts => 'Grafik sesi bergerak lagi: jendela kirim-terima dan grafik lalu lintas langsung kini maju mengikuti detik, padahal sebelumnya terpaku pada bingkai pertama.';
-  @override
-  String get wn80Home => 'Halaman utama terasa lebih ringan dan bergerak lebih halus: titik status bernapas saat koneksi dibuat, laju langsung meluncur di antara tanda-tandanya, bilang kuota melangkah ke tempatnya, grafik memakai isian yang memudar dengan tepi bercahaya, dan setiap halaman terbuka dengan satu gerakan lembut.';,
-  @override
-  String get logsCoreOff => 'Inti tidak menjawab — lognya hanya hidup selama terowongan berdiri. Baris-baris terakhir sesi ditampilkan.';
-  @override
-  String get logsShare => 'Bagikan';
-  @override
-  String get usageTotal => 'Total trafik';
-  @override
-  String usageAppsCount(int count) {
-    return 'Apl: $count';
-  }
-  @override
-  String get wn81Fixes => 'Panduan baterai dan pemakaian per-ap kini mendengar kepulangan: beri izin, kembali, dan halaman langsung bilang — tak perlu dibuka lagi. Halaman log mengatakan saat inti tiada alih-alih membuka kotak kosong, menyimpan baris terakhir sesi, dan log bisa dibagikan utuh dari ponsel.';
-  @override
-  String get wn81Nav => 'Bilah mendapat percikan pendaratan: saat komet pemilihan menyentuh kursi pilihan, sebuah cincin kecil beserta sinarnya membuka lalu memudar. Dan pada bahasa kanan-ke-kiri, komet kini mendarat di bawah kursi yang jari benar-benar pilih — rambut dan cahaya dulu tak sepaham di sana.';
-  @override
-  String get wn81About => 'Halaman Tentang memakai ruangnya sendiri: logo bernapas dalam cincin warna tema, nama dibaca dengan suara display, versi duduk sebagai chip, dan catatan Play Protect berdiri di belakang perisainya sendiri.';
-  @override
-  String get wn81Font => 'Kata-kata memakai suara baru: Rubik, wajah bulatnya, membawa bahasa-bahasa Latin dan Rusia, dan Lalezar — suara poster — membawa judul Persia dan Arab. Setiap bahasa tetap terbaca utuh dalam wajah yang aplikasi bawa.';
-  String get wn82Fixes => 'Halaman pemakaian kini berdiri di daftar milik sistem sendiri: manifest menyatakan izin akses pemakaian, jadi aplikasi muncul di «Aplikasi dengan akses pemakaian» dan sakelarnya akhirnya bisa dinyalakan. Berbagi hotspot dan penjaga Wi-Fi berbicara dengan kata-kata alih-alih teks pengecualian, dan sang penjaga membawa pintu ke layanan lokasi saat nama Wi-Fi tersembunyi di belakangnya.';
-  String get wn82Improved => 'Halaman tentang memakai tata letak pembuatnya sendiri: wordmark di piringan putihnya — cincin halo pergi — nama, chip versi, dan catatan dalam satu kolom yang rapi. Navigasi kini melayang: dok di atas kaki layar, kursi terpilih memakai cincin gradien milik aplikasi.';
-  String get wn82Added => 'Mode terang menjangkau setiap halaman: siang desain ur adalah malamnya yang dibaca ulang di atas kertas — kartu putih di atas tanah pucat, pink dan biru yang sama diperdalam cukup untuk tetap terbaca. Pilihan Terang di pengaturan tema kini berlaku seperti katanya.';
 
   @override
-  String get wn72Settings =>
-      'Halaman pengaturan kini memuat semua opsi: baris proteksi (kill switch dan always-on sistem), menyambung saat telepon dinyalakan dan auto-install, satuan kecepatan, putus saat idle dan batas data, diagnostik, bagian jaringan dan bypass, pemakaian per aplikasi, dan panduan baterai.';
+  String get wn82Fixes =>
+      'Halaman pemakaian kini berdiri di daftar milik sistem sendiri: manifest menyatakan izin akses pemakaian, jadi aplikasi muncul di «Aplikasi dengan akses pemakaian» dan sakelarnya akhirnya bisa dinyalakan. Berbagi hotspot dan penjaga Wi-Fi berbicara dengan kata-kata alih-alih teks pengecualian, dan sang penjaga membawa pintu ke layanan lokasi saat nama Wi-Fi tersembunyi di belakangnya. Halaman penggunaan kini memandu izin langkah demi langkah — tembok setelan terbatas Android untuk aplikasi yang dipasang di luar toko memiliki panduan dua langkahnya sendiri, dan pintu sistem hanya selebar satu ketukan. Catatan penjaga Wi-Fi terbuka selebar penuh kartu, bukan kolom sesak, cincin bilah berjalan antar tab, lembar layar utama menjaga jarak napas darinya, dan halaman Tentang memakai satu kartu tenang untuk tiap hal.';
 
   @override
-  String get changeUi =>
-      'Ubah UI/UX';
+  String get wn82Improved =>
+      'Halaman tentang memakai tata letak pembuatnya sendiri: wordmark di piringan putihnya — cincin halo pergi — nama, chip versi, dan catatan dalam satu kolom yang rapi. Navigasi kini melayang: dok di atas kaki layar, kursi terpilih memakai cincin gradien milik aplikasi.';
 
   @override
-  String get wn68Toast =>
-      'Notifikasi mengapung meninggalkan blur: satu efek berat lebih sedikit di setiap toast, ponsel lemah menyimpan bingkainya';
-
-  @override
-  String get urReadyToConnect =>
-      'Siap untuk tersambung';
-
-  @override
-  String get urConnectFailed =>
-      'Koneksi gagal';
-
-  @override
-  String get wn69Ur =>
-      'Layar URnetwork dipindah apa adanya: wajah sambung persegi bersudut bertingkat, pulsa ketuk untuk menyambung, kisi penyedia saat terowongan terbentuk, dan medan warna yang mendarat saat stabil';
-
-  @override
-  String get wn69Stats =>
-      'Laci mempertahankan geometri aslinya: baris lokasi dan Sambungkan di tepian, dan di bawah lipatan kecepatan langsung, angka sesi, lokasi keluar, dan tes terakhir';
-
-  @override
-  String get wn68Stats =>
-      'Tarik tepi bawah beranda ke atas: kecepatan langsung, garis sesi, lokasi keluar, IP, dan tes terakhir — tidak meminta apa pun yang inti tidak sudah katakan';
-
-  @override
-  String get wn68Ur =>
-      'Desain URnetwork bergabung ke pemilih: tombol sambung bulat yang titik-titiknya berkumpul saat tunnel datang, kartu lokasi, dan «Sambungkan» lebar — pilih di Tampilan';
+  String get wn82Added =>
+      'Mode terang menjangkau setiap halaman: siang desain ur adalah malamnya yang dibaca ulang di atas kertas — kartu putih di atas tanah pucat, pink dan biru yang sama diperdalam cukup untuk tetap terbaca. Pilihan Terang di pengaturan tema kini berlaku seperti katanya.';
 
   @override
   String get urShareHint => 'Serahkan terowongan ke perangkat di hotspot Anda';
@@ -3390,4 +3472,272 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get urShareSend => 'Bagikan alamat';
+
+  @override
+  String get accountsGuideUnlimited =>
+      'Akun Firefox saat ini punya kuota tanpa batas.';
+
+  @override
+  String get delayFromLastTest => 'Dari tes sebelumnya';
+
+  @override
+  String get signInDns =>
+      'DNS tidak menjawab. Aktifkan DNS sistem di Pengaturan, atau atur ulang pengaturan.';
+
+  @override
+  String get settingsNoMatch => 'Tidak ada yang cocok';
+
+  @override
+  String get noLocationAnswered =>
+      'Server diblokir di internet ini. Tekan tombol sambung di halaman utama; aplikasi akan menemukan sendiri jalan untuk melewati blokir. Lalu uji lagi.';
+
+  @override
+  String get dataUsage => 'Penggunaan data';
+
+  @override
+  String get usageYesterday => 'Kemarin';
+
+  @override
+  String get usageNone => 'Belum ada yang digunakan.';
+
+  @override
+  String get usageDown => 'Unduh';
+
+  @override
+  String get usageUp => 'Unggah';
+
+  @override
+  String get usageVpn => 'Lalu lintas VPN';
+
+  @override
+  String get usageDirect => 'Lalu lintas langsung';
+
+  @override
+  String get usageReset => 'Atur ulang penggunaan data';
+
+  @override
+  String get usageResetTitle => 'Atur ulang penggunaan data';
+
+  @override
+  String get usageResetBody =>
+      'Statistik penggunaan semua hari akan dihapus dan tidak dapat dibatalkan.';
+
+  @override
+  String get usageResetConfirm => 'Atur ulang';
+
+  @override
+  String get usageAll => 'Semua';
+
+  @override
+  String usagePage(int page, int pages) {
+    return 'Halaman $page dari $pages';
+  }
+
+  @override
+  String get usageNewer => 'Hari lebih baru';
+
+  @override
+  String get usageOlder => 'Hari lebih lama';
+
+  @override
+  String delayProgress(int done, int total) {
+    return '$done dari $total diuji';
+  }
+
+  @override
+  String get stopDelayTest => 'Hentikan';
+
+  @override
+  String get showAppModeSwitch => 'Ganti mode VPN dengan cepat';
+
+  @override
+  String get autostartShowsWindow => 'Tampilkan jendela aplikasi';
+
+  @override
+  String get monthlyData => 'Kuota';
+
+  @override
+  String get appClipboardImport => 'Impor dari papan klip';
+
+  @override
+  String get appClipboardExport => 'Ekspor ke papan klip';
+
+  @override
+  String get appClipboardUnavailable => 'Papan klip tidak dapat diakses.';
+
+  @override
+  String get appClipboardNoMatches =>
+      'Tidak ada aplikasi terinstal yang cocok dengan nama paket di papan klip.';
+
+  @override
+  String get appClipboardMerge => 'Gabungkan';
+
+  @override
+  String get appClipboardReplace => 'Ganti';
+
+  @override
+  String appClipboardImportPrompt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Ditemukan $count aplikasi terinstal yang cocok. Tambahkan ke pilihan saat ini atau ganti pilihan?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count aplikasi diimpor.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nama paket disalin.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modeAllApps => 'Semua aplikasi';
+
+  @override
+  String get modeAllAppsHint => 'Semua aplikasi lewat VPN';
+
+  @override
+  String get modeSelectedApps => 'Aplikasi terpilih';
+
+  @override
+  String get modeSelectedAppsHint => 'Hanya aplikasi terpilih';
+
+  @override
+  String selectedAppsCount(String count) {
+    return 'Aplikasi terpilih  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn => 'Semua lalu lintas ponsel lewat VPN.';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint =>
+      'Saat jaringan Anda memblokir Mozilla, koneksi melewati WARP dari Cloudflare.';
+
+  @override
+  String get warpUnavailable => 'WARP tidak disertakan dalam versi ini.';
+
+  @override
+  String get warpServer => 'Server WARP';
+
+  @override
+  String get warpSitesSee => 'Yang dilihat situs';
+
+  @override
+  String get warpLog => 'Log WARP';
+
+  @override
+  String get warpHelped => 'Tersambung melalui WARP';
+
+  @override
+  String get warpNetwork => 'Jaringan Anda';
+
+  @override
+  String get warpTest => 'Uji WARP';
+
+  @override
+  String get warpTesting => 'Menguji…';
+
+  @override
+  String get warpTestFailed => 'Tidak berfungsi';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'Jalur keluar WARP sendiri';
+
+  @override
+  String get warpLogCopy => 'Salin log';
+
+  @override
+  String get warpLogClear => 'Hapus log';
+
+  @override
+  String get warpPath => 'Jalur koneksi';
+
+  @override
+  String get warpOnlyWarnTitle => 'Pakai WARP saja?';
+
+  @override
+  String get warpOnlyWarn =>
+      'Mozilla tidak akan dipakai, dan semua koneksi lewat WARP. Anda yakin?';
+
+  @override
+  String get warpOnlyConfirm => 'Nyalakan';
+
+  @override
+  String get failWarp => 'WARP sedang mencari jalur koneksi. Harap tunggu.';
+
+  @override
+  String get upstreamProxyTest => 'Uji';
+
+  @override
+  String get upstreamProxyWorks => 'Proxy berfungsi';
+
+  @override
+  String get upstreamProxyNoAnswer =>
+      'Tidak ada balasan melalui proxy ini. Periksa alamat, port, dan info masuknya.';
+
+  @override
+  String get warpMode => 'Mode WARP';
+
+  @override
+  String get warpModeAuto => 'Otomatis';
+
+  @override
+  String get warpModeAutoHint =>
+      'Terhubung langsung ke Mozilla dulu, lalu lewat WARP jika gagal.';
+
+  @override
+  String get warpModeAlways => 'Selalu lewat WARP';
+
+  @override
+  String get warpModeAlwaysHint => 'Koneksi ke Mozilla selalu lewat WARP.';
+
+  @override
+  String get warpModeOnly => 'Hanya WARP';
+
+  @override
+  String get warpModeOnlyHint => 'Mozilla dilewati dan semuanya lewat WARP.';
+
+  @override
+  String get warpModeOff => 'Mati';
+
+  @override
+  String get warpModeOffHint => 'WARP tidak dipakai.';
+
+  @override
+  String get failWarpGaveUp => 'WARP gagal tersambung. Coba lagi.';
+
+  @override
+  String get resetSettings => 'Atur ulang pengaturan';
+
+  @override
+  String get resetSettingsText => 'Yakin ingin kembali ke pengaturan bawaan?';
+
+  @override
+  String get reset => 'Atur ulang';
+
+  @override
+  String get resetSettingsDone => 'Pengaturan diatur ulang';
 }

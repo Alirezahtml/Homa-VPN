@@ -1383,6 +1383,18 @@ abstract class AppLocalizations {
   /// **'No log lines yet.'**
   String get noLogs;
 
+  /// No description provided for @logsCoreOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The core is not answering — its log lives only while the tunnel stands. The session\'s last lines are shown.'**
+  String get logsCoreOff;
+
+  /// No description provided for @logsShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get logsShare;
+
   /// No description provided for @sectionAccounts.
   ///
   /// In en, this message translates to:
@@ -1854,7 +1866,7 @@ abstract class AppLocalizations {
   /// No description provided for @upstreamProxyAddress.
   ///
   /// In en, this message translates to:
-  /// **'SOCKS5 proxy address'**
+  /// **'Proxy address'**
   String get upstreamProxyAddress;
 
   /// No description provided for @upstreamProxyPort.
@@ -1998,7 +2010,7 @@ abstract class AppLocalizations {
   /// No description provided for @liveTraffic.
   ///
   /// In en, this message translates to:
-  /// **'Live traffic'**
+  /// **'Current speed'**
   String get liveTraffic;
 
   /// No description provided for @totalTraffic.
@@ -4197,6 +4209,42 @@ abstract class AppLocalizations {
   /// **'Android keeps per-app data usage behind the Usage access permission. The page the button opens is the system’s own; the app reads only the numbers.'**
   String get usageGrantHint;
 
+  /// No description provided for @usageRestrictedStepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 — allow the restricted setting'**
+  String get usageRestrictedStepTitle;
+
+  /// No description provided for @usageRestrictedStepBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Android refuses the permissions of apps installed outside a store until you allow them once. Open this app\'s info page, tap the three-dot menu at the top right, and choose \"Allow restricted settings\".'**
+  String get usageRestrictedStepBody;
+
+  /// No description provided for @usageAccessStepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 2 — turn on Usage access'**
+  String get usageAccessStepTitle;
+
+  /// No description provided for @usageAccessStepBody.
+  ///
+  /// In en, this message translates to:
+  /// **'In the list that opens, tap Homa VPN and turn the switch on. The page reads the grant by itself the moment you come back.'**
+  String get usageAccessStepBody;
+
+  /// No description provided for @usageOpenAppInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Open app info'**
+  String get usageOpenAppInfo;
+
+  /// No description provided for @usageGrantReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Once access stands, the list opens by itself — the page re-reads the grant every time you come back.'**
+  String get usageGrantReturn;
+
   /// No description provided for @usageEmpty.
   ///
   /// In en, this message translates to:
@@ -4220,6 +4268,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last 30 days'**
   String get usageMonth;
+
+  /// No description provided for @usageTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total traffic'**
+  String get usageTotal;
+
+  /// No description provided for @usageAppsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps: {count}'**
+  String usageAppsCount(int count);
 
   /// No description provided for @playProtectTitle.
   ///
@@ -5253,6 +5313,54 @@ abstract class AppLocalizations {
   /// **'No data yet'**
   String get urNoData;
 
+  /// No description provided for @wn68Ur.
+  ///
+  /// In en, this message translates to:
+  /// **'The URnetwork design joins the picker: the round connect button that gathers its points as the tunnel comes up, the location card, the wide Connect — choose it under Appearance'**
+  String get wn68Ur;
+
+  /// No description provided for @wn68Stats.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull the home\'s bottom edge up: live speeds, the session\'s sparkline, the exit location, the IP and the last test — nothing the core is not already reporting'**
+  String get wn68Stats;
+
+  /// No description provided for @wn68Toast.
+  ///
+  /// In en, this message translates to:
+  /// **'The floating notes drop the blur: one less heavy effect on every toast, the weak phones keep their frames'**
+  String get wn68Toast;
+
+  /// No description provided for @changeUi.
+  ///
+  /// In en, this message translates to:
+  /// **'Change UI/UX'**
+  String get changeUi;
+
+  /// No description provided for @urReadyToConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to connect'**
+  String get urReadyToConnect;
+
+  /// No description provided for @urConnectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection failed'**
+  String get urConnectFailed;
+
+  /// No description provided for @wn69Ur.
+  ///
+  /// In en, this message translates to:
+  /// **'The URnetwork screen, ported as it ships: the stepped-square connect face, the tap-to-connect pulse, the provider grid as the tunnel builds, and the color fields that land once it holds'**
+  String get wn69Ur;
+
+  /// No description provided for @wn69Stats.
+  ///
+  /// In en, this message translates to:
+  /// **'The drawer keeps the original\'s geometry: the location row and Connect at the peek, and below the fold the live speeds, the session\'s numbers, the exit and the last test'**
+  String get wn69Stats;
+
   /// No description provided for @urSectionGeneral.
   ///
   /// In en, this message translates to:
@@ -5276,12 +5384,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'About'**
   String get urSectionAbout;
-
-
-
-
-
-
 
   /// No description provided for @urBatterySaverNote.
   ///
@@ -5379,9 +5481,6 @@ abstract class AppLocalizations {
   /// **'1. Turn on this phone\'s hotspot\n2. Connect the other device to the hotspot\n3. On that device, open the Wi-Fi network\'s proxy and choose Manual\n4. Set the server to the address above — the same address answers SOCKS5 too'**
   String get urShareSteps;
 
-  /// No description provided for @urShareFailed.
-  String get urShareFailed;
-
   /// No description provided for @urShareNote.
   ///
   /// In en, this message translates to:
@@ -5418,6 +5517,12 @@ abstract class AppLocalizations {
   /// **'The black gap between the pull-up drawer and the bottom bar is gone: the drawer now meets the bar, and the location card sits whole in its place instead of hiding behind the edge.'**
   String get wn72Sheet;
 
+  /// No description provided for @wn72Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'The settings page carries every option now: the protection rows (the kill switch and the system\'s always-on guard), the boot connect and the auto-install, the rate unit, the idle hang-up and the data limit, the diagnostics, the network and bypass sections, the per-app usage, and the battery guide.'**
+  String get wn72Settings;
+
   /// No description provided for @wn73Appearance.
   ///
   /// In en, this message translates to:
@@ -5429,304 +5534,468 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The notification\'s own switches joined the settings: the live speed in the notification, and the country\'s flag beside the name.'**
   String get wn73Notifications;
+
   /// No description provided for @urTransports.
   ///
   /// In en, this message translates to:
   /// **'Transports'**
   String get urTransports;
+
   /// No description provided for @urTransportUnused.
   ///
   /// In en, this message translates to:
   /// **'Unused'**
   String get urTransportUnused;
+
   /// No description provided for @urIpFamilyDual.
   ///
   /// In en, this message translates to:
   /// **'Dualstack'**
   String get urIpFamilyDual;
+
   /// No description provided for @urIpFamilyV4.
   ///
   /// In en, this message translates to:
   /// **'IPv4'**
   String get urIpFamilyV4;
+
   /// No description provided for @urIpFamilyV6.
   ///
   /// In en, this message translates to:
   /// **'IPv6'**
   String get urIpFamilyV6;
+
   /// No description provided for @urSplitStarter.
   ///
   /// In en, this message translates to:
   /// **'0 split apps'**
   String get urSplitStarter;
+
   /// No description provided for @urSplitRulesCount.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 split rule} other{{count} split rules}}'**
-  String urSplitRulesCount(int count);
+  String urSplitRulesCount(num count);
+
   /// No description provided for @urStatsLocal.
   ///
   /// In en, this message translates to:
   /// **'Local statistics'**
   String get urStatsLocal;
+
   /// No description provided for @urDirectTraffic.
   ///
   /// In en, this message translates to:
   /// **'Direct traffic'**
   String get urDirectTraffic;
+
   /// No description provided for @urDnsCard.
   ///
   /// In en, this message translates to:
   /// **'Custom DNS'**
   String get urDnsCard;
+
   /// No description provided for @urDnsRowDoh.
   ///
   /// In en, this message translates to:
   /// **'DNS over HTTPS'**
   String get urDnsRowDoh;
+
   /// No description provided for @urDnsRowDot.
   ///
   /// In en, this message translates to:
   /// **'DNS over TLS'**
   String get urDnsRowDot;
+
   /// No description provided for @urDnsRowPlain.
   ///
   /// In en, this message translates to:
   /// **'Unencrypted DNS'**
   String get urDnsRowPlain;
+
   /// No description provided for @urDnsRowLocal.
   ///
   /// In en, this message translates to:
   /// **'Local DNS'**
   String get urDnsRowLocal;
+
   /// No description provided for @urOn.
   ///
   /// In en, this message translates to:
   /// **'On'**
   String get urOn;
+
   /// No description provided for @urOff.
   ///
   /// In en, this message translates to:
   /// **'Off'**
   String get urOff;
+
   /// No description provided for @urDnsAdguard.
   ///
   /// In en, this message translates to:
   /// **'AdGuard (ad blocking)'**
   String get urDnsAdguard;
+
   /// No description provided for @urDnsBlocker.
   ///
   /// In en, this message translates to:
   /// **'Ad and tracker blocker'**
   String get urDnsBlocker;
+
   /// No description provided for @urDnsBlockerNote.
   ///
   /// In en, this message translates to:
   /// **'Checks every name against the block list, beside any DNS choice.'**
   String get urDnsBlockerNote;
+
   /// No description provided for @wn74.
   ///
   /// In en, this message translates to:
   /// **'The drawer carries the original\'s statistics sections: the transports bar and the address families under the live chart, the split apps row, the local traffic card, and the custom DNS card with its own page — presets, the manual list, and the ad blocker.'**
   String get wn74;
+
   /// No description provided for @urNotConnectedMap.
   ///
   /// In en, this message translates to:
   /// **'Not connected'**
   String get urNotConnectedMap;
+
   /// No description provided for @urProfile.
   ///
   /// In en, this message translates to:
   /// **'Account'**
   String get urProfile;
+
   /// No description provided for @urUsageUsed.
   ///
   /// In en, this message translates to:
   /// **'Used'**
   String get urUsageUsed;
+
   /// No description provided for @urUsageAvailable.
   ///
   /// In en, this message translates to:
   /// **'Available'**
   String get urUsageAvailable;
+
   /// No description provided for @wn75.
   ///
   /// In en, this message translates to:
   /// **'The ur design opens as the app\'s own: the floating glass capsule navigates by default, with the sliding capsule and the classic bar beside it in the settings; the globe turns to the country the tunnel stands in; the drawer wears the account with its usage bar; and every card\'s text reads whole, no more cut words.'**
   String get wn75;
+
   /// No description provided for @wn76Mark.
+  ///
+  /// In en, this message translates to:
+  /// **'A new mark: the pixel globe — the world on the square grid, the way the ur design draws it, with one blue pixel where the tunnel stands — on the launcher, the desktop icons and the about page.'**
   String get wn76Mark;
+
   /// No description provided for @wn76Nav.
+  ///
+  /// In en, this message translates to:
+  /// **'The navigation returns to the classic bar, cleaner than before: a slim pink hair glides under the bar\'s top edge to the chosen tab. The floating looks left, and their settings row with them.'**
   String get wn76Nav;
+
   /// No description provided for @wn76Button.
+  ///
+  /// In en, this message translates to:
+  /// **'The connect button keeps its shape and gains its details: a breath of light along the fill\'s top edge, a soft glow under it, a smooth cross-fade between the states, and a live green dot beside the word while the tunnel stands.'**
   String get wn76Button;
+
   /// No description provided for @wn77Mark.
+  ///
+  /// In en, this message translates to:
+  /// **'The app\'s own icon came back: the wordmark on its night tile again, where the pixel globe had stood for one release — on the launcher, the desktop icons and the docs.'**
   String get wn77Mark;
+
   /// No description provided for @wn77Notes.
+  ///
+  /// In en, this message translates to:
+  /// **'The app\'s notes read like notes again: the mark sits in its own quiet disc, the words center in the app\'s own type, and no underline or foreign face leaks in from the page beneath.'**
   String get wn77Notes;
+
   /// No description provided for @wn77Button.
+  ///
+  /// In en, this message translates to:
+  /// **'The connect button answers the moment the tunnel holds: it no longer waits behind the confirming test. A walk that comes back blocked still says connecting.'**
   String get wn77Button;
+
   /// No description provided for @wn77Globe.
+  ///
+  /// In en, this message translates to:
+  /// **'The globe walks its camera onto the tunnel\'s country now: a small one steps deep, a wide one stays where it is, and the camera steps back out when the tunnel rests.'**
   String get wn77Globe;
+
   /// No description provided for @wn77Bar.
+  ///
+  /// In en, this message translates to:
+  /// **'The classic bar\'s light follows the chosen tab: a soft stage light glides behind the icon, and the icon lifts into its own glow.'**
   String get wn77Bar;
+
   /// No description provided for @wn78Globe.
+  ///
+  /// In en, this message translates to:
+  /// **'The globe is itself again: the whole sphere, with the tunnel\'s country under its ringed dot — the deep zoom that flattened it into a map is gone.'**
   String get wn78Globe;
+
   /// No description provided for @wn78Sections.
+  ///
+  /// In en, this message translates to:
+  /// **'Every section of the home drawer arrives with its own walk: each card rises into its seat a beat after the one above it.'**
   String get wn78Sections;
+
   /// No description provided for @wn78Servers.
+  ///
+  /// In en, this message translates to:
+  /// **'The servers page wears the design\'s own cards: near-black tiles with a hairline edge, the chosen country ringed in pink, and the two automatic choices drawn as clean vector marks.'**
   String get wn78Servers;
+
   /// No description provided for @wn78Notes.
+  ///
+  /// In en, this message translates to:
+  /// **'The floating notes gained two more self-drawing marks: the refresh arrows chasing each other, and the arrow landing in the save tray.'**
   String get wn78Notes;
+
   /// No description provided for @wn78Nav.
+  ///
+  /// In en, this message translates to:
+  /// **'The bar\'s light breathes: the chosen seat\'s glow swells and settles, the icon hands its outline to its fill, and the pink hair glides on the soft bounce.'**
   String get wn78Nav;
+
   /// No description provided for @urWifiGuard.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi guard'**
   String get urWifiGuard;
+
   /// No description provided for @urWifiGuardDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'The tunnel follows the phone\'s own networks: it connects itself where you let it, and stands down on the networks you trust.'**
   String get urWifiGuardDesc;
+
   /// No description provided for @urWifiGuardNow.
+  ///
+  /// In en, this message translates to:
+  /// **'The network now'**
   String get urWifiGuardNow;
+
   /// No description provided for @urWifiGuardNetCell.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile data'**
   String get urWifiGuardNetCell;
+
   /// No description provided for @urWifiGuardHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'The name is hidden by the system'**
   String get urWifiGuardHidden;
+
   /// No description provided for @urWifiGuardTunnelOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Tunnel on'**
   String get urWifiGuardTunnelOn;
+
   /// No description provided for @urWifiGuardTunnelOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Tunnel off'**
   String get urWifiGuardTunnelOff;
+
   /// No description provided for @urWifiGuardWillConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'The guard will connect here on its own.'**
   String get urWifiGuardWillConnect;
+
   /// No description provided for @urWifiGuardOn.
+  ///
+  /// In en, this message translates to:
+  /// **'The tunnel stands here.'**
   String get urWifiGuardOn;
+
   /// No description provided for @urWifiGuardLeaving.
+  ///
+  /// In en, this message translates to:
+  /// **'The guard stands the tunnel down here.'**
   String get urWifiGuardLeaving;
+
   /// No description provided for @urWifiGuardStaysOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The tunnel keeps off this network.'**
   String get urWifiGuardStaysOff;
+
   /// No description provided for @urWifiGuardIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'No rule asks for anything here.'**
   String get urWifiGuardIdle;
+
   /// No description provided for @urWifiGuardRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules'**
   String get urWifiGuardRules;
+
   /// No description provided for @urWifiRuleWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect on Wi-Fi'**
   String get urWifiRuleWifi;
+
   /// No description provided for @urWifiRuleWifiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When the phone joins a Wi-Fi that is not trusted, the tunnel comes up by itself.'**
   String get urWifiRuleWifiHint;
+
   /// No description provided for @urWifiRuleCell.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect on mobile data'**
   String get urWifiRuleCell;
+
   /// No description provided for @urWifiRuleCellHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When the phone falls back to mobile data, the tunnel comes up by itself.'**
   String get urWifiRuleCellHint;
+
   /// No description provided for @urWifiRuleLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave trusted networks'**
   String get urWifiRuleLeave;
+
   /// No description provided for @urWifiRuleLeaveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On a network marked trusted below, the tunnel stands down — home is home.'**
   String get urWifiRuleLeaveHint;
+
   /// No description provided for @urWifiGuardTrusted.
+  ///
+  /// In en, this message translates to:
+  /// **'Trusted networks'**
   String get urWifiGuardTrusted;
+
   /// No description provided for @urWifiGuardTrustedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is trusted yet. Join the Wi-Fi you trust and mark it here.'**
   String get urWifiGuardTrustedEmpty;
+
   /// No description provided for @urWifiGuardAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust this network'**
   String get urWifiGuardAdd;
+
   /// No description provided for @urWifiGuardLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Android hides the network\'s name until the location permission stands — the guard needs it to tell the networks apart. The position is never read.'**
   String get urWifiGuardLocation;
+
   /// No description provided for @urWifiGuardAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location'**
   String get urWifiGuardAllow;
-  /// No description provided for @urWifiGuardLocationOff.
-  String get urWifiGuardLocationOff;
-  /// No description provided for @urWifiGuardOpenLocation.
-  String get urWifiGuardOpenLocation;
+
   /// No description provided for @urWifiGuardNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The guard listens while the app lives: with the tunnel on it is always awake, and with the tunnel off it answers while the app is open or in the recents. The next app open applies the rules to the network the phone stands on. The app\'s own power-off holds the connect rules back on the same network for half an hour.'**
   String get urWifiGuardNote;
+
   /// No description provided for @wn79Guard.
+  ///
+  /// In en, this message translates to:
+  /// **'The Wi-Fi guard: the tunnel follows the phone\'s own networks — it connects itself on the Wi-Fi you did not mark trusted, comes up on mobile data when you ask, and stands down on the networks you trust.'**
   String get wn79Guard;
+
   /// No description provided for @wn79Nav.
+  ///
+  /// In en, this message translates to:
+  /// **'The bar rides: the selection hair leaves its seat as a comet — a pink ribbon that stretches with the travel and lands as the neat dash — the home tab carries the tunnel\'s own dot (green while the session stands, amber while it works), and the pages now walk in from the side the finger chose.'**
   String get wn79Nav;
+
   /// No description provided for @wn80Charts.
+  ///
+  /// In en, this message translates to:
+  /// **'The session\'s charts move again: the send-and-receive window and the direct traffic\'s own graph answer the seconds now, where they used to hold their first frame.'**
   String get wn80Charts;
+
   /// No description provided for @wn80Home.
-  String get wn80Home;,
-  /// No description provided for @logsCoreOff.
-  String get logsCoreOff;
-
-  /// No description provided for @logsShare.
-  String get logsShare;
-
-  /// No description provided for @usageTotal.
-  String get usageTotal;
-
-  /// No description provided for @usageAppsCount.
-  String usageAppsCount(int count);
+  ///
+  /// In en, this message translates to:
+  /// **'The home reads lighter and rides smoother: the status dot breathes while the connection is being made, the live rates glide between their ticks, the quota\'s bar walks to its place, the charts wear a fading fill with a lit edge, and every page opens with one soft motion.'**
+  String get wn80Home;
 
   /// No description provided for @wn81Fixes.
+  ///
+  /// In en, this message translates to:
+  /// **'The battery guide and the per-app usage hear the return now: grant the permit or the access, come back, and the page says so at once — no reopening needed. The log page says when the core is away instead of opening onto an empty box, keeps the session\'s last lines while it is, and shares the log whole from the phone.'**
   String get wn81Fixes;
 
   /// No description provided for @wn81Nav.
+  ///
+  /// In en, this message translates to:
+  /// **'The bar gains a landing spark: when the selection\'s comet touches the chosen seat, a small ring and its rays open and fade. And in the right-to-left languages the comet lands under the seat the finger actually chose — the hair and the light had disagreed there.'**
   String get wn81Nav;
 
   /// No description provided for @wn81About.
+  ///
+  /// In en, this message translates to:
+  /// **'The about page wears its own room: the logo breathes inside a ring of the theme\'s color, the name reads in the display\'s voice, the build sits as a chip, and Play Protect\'s note stands behind a shield of its own.'**
   String get wn81About;
 
   /// No description provided for @wn81Font.
+  ///
+  /// In en, this message translates to:
+  /// **'The words wear a new voice: Rubik, the rounded face, carries the Latin languages and the Russian, and Lalezar — the poster\'s face — carries the Persian and the Arabic titles. Every language still reads whole in a face the app carries.'**
   String get wn81Font;
+
+  /// No description provided for @urShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The share could not be set — the core did not answer. Connect the VPN and try again.'**
+  String get urShareFailed;
+
+  /// No description provided for @urWifiGuardLocationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The permission stands, but the system\'s location services are off — Android hides the Wi-Fi\'s name until they are on. Turn location on, then come back.'**
+  String get urWifiGuardLocationOff;
+
+  /// No description provided for @urWifiGuardOpenLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Open location settings'**
+  String get urWifiGuardOpenLocation;
+
   /// No description provided for @wn82Fixes.
+  ///
+  /// In en, this message translates to:
+  /// **'The usage page stands in the system\'s own list now: the manifest declares the Usage access permit, so the app appears in \"Apps with usage access\" and the toggle can finally be turned. The hotspot share and the Wi-Fi guard speak in words instead of exception texts, and the guard carries the door to the location services when the Wi-Fi\'s name hides behind them. The usage page walks the grant now — Android\'s restricted-settings wall for apps installed outside a store gets its own two-step guide, with the system\'s doors a tap away. The Wi-Fi guard\'s notes read at the card\'s whole width instead of a squeezed column, the dock\'s ring travels between the seats and the home sheet keeps a breath clear of it, and the about page wears one quiet card per thing.'**
   String get wn82Fixes;
+
   /// No description provided for @wn82Improved.
+  ///
+  /// In en, this message translates to:
+  /// **'The about page wears the maker\'s own layout: the wordmark on its white plate — the halo\'s ring is gone — with the name, the build chip and the note in one clean column. The navigation floats now: a dock above the screen\'s foot, and the chosen seat wears a ring of the app\'s own gradient.'**
   String get wn82Improved;
+
   /// No description provided for @wn82Added.
+  ///
+  /// In en, this message translates to:
+  /// **'The light mode reaches every page: the ur design\'s day is its night re-read on paper — white cards on the pale ground, the same pink and blue stepped deep enough to keep their read. The theme setting\'s Light choice does what it says now.'**
   String get wn82Added;
-
-
-
-  /// No description provided for @wn72Settings.
-  ///
-  /// In en, this message translates to:
-  /// **'The settings page carries every option now: the protection rows (the kill switch and the system\'s always-on guard), the boot connect and the auto-install, the rate unit, the idle hang-up and the data limit, the diagnostics, the network and bypass sections, the per-app usage, and the battery guide.'**
-  String get wn72Settings;
-
-  /// No description provided for @changeUi.
-  ///
-  /// In en, this message translates to:
-  /// **'Change UI/UX'**
-  String get changeUi;
-
-  /// No description provided for @wn68Toast.
-  ///
-  /// In en, this message translates to:
-  /// **'The floating notes drop the blur: one less heavy effect on every toast, the weak phones keep their frames'**
-  String get wn68Toast;
-
-  /// No description provided for @urReadyToConnect.
-  ///
-  /// In en, this message translates to:
-  /// **'Ready to connect'**
-  String get urReadyToConnect;
-
-  /// No description provided for @urConnectFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Connection failed'**
-  String get urConnectFailed;
-
-  /// No description provided for @wn69Ur.
-  ///
-  /// In en, this message translates to:
-  /// **'The URnetwork screen, ported as it ships: the stepped-square connect face, the tap-to-connect pulse, the provider grid as the tunnel builds, and the color fields that land once it holds'**
-  String get wn69Ur;
-
-  /// No description provided for @wn69Stats.
-  ///
-  /// In en, this message translates to:
-  /// **'The drawer keeps the original\'s geometry: the location row and Connect at the peek, and below the fold the live speeds, the session\'s numbers, the exit and the last test'**
-  String get wn69Stats;
-
-  /// No description provided for @wn68Stats.
-  ///
-  /// In en, this message translates to:
-  /// **'Pull the home\'s bottom edge up: live speeds, the session\'s sparkline, the exit location, the IP and the last test — nothing the core is not already reporting'**
-  String get wn68Stats;
-
-  /// No description provided for @wn68Ur.
-  ///
-  /// In en, this message translates to:
-  /// **'The URnetwork design joins the picker: the round connect button that gathers its points as the tunnel comes up, the location card, the wide Connect — choose it under Appearance'**
-  String get wn68Ur;
 
   /// No description provided for @urShareHint.
   ///
@@ -5776,6 +6045,467 @@ abstract class AppLocalizations {
   /// **'Share the address'**
   String get urShareSend;
 
+  /// No description provided for @accountsGuideUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox Accounts have unlimited data at the moment.'**
+  String get accountsGuideUnlimited;
+
+  /// No description provided for @delayFromLastTest.
+  ///
+  /// In en, this message translates to:
+  /// **'From the last test'**
+  String get delayFromLastTest;
+
+  /// No description provided for @signInDns.
+  ///
+  /// In en, this message translates to:
+  /// **'DNS did not answer. Turn on the system DNS in Settings, or reset the settings.'**
+  String get signInDns;
+
+  /// No description provided for @settingsNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches that'**
+  String get settingsNoMatch;
+
+  /// No description provided for @noLocationAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'The servers are blocked on this internet. Press the connect button on the home page; the app will bypass the block. Then test again.'**
+  String get noLocationAnswered;
+
+  /// No description provided for @dataUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'Data usage'**
+  String get dataUsage;
+
+  /// No description provided for @usageYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get usageYesterday;
+
+  /// No description provided for @usageNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing used yet.'**
+  String get usageNone;
+
+  /// No description provided for @usageDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get usageDown;
+
+  /// No description provided for @usageUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get usageUp;
+
+  /// No description provided for @usageVpn.
+  ///
+  /// In en, this message translates to:
+  /// **'VPN traffic'**
+  String get usageVpn;
+
+  /// No description provided for @usageDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct traffic'**
+  String get usageDirect;
+
+  /// No description provided for @usageReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset data usage'**
+  String get usageReset;
+
+  /// No description provided for @usageResetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset data usage'**
+  String get usageResetTitle;
+
+  /// No description provided for @usageResetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All data usage history will be deleted. This cannot be undone.'**
+  String get usageResetBody;
+
+  /// No description provided for @usageResetConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get usageResetConfirm;
+
+  /// No description provided for @usageAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get usageAll;
+
+  /// No description provided for @usagePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {pages}'**
+  String usagePage(int page, int pages);
+
+  /// No description provided for @usageNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Newer days'**
+  String get usageNewer;
+
+  /// No description provided for @usageOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Older days'**
+  String get usageOlder;
+
+  /// No description provided for @delayProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} tested'**
+  String delayProgress(int done, int total);
+
+  /// No description provided for @stopDelayTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stopDelayTest;
+
+  /// No description provided for @showAppModeSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick VPN mode switch'**
+  String get showAppModeSwitch;
+
+  /// No description provided for @autostartShowsWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the app\'s window'**
+  String get autostartShowsWindow;
+
+  /// No description provided for @monthlyData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get monthlyData;
+
+  /// No description provided for @appClipboardImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from Clipboard'**
+  String get appClipboardImport;
+
+  /// No description provided for @appClipboardExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export to Clipboard'**
+  String get appClipboardExport;
+
+  /// No description provided for @appClipboardUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t access the clipboard.'**
+  String get appClipboardUnavailable;
+
+  /// No description provided for @appClipboardNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No installed apps match the package names in the clipboard.'**
+  String get appClipboardNoMatches;
+
+  /// No description provided for @appClipboardMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge'**
+  String get appClipboardMerge;
+
+  /// No description provided for @appClipboardReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get appClipboardReplace;
+
+  /// No description provided for @appClipboardImportPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Found 1 installed app.} other{Found {count} installed apps.}} Add the matches to the current selection or replace it?'**
+  String appClipboardImportPrompt(int count);
+
+  /// No description provided for @appClipboardImported.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Imported 1 app.} other{Imported {count} apps.}}'**
+  String appClipboardImported(int count);
+
+  /// No description provided for @appClipboardExported.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Copied 1 package name.} other{Copied {count} package names.}}'**
+  String appClipboardExported(int count);
+
+  /// No description provided for @modeAllApps.
+  ///
+  /// In en, this message translates to:
+  /// **'All apps'**
+  String get modeAllApps;
+
+  /// No description provided for @modeAllAppsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'All apps go through the VPN'**
+  String get modeAllAppsHint;
+
+  /// No description provided for @modeSelectedApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected apps'**
+  String get modeSelectedApps;
+
+  /// No description provided for @modeSelectedAppsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the selected apps'**
+  String get modeSelectedAppsHint;
+
+  /// No description provided for @selectedAppsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected apps  {count}'**
+  String selectedAppsCount(String count);
+
+  /// No description provided for @allTrafficThroughVpn.
+  ///
+  /// In en, this message translates to:
+  /// **'All of the phone\'s traffic goes through the VPN.'**
+  String get allTrafficThroughVpn;
+
+  /// Settings section: Cloudflare's WARP as the way to Mozilla.
+  ///
+  /// In en, this message translates to:
+  /// **'WARP'**
+  String get warp;
+
+  /// What WARP does, under the switch.
+  ///
+  /// In en, this message translates to:
+  /// **'When your network blocks Mozilla, the connection goes through Cloudflare\'s WARP.'**
+  String get warpHint;
+
+  /// This build has no WARP engine.
+  ///
+  /// In en, this message translates to:
+  /// **'WARP is not included in this build.'**
+  String get warpUnavailable;
+
+  /// Label before the Cloudflare address WARP uses.
+  ///
+  /// In en, this message translates to:
+  /// **'WARP server'**
+  String get warpServer;
+
+  /// Label before the exit country's flag and name.
+  ///
+  /// In en, this message translates to:
+  /// **'Sites see'**
+  String get warpSitesSee;
+
+  /// Expandable list of the WARP engine's log lines.
+  ///
+  /// In en, this message translates to:
+  /// **'WARP log'**
+  String get warpLog;
+
+  /// Home page, under the location: the connection goes through WARP.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected through WARP'**
+  String get warpHelped;
+
+  /// Label before this network's operator, e.g. AS44244 Irancell.
+  ///
+  /// In en, this message translates to:
+  /// **'Your network'**
+  String get warpNetwork;
+
+  /// Button: send one request through WARP.
+  ///
+  /// In en, this message translates to:
+  /// **'Test WARP'**
+  String get warpTest;
+
+  /// The WARP test is running.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing…'**
+  String get warpTesting;
+
+  /// WARP page: the WARP test failed; why is said under it.
+  ///
+  /// In en, this message translates to:
+  /// **'Did not work'**
+  String get warpTestFailed;
+
+  /// Connections list: a routing rule sent it through WARP alone.
+  ///
+  /// In en, this message translates to:
+  /// **'WARP'**
+  String get connRouteWarp;
+
+  /// Label before where WARP itself comes out (its flag, data center, address).
+  ///
+  /// In en, this message translates to:
+  /// **'WARP\'s own exit'**
+  String get warpExit;
+
+  /// Button: copy the WARP log.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the log'**
+  String get warpLogCopy;
+
+  /// Button: clear the WARP log.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the log'**
+  String get warpLogClear;
+
+  /// Title of the steps the connection takes: network, WARP, exit.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection path'**
+  String get warpPath;
+
+  /// Warning dialog title before turning WARP-only on.
+  ///
+  /// In en, this message translates to:
+  /// **'Use WARP only?'**
+  String get warpOnlyWarnTitle;
+
+  /// Warning dialog text before turning WARP-only on.
+  ///
+  /// In en, this message translates to:
+  /// **'Mozilla won\'t be used, and all connections will go through WARP. Are you sure?'**
+  String get warpOnlyWarn;
+
+  /// Warning dialog button that turns WARP-only on.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get warpOnlyConfirm;
+
+  /// A connection through WARP failed: WARP is not up yet, or refused it.
+  ///
+  /// In en, this message translates to:
+  /// **'WARP is finding a way through. Please wait.'**
+  String get failWarp;
+
+  /// Upstream proxy: the button that tests the proxy as the form holds it.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get upstreamProxyTest;
+
+  /// Upstream proxy test: traffic came back through the proxy.
+  ///
+  /// In en, this message translates to:
+  /// **'The proxy works'**
+  String get upstreamProxyWorks;
+
+  /// Upstream proxy test: nothing came back through the proxy.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing came back through this proxy. Check the address, the port, and the login.'**
+  String get upstreamProxyNoAnswer;
+
+  /// WARP settings: the choice of how WARP is used (network.warp_enabled, warp_always, warp_only).
+  ///
+  /// In en, this message translates to:
+  /// **'WARP mode'**
+  String get warpMode;
+
+  /// No description provided for @warpModeAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get warpModeAuto;
+
+  /// No description provided for @warpModeAutoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Connects to Mozilla directly first, and through WARP if that fails.'**
+  String get warpModeAutoHint;
+
+  /// No description provided for @warpModeAlways.
+  ///
+  /// In en, this message translates to:
+  /// **'Always through WARP'**
+  String get warpModeAlways;
+
+  /// No description provided for @warpModeAlwaysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection to Mozilla always goes through WARP.'**
+  String get warpModeAlwaysHint;
+
+  /// No description provided for @warpModeOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'WARP only'**
+  String get warpModeOnly;
+
+  /// No description provided for @warpModeOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Mozilla is skipped and everything goes through WARP.'**
+  String get warpModeOnlyHint;
+
+  /// No description provided for @warpModeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get warpModeOff;
+
+  /// No description provided for @warpModeOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'WARP isn\'t used.'**
+  String get warpModeOffHint;
+
+  /// Home page, after a connect through WARP was given up (the proxy is off again).
+  ///
+  /// In en, this message translates to:
+  /// **'WARP couldn\'t connect. Try again.'**
+  String get failWarpGaveUp;
+
+  /// Settings list, the last row of the App group: puts the connection's settings back at their defaults, after a confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset settings'**
+  String get resetSettings;
+
+  /// No description provided for @resetSettingsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to go back to the default settings?'**
+  String get resetSettingsText;
+
+  /// No description provided for @reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get reset;
+
+  /// No description provided for @resetSettingsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings reset'**
+  String get resetSettingsDone;
 }
 
 class _AppLocalizationsDelegate

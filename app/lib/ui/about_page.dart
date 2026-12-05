@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app_info.dart';
 import '../app_settings.dart';
@@ -96,11 +96,9 @@ class _AboutPageState extends State<AboutPage> {
     } on Exception catch (e) {
       // No connection, a timeout, or a refused handshake: say so in words,
       // not as the exception's text.
-      final network =
-          e is SocketException || e is TimeoutException || e is TlsException;
       if (mounted) {
         setState(
-          () => _result = network
+          () => _result = isNetworkError(e)
               ? l.updateCheckNoNetwork
               : l.updateCheckFailed('$e'),
         );

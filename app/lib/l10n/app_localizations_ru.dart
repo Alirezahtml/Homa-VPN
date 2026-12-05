@@ -743,6 +743,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get noLogs => 'Логов пока нет.';
 
   @override
+  String get logsCoreOff =>
+      'Ядро не отвечает — его журнал живёт, только пока стоит туннель. Показаны последние строки сеанса.';
+
+  @override
+  String get logsShare => 'Поделиться';
+
+  @override
   String get sectionAccounts => 'Автосмена аккаунтов';
 
   @override
@@ -1004,7 +1011,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get upstreamProxyOn => 'Вышестоящий прокси включён';
 
   @override
-  String get upstreamProxyAddress => 'Адрес прокси SOCKS5';
+  String get upstreamProxyAddress => 'Адрес прокси';
 
   @override
   String get upstreamProxyPort => 'Порт';
@@ -1083,7 +1090,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get speedInNotification => 'Показывать скорость в уведомлении';
 
   @override
-  String get liveTraffic => 'Текущий трафик';
+  String get liveTraffic => 'Текущая скорость';
 
   @override
   String get totalTraffic => 'Всего трафика';
@@ -2379,6 +2386,28 @@ class AppLocalizationsRu extends AppLocalizations {
       'Android держит расход данных каждого приложения за разрешением «Доступ к данным об использовании». Страница, которую открывает кнопка, принадлежит системе; приложение читает только числа.';
 
   @override
+  String get usageRestrictedStepTitle =>
+      'Шаг 1 — разрешить ограниченную настройку';
+
+  @override
+  String get usageRestrictedStepBody =>
+      'Android отклоняет разрешения приложений, установленных не из магазина, пока вы один раз не разрешите их. Откройте страницу информации о приложении, коснитесь меню из трёх точек вверху справа и выберите «Разрешить ограниченную настройку».';
+
+  @override
+  String get usageAccessStepTitle => 'Шаг 2 — включить доступ к использованию';
+
+  @override
+  String get usageAccessStepBody =>
+      'В открывшемся списке коснитесь Homa VPN и включите переключатель. Как только вы вернётесь, страница сама прочитает разрешение.';
+
+  @override
+  String get usageOpenAppInfo => 'Открыть информацию о приложении';
+
+  @override
+  String get usageGrantReturn =>
+      'Когда доступ будет выдан, список откроется сам — страница перечитывает разрешение при каждом возвращении.';
+
+  @override
   String get usageEmpty => 'За этот период использование не записано.';
 
   @override
@@ -2389,6 +2418,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get usageMonth => 'Последние 30 дней';
+
+  @override
+  String get usageTotal => 'Всего трафика';
+
+  @override
+  String usageAppsCount(int count) {
+    return 'Приложений: $count';
+  }
 
   @override
   String get playProtectTitle => 'Google Play Protect';
@@ -2974,102 +3011,104 @@ class AppLocalizationsRu extends AppLocalizations {
       'Подключение снова на своём месте — всё остальное стоит там, где оставил 1.0.65: пять дизайнов, карта-радар и устойчивый туннель';
 
   @override
-  String get designUr =>
-      'URnetwork';
+  String get designUr => 'URnetwork';
 
   @override
   String get designUrDesc =>
       'Облик URnetwork: круглая кнопка подключения, карточка локации и выдвижная панель живой статистики';
 
   @override
-  String get urConnect =>
-      'Подключить';
+  String get urConnect => 'Подключить';
 
   @override
-  String get urDisconnect =>
-      'Отключить';
+  String get urDisconnect => 'Отключить';
 
   @override
-  String get urChangeLocation =>
-      'Сменить';
+  String get urChangeLocation => 'Сменить';
 
   @override
-  String get urStatsTitle =>
-      'Статистика в реальном времени';
+  String get urStatsTitle => 'Статистика в реальном времени';
 
   @override
-  String get urStatsHint =>
-      'Потяните вверх';
+  String get urStatsHint => 'Потяните вверх';
 
   @override
-  String get urSpeedUp =>
-      'Отдача';
+  String get urSpeedUp => 'Отдача';
 
   @override
-  String get urSpeedDown =>
-      'Приём';
+  String get urSpeedDown => 'Приём';
 
   @override
-  String get urSessionTime =>
-      'В сети';
+  String get urSessionTime => 'В сети';
 
   @override
-  String get urSessionData =>
-      'Данные сеанса';
+  String get urSessionData => 'Данные сеанса';
 
   @override
-  String get urExitLocation =>
-      'Точка выхода';
+  String get urExitLocation => 'Точка выхода';
 
   @override
-  String get urLastTest =>
-      'Последний тест';
+  String get urLastTest => 'Последний тест';
 
   @override
-  String get urNoData =>
-      'Данных пока нет';
+  String get urNoData => 'Данных пока нет';
 
   @override
-  String get urSectionGeneral =>
-      'Общее';
+  String get wn68Ur =>
+      'Дизайн URnetwork входит в выбор: круглая кнопка подключения, чьи точки собираются с приходом туннеля, карточка локации и широкая «Подключить» — выберите его в «Оформлении»';
 
   @override
-  String get urSectionConnections =>
-      'Подключения';
+  String get wn68Stats =>
+      'Потяните вверх нижний край главной страницы: живые скорости, график сеанса, точка выхода, IP и последний тест — ничего, чего ядро уже не сообщает';
 
   @override
-  String get urSectionAppearance =>
-      'Оформление';
+  String get wn68Toast =>
+      'Плавающие заметки отказываются от размытия: на один тяжёлый эффект меньше в каждом уведомлении, слабые телефоны сохраняют кадры';
 
   @override
-  String get urSectionAbout =>
-      'О программе';
+  String get changeUi => 'Сменить интерфейс';
 
+  @override
+  String get urReadyToConnect => 'Готов к подключению';
 
+  @override
+  String get urConnectFailed => 'Не удалось подключиться';
 
+  @override
+  String get wn69Ur =>
+      'Экран URnetwork перенесён как есть: квадратное лицо подключения со ступенчатыми углами, пульс «Коснитесь для подключения», сетка провайдеров, пока туннель строится, и цветные поля, которые опускаются, когда он держится';
 
+  @override
+  String get wn69Stats =>
+      'Панель сохраняет геометрию оригинала: строка локации и «Подключить» на краю, а под сгибом — живые скорости, цифры сеанса, точка выхода и последний тест';
 
+  @override
+  String get urSectionGeneral => 'Общее';
 
+  @override
+  String get urSectionConnections => 'Подключения';
+
+  @override
+  String get urSectionAppearance => 'Оформление';
+
+  @override
+  String get urSectionAbout => 'О программе';
 
   @override
   String get urBatterySaverNote =>
       'Успокаивает движение главной страницы, пока есть подключение.';
 
   @override
-  String get urUsageTitle =>
-      'Трафик сеанса';
+  String get urUsageTitle => 'Трафик сеанса';
 
   @override
-  String get urUsageTotal =>
-      'Всего';
+  String get urUsageTotal => 'Всего';
 
   @override
-  String get urWhatsNew =>
-      'Что нового';
+  String get urWhatsNew => 'Что нового';
 
   @override
-  String get urAboutUpdates =>
-      'Приложение и обновления';
+  String get urAboutUpdates => 'Приложение и обновления';
 
   @override
   String get wn70UrNav =>
@@ -3080,32 +3119,26 @@ class AppLocalizationsRu extends AppLocalizations {
       'Экран настроек URnetwork: разделы и карточки, язык, стиль навигации и полоса трафика сеанса в выдвижной панели';
 
   @override
-  String get urQuickTitle =>
-      'Быстрые настройки';
+  String get urQuickTitle => 'Быстрые настройки';
 
   @override
-  String get urShare =>
-      'Раздача через hotspot';
+  String get urShare => 'Раздача через hotspot';
 
   @override
   String get urShareDesc =>
       'Превратите этот телефон в шлюз: устройства его hotspot могут пользоваться VPN через него. Включите hotspot, подключите другое устройство и задайте его прокси на адрес ниже.';
 
   @override
-  String get urShareProxy =>
-      'Адрес прокси';
+  String get urShareProxy => 'Адрес прокси';
 
   @override
-  String get urShareCopied =>
-      'Скопировано';
+  String get urShareCopied => 'Скопировано';
 
   @override
-  String get urShareOpenHotspot =>
-      'Открыть настройки hotspot';
+  String get urShareOpenHotspot => 'Открыть настройки hotspot';
 
   @override
-  String get urShareOn =>
-      'Раздача включена — прокси отвечает в hotspot.';
+  String get urShareOn => 'Раздача включена — прокси отвечает в hotspot.';
 
   @override
   String get urShareNeedsVpn =>
@@ -3113,7 +3146,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get urShareSteps =>
-  String get urShareFailed => 'Не удалось включить общий доступ — ядро не ответило. Подключите VPN и попробуйте снова.';
       '1. Включите hotspot телефона\n2. Подключите другое устройство к hotspot\n3. На нём откройте прокси сети Wi-Fi и выберите «Вручную»\n4. Введите адрес выше как сервер — тот же адрес отвечает и по SOCKS5';
 
   @override
@@ -3139,6 +3171,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get wn72Sheet =>
       'Чёрная полоса между выдвижной шторкой и нижней панелью ушла: шторка теперь доходит до панели, а карточка места стоит целиком на своём месте, не прячась за краем.';
+
+  @override
+  String get wn72Settings =>
+      'Страница настроек теперь несёт все опции: строки защиты (аварийный выключатель и always-on системы), подключение при включении телефона и автоустановку, единицу скорости, отключение в простое и лимит данных, диагностику, разделы сети и обхода, расход по приложениям и гид по батарее.';
 
   @override
   String get wn73Appearance =>
@@ -3167,11 +3203,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get urSplitStarter => '0 раздельных приложений';
 
   @override
-  String urSplitRulesCount(int count) {
+  String urSplitRulesCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '{count} правил разделения',
+      other: '$count правил разделения',
       one: '1 правило разделения',
     );
     return '$_temp0';
@@ -3211,16 +3247,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get urDnsBlocker => 'Блокировщик рекламы и трекеров';
 
   @override
-  String get urDnsBlockerNote => 'Сверяет каждое имя со списком блокировки, рядом с любым выбором DNS.';
+  String get urDnsBlockerNote =>
+      'Сверяет каждое имя со списком блокировки, рядом с любым выбором DNS.';
 
   @override
-  String get wn74 => 'Шторка несёт секции статистики оригинала: полосу транспортов и семейства адресов под живым графиком, строку раздельных приложений, карточку локального трафика и карточку своего DNS с собственной страницей — пресеты, ручной список и блокировщик рекламы.';
+  String get wn74 =>
+      'Шторка несёт секции статистики оригинала: полосу транспортов и семейства адресов под живым графиком, строку раздельных приложений, карточку локального трафика и карточку своего DNS с собственной страницей — пресеты, ручной список и блокировщик рекламы.';
 
   @override
   String get urNotConnectedMap => 'Нет подключения';
-
-
-
 
   @override
   String get urProfile => 'Аккаунт';
@@ -3232,150 +3267,197 @@ class AppLocalizationsRu extends AppLocalizations {
   String get urUsageAvailable => 'Доступно';
 
   @override
-  String get wn75 => 'Дизайн ur становится собственным лицом приложения: плавающая стеклянная капсула ведёт навигацию по умолчанию, рядом в настройках — скользящая капсула и классическая панель; глобус поворачивается к стране, где стоит туннель; ящик носит аккаунт с его шкалой расхода; и текст каждой карточки читается целиком — больше никаких обрезанных слов.';
+  String get wn75 =>
+      'Дизайн ur становится собственным лицом приложения: плавающая стеклянная капсула ведёт навигацию по умолчанию, рядом в настройках — скользящая капсула и классическая панель; глобус поворачивается к стране, где стоит туннель; ящик носит аккаунт с его шкалой расхода; и текст каждой карточки читается целиком — больше никаких обрезанных слов.';
+
   @override
-  String get wn76Mark => 'Новый знак приложения: пиксельный глобус — мир на квадратной сетке, как рисует его стиль ur, с синим пикселем там, где стоит туннель — на иконке запуска, значках рабочего стола и странице «О программе».';
+  String get wn76Mark =>
+      'Новый знак приложения: пиксельный глобус — мир на квадратной сетке, как рисует его стиль ur, с синим пикселем там, где стоит туннель — на иконке запуска, значках рабочего стола и странице «О программе».';
+
   @override
-  String get wn76Nav => 'Навигация возвращается к классической панели, чище прежнего: тонкая розовая чёрточка скользит под верхним краем панели к выбранной вкладке. Плавающие виды ушли — вместе со своей строкой настроек.';
+  String get wn76Nav =>
+      'Навигация возвращается к классической панели, чище прежнего: тонкая розовая чёрточка скользит под верхним краем панели к выбранной вкладке. Плавающие виды ушли — вместе со своей строкой настроек.';
+
   @override
-  String get wn76Button => 'Кнопка подключения сохраняет форму и получает детали: проблеск света по верхнему краю заливки, мягкое свечение под ней, плавный переход между состояниями и живая зелёная точка у слова, пока туннель стоит.';
+  String get wn76Button =>
+      'Кнопка подключения сохраняет форму и получает детали: проблеск света по верхнему краю заливки, мягкое свечение под ней, плавный переход между состояниями и живая зелёная точка у слова, пока туннель стоит.';
+
   @override
-  String get wn77Mark => 'Собственная иконка приложения вернулась: логотип на её ночной плитке, где один выпуск стоял пиксельный глобус — на лаунчере, иконках рабочих столов и в документации.';
+  String get wn77Mark =>
+      'Собственная иконка приложения вернулась: логотип на её ночной плитке, где один выпуск стоял пиксельный глобус — на лаунчере, иконках рабочих столов и в документации.';
+
   @override
-  String get wn77Notes => 'Записки приложения снова читаются как записки: знак в своём тихом диске, слова по центру шрифтом самого приложения, и ни подчёркивания, ни чужой гарнитуры не просачивается со страницы под ними.';
+  String get wn77Notes =>
+      'Записки приложения снова читаются как записки: знак в своём тихом диске, слова по центру шрифтом самого приложения, и ни подчёркивания, ни чужой гарнитуры не просачивается со страницы под ними.';
+
   @override
-  String get wn77Button => 'Кнопка подключения отвечает в тот миг, когда туннель встал: больше не ждёт за подтверждающей проверкой. Путь, вернувшийся заблокированным, всё ещё говорит «подключение».';
+  String get wn77Button =>
+      'Кнопка подключения отвечает в тот миг, когда туннель встал: больше не ждёт за подтверждающей проверкой. Путь, вернувшийся заблокированным, всё ещё говорит «подключение».';
+
   @override
-  String get wn77Globe => 'Глобус теперь ведёт свою камеру к стране туннеля: маленькая подходит глубоко, широкая остаётся на месте, и камера отступает, когда туннель спит.';
+  String get wn77Globe =>
+      'Глобус теперь ведёт свою камеру к стране туннеля: маленькая подходит глубоко, широкая остаётся на месте, и камера отступает, когда туннель спит.';
+
   @override
-  String get wn77Bar => 'Свет классической панели идёт за выбранной вкладкой: мягкий свет скользит за иконкой, и иконка поднимается в собственном свечении.';
+  String get wn77Bar =>
+      'Свет классической панели идёт за выбранной вкладкой: мягкий свет скользит за иконкой, и иконка поднимается в собственном свечении.';
+
   @override
-  String get wn78Globe => 'Глобус снова сам собой: целый шар, страна туннеля под его точкой в кольце — ушло глубокое приближение, сплющившее его в карту.';
+  String get wn78Globe =>
+      'Глобус снова сам собой: целый шар, страна туннеля под его точкой в кольце — ушло глубокое приближение, сплющившее его в карту.';
+
   @override
-  String get wn78Sections => 'Каждый раздел домашней шторки приходит своим шагом: каждая карточка поднимается на своё место на такт позже той, что над ней.';
+  String get wn78Sections =>
+      'Каждый раздел домашней шторки приходит своим шагом: каждая карточка поднимается на своё место на такт позже той, что над ней.';
+
   @override
-  String get wn78Servers => 'Страница серверов носит карточки самого дизайна: почти чёрные плитки с волосяной кромкой, выбранная страна в розовом кольце, и два автоматических выбора — чистыми векторными знаками.';
+  String get wn78Servers =>
+      'Страница серверов носит карточки самого дизайна: почти чёрные плитки с волосяной кромкой, выбранная страна в розовом кольце, и два автоматических выбора — чистыми векторными знаками.';
+
   @override
-  String get wn78Notes => 'Плавающие заметки получили ещё два рисующих себя знака: догоняющие стрелки обновления и стрелка, что опускается в лоток сохранения.';
+  String get wn78Notes =>
+      'Плавающие заметки получили ещё два рисующих себя знака: догоняющие стрелки обновления и стрелка, что опускается в лоток сохранения.';
+
   @override
-  String get wn78Nav => 'Свет панели дышит: сияние выбранного места вздувается и стихает, иконка отдаёт свой контур заливке, а розовый волос скользит на мягкой пружине.';
+  String get wn78Nav =>
+      'Свет панели дышит: сияние выбранного места вздувается и стихает, иконка отдаёт свой контур заливке, а розовый волос скользит на мягкой пружине.';
+
   @override
   String get urWifiGuard => 'Страж Wi-Fi';
+
   @override
-  String get urWifiGuardDesc => 'Туннель следует за сетями самого телефона: сам подключается там, где вы разрешили, и отступает на сетях, которым доверяете.';
+  String get urWifiGuardDesc =>
+      'Туннель следует за сетями самого телефона: сам подключается там, где вы разрешили, и отступает на сетях, которым доверяете.';
+
   @override
   String get urWifiGuardNow => 'Сеть сейчас';
+
   @override
   String get urWifiGuardNetCell => 'Мобильные данные';
+
   @override
   String get urWifiGuardHidden => 'Имя скрыто системой';
+
   @override
   String get urWifiGuardTunnelOn => 'Туннель включён';
+
   @override
   String get urWifiGuardTunnelOff => 'Туннель выключен';
+
   @override
   String get urWifiGuardWillConnect => 'Страж подключится здесь сам.';
+
   @override
   String get urWifiGuardOn => 'Туннель стоит здесь.';
+
   @override
   String get urWifiGuardLeaving => 'Страж выключит туннель здесь.';
+
   @override
   String get urWifiGuardStaysOff => 'Туннель держится в стороне от этой сети.';
+
   @override
   String get urWifiGuardIdle => 'Здесь ни одно правило ничего не просит.';
+
   @override
   String get urWifiGuardRules => 'Правила';
+
   @override
   String get urWifiRuleWifi => 'Подключаться на Wi-Fi';
+
   @override
-  String get urWifiRuleWifiHint => 'Когда телефон входит в Wi-Fi, не помеченный доверенным, туннель поднимается сам.';
+  String get urWifiRuleWifiHint =>
+      'Когда телефон входит в Wi-Fi, не помеченный доверенным, туннель поднимается сам.';
+
   @override
   String get urWifiRuleCell => 'Подключаться на мобильных данных';
+
   @override
-  String get urWifiRuleCellHint => 'Когда телефон возвращается на мобильные данные, туннель поднимается сам.';
+  String get urWifiRuleCellHint =>
+      'Когда телефон возвращается на мобильные данные, туннель поднимается сам.';
+
   @override
   String get urWifiRuleLeave => 'Отступать на доверенных сетях';
+
   @override
-  String get urWifiRuleLeaveHint => 'На сети, помеченной ниже как доверенная, туннель отступает — дом есть дом.';
+  String get urWifiRuleLeaveHint =>
+      'На сети, помеченной ниже как доверенная, туннель отступает — дом есть дом.';
+
   @override
   String get urWifiGuardTrusted => 'Доверенные сети';
+
   @override
-  String get urWifiGuardTrustedEmpty => 'Доверенных пока нет. Войдите в Wi-Fi, которому доверяете, и отметьте его здесь.';
+  String get urWifiGuardTrustedEmpty =>
+      'Доверенных пока нет. Войдите в Wi-Fi, которому доверяете, и отметьте его здесь.';
+
   @override
   String get urWifiGuardAdd => 'Доверять этой сети';
+
   @override
-  String get urWifiGuardLocation => 'Android прячет имя сети, пока нет разрешения на местоположение — стражу оно нужно, чтобы различать сети. Позиция никогда не читается.';
+  String get urWifiGuardLocation =>
+      'Android прячет имя сети, пока нет разрешения на местоположение — стражу оно нужно, чтобы различать сети. Позиция никогда не читается.';
+
   @override
   String get urWifiGuardAllow => 'Разрешить местоположение';
-  String get urWifiGuardLocationOff => 'Разрешение есть, но службы определения местоположения системы выключены — Android скрывает имя сети Wi-Fi, пока они не включены. Включите определение местоположения и вернитесь.';
+
+  @override
+  String get urWifiGuardNote =>
+      'Страж слушает, пока приложение живо: с включённым туннелем он всегда на страже, с выключенным отвечает, пока приложение открыто или в недавних. Следующий запуск приложения применит правила к сети, в которой стоит телефон. Ручное выключение самим приложением полчаса держит правила подключения тихо на той же сети.';
+
+  @override
+  String get wn79Guard =>
+      'Страж Wi-Fi: туннель следует за сетями самого телефона — сам подключается на не помеченном Wi-Fi, поднимается на мобильных данных по вашей просьбе и отступает на доверенных сетях.';
+
+  @override
+  String get wn79Nav =>
+      'Панель мчит: волосок выбора покидает своё место кометой — розовая лента, что растягивается с дорогой и приземляется аккуратным волоском — домашняя вкладка несёт собственную точку туннеля (зелёная, пока сессия стоит, янтарная, пока в пути), и страницы теперь входят с той стороны, какую выбрал палец.';
+
+  @override
+  String get wn80Charts =>
+      'Графики сессии снова движутся: окно отправки и приёма и график прямого трафика теперь идут вместе с секундами, хотя прежде застывали на первом кадре.';
+
+  @override
+  String get wn80Home =>
+      'Главная читается легче и едет мягче: точка состояния дышит, пока связь устанавливается, живые скорости скользят между своими отметками, полоса квоты идёт к своему месту, у графиков — тающий залив и светящийся край, и каждая страница открывается одним мягким движением.';
+
+  @override
+  String get wn81Fixes =>
+      'Гид по батарее и расход по приложениям теперь слышат возвращение: дайте разрешение, вернитесь — и страница скажет об этом сразу, без переоткрытия. Страница журнала говорит, когда ядра нет, вместо пустой коробки, хранит последние строки сеанса, и журналом можно поделиться целиком с телефона.';
+
+  @override
+  String get wn81Nav =>
+      'Планка получила искру посадки: когда комета выбора касается выбранного места, маленькое кольцо с лучами раскрывается и тает. А в языках справа налево комета теперь садится под то место, которое палец и выбрал — волосина и свет там расходились.';
+
+  @override
+  String get wn81About =>
+      'Страница «О программе» носит свою комнату: логотип дышит в кольце цвета темы, имя читается голосом дисплейного начертания, версия сидит плашкой, а заметка Play Protect стоит за собственным щитом.';
+
+  @override
+  String get wn81Font =>
+      'Слова носят новый голос: Rubik, округлый начерк, несёт латинские языки и русский, а Lalezar — голос плаката — несёт персидские и арабские заголовки. Каждый язык по-прежнему читается целиком начерком, который приложение несёт с собой.';
+
+  @override
+  String get urShareFailed =>
+      'Не удалось включить общий доступ — ядро не ответило. Подключите VPN и попробуйте снова.';
+
+  @override
+  String get urWifiGuardLocationOff =>
+      'Разрешение есть, но службы определения местоположения системы выключены — Android скрывает имя сети Wi-Fi, пока они не включены. Включите определение местоположения и вернитесь.';
+
+  @override
   String get urWifiGuardOpenLocation => 'Открыть настройки местоположения';
-  @override
-  String get urWifiGuardNote => 'Страж слушает, пока приложение живо: с включённым туннелем он всегда на страже, с выключенным отвечает, пока приложение открыто или в недавних. Следующий запуск приложения применит правила к сети, в которой стоит телефон. Ручное выключение самим приложением полчаса держит правила подключения тихо на той же сети.';
-  @override
-  String get wn79Guard => 'Страж Wi-Fi: туннель следует за сетями самого телефона — сам подключается на не помеченном Wi-Fi, поднимается на мобильных данных по вашей просьбе и отступает на доверенных сетях.';
-  @override
-  String get wn79Nav => 'Панель мчит: волосок выбора покидает своё место кометой — розовая лента, что растягивается с дорогой и приземляется аккуратным волоском — домашняя вкладка несёт собственную точку туннеля (зелёная, пока сессия стоит, янтарная, пока в пути), и страницы теперь входят с той стороны, какую выбрал палец.';
-  @override
-  String get wn80Charts => 'Графики сессии снова движутся: окно отправки и приёма и график прямого трафика теперь идут вместе с секундами, хотя прежде застывали на первом кадре.';
-  @override
-  String get wn80Home => 'Главная читается легче и едет мягче: точка состояния дышит, пока связь устанавливается, живые скорости скользят между своими отметками, полоса квоты идёт к своему месту, у графиков — тающий залив и светящийся край, и каждая страница открывается одним мягким движением.';,
-  @override
-  String get logsCoreOff => 'Ядро не отвечает — его журнал живёт, только пока стоит туннель. Показаны последние строки сеанса.';
-  @override
-  String get logsShare => 'Поделиться';
-  @override
-  String get usageTotal => 'Всего трафика';
-  @override
-  String usageAppsCount(int count) {
-    return 'Приложений: $count';
-  }
-  @override
-  String get wn81Fixes => 'Гид по батарее и расход по приложениям теперь слышат возвращение: дайте разрешение, вернитесь — и страница скажет об этом сразу, без переоткрытия. Страница журнала говорит, когда ядра нет, вместо пустой коробки, хранит последние строки сеанса, и журналом можно поделиться целиком с телефона.';
-  @override
-  String get wn81Nav => 'Планка получила искру посадки: когда комета выбора касается выбранного места, маленькое кольцо с лучами раскрывается и тает. А в языках справа налево комета теперь садится под то место, которое палец и выбрал — волосина и свет там расходились.';
-  @override
-  String get wn81About => 'Страница «О программе» носит свою комнату: логотип дышит в кольце цвета темы, имя читается голосом дисплейного начертания, версия сидит плашкой, а заметка Play Protect стоит за собственным щитом.';
-  @override
-  String get wn81Font => 'Слова носят новый голос: Rubik, округлый начерк, несёт латинские языки и русский, а Lalezar — голос плаката — несёт персидские и арабские заголовки. Каждый язык по-прежнему читается целиком начерком, который приложение несёт с собой.';
-  String get wn82Fixes => 'Страница использования теперь стоит в самом списке системы: манифест объявляет разрешение на доступ к статистике, поэтому приложение появляется в «Приложениях с доступом к использованию», и переключатель наконец можно включить. Общий доступ через точку доступа и страж Wi-Fi говорят словами вместо текстов исключений, а страж открывает дверь к службам определения местоположения, когда имя сети прячется за ними.';
-  String get wn82Improved => 'Страница «О приложении» носит раскладку самого создателя: логотип на его белой пластине — кольцо ореола исчезло — имя, плашка версии и заметка в одном чистом столбце. Навигация теперь парит: док над низом экрана, а выбранное место носит кольцо градиента самого приложения.';
-  String get wn82Added => 'Светлый режим добирается до каждой страницы: день дизайна ur — это его ночь, перечитанная на бумаге: белые карточки на бледном фоне, тот же розовый и синий, углублённые ровно настолько, чтобы оставаться читаемыми. Выбор «Светлая» в настройках темы теперь делает то, что говорит.';
 
   @override
-  String get wn72Settings =>
-      'Страница настроек теперь несёт все опции: строки защиты (аварийный выключатель и always-on системы), подключение при включении телефона и автоустановку, единицу скорости, отключение в простое и лимит данных, диагностику, разделы сети и обхода, расход по приложениям и гид по батарее.';
+  String get wn82Fixes =>
+      'Страница использования теперь стоит в самом списке системы: манифест объявляет разрешение на доступ к статистике, поэтому приложение появляется в «Приложениях с доступом к использованию», и переключатель наконец можно включить. Общий доступ через точку доступа и страж Wi-Fi говорят словами вместо текстов исключений, а страж открывает дверь к службам определения местоположения, когда имя сети прячется за ними. Страница использования теперь ведёт по шагам — стена ограниченных настроек Android для приложений, установленных не из магазина, получает собственное руководство из двух шагов, и двери системы на расстоянии касания. Заметки стража Wi-Fi читаются во всю ширину карточки, а не в сжатом столбце, кольцо выбора плавает между вкладками, а лист главного экрана держится от него на расстоянии, и страница «О приложении» носит по одной тихой карточке на каждую вещь.';
 
   @override
-  String get changeUi =>
-      'Сменить интерфейс';
+  String get wn82Improved =>
+      'Страница «О приложении» носит раскладку самого создателя: логотип на его белой пластине — кольцо ореола исчезло — имя, плашка версии и заметка в одном чистом столбце. Навигация теперь парит: док над низом экрана, а выбранное место носит кольцо градиента самого приложения.';
 
   @override
-  String get wn68Toast =>
-      'Плавающие заметки отказываются от размытия: на один тяжёлый эффект меньше в каждом уведомлении, слабые телефоны сохраняют кадры';
-
-  @override
-  String get urReadyToConnect =>
-      'Готов к подключению';
-
-  @override
-  String get urConnectFailed =>
-      'Не удалось подключиться';
-
-  @override
-  String get wn69Ur =>
-      'Экран URnetwork перенесён как есть: квадратное лицо подключения со ступенчатыми углами, пульс «Коснитесь для подключения», сетка провайдеров, пока туннель строится, и цветные поля, которые опускаются, когда он держится';
-
-  @override
-  String get wn69Stats =>
-      'Панель сохраняет геометрию оригинала: строка локации и «Подключить» на краю, а под сгибом — живые скорости, цифры сеанса, точка выхода и последний тест';
-
-  @override
-  String get wn68Stats =>
-      'Потяните вверх нижний край главной страницы: живые скорости, график сеанса, точка выхода, IP и последний тест — ничего, чего ядро уже не сообщает';
-
-  @override
-  String get wn68Ur =>
-      'Дизайн URnetwork входит в выбор: круглая кнопка подключения, чьи точки собираются с приходом туннеля, карточка локации и широкая «Подключить» — выберите его в «Оформлении»';
+  String get wn82Added =>
+      'Светлый режим добирается до каждой страницы: день дизайна ur — это его ночь, перечитанная на бумаге: белые карточки на бледном фоне, тот же розовый и синий, углублённые ровно настолько, чтобы оставаться читаемыми. Выбор «Светлая» в настройках темы теперь делает то, что говорит.';
 
   @override
   String get urShareHint => 'Передайте туннель устройствам вашей точки доступа';
@@ -3401,4 +3483,277 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get urShareSend => 'Поделиться адресом';
+
+  @override
+  String get accountsGuideUnlimited =>
+      'У аккаунтов Firefox сейчас безлимитный трафик.';
+
+  @override
+  String get delayFromLastTest => 'Из прошлой проверки';
+
+  @override
+  String get signInDns =>
+      'DNS не ответил. Включите системный DNS в настройках или сбросьте настройки.';
+
+  @override
+  String get settingsNoMatch => 'Ничего не найдено';
+
+  @override
+  String get noLocationAnswered =>
+      'Серверы заблокированы в этом интернете. Нажмите кнопку подключения на главной странице: приложение само найдёт путь в обход блокировки. Затем проверьте снова.';
+
+  @override
+  String get dataUsage => 'Расход трафика';
+
+  @override
+  String get usageYesterday => 'Вчера';
+
+  @override
+  String get usageNone => 'Пока ничего не израсходовано.';
+
+  @override
+  String get usageDown => 'Загрузка';
+
+  @override
+  String get usageUp => 'Отправка';
+
+  @override
+  String get usageVpn => 'Трафик VPN';
+
+  @override
+  String get usageDirect => 'Прямой трафик';
+
+  @override
+  String get usageReset => 'Сбросить расход трафика';
+
+  @override
+  String get usageResetTitle => 'Сбросить расход трафика';
+
+  @override
+  String get usageResetBody =>
+      'Статистика расхода за все дни будет удалена без возможности восстановления.';
+
+  @override
+  String get usageResetConfirm => 'Сбросить';
+
+  @override
+  String get usageAll => 'Всё время';
+
+  @override
+  String usagePage(int page, int pages) {
+    return 'Страница $page из $pages';
+  }
+
+  @override
+  String get usageNewer => 'Более новые дни';
+
+  @override
+  String get usageOlder => 'Более старые дни';
+
+  @override
+  String delayProgress(int done, int total) {
+    return 'Проверено $done из $total';
+  }
+
+  @override
+  String get stopDelayTest => 'Остановить';
+
+  @override
+  String get showAppModeSwitch => 'Быстрое переключение режима VPN';
+
+  @override
+  String get autostartShowsWindow => 'Показывать окно приложения';
+
+  @override
+  String get monthlyData => 'Трафик';
+
+  @override
+  String get appClipboardImport => 'Импорт из буфера обмена';
+
+  @override
+  String get appClipboardExport => 'Экспорт в буфер обмена';
+
+  @override
+  String get appClipboardUnavailable =>
+      'Не удалось получить доступ к буферу обмена.';
+
+  @override
+  String get appClipboardNoMatches =>
+      'Имена пакетов в буфере обмена не совпадают ни с одним установленным приложением.';
+
+  @override
+  String get appClipboardMerge => 'Объединить';
+
+  @override
+  String get appClipboardReplace => 'Заменить';
+
+  @override
+  String appClipboardImportPrompt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Найдено совпадений среди установленных приложений: $count. Добавить их к текущему списку или заменить его?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Импортировано приложений: $count.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Скопировано имён пакетов: $count.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modeAllApps => 'Все приложения';
+
+  @override
+  String get modeAllAppsHint => 'Все приложения идут через VPN';
+
+  @override
+  String get modeSelectedApps => 'Выбранные приложения';
+
+  @override
+  String get modeSelectedAppsHint => 'Только выбранные приложения';
+
+  @override
+  String selectedAppsCount(String count) {
+    return 'Выбранные приложения  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn => 'Весь трафик телефона идёт через VPN.';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint =>
+      'Когда ваша сеть блокирует Mozilla, подключение идёт через WARP от Cloudflare.';
+
+  @override
+  String get warpUnavailable => 'WARP не входит в эту версию.';
+
+  @override
+  String get warpServer => 'Сервер WARP';
+
+  @override
+  String get warpSitesSee => 'Сайты видят';
+
+  @override
+  String get warpLog => 'Журнал WARP';
+
+  @override
+  String get warpHelped => 'Подключено через WARP';
+
+  @override
+  String get warpNetwork => 'Ваша сеть';
+
+  @override
+  String get warpTest => 'Проверить WARP';
+
+  @override
+  String get warpTesting => 'Проверка…';
+
+  @override
+  String get warpTestFailed => 'Не сработало';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'Собственный выход WARP';
+
+  @override
+  String get warpLogCopy => 'Скопировать журнал';
+
+  @override
+  String get warpLogClear => 'Очистить журнал';
+
+  @override
+  String get warpPath => 'Путь подключения';
+
+  @override
+  String get warpOnlyWarnTitle => 'Использовать только WARP?';
+
+  @override
+  String get warpOnlyWarn =>
+      'Mozilla не будет использоваться, все подключения пойдут через WARP. Вы уверены?';
+
+  @override
+  String get warpOnlyConfirm => 'Включить';
+
+  @override
+  String get failWarp => 'WARP ищет путь для подключения. Подождите.';
+
+  @override
+  String get upstreamProxyTest => 'Проверить';
+
+  @override
+  String get upstreamProxyWorks => 'Прокси работает';
+
+  @override
+  String get upstreamProxyNoAnswer =>
+      'Через этот прокси ответ не пришёл. Проверьте адрес, порт и логин.';
+
+  @override
+  String get warpMode => 'Режим WARP';
+
+  @override
+  String get warpModeAuto => 'Автоматически';
+
+  @override
+  String get warpModeAutoHint =>
+      'Сначала подключается к Mozilla напрямую, а если не выходит — через WARP.';
+
+  @override
+  String get warpModeAlways => 'Всегда через WARP';
+
+  @override
+  String get warpModeAlwaysHint =>
+      'Подключение к Mozilla всегда идёт через WARP.';
+
+  @override
+  String get warpModeOnly => 'Только WARP';
+
+  @override
+  String get warpModeOnlyHint =>
+      'Mozilla не используется, всё идёт через WARP.';
+
+  @override
+  String get warpModeOff => 'Выключено';
+
+  @override
+  String get warpModeOffHint => 'WARP не используется.';
+
+  @override
+  String get failWarpGaveUp =>
+      'WARP не удалось подключиться. Попробуйте ещё раз.';
+
+  @override
+  String get resetSettings => 'Сбросить настройки';
+
+  @override
+  String get resetSettingsText =>
+      'Вы уверены, что хотите вернуться к настройкам по умолчанию?';
+
+  @override
+  String get reset => 'Сбросить';
+
+  @override
+  String get resetSettingsDone => 'Настройки сброшены';
 }

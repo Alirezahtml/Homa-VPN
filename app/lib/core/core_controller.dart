@@ -641,6 +641,7 @@ class CoreController extends ChangeNotifier {
 
   bool _cameToFront = false;
   bool _measuringDelay = false;
+
   static const _highDelayAgain = Duration(seconds: 10);
   static const _oldDelay = Duration(minutes: 1);
 

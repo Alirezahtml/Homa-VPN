@@ -742,6 +742,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get noLogs => 'Chưa có dòng nhật ký nào.';
 
   @override
+  String get logsCoreOff =>
+      'Lõi không trả lời — nhật ký của nó chỉ sống khi đường hầm còn đứng. Những dòng cuối của phiên đang được hiển thị.';
+
+  @override
+  String get logsShare => 'Chia sẻ';
+
+  @override
   String get sectionAccounts => 'Tự động chuyển tài khoản';
 
   @override
@@ -1000,7 +1007,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get upstreamProxyOn => 'Proxy thượng nguồn đang bật';
 
   @override
-  String get upstreamProxyAddress => 'Địa chỉ proxy SOCKS5';
+  String get upstreamProxyAddress => 'Địa chỉ proxy';
 
   @override
   String get upstreamProxyPort => 'Cổng';
@@ -1077,7 +1084,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get speedInNotification => 'Hiện tốc độ trong thông báo';
 
   @override
-  String get liveTraffic => 'Lưu lượng hiện tại';
+  String get liveTraffic => 'Tốc độ hiện tại';
 
   @override
   String get totalTraffic => 'Tổng lưu lượng';
@@ -2366,6 +2373,28 @@ class AppLocalizationsVi extends AppLocalizations {
       'Android giữ mức dùng dữ liệu từng ứng dụng sau quyền truy cập sử dụng. Trang mà nút mở là của hệ thống; ứng dụng chỉ đọc số.';
 
   @override
+  String get usageRestrictedStepTitle => 'Bước 1 — cho phép cài đặt bị hạn chế';
+
+  @override
+  String get usageRestrictedStepBody =>
+      'Android từ chối quyền của các ứng dụng cài đặt bên ngoài cửa hàng cho đến khi bạn cho phép một lần. Mở trang thông tin ứng dụng này, chạm vào menu ba chấm ở góc trên bên phải rồi chọn \"Cho phép cài đặt bị hạn chế\".';
+
+  @override
+  String get usageAccessStepTitle =>
+      'Bước 2 — bật quyền truy cập dữ liệu sử dụng';
+
+  @override
+  String get usageAccessStepBody =>
+      'Trong danh sách mở ra, chạm vào Homa VPN và bật công tắc. Ngay khi bạn quay lại, trang tự đọc quyền.';
+
+  @override
+  String get usageOpenAppInfo => 'Mở thông tin ứng dụng';
+
+  @override
+  String get usageGrantReturn =>
+      'Khi quyền đã có hiệu lực, danh sách tự mở — trang đọc lại quyền mỗi lần bạn quay lại.';
+
+  @override
   String get usageEmpty => 'Không có mức dùng nào trong khoảng này.';
 
   @override
@@ -2376,6 +2405,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get usageMonth => '30 ngày vừa qua';
+
+  @override
+  String get usageTotal => 'Toàn bộ lưu lượng';
+
+  @override
+  String usageAppsCount(int count) {
+    return 'Ứng dụng: $count';
+  }
 
   @override
   String get playProtectTitle => 'Google Play Protect';
@@ -2959,102 +2996,104 @@ class AppLocalizationsVi extends AppLocalizations {
       'Kết nối trở lại vị trí của nó — mọi thứ còn lại đứng nơi 1.0.65 đã để: năm thiết kế, bản đồ radar và đường hầm vững vàng';
 
   @override
-  String get designUr =>
-      'URnetwork';
+  String get designUr => 'URnetwork';
 
   @override
   String get designUrDesc =>
       'Diện mạo URnetwork: nút kết nối tròn, thẻ vị trí và bảng thống kê trực tiếp kéo lên';
 
   @override
-  String get urConnect =>
-      'Kết nối';
+  String get urConnect => 'Kết nối';
 
   @override
-  String get urDisconnect =>
-      'Ngắt kết nối';
+  String get urDisconnect => 'Ngắt kết nối';
 
   @override
-  String get urChangeLocation =>
-      'Thay đổi';
+  String get urChangeLocation => 'Thay đổi';
 
   @override
-  String get urStatsTitle =>
-      'Thống kê trực tiếp';
+  String get urStatsTitle => 'Thống kê trực tiếp';
 
   @override
-  String get urStatsHint =>
-      'Kéo lên';
+  String get urStatsHint => 'Kéo lên';
 
   @override
-  String get urSpeedUp =>
-      'Tải lên';
+  String get urSpeedUp => 'Tải lên';
 
   @override
-  String get urSpeedDown =>
-      'Tải xuống';
+  String get urSpeedDown => 'Tải xuống';
 
   @override
-  String get urSessionTime =>
-      'Thời gian kết nối';
+  String get urSessionTime => 'Thời gian kết nối';
 
   @override
-  String get urSessionData =>
-      'Dữ liệu phiên';
+  String get urSessionData => 'Dữ liệu phiên';
 
   @override
-  String get urExitLocation =>
-      'Vị trí thoát';
+  String get urExitLocation => 'Vị trí thoát';
 
   @override
-  String get urLastTest =>
-      'Bài kiểm tra cuối';
+  String get urLastTest => 'Bài kiểm tra cuối';
 
   @override
-  String get urNoData =>
-      'Chưa có dữ liệu';
+  String get urNoData => 'Chưa có dữ liệu';
 
   @override
-  String get urSectionGeneral =>
-      'Chung';
+  String get wn68Ur =>
+      'Thiết kế URnetwork gia nhập bộ chọn: nút kết nối tròn whose điểm tụ lại khi đường hầm đến, thẻ vị trí và nút «Kết nối» rộng — chọn nó trong Diện mạo';
 
   @override
-  String get urSectionConnections =>
-      'Kết nối';
+  String get wn68Stats =>
+      'Kéo cạnh dưới của trang chủ lên: tốc độ trực tiếp, đường biểu đồ phiên, vị trí thoát, IP và bài kiểm tra cuối — không hỏi gì nhân đã không nói';
 
   @override
-  String get urSectionAppearance =>
-      'Diện mạo';
+  String get wn68Toast =>
+      'Các ghi chú nổi bỏ hiệu ứng làm mờ: một hiệu ứng nặng ít hơn trong mỗi thông báo, điện thoại yếu giữ khung hình của mình';
 
   @override
-  String get urSectionAbout =>
-      'Giới thiệu';
+  String get changeUi => 'Đổi giao diện';
 
+  @override
+  String get urReadyToConnect => 'Sẵn sàng kết nối';
 
+  @override
+  String get urConnectFailed => 'Kết nối thất bại';
 
+  @override
+  String get wn69Ur =>
+      'Màn hình URnetwork được chuyển nguyên bản: mặt kết nối vuông góc bậc thang, nhịp «Chạm để kết nối», lưới nhà cung cấp khi đường hầm hình thành và các vùng màu hạ xuống khi vững';
 
+  @override
+  String get wn69Stats =>
+      'Ngăn kéo giữ hình học của bản gốc: hàng vị trí và Kết nối ở mép, dưới nếp gấp là tốc độ trực tiếp, số liệu phiên, vị trí thoát và bài kiểm tra cuối';
 
+  @override
+  String get urSectionGeneral => 'Chung';
 
+  @override
+  String get urSectionConnections => 'Kết nối';
+
+  @override
+  String get urSectionAppearance => 'Diện mạo';
+
+  @override
+  String get urSectionAbout => 'Giới thiệu';
 
   @override
   String get urBatterySaverNote =>
       'Làm dịu chuyển động của trang chủ khi đang kết nối.';
 
   @override
-  String get urUsageTitle =>
-      'Mức dùng của phiên';
+  String get urUsageTitle => 'Mức dùng của phiên';
 
   @override
-  String get urUsageTotal =>
-      'Tổng';
+  String get urUsageTotal => 'Tổng';
 
   @override
-  String get urWhatsNew =>
-      'Có gì mới';
+  String get urWhatsNew => 'Có gì mới';
 
   @override
-  String get urAboutUpdates =>
-      'Ứng dụng và bản cập nhật';
+  String get urAboutUpdates => 'Ứng dụng và bản cập nhật';
 
   @override
   String get wn70UrNav =>
@@ -3065,32 +3104,26 @@ class AppLocalizationsVi extends AppLocalizations {
       'Màn hình cài đặt URnetwork: các mục và thẻ, ngôn ngữ, kiểu điều hướng và thanh mức dùng của phiên trong ngăn kéo';
 
   @override
-  String get urQuickTitle =>
-      'Tùy chọn nhanh';
+  String get urQuickTitle => 'Tùy chọn nhanh';
 
   @override
-  String get urShare =>
-      'Chia sẻ điểm phát sóng';
+  String get urShare => 'Chia sẻ điểm phát sóng';
 
   @override
   String get urShareDesc =>
       'Biến điện thoại này thành cổng kết nối: các thiết bị trên điểm phát sóng của nó có thể dùng VPN qua nó. Bật điểm phát sóng, kết nối thiết bị kia, rồi đặt proxy của nó tới địa chỉ dưới đây.';
 
   @override
-  String get urShareProxy =>
-      'Địa chỉ proxy';
+  String get urShareProxy => 'Địa chỉ proxy';
 
   @override
-  String get urShareCopied =>
-      'Đã sao chép';
+  String get urShareCopied => 'Đã sao chép';
 
   @override
-  String get urShareOpenHotspot =>
-      'Mở cài đặt điểm phát sóng';
+  String get urShareOpenHotspot => 'Mở cài đặt điểm phát sóng';
 
   @override
-  String get urShareOn =>
-      'Đang chia sẻ — proxy trả lời trên điểm phát sóng.';
+  String get urShareOn => 'Đang chia sẻ — proxy trả lời trên điểm phát sóng.';
 
   @override
   String get urShareNeedsVpn =>
@@ -3098,7 +3131,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get urShareSteps =>
-  String get urShareFailed => 'Không đặt được chế độ chia sẻ — lõi không trả lời. Hãy kết nối VPN rồi thử lại.';
       '1. Bật điểm phát sóng của điện thoại\n2. Kết nối thiết bị kia vào điểm phát sóng\n3. Trên thiết bị đó, mở proxy của mạng Wi-Fi và chọn Thủ công\n4. Đặt địa chỉ trên làm máy chủ — địa chỉ đó cũng trả lời SOCKS5';
 
   @override
@@ -3124,6 +3156,10 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get wn72Sheet =>
       'Lớp đen giữa ngăn kéo kéo lên và thanh dưới đã mất: ngăn kéo giờ chạm vào thanh, và thẻ vị trí hiện trọn vẹn tại chỗ, không còn ẩn sau mép nữa.';
+
+  @override
+  String get wn72Settings =>
+      'Trang cài đặt giờ mang đủ mọi tùy chọn: các hàng bảo vệ (công tắc khẩn và always-on của hệ thống), kết nối khi mở máy và tự cài đặt, đơn vị tốc độ, ngắt khi rảnh và giới hạn dữ liệu, chẩn đoán, phần mạng và phần đi vòng, mức dùng từng ứng dụng, và hướng dẫn pin.';
 
   @override
   String get wn73Appearance =>
@@ -3152,11 +3188,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get urSplitStarter => '0 ứng dụng tách';
 
   @override
-  String urSplitRulesCount(int count) {
+  String urSplitRulesCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '{count} quy tắc tách',
+      other: '$count quy tắc tách',
       one: '1 quy tắc tách',
     );
     return '$_temp0';
@@ -3196,16 +3232,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get urDnsBlocker => 'Trình chặn quảng cáo và theo dõi';
 
   @override
-  String get urDnsBlockerNote => 'Kiểm tra từng tên với danh sách chặn, bên cạnh bất kỳ lựa chọn DNS nào.';
+  String get urDnsBlockerNote =>
+      'Kiểm tra từng tên với danh sách chặn, bên cạnh bất kỳ lựa chọn DNS nào.';
 
   @override
-  String get wn74 => 'Ngăn kéo mang theo các mục thống kê của bản gốc: thanh giao thức vận chuyển và các họ địa chỉ dưới biểu đồ trực tiếp, hàng ứng dụng tách, thẻ lưu lượng cục bộ, và thẻ DNS tùy chỉnh có trang riêng — cấu hình sẵn, danh sách thủ công và trình chặn quảng cáo.';
+  String get wn74 =>
+      'Ngăn kéo mang theo các mục thống kê của bản gốc: thanh giao thức vận chuyển và các họ địa chỉ dưới biểu đồ trực tiếp, hàng ứng dụng tách, thẻ lưu lượng cục bộ, và thẻ DNS tùy chỉnh có trang riêng — cấu hình sẵn, danh sách thủ công và trình chặn quảng cáo.';
 
   @override
   String get urNotConnectedMap => 'Chưa kết nối';
-
-
-
 
   @override
   String get urProfile => 'Tài khoản';
@@ -3217,150 +3252,197 @@ class AppLocalizationsVi extends AppLocalizations {
   String get urUsageAvailable => 'Còn lại';
 
   @override
-  String get wn75 => 'Thiết kế ur giờ là mặt riêng của ứng dụng: viên kính nổi dẫn đường mặc định, với viên trượt và thanh cổ điển bên cạnh trong cài đặt; quả cầu xoay sang quốc gia nơi đường hầm đứng; ngăn kéo khoác lên tài khoản cùng thanh dùng của nó; và chữ trên mỗi thẻ đọc trọn vẹn, không còn từ bị cắt.';
+  String get wn75 =>
+      'Thiết kế ur giờ là mặt riêng của ứng dụng: viên kính nổi dẫn đường mặc định, với viên trượt và thanh cổ điển bên cạnh trong cài đặt; quả cầu xoay sang quốc gia nơi đường hầm đứng; ngăn kéo khoác lên tài khoản cùng thanh dùng của nó; và chữ trên mỗi thẻ đọc trọn vẹn, không còn từ bị cắt.';
+
   @override
-  String get wn76Mark => 'Dấu hiệu mới của ứng dụng: quả cầu pixel — thế giới trên lưới vuông, như thiết kế ur vẽ, với một pixel xanh ở nơi đường hầm đứng — trên biểu tượng launcher, các biểu tượng desktop và trang Giới thiệu.';
+  String get wn76Mark =>
+      'Dấu hiệu mới của ứng dụng: quả cầu pixel — thế giới trên lưới vuông, như thiết kế ur vẽ, với một pixel xanh ở nơi đường hầm đứng — trên biểu tượng launcher, các biểu tượng desktop và trang Giới thiệu.';
+
   @override
-  String get wn76Nav => 'Điều hướng trở lại thanh cổ điển, sạch sẽ hơn trước: một vệt hồng mảnh trượt dưới mép trên của thanh tới tab đã chọn. Các vẻ ngoài nổi đã ra đi, cùng hàng cài đặt của chúng.';
+  String get wn76Nav =>
+      'Điều hướng trở lại thanh cổ điển, sạch sẽ hơn trước: một vệt hồng mảnh trượt dưới mép trên của thanh tới tab đã chọn. Các vẻ ngoài nổi đã ra đi, cùng hàng cài đặt của chúng.';
+
   @override
-  String get wn76Button => 'Nút kết nối giữ nguyên dáng và có thêm chi tiết: một vệt sáng trên mép trên của nền, quầng sáng mềm phía dưới, chuyển mượt giữa các trạng thái, và chấm xanh sống động bên cạnh chữ khi đường hầm còn đứng.';
+  String get wn76Button =>
+      'Nút kết nối giữ nguyên dáng và có thêm chi tiết: một vệt sáng trên mép trên của nền, quầng sáng mềm phía dưới, chuyển mượt giữa các trạng thái, và chấm xanh sống động bên cạnh chữ khi đường hầm còn đứng.';
+
   @override
-  String get wn77Mark => 'Biểu tượng chính thức của ứng dụng trở về: chữ hiệu trên viên gạch đêm của nó, nơi quả cầu pixel đã đứng một phiên — trên trình khởi chạy, các biểu tượng máy tính và tài liệu.';
+  String get wn77Mark =>
+      'Biểu tượng chính thức của ứng dụng trở về: chữ hiệu trên viên gạch đêm của nó, nơi quả cầu pixel đã đứng một phiên — trên trình khởi chạy, các biểu tượng máy tính và tài liệu.';
+
   @override
-  String get wn77Notes => 'Các ghi chú của ứng dụng lại đọc như ghi chú: dấu nằm trong đĩa êm của mình, chữ ở giữa bằng phông riêng của ứng dụng, không còn gạch chân hay phông lạ nào rò từ trang bên dưới.';
+  String get wn77Notes =>
+      'Các ghi chú của ứng dụng lại đọc như ghi chú: dấu nằm trong đĩa êm của mình, chữ ở giữa bằng phông riêng của ứng dụng, không còn gạch chân hay phông lạ nào rò từ trang bên dưới.';
+
   @override
-  String get wn77Button => 'Nút kết nối đáp lại ngay lúc đường hầm đứng vững: không còn chờ sau bài kiểm tra xác nhận. Đường về bị chặn vẫn nói đang kết nối.';
+  String get wn77Button =>
+      'Nút kết nối đáp lại ngay lúc đường hầm đứng vững: không còn chờ sau bài kiểm tra xác nhận. Đường về bị chặn vẫn nói đang kết nối.';
+
   @override
-  String get wn77Globe => 'Quả cầu nay đưa máy ảnh đến quốc gia của đường hầm: nước nhỏ lại gần sâu, nước rộng ở nguyên chỗ, và camera lùi lại khi đường hầm ngủ.';
+  String get wn77Globe =>
+      'Quả cầu nay đưa máy ảnh đến quốc gia của đường hầm: nước nhỏ lại gần sâu, nước rộng ở nguyên chỗ, và camera lùi lại khi đường hầm ngủ.';
+
   @override
-  String get wn77Bar => 'Ánh sáng của thanh cổ điển đi theo tab được chọn: một vầng sáng êm trượt sau biểu tượng, và biểu tượng nâng mình trong quang lưu của nó.';
+  String get wn77Bar =>
+      'Ánh sáng của thanh cổ điển đi theo tab được chọn: một vầng sáng êm trượt sau biểu tượng, và biểu tượng nâng mình trong quang lưu của nó.';
+
   @override
-  String get wn78Globe => 'Quả cầu lại là chính nó: cả quả cầu, với quốc gia của đường hầm dưới chấm có vòng của nó — cú phóng to sâu từng ép nó thành tấm bản đồ đã đi rồi.';
+  String get wn78Globe =>
+      'Quả cầu lại là chính nó: cả quả cầu, với quốc gia của đường hầm dưới chấm có vòng của nó — cú phóng to sâu từng ép nó thành tấm bản đồ đã đi rồi.';
+
   @override
-  String get wn78Sections => 'Mỗi mục trong ngăn chính về với bước riêng của mình: mỗi tấm thẻ nâng vào chỗ của nó một nhịp sau tấm phía trên.';
+  String get wn78Sections =>
+      'Mỗi mục trong ngăn chính về với bước riêng của mình: mỗi tấm thẻ nâng vào chỗ của nó một nhịp sau tấm phía trên.';
+
   @override
-  String get wn78Servers => 'Trang máy chủ khoác những thẻ của thiết kế riêng: ô gần đen với viền như sợi tóc, quốc gia được chọn khoanh bằng hồng, và hai lựa chọn tự động bằng dấu vectơ sạch sẽ.';
+  String get wn78Servers =>
+      'Trang máy chủ khoác những thẻ của thiết kế riêng: ô gần đen với viền như sợi tóc, quốc gia được chọn khoanh bằng hồng, và hai lựa chọn tự động bằng dấu vectơ sạch sẽ.';
+
   @override
-  String get wn78Notes => 'Những ghi chú nổi thêm hai dấu tự vẽ mới: những mũi tên làm mới đuổi nhau và mũi tên đáp vào khay lưu.';
+  String get wn78Notes =>
+      'Những ghi chú nổi thêm hai dấu tự vẽ mới: những mũi tên làm mới đuổi nhau và mũi tên đáp vào khay lưu.';
+
   @override
-  String get wn78Nav => 'Ánh sáng của thanh thở: quầng của chỗ được chọn phồng lên rồi lắng xuống, biểu tượng trao đường viền của nó cho phần tô, và sợi hồng trượt bằng lò xo êm.';
+  String get wn78Nav =>
+      'Ánh sáng của thanh thở: quầng của chỗ được chọn phồng lên rồi lắng xuống, biểu tượng trao đường viền của nó cho phần tô, và sợi hồng trượt bằng lò xo êm.';
+
   @override
   String get urWifiGuard => 'Lính canh Wi-Fi';
+
   @override
-  String get urWifiGuardDesc => 'Đường hầm theo mạng riêng của điện thoại: tự nối ở nơi bạn cho phép, và nhún khỏi những mạng bạn tin.';
+  String get urWifiGuardDesc =>
+      'Đường hầm theo mạng riêng của điện thoại: tự nối ở nơi bạn cho phép, và nhún khỏi những mạng bạn tin.';
+
   @override
   String get urWifiGuardNow => 'Mạng bây giờ';
+
   @override
   String get urWifiGuardNetCell => 'Dữ liệu di động';
+
   @override
   String get urWifiGuardHidden => 'Tên bị hệ thống che giấu';
+
   @override
   String get urWifiGuardTunnelOn => 'Đường hầm bật';
+
   @override
   String get urWifiGuardTunnelOff => 'Đường hầm tắt';
+
   @override
   String get urWifiGuardWillConnect => 'Lính canh sẽ tự nối ở đây.';
+
   @override
   String get urWifiGuardOn => 'Đường hầm đang đứng ở đây.';
+
   @override
   String get urWifiGuardLeaving => 'Lính canh sẽ tắt đường hầm ở đây.';
+
   @override
   String get urWifiGuardStaysOff => 'Đường hầm giữ khoảng cách với mạng này.';
+
   @override
   String get urWifiGuardIdle => 'Ở đây không quy tắc nào đòi hỏi gì.';
+
   @override
   String get urWifiGuardRules => 'Quy tắc';
+
   @override
   String get urWifiRuleWifi => 'Nối trên Wi-Fi';
+
   @override
-  String get urWifiRuleWifiHint => 'Khi điện thoại vào một Wi-Fi chưa đánh dấu tin cậy, đường hầm tự dựng lên.';
+  String get urWifiRuleWifiHint =>
+      'Khi điện thoại vào một Wi-Fi chưa đánh dấu tin cậy, đường hầm tự dựng lên.';
+
   @override
   String get urWifiRuleCell => 'Nối trên dữ liệu di động';
+
   @override
-  String get urWifiRuleCellHint => 'Khi điện thoại trở về dữ liệu di động, đường hầm tự dựng lên.';
+  String get urWifiRuleCellHint =>
+      'Khi điện thoại trở về dữ liệu di động, đường hầm tự dựng lên.';
+
   @override
   String get urWifiRuleLeave => 'Nhún khỏi mạng tin cậy';
+
   @override
-  String get urWifiRuleLeaveHint => 'Ở mạng được đánh dấu tin cậy bên dưới, đường hầm nhún khỏi — nhà vẫn là nhà.';
+  String get urWifiRuleLeaveHint =>
+      'Ở mạng được đánh dấu tin cậy bên dưới, đường hầm nhún khỏi — nhà vẫn là nhà.';
+
   @override
   String get urWifiGuardTrusted => 'Mạng tin cậy';
+
   @override
-  String get urWifiGuardTrustedEmpty => 'Chưa gì tin cậy. Hãy vào Wi-Fi bạn tin rồi đánh dấu ở đây.';
+  String get urWifiGuardTrustedEmpty =>
+      'Chưa gì tin cậy. Hãy vào Wi-Fi bạn tin rồi đánh dấu ở đây.';
+
   @override
   String get urWifiGuardAdd => 'Tin mạng này';
+
   @override
-  String get urWifiGuardLocation => 'Android che tên mạng cho tới khi có quyền vị trí — lính canh cần nó để phân biệt các mạng. Vị trí không bao giờ được đọc.';
+  String get urWifiGuardLocation =>
+      'Android che tên mạng cho tới khi có quyền vị trí — lính canh cần nó để phân biệt các mạng. Vị trí không bao giờ được đọc.';
+
   @override
   String get urWifiGuardAllow => 'Cho phép vị trí';
-  String get urWifiGuardLocationOff => 'Đã có quyền nhưng dịch vụ định vị của hệ thống đang tắt — Android ẩn tên Wi-Fi cho đến khi bật chúng. Hãy bật định vị rồi quay lại.';
+
+  @override
+  String get urWifiGuardNote =>
+      'Lính canh lắng nghe trong lúc ứng dụng còn sống: đường hầm bật thì luôn thức, đường hầm tắt thì trả lời chừng nào ứng dụng còn mở hoặc còn trong mục gần đây. Lần mở ứng dụng kế sẽ gắn quy tắc vào mạng điện thoại đang đứng. Tắt bằng tay của chính ứng dụng giữ các quy tắc nối yên nửa tiếng trên cùng một mạng.';
+
+  @override
+  String get wn79Guard =>
+      'Lính canh Wi-Fi: đường hầm theo mạng riêng của điện thoại — tự nối ở Wi-Fi chưa đánh dấu, dựng lên trên dữ liệu di động khi bạn hỏi, và nhún khỏi những mạng tin cậy.';
+
+  @override
+  String get wn79Nav =>
+      'Thanh phi nước đại: sợi tóc lựa chọn rời ghế như một ngôi sao chổi — dải hồng kéo dài theo hành trình rồi đáp xuống thành sợi tóc thuôn thẳng — thẻ nhà mang chấm riêng của đường hầm (xanh khi phiên đứng vững, hổ phách khi đang đi), và các trang giờ đi vào từ phía ngón tay đã chọn.';
+
+  @override
+  String get wn80Charts =>
+      'Các biểu đồ của phiên lại chuyển động: cửa sổ gửi-nhận và biểu đồ của lưu lượng trực tiếp giờ đi cùng từng giây, thay vì đứng im ở khung hình đầu.';
+
+  @override
+  String get wn80Home =>
+      'Trang chủ đọc nhẹ hơn và chạy mượt hơn: chấm trạng thái thở khi kết nối đang được lập, các tốc độ trực tiếp lướt giữa các vạch của mình, thanh hạn mức bước tới chỗ của nó, các biểu đồ khoác lớp tô mờ dần với viền sáng, và mỗi trang mở ra bằng một cử động nhẹ nhàng.';
+
+  @override
+  String get wn81Fixes =>
+      'Hướng dẫn pin và mức dùng từng ứng dụng giờ nghe thấy lần trở lại: cấp quyền, quay lại, và trang nói ngay — không cần mở lại. Trang nhật ký nói khi lõi vắng bóng thay vì mở vào một hộp trống, giữ những dòng cuối của phiên, và nhật ký có thể chia sẻ trọn vẹn từ điện thoại.';
+
+  @override
+  String get wn81Nav =>
+      'Thanh có thêm tia hạ cánh: khi sao chổi của lựa chọn chạm ghế đã chọn, một vòng nhỏ cùng tia của nó mở ra rồi tan. Và trong các ngôn ngữ từ phải sang trái, sao chổi giờ hạ xuống đúng ghế ngón tay đã chọn — sợi tóc và ánh sáng đã không đồng lòng ở đó.';
+
+  @override
+  String get wn81About =>
+      'Trang Giới thiệu khoác căn phòng riêng: logo thở trong vòng màu của chủ đề, tên đọc bằng giọng hiển thị, phiên bản ngồi như hạt nhãn, và ghi chú Play Protect đứng sau lá chắn của riêng nó.';
+
+  @override
+  String get wn81Font =>
+      'Những chữ khoác giọng mới: Rubik với nét tròn mang các ngôn ngữ Latin và tiếng Nga, còn Lalezar — giọng của áp phích — mang tiêu đề Ba Tư và Ả Rập. Mỗi ngôn ngữ vẫn đọc trọn vẹn bằng mặt chữ ứng dụng mang theo.';
+
+  @override
+  String get urShareFailed =>
+      'Không đặt được chế độ chia sẻ — lõi không trả lời. Hãy kết nối VPN rồi thử lại.';
+
+  @override
+  String get urWifiGuardLocationOff =>
+      'Đã có quyền nhưng dịch vụ định vị của hệ thống đang tắt — Android ẩn tên Wi-Fi cho đến khi bật chúng. Hãy bật định vị rồi quay lại.';
+
+  @override
   String get urWifiGuardOpenLocation => 'Mở cài đặt vị trí';
-  @override
-  String get urWifiGuardNote => 'Lính canh lắng nghe trong lúc ứng dụng còn sống: đường hầm bật thì luôn thức, đường hầm tắt thì trả lời chừng nào ứng dụng còn mở hoặc còn trong mục gần đây. Lần mở ứng dụng kế sẽ gắn quy tắc vào mạng điện thoại đang đứng. Tắt bằng tay của chính ứng dụng giữ các quy tắc nối yên nửa tiếng trên cùng một mạng.';
-  @override
-  String get wn79Guard => 'Lính canh Wi-Fi: đường hầm theo mạng riêng của điện thoại — tự nối ở Wi-Fi chưa đánh dấu, dựng lên trên dữ liệu di động khi bạn hỏi, và nhún khỏi những mạng tin cậy.';
-  @override
-  String get wn79Nav => 'Thanh phi nước đại: sợi tóc lựa chọn rời ghế như một ngôi sao chổi — dải hồng kéo dài theo hành trình rồi đáp xuống thành sợi tóc thuôn thẳng — thẻ nhà mang chấm riêng của đường hầm (xanh khi phiên đứng vững, hổ phách khi đang đi), và các trang giờ đi vào từ phía ngón tay đã chọn.';
-  @override
-  String get wn80Charts => 'Các biểu đồ của phiên lại chuyển động: cửa sổ gửi-nhận và biểu đồ của lưu lượng trực tiếp giờ đi cùng từng giây, thay vì đứng im ở khung hình đầu.';
-  @override
-  String get wn80Home => 'Trang chủ đọc nhẹ hơn và chạy mượt hơn: chấm trạng thái thở khi kết nối đang được lập, các tốc độ trực tiếp lướt giữa các vạch của mình, thanh hạn mức bước tới chỗ của nó, các biểu đồ khoác lớp tô mờ dần với viền sáng, và mỗi trang mở ra bằng một cử động nhẹ nhàng.';,
-  @override
-  String get logsCoreOff => 'Lõi không trả lời — nhật ký của nó chỉ sống khi đường hầm còn đứng. Những dòng cuối của phiên đang được hiển thị.';
-  @override
-  String get logsShare => 'Chia sẻ';
-  @override
-  String get usageTotal => 'Toàn bộ lưu lượng';
-  @override
-  String usageAppsCount(int count) {
-    return 'Ứng dụng: $count';
-  }
-  @override
-  String get wn81Fixes => 'Hướng dẫn pin và mức dùng từng ứng dụng giờ nghe thấy lần trở lại: cấp quyền, quay lại, và trang nói ngay — không cần mở lại. Trang nhật ký nói khi lõi vắng bóng thay vì mở vào một hộp trống, giữ những dòng cuối của phiên, và nhật ký có thể chia sẻ trọn vẹn từ điện thoại.';
-  @override
-  String get wn81Nav => 'Thanh có thêm tia hạ cánh: khi sao chổi của lựa chọn chạm ghế đã chọn, một vòng nhỏ cùng tia của nó mở ra rồi tan. Và trong các ngôn ngữ từ phải sang trái, sao chổi giờ hạ xuống đúng ghế ngón tay đã chọn — sợi tóc và ánh sáng đã không đồng lòng ở đó.';
-  @override
-  String get wn81About => 'Trang Giới thiệu khoác căn phòng riêng: logo thở trong vòng màu của chủ đề, tên đọc bằng giọng hiển thị, phiên bản ngồi như hạt nhãn, và ghi chú Play Protect đứng sau lá chắn của riêng nó.';
-  @override
-  String get wn81Font => 'Những chữ khoác giọng mới: Rubik với nét tròn mang các ngôn ngữ Latin và tiếng Nga, còn Lalezar — giọng của áp phích — mang tiêu đề Ba Tư và Ả Rập. Mỗi ngôn ngữ vẫn đọc trọn vẹn bằng mặt chữ ứng dụng mang theo.';
-  String get wn82Fixes => 'Trang sử dụng giờ đứng trong chính danh sách của hệ thống: tệp kê khai tuyên bố quyền truy cập sử dụng, nên ứng dụng xuất hiện trong «Ứng dụng có quyền truy cập sử dụng» và cuối cùng có thể bật công tắc. Chia sẻ điểm phát sóng và người gác Wi-Fi nói bằng lời thay vì văn bản ngoại lệ, và người gác mang cánh cửa tới dịch vụ định vị khi tên Wi-Fi ẩn sau chúng.';
-  String get wn82Improved => 'Trang giới thiệu mang bố cục của chính nhà tạo ra: wordmark trên tấm trắng của nó — vòng hào quang đã biến mất — tên, chip phiên bản và ghi chú trong một cột sạch. Điều hướng giờ lơ lửng: một dock trên đáy màn hình, ghế được chọn đeo vòng gradient của ứng dụng.';
-  String get wn82Added => 'Chế độ sáng chạm tới mọi trang: ngày của thiết kế ur là đêm của nó được đọc lại trên giấy — thẻ trắng trên nền nhạt, cùng hồng và xanh được đào sâu vừa đủ để vẫn đọc được. Lựa chọn Sáng trong cài đặt chủ đề giờ làm đúng như nó nói.';
 
   @override
-  String get wn72Settings =>
-      'Trang cài đặt giờ mang đủ mọi tùy chọn: các hàng bảo vệ (công tắc khẩn và always-on của hệ thống), kết nối khi mở máy và tự cài đặt, đơn vị tốc độ, ngắt khi rảnh và giới hạn dữ liệu, chẩn đoán, phần mạng và phần đi vòng, mức dùng từng ứng dụng, và hướng dẫn pin.';
+  String get wn82Fixes =>
+      'Trang sử dụng giờ đứng trong chính danh sách của hệ thống: tệp kê khai tuyên bố quyền truy cập sử dụng, nên ứng dụng xuất hiện trong «Ứng dụng có quyền truy cập sử dụng» và cuối cùng có thể bật công tắc. Chia sẻ điểm phát sóng và người gác Wi-Fi nói bằng lời thay vì văn bản ngoại lệ, và người gác mang cánh cửa tới dịch vụ định vị khi tên Wi-Fi ẩn sau chúng. Trang sử dụng giờ dẫn quyền từng bước — bức tường cài đặt bị hạn chế của Android với ứng dụng cài ngoài cửa hàng có riêng hướng dẫn hai bước, và các cánh cửa hệ thống cách một lần chạm. Ghi chú của người canh Wi-Fi đọc trọn bề rộng thẻ thay vì cột bị nén, vòng chọn trên thanh trượt giữa các tab, tờ trang chủ giữ một nhịp thở với nó, và trang Giới thiệu mặc cho mỗi thứ một thẻ điềm tĩnh.';
 
   @override
-  String get changeUi =>
-      'Đổi giao diện';
+  String get wn82Improved =>
+      'Trang giới thiệu mang bố cục của chính nhà tạo ra: wordmark trên tấm trắng của nó — vòng hào quang đã biến mất — tên, chip phiên bản và ghi chú trong một cột sạch. Điều hướng giờ lơ lửng: một dock trên đáy màn hình, ghế được chọn đeo vòng gradient của ứng dụng.';
 
   @override
-  String get wn68Toast =>
-      'Các ghi chú nổi bỏ hiệu ứng làm mờ: một hiệu ứng nặng ít hơn trong mỗi thông báo, điện thoại yếu giữ khung hình của mình';
-
-  @override
-  String get urReadyToConnect =>
-      'Sẵn sàng kết nối';
-
-  @override
-  String get urConnectFailed =>
-      'Kết nối thất bại';
-
-  @override
-  String get wn69Ur =>
-      'Màn hình URnetwork được chuyển nguyên bản: mặt kết nối vuông góc bậc thang, nhịp «Chạm để kết nối», lưới nhà cung cấp khi đường hầm hình thành và các vùng màu hạ xuống khi vững';
-
-  @override
-  String get wn69Stats =>
-      'Ngăn kéo giữ hình học của bản gốc: hàng vị trí và Kết nối ở mép, dưới nếp gấp là tốc độ trực tiếp, số liệu phiên, vị trí thoát và bài kiểm tra cuối';
-
-  @override
-  String get wn68Stats =>
-      'Kéo cạnh dưới của trang chủ lên: tốc độ trực tiếp, đường biểu đồ phiên, vị trí thoát, IP và bài kiểm tra cuối — không hỏi gì nhân đã không nói';
-
-  @override
-  String get wn68Ur =>
-      'Thiết kế URnetwork gia nhập bộ chọn: nút kết nối tròn whose điểm tụ lại khi đường hầm đến, thẻ vị trí và nút «Kết nối» rộng — chọn nó trong Diện mạo';
+  String get wn82Added =>
+      'Chế độ sáng chạm tới mọi trang: ngày của thiết kế ur là đêm của nó được đọc lại trên giấy — thẻ trắng trên nền nhạt, cùng hồng và xanh được đào sâu vừa đủ để vẫn đọc được. Lựa chọn Sáng trong cài đặt chủ đề giờ làm đúng như nó nói.';
 
   @override
   String get urShareHint =>
@@ -3387,4 +3469,274 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get urShareSend => 'Chia sẻ địa chỉ';
+
+  @override
+  String get accountsGuideUnlimited =>
+      'Tài khoản Firefox hiện có dữ liệu không giới hạn.';
+
+  @override
+  String get delayFromLastTest => 'Từ lần kiểm tra trước';
+
+  @override
+  String get signInDns =>
+      'DNS không phản hồi. Bật DNS hệ thống trong Cài đặt, hoặc đặt lại cài đặt.';
+
+  @override
+  String get settingsNoMatch => 'Không có kết quả';
+
+  @override
+  String get noLocationAnswered =>
+      'Các máy chủ bị chặn trên mạng này. Hãy nhấn nút kết nối ở trang chính; ứng dụng sẽ tự tìm cách vượt chặn. Sau đó kiểm tra lại.';
+
+  @override
+  String get dataUsage => 'Dữ liệu đã dùng';
+
+  @override
+  String get usageYesterday => 'Hôm qua';
+
+  @override
+  String get usageNone => 'Chưa dùng gì.';
+
+  @override
+  String get usageDown => 'Tải xuống';
+
+  @override
+  String get usageUp => 'Tải lên';
+
+  @override
+  String get usageVpn => 'Lưu lượng VPN';
+
+  @override
+  String get usageDirect => 'Lưu lượng trực tiếp';
+
+  @override
+  String get usageReset => 'Đặt lại dữ liệu đã dùng';
+
+  @override
+  String get usageResetTitle => 'Đặt lại dữ liệu đã dùng';
+
+  @override
+  String get usageResetBody =>
+      'Thống kê dữ liệu đã dùng của tất cả các ngày sẽ bị xóa và không thể hoàn tác.';
+
+  @override
+  String get usageResetConfirm => 'Đặt lại';
+
+  @override
+  String get usageAll => 'Tất cả';
+
+  @override
+  String usagePage(int page, int pages) {
+    return 'Trang $page/$pages';
+  }
+
+  @override
+  String get usageNewer => 'Những ngày gần hơn';
+
+  @override
+  String get usageOlder => 'Những ngày trước đó';
+
+  @override
+  String delayProgress(int done, int total) {
+    return 'Đã đo $done/$total';
+  }
+
+  @override
+  String get stopDelayTest => 'Dừng';
+
+  @override
+  String get showAppModeSwitch => 'Chuyển nhanh chế độ VPN';
+
+  @override
+  String get autostartShowsWindow => 'Hiện cửa sổ ứng dụng';
+
+  @override
+  String get monthlyData => 'Dữ liệu';
+
+  @override
+  String get appClipboardImport => 'Nhập từ bảng tạm';
+
+  @override
+  String get appClipboardExport => 'Xuất vào bảng tạm';
+
+  @override
+  String get appClipboardUnavailable => 'Không thể truy cập bảng tạm.';
+
+  @override
+  String get appClipboardNoMatches =>
+      'Không có ứng dụng đã cài đặt nào khớp với tên gói trong bảng tạm.';
+
+  @override
+  String get appClipboardMerge => 'Gộp';
+
+  @override
+  String get appClipboardReplace => 'Thay thế';
+
+  @override
+  String appClipboardImportPrompt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Tìm thấy $count ứng dụng đã cài đặt phù hợp. Thêm chúng vào danh sách hiện tại hay thay thế danh sách?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã nhập $count ứng dụng.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã sao chép $count tên gói.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modeAllApps => 'Tất cả ứng dụng';
+
+  @override
+  String get modeAllAppsHint => 'Tất cả ứng dụng đi qua VPN';
+
+  @override
+  String get modeSelectedApps => 'Ứng dụng đã chọn';
+
+  @override
+  String get modeSelectedAppsHint => 'Chỉ ứng dụng đã chọn';
+
+  @override
+  String selectedAppsCount(String count) {
+    return 'Ứng dụng đã chọn  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn =>
+      'Toàn bộ lưu lượng của điện thoại đi qua VPN.';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint =>
+      'Khi mạng của bạn chặn Mozilla, kết nối đi qua WARP của Cloudflare.';
+
+  @override
+  String get warpUnavailable => 'Phiên bản này không có WARP.';
+
+  @override
+  String get warpServer => 'Máy chủ WARP';
+
+  @override
+  String get warpSitesSee => 'Trang web thấy';
+
+  @override
+  String get warpLog => 'Nhật ký WARP';
+
+  @override
+  String get warpHelped => 'Đã kết nối qua WARP';
+
+  @override
+  String get warpNetwork => 'Mạng của bạn';
+
+  @override
+  String get warpTest => 'Kiểm tra WARP';
+
+  @override
+  String get warpTesting => 'Đang kiểm tra…';
+
+  @override
+  String get warpTestFailed => 'Không hoạt động';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'Lối ra riêng của WARP';
+
+  @override
+  String get warpLogCopy => 'Sao chép nhật ký';
+
+  @override
+  String get warpLogClear => 'Xóa nhật ký';
+
+  @override
+  String get warpPath => 'Đường kết nối';
+
+  @override
+  String get warpOnlyWarnTitle => 'Chỉ dùng WARP?';
+
+  @override
+  String get warpOnlyWarn =>
+      'Mozilla sẽ không được dùng và mọi kết nối sẽ đi qua WARP. Bạn chắc chứ?';
+
+  @override
+  String get warpOnlyConfirm => 'Bật';
+
+  @override
+  String get failWarp => 'WARP đang tìm đường kết nối. Vui lòng chờ.';
+
+  @override
+  String get upstreamProxyTest => 'Kiểm tra';
+
+  @override
+  String get upstreamProxyWorks => 'Proxy hoạt động';
+
+  @override
+  String get upstreamProxyNoAnswer =>
+      'Không nhận được phản hồi qua proxy này. Hãy kiểm tra địa chỉ, cổng và thông tin đăng nhập.';
+
+  @override
+  String get warpMode => 'Chế độ WARP';
+
+  @override
+  String get warpModeAuto => 'Tự động';
+
+  @override
+  String get warpModeAutoHint =>
+      'Kết nối trực tiếp tới Mozilla trước, nếu không được thì qua WARP.';
+
+  @override
+  String get warpModeAlways => 'Luôn qua WARP';
+
+  @override
+  String get warpModeAlwaysHint => 'Kết nối tới Mozilla luôn đi qua WARP.';
+
+  @override
+  String get warpModeOnly => 'Chỉ WARP';
+
+  @override
+  String get warpModeOnlyHint => 'Bỏ qua Mozilla và mọi thứ đi qua WARP.';
+
+  @override
+  String get warpModeOff => 'Tắt';
+
+  @override
+  String get warpModeOffHint => 'Không dùng WARP.';
+
+  @override
+  String get failWarpGaveUp => 'WARP không kết nối được. Hãy thử lại.';
+
+  @override
+  String get resetSettings => 'Đặt lại cài đặt';
+
+  @override
+  String get resetSettingsText =>
+      'Bạn có chắc muốn quay lại cài đặt mặc định không?';
+
+  @override
+  String get reset => 'Đặt lại';
+
+  @override
+  String get resetSettingsDone => 'Đã đặt lại cài đặt';
 }

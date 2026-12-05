@@ -721,6 +721,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noLogs => '暂无日志。';
 
   @override
+  String get logsCoreOff => '核心没有应答——它的日志只在隧道运行时存在。这里显示的是本次会话的最后几行。';
+
+  @override
+  String get logsShare => '分享';
+
+  @override
   String get sectionAccounts => '自动切换账户';
 
   @override
@@ -971,7 +977,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get upstreamProxyOn => '上游代理已开启';
 
   @override
-  String get upstreamProxyAddress => 'SOCKS5 代理地址';
+  String get upstreamProxyAddress => '代理地址';
 
   @override
   String get upstreamProxyPort => '端口';
@@ -1046,7 +1052,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get speedInNotification => '在通知中显示速度';
 
   @override
-  String get liveTraffic => '实时流量';
+  String get liveTraffic => '实时速度';
 
   @override
   String get totalTraffic => '总流量';
@@ -2247,6 +2253,25 @@ class AppLocalizationsZh extends AppLocalizations {
       'Android 把每个应用的流量用量放在「使用情况访问权」后面。按钮打开的页面属于系统；本应用只读取数字。';
 
   @override
+  String get usageRestrictedStepTitle => '第 1 步 — 允许受限设置';
+
+  @override
+  String get usageRestrictedStepBody =>
+      '对于从商店外安装的应用，Android 会拒绝其权限，直到你手动允许一次。打开本应用的应用信息页面，点击右上角的三点菜单，选择「允许受限设置」。';
+
+  @override
+  String get usageAccessStepTitle => '第 2 步 — 开启使用情况访问权限';
+
+  @override
+  String get usageAccessStepBody => '在打开的列表中点按 Homa VPN 并打开开关。返回后页面会自动读取授权。';
+
+  @override
+  String get usageOpenAppInfo => '打开应用信息';
+
+  @override
+  String get usageGrantReturn => '授权生效后列表会自动打开 — 每次返回页面都会重新读取授权。';
+
+  @override
   String get usageEmpty => '此时间段没有记录用量。';
 
   @override
@@ -2257,6 +2282,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get usageMonth => '最近 30 天';
+
+  @override
+  String get usageTotal => '流量合计';
+
+  @override
+  String usageAppsCount(int count) {
+    return '应用数：$count';
+  }
 
   @override
   String get playProtectTitle => 'Google Play 保护';
@@ -2779,150 +2812,137 @@ class AppLocalizationsZh extends AppLocalizations {
       '连接端口设置离场：服务器只在服务器列表给它们的端口上应答——强行指定一个端口会关上每一条连接，仍带着它的配置会在首次启动时丢下它';
 
   @override
-  String get wn67Back =>
-      '连接回到原位——其余一切停在 1.0.65 放下的地方：五套设计、雷达地图与稳定的隧道';
+  String get wn67Back => '连接回到原位——其余一切停在 1.0.65 放下的地方：五套设计、雷达地图与稳定的隧道';
 
   @override
-  String get designUr =>
-      'URnetwork';
+  String get designUr => 'URnetwork';
 
   @override
-  String get designUrDesc =>
-      'URnetwork 风格：圆形连接按钮、位置卡片和上滑打开的实时统计面板';
+  String get designUrDesc => 'URnetwork 风格：圆形连接按钮、位置卡片和上滑打开的实时统计面板';
 
   @override
-  String get urConnect =>
-      '连接';
+  String get urConnect => '连接';
 
   @override
-  String get urDisconnect =>
-      '断开';
+  String get urDisconnect => '断开';
 
   @override
-  String get urChangeLocation =>
-      '更改';
+  String get urChangeLocation => '更改';
 
   @override
-  String get urStatsTitle =>
-      '实时统计';
+  String get urStatsTitle => '实时统计';
 
   @override
-  String get urStatsHint =>
-      '向上滑动';
+  String get urStatsHint => '向上滑动';
 
   @override
-  String get urSpeedUp =>
-      '上行';
+  String get urSpeedUp => '上行';
 
   @override
-  String get urSpeedDown =>
-      '下行';
+  String get urSpeedDown => '下行';
 
   @override
-  String get urSessionTime =>
-      '已连接时长';
+  String get urSessionTime => '已连接时长';
 
   @override
-  String get urSessionData =>
-      '会话数据';
+  String get urSessionData => '会话数据';
 
   @override
-  String get urExitLocation =>
-      '出口位置';
+  String get urExitLocation => '出口位置';
 
   @override
-  String get urLastTest =>
-      '上次测试';
+  String get urLastTest => '上次测试';
 
   @override
-  String get urNoData =>
-      '暂无数据';
+  String get urNoData => '暂无数据';
 
   @override
-  String get urSectionGeneral =>
-      '通用';
+  String get wn68Ur =>
+      'URnetwork 设计加入选择器：圆形连接按钮随隧道建立收拢它的点、位置卡片和宽大的「连接」——在外观中选用';
 
   @override
-  String get urSectionConnections =>
-      '连接';
+  String get wn68Stats => '向上拉主页面底边：实时速度、会话曲线、出口位置、IP 和上次测试——不向核心索要它尚未汇报的任何东西';
 
   @override
-  String get urSectionAppearance =>
-      '外观';
+  String get wn68Toast => '浮动通知放弃模糊：每条通知少一个沉重特效，弱机保住帧率';
 
   @override
-  String get urSectionAbout =>
-      '关于';
-
-
-
-
-
-
+  String get changeUi => '更换界面';
 
   @override
-  String get urBatterySaverNote =>
-      '连接期间让主页的动效安静下来。';
+  String get urReadyToConnect => '准备连接';
 
   @override
-  String get urUsageTitle =>
-      '本次会话用量';
+  String get urConnectFailed => '连接失败';
 
   @override
-  String get urUsageTotal =>
-      '合计';
+  String get wn69Ur =>
+      'URnetwork 屏幕原样移植：阶梯方角的连接面板、「点击连接」的脉冲、隧道建立时的节点网格，以及连接稳固后落下的色场';
 
   @override
-  String get urWhatsNew =>
-      '新内容';
+  String get wn69Stats => '抽屉保留原版几何：边缘是位置行与「连接」，折叠线以下是实时速度、会话数据、出口位置与上次测试';
 
   @override
-  String get urAboutUpdates =>
-      '应用与更新';
+  String get urSectionGeneral => '通用';
+
+  @override
+  String get urSectionConnections => '连接';
+
+  @override
+  String get urSectionAppearance => '外观';
+
+  @override
+  String get urSectionAbout => '关于';
+
+  @override
+  String get urBatterySaverNote => '连接期间让主页的动效安静下来。';
+
+  @override
+  String get urUsageTitle => '本次会话用量';
+
+  @override
+  String get urUsageTotal => '合计';
+
+  @override
+  String get urWhatsNew => '新内容';
+
+  @override
+  String get urAboutUpdates => '应用与更新';
 
   @override
   String get wn70UrNav =>
       'URnetwork 导航加入设计：浮动形变栏的高亮在标签间滑行，还有霓虹辉光、气泡和胶囊 — 在设置 → 外观中选择样式';
 
   @override
-  String get wn70UrCards =>
-      'URnetwork 设置页：分区与卡片、语言、导航样式，以及抽屉里的会话用量条';
+  String get wn70UrCards => 'URnetwork 设置页：分区与卡片、语言、导航样式，以及抽屉里的会话用量条';
 
   @override
-  String get urQuickTitle =>
-      '快捷选项';
+  String get urQuickTitle => '快捷选项';
 
   @override
-  String get urShare =>
-      '热点共享';
+  String get urShare => '热点共享';
 
   @override
   String get urShareDesc =>
       '把这台手机变成网关：热点上的设备可以经由它使用 VPN。打开热点，连接另一台设备，然后把它的代理设为下面的地址。';
 
   @override
-  String get urShareProxy =>
-      '代理地址';
+  String get urShareProxy => '代理地址';
 
   @override
-  String get urShareCopied =>
-      '已复制';
+  String get urShareCopied => '已复制';
 
   @override
-  String get urShareOpenHotspot =>
-      '打开热点设置';
+  String get urShareOpenHotspot => '打开热点设置';
 
   @override
-  String get urShareOn =>
-      '共享已开启——代理在热点上应答。';
+  String get urShareOn => '共享已开启——代理在热点上应答。';
 
   @override
-  String get urShareNeedsVpn =>
-      '请先连接 VPN；被共享的设备经由它的隧道。';
+  String get urShareNeedsVpn => '请先连接 VPN；被共享的设备经由它的隧道。';
 
   @override
   String get urShareSteps =>
-  String get urShareFailed => '无法开启共享 — 核心没有响应。请连接 VPN 后重试。';
       '1. 打开手机的热点\n2. 把另一台设备连接到热点\n3. 在那台设备上，打开该 Wi-Fi 网络的代理并选择手动\n4. 把上面的地址填入服务器——同一地址也支持 SOCKS5';
 
   @override
@@ -2930,32 +2950,32 @@ class AppLocalizationsZh extends AppLocalizations {
       '在 VPN 已连接时可用。核心的代理在同一端口同时支持 HTTP 与 SOCKS5；关闭共享后，端口恢复为仅本机监听。';
 
   @override
-  String get wn71Nav =>
-      '导航现在只保留经典底栏——变形胶囊、霓虹光晕、气泡和胶囊条连同选择器一并移除。';
+  String get wn71Nav => '导航现在只保留经典底栏——变形胶囊、霓虹光晕、气泡和胶囊条连同选择器一并移除。';
 
   @override
   String get wn71Stats =>
       '抽屉的统计以原版的精度呈现：传输图沿中轴镜像展开，每个方向的峰值在原位标注，每个速率都读作 2.50 KiB/s。';
 
   @override
-  String get wn71Drawer =>
-      '上拉抽屉停在导航之下并获得快捷选项：应急开关、通知的速度与旗帜、按应用分流，以及热点共享。';
+  String get wn71Drawer => '上拉抽屉停在导航之下并获得快捷选项：应急开关、通知的速度与旗帜、按应用分流，以及热点共享。';
 
   @override
-  String get wn71Share =>
-      '热点共享：把手机变成热点上各设备的 VPN 网关——一个开关打开代理，页面给出地址与步骤。';
+  String get wn71Share => '热点共享：把手机变成热点上各设备的 VPN 网关——一个开关打开代理，页面给出地址与步骤。';
 
   @override
   String get wn72Sheet =>
       '上拉抽屉与底部导航栏之间的黑色夹层已移除：抽屉现在直接贴住导航栏，位置卡片完整地留在原位，不再被边缘截断。';
 
   @override
+  String get wn72Settings =>
+      '设置页现在包含全部选项：保护行（紧急断开开关与系统的始终保持连接）、开机自动连接与自动安装更新、速率单位、闲置断开与流量上限、诊断、网络与分流绕过区块、各应用用量，以及电池指南。';
+
+  @override
   String get wn73Appearance =>
       '设置现在有了外观分区：主页设计 — 经典布局与 URnetwork 面貌，彼此一按即达 —、主题模式、强调色，以及地图的类型与样式。';
 
   @override
-  String get wn73Notifications =>
-      '通知自己的开关也加入了设置：通知中的实时速度，以及名字旁的国旗。';
+  String get wn73Notifications => '通知自己的开关也加入了设置：通知中的实时速度，以及名字旁的国旗。';
 
   @override
   String get urTransports => '传输层';
@@ -2976,11 +2996,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get urSplitStarter => '0 个分流应用';
 
   @override
-  String urSplitRulesCount(int count) {
+  String urSplitRulesCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '{count} 条分流规则',
+      other: '$count 条分流规则',
     );
     return '$_temp0';
   }
@@ -3022,13 +3042,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get urDnsBlockerNote => '在任意 DNS 选择之外，将每个名称与拦截清单比对。';
 
   @override
-  String get wn74 => '抽屉页带上了原版的统计分区：实时图表下方的传输层与地址族、分流应用行、本地流量卡片，以及带独立页面的自定义 DNS 卡片——预设、手动清单与广告拦截器。';
+  String get wn74 =>
+      '抽屉页带上了原版的统计分区：实时图表下方的传输层与地址族、分流应用行、本地流量卡片，以及带独立页面的自定义 DNS 卡片——预设、手动清单与广告拦截器。';
 
   @override
   String get urNotConnectedMap => '未连接';
-
-
-
 
   @override
   String get urProfile => '账户';
@@ -3040,152 +3058,182 @@ class AppLocalizationsZh extends AppLocalizations {
   String get urUsageAvailable => '剩余';
 
   @override
-  String get wn75 => 'ur 设计成为应用自己的门面：悬浮玻璃胶囊默认担起导航，设置里旁边是滑动胶囊与经典栏；地球转向隧道所立的国家；抽屉穿上带用量条的账户；且每张卡片的文字完整可读，不再有被截断的词。';
+  String get wn75 =>
+      'ur 设计成为应用自己的门面：悬浮玻璃胶囊默认担起导航，设置里旁边是滑动胶囊与经典栏；地球转向隧道所立的国家；抽屉穿上带用量条的账户；且每张卡片的文字完整可读，不再有被截断的词。';
+
   @override
-  String get wn76Mark => '应用的新标识：像素地球——世界落在方格网格上，正是 ur 设计画它的方式，隧道所立之处有一枚蓝色像素——出现在启动图标、桌面图标与关于页。';
+  String get wn76Mark =>
+      '应用的新标识：像素地球——世界落在方格网格上，正是 ur 设计画它的方式，隧道所立之处有一枚蓝色像素——出现在启动图标、桌面图标与关于页。';
+
   @override
   String get wn76Nav => '导航回归经典栏，比以前更干净：一条纤细的粉色横线沿栏顶边缘滑向所选标签。悬浮样式已离去，连同它们的设置行。';
+
   @override
-  String get wn76Button => '连接按钮保持原形，细节更足：填充上缘一线微光、下方一圈柔光、状态间的平滑过渡，以及隧道在线时字旁的绿色活点。';
+  String get wn76Button =>
+      '连接按钮保持原形，细节更足：填充上缘一线微光、下方一圈柔光、状态间的平滑过渡，以及隧道在线时字旁的绿色活点。';
+
   @override
-  String get wn77Mark => '应用自己的图标回来了：一个版本里像素地球站在那里的地方，重新是字标与它的夜色底砖——在启动器、桌面图标与文档上。';
+  String get wn77Mark =>
+      '应用自己的图标回来了：一个版本里像素地球站在那里的地方，重新是字标与它的夜色底砖——在启动器、桌面图标与文档上。';
+
   @override
-  String get wn77Notes => '应用的提示重新读起来像提示：标志坐在自己安静的圆片里，文字用应用自己的字体居中，不再有下划线或陌生的字形从下方的页面渗进来。';
+  String get wn77Notes =>
+      '应用的提示重新读起来像提示：标志坐在自己安静的圆片里，文字用应用自己的字体居中，不再有下划线或陌生的字形从下方的页面渗进来。';
+
   @override
   String get wn77Button => '连接按钮在隧道立起的那一刻就回应：不再等在确认测试后面。被阻断而回的路仍然说「正在连接」。';
+
   @override
   String get wn77Globe => '地球现在把镜头走向隧道所在的国家：小的走得更深，宽的留在原地，隧道睡下时镜头再退出来。';
+
   @override
   String get wn77Bar => '经典栏的光跟着选中的标签走：一道柔光滑到图标背后，图标在自己的光晕里升起。';
+
   @override
   String get wn78Globe => '地球重新是它自己：完整的球体，隧道所在的国家就在带环点的下方——把它压扁成地图的深缩放已经离去。';
+
   @override
   String get wn78Sections => '主页抽屉的每个段落带着自己的步伐到来：每张卡片在上一张之后一拍，落进自己的座位。';
+
   @override
-  String get wn78Servers => '服务器页面穿上设计自己的卡片：近黑而带发丝边缘的方块、选中国家的粉色环，以及用干净矢量记号画出的两个自动选项。';
+  String get wn78Servers =>
+      '服务器页面穿上设计自己的卡片：近黑而带发丝边缘的方块、选中国家的粉色环，以及用干净矢量记号画出的两个自动选项。';
+
   @override
   String get wn78Notes => '浮动提示多了两个会自己画出的新记号：刷新时相互追逐的箭，以及落进保存托盘的箭。';
+
   @override
   String get wn78Nav => '栏的光开始呼吸：选中座位的晕升起又落下，图标把自己的描线交给填充，粉色的丝线以柔韧的弹簧滑动。';
+
   @override
   String get urWifiGuard => 'Wi-Fi 守望';
+
   @override
   String get urWifiGuardDesc => '隧道跟随手机自己的网络：在你允许的地方自行连接，在你信任的网络上退开。';
+
   @override
   String get urWifiGuardNow => '当前网络';
+
   @override
   String get urWifiGuardNetCell => '移动数据';
+
   @override
   String get urWifiGuardHidden => '名称被系统隐藏';
+
   @override
   String get urWifiGuardTunnelOn => '隧道开启';
+
   @override
   String get urWifiGuardTunnelOff => '隧道关闭';
+
   @override
   String get urWifiGuardWillConnect => '守望会在这里自行连接。';
+
   @override
   String get urWifiGuardOn => '隧道在这里站立。';
+
   @override
   String get urWifiGuardLeaving => '守望会在这里关闭隧道。';
+
   @override
   String get urWifiGuardStaysOff => '隧道与此网络保持距离。';
+
   @override
   String get urWifiGuardIdle => '这里没有规则要求任何事。';
+
   @override
   String get urWifiGuardRules => '规则';
+
   @override
   String get urWifiRuleWifi => '在 Wi-Fi 上连接';
+
   @override
   String get urWifiRuleWifiHint => '手机进入未标记信任的 Wi-Fi 时，隧道自行升起。';
+
   @override
   String get urWifiRuleCell => '在移动数据上连接';
+
   @override
   String get urWifiRuleCellHint => '手机回落到移动数据时，隧道自行升起。';
+
   @override
   String get urWifiRuleLeave => '在信任的网络上退开';
+
   @override
   String get urWifiRuleLeaveHint => '在下方标记为信任的网络上，隧道退开——家就是家。';
+
   @override
   String get urWifiGuardTrusted => '信任的网络';
+
   @override
   String get urWifiGuardTrustedEmpty => '还没有信任的网络。走进你信任的 Wi-Fi，在这里标记它。';
+
   @override
   String get urWifiGuardAdd => '信任此网络';
+
   @override
-  String get urWifiGuardLocation => '在位置权限到位之前，Android 会隐藏网络的名称——守望需要它来分辨各个网络。位置从不被读取。';
+  String get urWifiGuardLocation =>
+      '在位置权限到位之前，Android 会隐藏网络的名称——守望需要它来分辨各个网络。位置从不被读取。';
+
   @override
   String get urWifiGuardAllow => '允许位置';
-  String get urWifiGuardLocationOff => '权限已授予，但系统的定位服务处于关闭状态 — 在其开启前，Android 会隐藏 Wi-Fi 名称。请打开定位后返回。';
-  String get urWifiGuardOpenLocation => '開啟位置資訊設定';
+
   @override
-  String get urWifiGuardNote => '守望在应用活着时倾听：隧道开启时始终清醒，隧道关闭时只要应用还开着或在最近任务里就有回应。应用下次打开时，规则会落到手机当前所在的网络上。从应用本身手动关闭，会让连接规则在同一网络上安静半小时。';
+  String get urWifiGuardNote =>
+      '守望在应用活着时倾听：隧道开启时始终清醒，隧道关闭时只要应用还开着或在最近任务里就有回应。应用下次打开时，规则会落到手机当前所在的网络上。从应用本身手动关闭，会让连接规则在同一网络上安静半小时。';
+
   @override
-  String get wn79Guard => 'Wi-Fi 守望：隧道跟随手机自己的网络——在未标记的 Wi-Fi 上自行连接，按你的意愿在移动数据上升起，在信任的网络上退开。';
+  String get wn79Guard =>
+      'Wi-Fi 守望：隧道跟随手机自己的网络——在未标记的 Wi-Fi 上自行连接，按你的意愿在移动数据上升起，在信任的网络上退开。';
+
   @override
-  String get wn79Nav => '导航条奔跑起来：选中的发丝如彗星般离开座位——粉色的缎带随行程伸展，落地时收成整齐的发丝——主页标签携着隧道自己的圆点（会话站立时是绿色，行进中是琥珀色），页面现在从手指选择的那一侧走来。';
+  String get wn79Nav =>
+      '导航条奔跑起来：选中的发丝如彗星般离开座位——粉色的缎带随行程伸展，落地时收成整齐的发丝——主页标签携着隧道自己的圆点（会话站立时是绿色，行进中是琥珀色），页面现在从手指选择的那一侧走来。';
+
   @override
   String get wn80Charts => '会话的图表重新动了起来：收发窗口与直连流量的曲线现在随秒针前行，而过去停在第一帧。';
-  @override
-  String get wn80Home => '首页更轻盈、滑动更顺滑：连接进行时状态点会呼吸，实时速率在刻度间滑行，配额条走到自己的位置，图表披上渐隐的填充与发光的边缘，每个页面都以一次轻柔的动作展开。';,
-  @override
-  String get logsCoreOff => '核心没有应答——它的日志只在隧道运行时存在。这里显示的是本次会话的最后几行。';
-  @override
-  String get logsShare => '分享';
-  @override
-  String get usageTotal => '流量合计';
-  @override
-  String usageAppsCount(int count) {
-    return '应用数：$count';
-  }
-  @override
-  String get wn81Fixes => '电池指南和按应用的流量统计现在听得见「回来」：授予权限、回到应用，页面立刻说明——不必再重开一次。日志页在核心不在时直说状态，而不是打开一个空盒子；它会留住本次会话的最后几行，手机上也能整份分享日志。';
-  @override
-  String get wn81Nav => '导航条有了落地的火花：当选择的彗星碰到选中的座位，一圈小小的光环连同光线展开又消散。而在从右到左的语言里，彗星现在落在手指真正选中的座位之下——发丝与光在那里曾各说各话。';
-  @override
-  String get wn81About => '关于页穿上了自己的房间：标志在主题色的光环里呼吸，名称用展示字体朗读，版本号坐成一枚小片，Play Protect 的说明站在它自己的盾牌之后。';
-  @override
-  String get wn81Font => '文字换上了新的声音：圆润的 Rubik 承担拉丁语言与俄文，海报般的 Lalezar 承担波斯文与阿拉伯文的标题。每种语言依然完整地读在应用自带的一副字体里。';
-  String get wn82Fixes => '使用情况页现在出现在系统自己的列表里：清单文件已声明「使用情况访问权」权限，应用终于出现在“有权查看使用情况的应用”列表中，开关终于可以打开了。热点共享与 Wi-Fi 守卫改用文字说明而非异常文本；当 Wi-Fi 名称被隐藏在定位服务之后时，守卫还带来打开定位服务的入口。';
-  String get wn82Improved => '關於頁換上作者自己的版面：白色底板上的字標 — 光環圓環已移除 — 名稱、版本徽章與說明排在同一根乾淨的直欄裡。導覽現在浮動：螢幕底緣上方的底座，被選中的座位戴上應用程式自己的漸層光環。';
-  String get wn82Added => '淺色模式抵達每一頁：ur 設計的白晝是它的黑夜在紙上的重讀 — 蒼白底色上的白色卡片，同樣的粉紅與藍色加深到恰好保持清晰。主題設定裡的「淺色」選項現在說到做到。';
 
   @override
-  String get wn72Settings =>
-      '设置页现在包含全部选项：保护行（紧急断开开关与系统的始终保持连接）、开机自动连接与自动安装更新、速率单位、闲置断开与流量上限、诊断、网络与分流绕过区块、各应用用量，以及电池指南。';
+  String get wn80Home =>
+      '首页更轻盈、滑动更顺滑：连接进行时状态点会呼吸，实时速率在刻度间滑行，配额条走到自己的位置，图表披上渐隐的填充与发光的边缘，每个页面都以一次轻柔的动作展开。';
 
   @override
-  String get changeUi =>
-      '更换界面';
+  String get wn81Fixes =>
+      '电池指南和按应用的流量统计现在听得见「回来」：授予权限、回到应用，页面立刻说明——不必再重开一次。日志页在核心不在时直说状态，而不是打开一个空盒子；它会留住本次会话的最后几行，手机上也能整份分享日志。';
 
   @override
-  String get wn68Toast =>
-      '浮动通知放弃模糊：每条通知少一个沉重特效，弱机保住帧率';
+  String get wn81Nav =>
+      '导航条有了落地的火花：当选择的彗星碰到选中的座位，一圈小小的光环连同光线展开又消散。而在从右到左的语言里，彗星现在落在手指真正选中的座位之下——发丝与光在那里曾各说各话。';
 
   @override
-  String get urReadyToConnect =>
-      '准备连接';
+  String get wn81About =>
+      '关于页穿上了自己的房间：标志在主题色的光环里呼吸，名称用展示字体朗读，版本号坐成一枚小片，Play Protect 的说明站在它自己的盾牌之后。';
 
   @override
-  String get urConnectFailed =>
-      '连接失败';
+  String get wn81Font =>
+      '文字换上了新的声音：圆润的 Rubik 承担拉丁语言与俄文，海报般的 Lalezar 承担波斯文与阿拉伯文的标题。每种语言依然完整地读在应用自带的一副字体里。';
 
   @override
-  String get wn69Ur =>
-      'URnetwork 屏幕原样移植：阶梯方角的连接面板、「点击连接」的脉冲、隧道建立时的节点网格，以及连接稳固后落下的色场';
+  String get urShareFailed => '无法开启共享 — 核心没有响应。请连接 VPN 后重试。';
 
   @override
-  String get wn69Stats =>
-      '抽屉保留原版几何：边缘是位置行与「连接」，折叠线以下是实时速度、会话数据、出口位置与上次测试';
+  String get urWifiGuardLocationOff =>
+      '权限已授予，但系统的定位服务处于关闭状态 — 在其开启前，Android 会隐藏 Wi-Fi 名称。请打开定位后返回。';
 
   @override
-  String get wn68Stats =>
-      '向上拉主页面底边：实时速度、会话曲线、出口位置、IP 和上次测试——不向核心索要它尚未汇报的任何东西';
+  String get urWifiGuardOpenLocation => '打开位置信息设置';
 
   @override
-  String get wn68Ur =>
-      'URnetwork 设计加入选择器：圆形连接按钮随隧道建立收拢它的点、位置卡片和宽大的「连接」——在外观中选用';
-}
+  String get wn82Fixes =>
+      '使用情况页现在出现在系统自己的列表里：清单文件已声明「使用情况访问权」权限，应用终于出现在“有权查看使用情况的应用”列表中，开关终于可以打开了。热点共享与 Wi-Fi 守卫改用文字说明而非异常文本；当 Wi-Fi 名称被隐藏在定位服务之后时，守卫还带来打开定位服务的入口。 使用情况页面现在会一步步引导授权 — 对于从商店外安装的应用，Android 的受限设置高墙有了自己的两步指引，系统的入口只差一次点按。Wi-Fi 守护的说明以卡片整宽阅读而不是挤成一列，导航栏的选择环会在两个标签之间滑动，主屏幕的页签与它保持一段呼吸的间距，“关于”页面的每样东西都穿着一张安静卡片。';
 
+  @override
+  String get wn82Improved =>
+      '关于页换上作者自己的版式：白色底板上的字标 — 光环圆环已移除 — 名称、版本徽章与说明排在同一根干净的立柱里。导航现在悬浮：屏幕底缘上方的底座，被选中的座位戴上应用自己的渐变光环。';
+
+  @override
+  String get wn82Added =>
+      '浅色模式抵达每一页：ur 设计的白昼是它的黑夜在纸上的重读 — 苍白底色上的白色卡片，同样的粉色与蓝色加深到恰好保持清晰。主题设置里的「浅色」选项现在说到做到。';
 
   @override
   String get urShareHint => '把隧道交给热点上的设备';
@@ -3210,6 +3258,267 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get urShareSend => '分享地址';
+
+  @override
+  String get accountsGuideUnlimited => 'Firefox 账户目前流量不限量。';
+
+  @override
+  String get delayFromLastTest => '来自上次测试';
+
+  @override
+  String get signInDns => 'DNS 没有响应。请在设置中打开系统 DNS，或重置设置。';
+
+  @override
+  String get settingsNoMatch => '没有匹配结果';
+
+  @override
+  String get noLocationAnswered =>
+      '此网络屏蔽了服务器。请在主页点击连接按钮，应用会自行找到绕过屏蔽的路径。然后再测试一次。';
+
+  @override
+  String get dataUsage => '流量统计';
+
+  @override
+  String get usageYesterday => '昨天';
+
+  @override
+  String get usageNone => '尚无使用记录。';
+
+  @override
+  String get usageDown => '下载';
+
+  @override
+  String get usageUp => '上传';
+
+  @override
+  String get usageVpn => 'VPN 流量';
+
+  @override
+  String get usageDirect => '直连流量';
+
+  @override
+  String get usageReset => '重置流量统计';
+
+  @override
+  String get usageResetTitle => '重置流量统计';
+
+  @override
+  String get usageResetBody => '所有日期的流量统计都将被删除，且无法恢复。';
+
+  @override
+  String get usageResetConfirm => '重置';
+
+  @override
+  String get usageAll => '全部';
+
+  @override
+  String usagePage(int page, int pages) {
+    return '第 $page 页，共 $pages 页';
+  }
+
+  @override
+  String get usageNewer => '较新的日期';
+
+  @override
+  String get usageOlder => '较早的日期';
+
+  @override
+  String delayProgress(int done, int total) {
+    return '已测试 $done/$total';
+  }
+
+  @override
+  String get stopDelayTest => '停止';
+
+  @override
+  String get showAppModeSwitch => '快速切换 VPN 模式';
+
+  @override
+  String get autostartShowsWindow => '显示应用窗口';
+
+  @override
+  String get monthlyData => '流量';
+
+  @override
+  String get appClipboardImport => '从剪贴板导入';
+
+  @override
+  String get appClipboardExport => '导出到剪贴板';
+
+  @override
+  String get appClipboardUnavailable => '无法访问剪贴板。';
+
+  @override
+  String get appClipboardNoMatches => '剪贴板中的包名与任何已安装的应用都不匹配。';
+
+  @override
+  String get appClipboardMerge => '合并';
+
+  @override
+  String get appClipboardReplace => '替换';
+
+  @override
+  String appClipboardImportPrompt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '找到 $count 个匹配的已安装应用。要将它们添加到当前选择，还是替换当前选择？',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已导入 $count 个应用。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已复制 $count 个包名。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modeAllApps => '所有应用';
+
+  @override
+  String get modeAllAppsHint => '所有应用都经过 VPN';
+
+  @override
+  String get modeSelectedApps => '选定的应用';
+
+  @override
+  String get modeSelectedAppsHint => '仅选定的应用';
+
+  @override
+  String selectedAppsCount(String count) {
+    return '选定的应用  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn => '手机的所有流量都经过 VPN。';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint => '当您的网络屏蔽 Mozilla 时，连接将经由 Cloudflare 的 WARP。';
+
+  @override
+  String get warpUnavailable => '此版本不包含 WARP。';
+
+  @override
+  String get warpServer => 'WARP 服务器';
+
+  @override
+  String get warpSitesSee => '网站看到的';
+
+  @override
+  String get warpLog => 'WARP 日志';
+
+  @override
+  String get warpHelped => '已通过 WARP 连接';
+
+  @override
+  String get warpNetwork => '您的网络';
+
+  @override
+  String get warpTest => '测试 WARP';
+
+  @override
+  String get warpTesting => '正在测试…';
+
+  @override
+  String get warpTestFailed => '不可用';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'WARP 自身的出口';
+
+  @override
+  String get warpLogCopy => '复制日志';
+
+  @override
+  String get warpLogClear => '清除日志';
+
+  @override
+  String get warpPath => '连接路径';
+
+  @override
+  String get warpOnlyWarnTitle => '仅使用 WARP？';
+
+  @override
+  String get warpOnlyWarn => '将不使用 Mozilla，所有连接都经过 WARP。确定吗？';
+
+  @override
+  String get warpOnlyConfirm => '开启';
+
+  @override
+  String get failWarp => 'WARP 正在寻找连接途径。请稍候。';
+
+  @override
+  String get upstreamProxyTest => '测试';
+
+  @override
+  String get upstreamProxyWorks => '代理可用';
+
+  @override
+  String get upstreamProxyNoAnswer => '通过此代理没有收到任何回应。请检查地址、端口和登录信息。';
+
+  @override
+  String get warpMode => 'WARP 模式';
+
+  @override
+  String get warpModeAuto => '自动';
+
+  @override
+  String get warpModeAutoHint => '先直接连接 Mozilla，不行再通过 WARP。';
+
+  @override
+  String get warpModeAlways => '始终通过 WARP';
+
+  @override
+  String get warpModeAlwaysHint => '与 Mozilla 的连接始终经过 WARP。';
+
+  @override
+  String get warpModeOnly => '仅 WARP';
+
+  @override
+  String get warpModeOnlyHint => '跳过 Mozilla，所有流量都经过 WARP。';
+
+  @override
+  String get warpModeOff => '关闭';
+
+  @override
+  String get warpModeOffHint => '不使用 WARP。';
+
+  @override
+  String get failWarpGaveUp => 'WARP 无法连接。请重试。';
+
+  @override
+  String get resetSettings => '重置设置';
+
+  @override
+  String get resetSettingsText => '确定要恢复为默认设置吗？';
+
+  @override
+  String get reset => '重置';
+
+  @override
+  String get resetSettingsDone => '设置已重置';
+}
+
 /// The translations for Chinese, using the Han script (`zh_Hant`).
 class AppLocalizationsZhHant extends AppLocalizationsZh {
   AppLocalizationsZhHant() : super('zh_Hant');
@@ -3925,6 +4234,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get noLogs => '尚無記錄。';
 
   @override
+  String get logsCoreOff => '核心沒有應答——它的日誌只在通道運作時存在。這裡顯示的是本次工作階段的最後幾行。';
+
+  @override
+  String get logsShare => '分享';
+
+  @override
   String get sectionAccounts => '自動切換帳號';
 
   @override
@@ -4174,7 +4489,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get upstreamProxyOn => '上游代理已開啟';
 
   @override
-  String get upstreamProxyAddress => 'SOCKS5 代理位址';
+  String get upstreamProxyAddress => '代理位址';
 
   @override
   String get upstreamProxyPort => '連接埠';
@@ -4249,7 +4564,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get speedInNotification => '在通知中顯示速度';
 
   @override
-  String get liveTraffic => '即時流量';
+  String get liveTraffic => '即時速度';
 
   @override
   String get totalTraffic => '總流量';
@@ -5454,6 +5769,25 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       'Android 把每個應用的流量用量放在「使用情況存取權」後面。按鈕開啟的頁面屬於系統；本應用只讀取數字。';
 
   @override
+  String get usageRestrictedStepTitle => '步驟 1 — 允許受限設定';
+
+  @override
+  String get usageRestrictedStepBody =>
+      '對於從商店外安裝的應用程式，Android 會拒絕其權限，直到你手動允許一次。開啟本應用程式的應用資訊頁面，點選右上角的三點選單，選擇「允許受限設定」。';
+
+  @override
+  String get usageAccessStepTitle => '步驟 2 — 開啟使用情況存取權';
+
+  @override
+  String get usageAccessStepBody => '在開啟的清單中點按 Homa VPN 並開啟開關。返回後頁面會自動讀取授權。';
+
+  @override
+  String get usageOpenAppInfo => '開啟應用程式資訊';
+
+  @override
+  String get usageGrantReturn => '授權生效後清單會自動開啟 — 每次返回頁面都會重新讀取授權。';
+
+  @override
   String get usageEmpty => '此時間段沒有記錄用量。';
 
   @override
@@ -5464,6 +5798,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get usageMonth => '最近 30 天';
+
+  @override
+  String get usageTotal => '流量合計';
+
+  @override
+  String usageAppsCount(int count) {
+    return '應用數：$count';
+  }
 
   @override
   String get playProtectTitle => 'Google Play 保護';
@@ -5986,150 +6328,137 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       '連接連接埠設定離場：伺服器只在伺服器清單給它們的連接埠上應答——強行指定一個連接埠會關上每一條連接，仍帶著它的設定會在首次啟動時丟下它';
 
   @override
-  String get wn67Back =>
-      '連接回到原位——其餘一切停在 1.0.65 放下的地方：五套設計、雷達地圖與穩定的通道';
+  String get wn67Back => '連接回到原位——其餘一切停在 1.0.65 放下的地方：五套設計、雷達地圖與穩定的通道';
 
   @override
-  String get designUr =>
-      'URnetwork';
+  String get designUr => 'URnetwork';
 
   @override
-  String get designUrDesc =>
-      'URnetwork 風格：圓形連線按鈕、位置卡片和上滑開啟的即時統計面板';
+  String get designUrDesc => 'URnetwork 風格：圓形連線按鈕、位置卡片和上滑開啟的即時統計面板';
 
   @override
-  String get urConnect =>
-      '連線';
+  String get urConnect => '連線';
 
   @override
-  String get urDisconnect =>
-      '斷線';
+  String get urDisconnect => '斷線';
 
   @override
-  String get urChangeLocation =>
-      '更改';
+  String get urChangeLocation => '更改';
 
   @override
-  String get urStatsTitle =>
-      '即時統計';
+  String get urStatsTitle => '即時統計';
 
   @override
-  String get urStatsHint =>
-      '向上滑動';
+  String get urStatsHint => '向上滑動';
 
   @override
-  String get urSpeedUp =>
-      '上行';
+  String get urSpeedUp => '上行';
 
   @override
-  String get urSpeedDown =>
-      '下行';
+  String get urSpeedDown => '下行';
 
   @override
-  String get urSessionTime =>
-      '已連線時長';
+  String get urSessionTime => '已連線時長';
 
   @override
-  String get urSessionData =>
-      '工作階段資料';
+  String get urSessionData => '工作階段資料';
 
   @override
-  String get urExitLocation =>
-      '出口位置';
+  String get urExitLocation => '出口位置';
 
   @override
-  String get urLastTest =>
-      '上次測試';
+  String get urLastTest => '上次測試';
 
   @override
-  String get urNoData =>
-      '暫無資料';
+  String get urNoData => '暫無資料';
 
   @override
-  String get urSectionGeneral =>
-      '一般';
+  String get wn68Ur =>
+      'URnetwork 設計加入選擇器：圓形連線按鈕隨通道建立收攏它的點、位置卡片和寬大的「連線」——在外觀中選用';
 
   @override
-  String get urSectionConnections =>
-      '連線';
+  String get wn68Stats => '向上拉首頁底邊：即時速度、工作階段曲線、出口位置、IP 和上次測試——不向核心索要它尚未回報的任何東西';
 
   @override
-  String get urSectionAppearance =>
-      '外觀';
+  String get wn68Toast => '浮動通知放棄模糊：每則通知少一個沉重特效，弱機保住影格率';
 
   @override
-  String get urSectionAbout =>
-      '關於';
-
-
-
-
-
-
+  String get changeUi => '更換介面';
 
   @override
-  String get urBatterySaverNote =>
-      '連線期間讓首頁的動態安靜下來。';
+  String get urReadyToConnect => '準備連線';
 
   @override
-  String get urUsageTitle =>
-      '本次工作階段用量';
+  String get urConnectFailed => '連線失敗';
 
   @override
-  String get urUsageTotal =>
-      '合計';
+  String get wn69Ur =>
+      'URnetwork 畫面原樣移植：階梯方角的連線面板、「點擊連線」的脈衝、通道建立時的節點網格，以及連線穩固後落下的色場';
 
   @override
-  String get urWhatsNew =>
-      '新內容';
+  String get wn69Stats => '抽屜保留原版幾何：邊緣是位置列與「連線」，摺線以下是即時速度、工作階段數據、出口位置與上次測試';
 
   @override
-  String get urAboutUpdates =>
-      '應用程式與更新';
+  String get urSectionGeneral => '一般';
+
+  @override
+  String get urSectionConnections => '連線';
+
+  @override
+  String get urSectionAppearance => '外觀';
+
+  @override
+  String get urSectionAbout => '關於';
+
+  @override
+  String get urBatterySaverNote => '連線期間讓首頁的動態安靜下來。';
+
+  @override
+  String get urUsageTitle => '本次工作階段用量';
+
+  @override
+  String get urUsageTotal => '合計';
+
+  @override
+  String get urWhatsNew => '新內容';
+
+  @override
+  String get urAboutUpdates => '應用程式與更新';
 
   @override
   String get wn70UrNav =>
       'URnetwork 導覽加入設計：浮動形變列的亮光在分頁間滑行，還有霓虹光暈、氣泡和膠囊 — 在設定 → 外觀中選擇樣式';
 
   @override
-  String get wn70UrCards =>
-      'URnetwork 設定頁：分區與卡片、語言、導覽樣式，以及抽屜裡的工作階段用量條';
+  String get wn70UrCards => 'URnetwork 設定頁：分區與卡片、語言、導覽樣式，以及抽屜裡的工作階段用量條';
 
   @override
-  String get urQuickTitle =>
-      '快速選項';
+  String get urQuickTitle => '快速選項';
 
   @override
-  String get urShare =>
-      '熱點分享';
+  String get urShare => '熱點分享';
 
   @override
   String get urShareDesc =>
       '把這支手機變成閘道：熱點上的裝置可以經由它使用 VPN。打開熱點，連接另一台裝置，然後把它的代理設成下面的位址。';
 
   @override
-  String get urShareProxy =>
-      '代理位址';
+  String get urShareProxy => '代理位址';
 
   @override
-  String get urShareCopied =>
-      '已複製';
+  String get urShareCopied => '已複製';
 
   @override
-  String get urShareOpenHotspot =>
-      '開啟熱點設定';
+  String get urShareOpenHotspot => '開啟熱點設定';
 
   @override
-  String get urShareOn =>
-      '分享已開啟——代理在熱點上應答。';
+  String get urShareOn => '分享已開啟——代理在熱點上應答。';
 
   @override
-  String get urShareNeedsVpn =>
-      '請先連上 VPN；被分享的裝置經由它的通道。';
+  String get urShareNeedsVpn => '請先連上 VPN；被分享的裝置經由它的通道。';
 
   @override
   String get urShareSteps =>
-  String get urShareFailed => '無法設定共用 — 核心沒有回應。請連線 VPN 後再試一次。';
       '1. 開啟手機的熱點\n2. 把另一台裝置連上熱點\n3. 在那台裝置上，開啟該 Wi-Fi 網路的代理並選擇手動\n4. 把上面的位址填入伺服器——同一位址也支援 SOCKS5';
 
   @override
@@ -6137,32 +6466,32 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       '在 VPN 已連線時可用。核心的代理在同一連接埠同時支援 HTTP 與 SOCKS5；關閉分享後，連接埠恢復為僅本機監聽。';
 
   @override
-  String get wn71Nav =>
-      '導覽現在只保留經典底欄——變形膠囊、霓虹光暈、氣泡與膠囊列連同選擇器一併移除。';
+  String get wn71Nav => '導覽現在只保留經典底欄——變形膠囊、霓虹光暈、氣泡與膠囊列連同選擇器一併移除。';
 
   @override
   String get wn71Stats =>
       '抽屜的統計以原版的精度呈現：傳輸圖沿中軸鏡像展開，每個方向的峰值在原位標註，每個速率都讀作 2.50 KiB/s。';
 
   @override
-  String get wn71Drawer =>
-      '上拉抽屜停在導覽之下並取得快速選項：緊急開關、通知的速度與旗幟、依應用程式分流，以及熱點分享。';
+  String get wn71Drawer => '上拉抽屜停在導覽之下並取得快速選項：緊急開關、通知的速度與旗幟、依應用程式分流，以及熱點分享。';
 
   @override
-  String get wn71Share =>
-      '熱點分享：把手機變成熱點上各裝置的 VPN 閘道——一個開關打開代理，頁面給出位址與步驟。';
+  String get wn71Share => '熱點分享：把手機變成熱點上各裝置的 VPN 閘道——一個開關打開代理，頁面給出位址與步驟。';
 
   @override
   String get wn72Sheet =>
       '上拉抽屜與底部導覽列之間的黑色夾層已移除：抽屜現在直接貼住導覽列，位置卡片完整地留在原位，不再被邊緣截斷。';
 
   @override
+  String get wn72Settings =>
+      '設定頁現在包含全部選項：保護列（緊急斷線開關與系統的永遠開啟）、開機自動連線與自動安裝更新、速率單位、閒置斷線與流量上限、診斷、網路與分流繞過區塊、各應用用量，以及電池指南。';
+
+  @override
   String get wn73Appearance =>
       '設定現在有了外觀分區：主頁設計 — 經典版面與 URnetwork 面貌，彼此一按即達 —、主題模式、強調色，以及地圖的類型與樣式。';
 
   @override
-  String get wn73Notifications =>
-      '通知自己的開關也加入了設定：通知中的即時速度，以及名字旁的國旗。';
+  String get wn73Notifications => '通知自己的開關也加入了設定：通知中的即時速度，以及名字旁的國旗。';
 
   @override
   String get urTransports => '傳輸層';
@@ -6183,15 +6512,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get urSplitStarter => '0 個分流應用';
 
   @override
-  String urSplitRulesCount(int count) {
+  String urSplitRulesCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '{count} 條分流規則',
+      other: '$count 條分流規則',
     );
     return '$_temp0';
   }
-
 
   @override
   String get urStatsLocal => '本機統計';
@@ -6230,13 +6558,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get urDnsBlockerNote => '在任一 DNS 選擇之外，將每個名稱與封鎖清單比對。';
 
   @override
-  String get wn74 => '抽屜頁帶上了原版的統計分區：即時圖表下方的傳輸層與位址族、分流應用行、本機流量卡片，以及帶獨立頁面的自訂 DNS 卡片——預設、手動清單與廣告封鎖器。';
+  String get wn74 =>
+      '抽屜頁帶上了原版的統計分區：即時圖表下方的傳輸層與位址族、分流應用行、本機流量卡片，以及帶獨立頁面的自訂 DNS 卡片——預設、手動清單與廣告封鎖器。';
 
   @override
   String get urNotConnectedMap => '未連線';
-
-
-
 
   @override
   String get urProfile => '帳戶';
@@ -6248,150 +6574,182 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get urUsageAvailable => '剩餘';
 
   @override
-  String get wn75 => 'ur 設計成為應用自己的門面：懸浮玻璃膠囊預設擔起導航，設定裡旁邊是滑動膠囊與經典欄；地球轉向隧道所立的國家；抽屜穿上帶用量條的帳戶；且每張卡片的文字完整可讀，不再有被截斷的詞。';
+  String get wn75 =>
+      'ur 設計成為應用自己的門面：懸浮玻璃膠囊預設擔起導航，設定裡旁邊是滑動膠囊與經典欄；地球轉向隧道所立的國家；抽屜穿上帶用量條的帳戶；且每張卡片的文字完整可讀，不再有被截斷的詞。';
+
   @override
-  String get wn76Mark => '应用的新标识：像素地球——世界落在方格网格上，正是 ur 设计画它的方式，隧道所立之处有一枚蓝色像素——出现在启动图标、桌面图标与关于页。';
+  String get wn76Mark =>
+      '應用的新標識：像素地球——世界落在方格網格上，正是 ur 設計畫它的方式，隧道所立之處有一枚藍色像素——出現在啟動圖示、桌面圖示與關於頁。';
+
   @override
-  String get wn76Nav => '导航回归经典栏，比以前更干净：一条纤细的粉色横线沿栏顶边缘滑向所选标签。悬浮样式已离去，连同它们的设置行。';
+  String get wn76Nav => '導覽回歸經典欄，比以前更乾淨：一條纖細的粉色橫線沿欄頂邊緣滑向所選標籤。懸浮樣式已離去，連同它們的設定列。';
+
   @override
-  String get wn76Button => '连接按钮保持原形，细节更足：填充上缘一线微光、下方一圈柔光、状态间的平滑过渡，以及隧道在线时字旁的绿色活点。';
+  String get wn76Button =>
+      '連接按鈕保持原形，細節更足：填滿上緣一線微光、下方一圈柔光、狀態間的平滑過渡，以及隧道在線時字旁的綠色活點。';
+
   @override
-  String get wn77Mark => '應用自己的圖示回來了：一個版本裡像素地球站在那裡的地方，重新是字標與它的夜色底磚——在啟動器、桌面圖示與文件上。';
+  String get wn77Mark =>
+      '應用自己的圖示回來了：一個版本裡像素地球站在那裡的地方，重新是字標與它的夜色底磚——在啟動器、桌面圖示與文件上。';
+
   @override
-  String get wn77Notes => '應用的提示重新讀起來像提示：標誌坐在自己安靜的圓片裡，文字用應用自己的字體置中，不再有底線或陌生的字形從下方的頁面滲進來。';
+  String get wn77Notes =>
+      '應用的提示重新讀起來像提示：標誌坐在自己安靜的圓片裡，文字用應用自己的字體置中，不再有底線或陌生的字形從下方的頁面滲進來。';
+
   @override
   String get wn77Button => '連接按鈕在隧道立起的那一刻就回應：不再等在確認測試後面。被封鎖而回的路仍然說「正在連線」。';
+
   @override
   String get wn77Globe => '地球現在把鏡頭走向隧道所在的國家：小的走得更深，寬的留在原地，隧道睡下時鏡頭再退出來。';
+
   @override
   String get wn77Bar => '經典欄的光跟著選中的分頁走：一道柔光滑到圖示背後，圖示在自己的光暈裡升起。';
+
   @override
   String get wn78Globe => '地球重新是它自己：完整的球體，隧道所在的國家就在帶環點的下方——把它壓扁成地圖的深縮放已經離去。';
+
   @override
   String get wn78Sections => '主頁抽屜的每個段落帶著自己的步伐到來：每張卡片在上一張之後一拍，落進自己的座位。';
+
   @override
-  String get wn78Servers => '伺服器頁面穿上設計自己的卡片：近黑而帶髮絲邊緣的方塊、選中國家的粉色環，以及用乾淨向量記號畫出的兩個自動選項。';
+  String get wn78Servers =>
+      '伺服器頁面穿上設計自己的卡片：近黑而帶髮絲邊緣的方塊、選中國家的粉色環，以及用乾淨向量記號畫出的兩個自動選項。';
+
   @override
   String get wn78Notes => '浮動提示多了兩個會自己畫出的新記號：重新整理時相互追逐的箭，以及落進儲存托盤的箭。';
+
   @override
   String get wn78Nav => '欄的光開始呼吸：選中座位的暈升起又落下，圖示把自己的描線交給填色，粉色的絲線以柔韌的彈簧滑動。';
+
   @override
   String get urWifiGuard => 'Wi-Fi 守望';
+
   @override
-  String get urWifiGuardDesc => '隧道跟随手机自己的网络：在你允许的地方自行连接，在你信任的网络上退开。';
+  String get urWifiGuardDesc => '隧道跟隨手機自己的網路：在你允許的地方自行連線，在你信任的網路上退開。';
+
   @override
-  String get urWifiGuardNow => '当前网络';
+  String get urWifiGuardNow => '目前的網路';
+
   @override
-  String get urWifiGuardNetCell => '移动数据';
+  String get urWifiGuardNetCell => '行動數據';
+
   @override
-  String get urWifiGuardHidden => '名称被系统隐藏';
+  String get urWifiGuardHidden => '名稱被系統隱藏';
+
   @override
-  String get urWifiGuardTunnelOn => '隧道开启';
+  String get urWifiGuardTunnelOn => '隧道開啟';
+
   @override
-  String get urWifiGuardTunnelOff => '隧道关闭';
+  String get urWifiGuardTunnelOff => '隧道關閉';
+
   @override
-  String get urWifiGuardWillConnect => '守望会在这里自行连接。';
+  String get urWifiGuardWillConnect => '守望會在這裡自行連線。';
+
   @override
-  String get urWifiGuardOn => '隧道在这里站立。';
+  String get urWifiGuardOn => '隧道在這裡站立。';
+
   @override
-  String get urWifiGuardLeaving => '守望会在这里关闭隧道。';
+  String get urWifiGuardLeaving => '守望會在這裡關閉隧道。';
+
   @override
-  String get urWifiGuardStaysOff => '隧道与此网络保持距离。';
+  String get urWifiGuardStaysOff => '隧道與此網路保持距離。';
+
   @override
-  String get urWifiGuardIdle => '这里没有规则要求任何事。';
+  String get urWifiGuardIdle => '這裡沒有規則要求任何事。';
+
   @override
-  String get urWifiGuardRules => '规则';
+  String get urWifiGuardRules => '規則';
+
   @override
-  String get urWifiRuleWifi => '在 Wi-Fi 上连接';
+  String get urWifiRuleWifi => '在 Wi-Fi 上連線';
+
   @override
-  String get urWifiRuleWifiHint => '手机进入未标记信任的 Wi-Fi 时，隧道自行升起。';
+  String get urWifiRuleWifiHint => '手機進入未標記信任的 Wi-Fi 時，隧道自行升起。';
+
   @override
-  String get urWifiRuleCell => '在移动数据上连接';
+  String get urWifiRuleCell => '在行動數據上連線';
+
   @override
-  String get urWifiRuleCellHint => '手机回落到移动数据时，隧道自行升起。';
+  String get urWifiRuleCellHint => '手機回落到行動數據時，隧道自行升起。';
+
   @override
-  String get urWifiRuleLeave => '在信任的网络上退开';
+  String get urWifiRuleLeave => '在信任的網路上退開';
+
   @override
-  String get urWifiRuleLeaveHint => '在下方标记为信任的网络上，隧道退开——家就是家。';
+  String get urWifiRuleLeaveHint => '在下方標記為信任的網路上，隧道退開——家就是家。';
+
   @override
-  String get urWifiGuardTrusted => '信任的网络';
+  String get urWifiGuardTrusted => '信任的網路';
+
   @override
-  String get urWifiGuardTrustedEmpty => '还没有信任的网络。走进你信任的 Wi-Fi，在这里标记它。';
+  String get urWifiGuardTrustedEmpty => '還沒有信任的網路。走進你信任的 Wi-Fi，在這裡標記它。';
+
   @override
-  String get urWifiGuardAdd => '信任此网络';
+  String get urWifiGuardAdd => '信任此網路';
+
   @override
-  String get urWifiGuardLocation => '在位置权限到位之前，Android 会隐藏网络的名称——守望需要它来分辨各个网络。位置从不被读取。';
+  String get urWifiGuardLocation =>
+      '在位置權限到位之前，Android 會隱藏網路的名稱——守望需要它來分辨各個網路。位置從不被讀取。';
+
   @override
-  String get urWifiGuardAllow => '允许位置';
-  String get urWifiGuardLocationOff => '權限已授予，但系統的定位服務處於關閉狀態 — 在其開啟前，Android 會隱藏 Wi-Fi 名稱。請開啟定位後返回。';
-  String get urWifiGuardOpenLocation => '開啟位置資訊設定';
+  String get urWifiGuardAllow => '允許位置';
+
   @override
-  String get urWifiGuardNote => '守望在应用活着时倾听：隧道开启时始终清醒，隧道关闭时只要应用还开着或在最近任务里就有回应。应用下次打开时，规则会落到手机当前所在的网络上。从应用本身手动关闭，会让连接规则在同一网络上安静半小时。';
+  String get urWifiGuardNote =>
+      '守望在應用程式活著時傾聽：隧道開啟時始終清醒，隧道關閉時只要應用程式還開著或在最近任務裡就有回應。應用程式下次開啟時，規則會落到手機目前所在的網路上。從應用程式本身手動關閉，會讓連線規則在同一網路上安靜半小時。';
+
   @override
-  String get wn79Guard => 'Wi-Fi 守望：隧道跟随手机自己的网络——在未标记的 Wi-Fi 上自行连接，按你的意愿在移动数据上升起，在信任的网络上退开。';
+  String get wn79Guard =>
+      'Wi-Fi 守望：隧道跟隨手機自己的網路——在未標記的 Wi-Fi 上自行連線，按你的意願在行動數據上升起，在信任的網路上退開。';
+
   @override
-  String get wn79Nav => '导航条奔跑起来：选中的发丝如彗星般离开座位——粉色的缎带随行程伸展，落地时收成整齐的发丝——主页标签携着隧道自己的圆点（会话站立时是绿色，行进中是琥珀色），页面现在从手指选择的那一侧走来。';
+  String get wn79Nav =>
+      '導覽列奔跑起來：選中的髮絲如彗星般離開座位——粉色的緞帶隨行程伸展，落地時收成整齊的髮絲——主頁標籤攜著隧道自己的圓點（工作階段站立時是綠色，行進中是琥珀色），頁面現在從手指選擇的那一側走來。';
+
   @override
   String get wn80Charts => '工作階段的圖表重新動了起來：收發視窗與直接流量的曲線現在隨秒針前行，而過去停在第一格畫面。';
-  @override
-  String get wn80Home => '首頁更輕盈、滑動更順暢：連線進行時狀態點會呼吸，即時速率在刻度間滑行，配額列走到自己的位置，圖表披上漸隱的填色與發亮的邊緣，每個頁面都以一次輕柔的動作展開。';,
-  @override
-  String get logsCoreOff => '核心沒有應答——它的日誌只在通道運作時存在。這裡顯示的是本次工作階段的最後幾行。';
-  @override
-  String get logsShare => '分享';
-  @override
-  String get usageTotal => '流量合計';
-  @override
-  String usageAppsCount(int count) {
-    return '應用數：$count';
-  }
-  @override
-  String get wn81Fixes => '電池指南與各應用的流量統計現在聽得見「回來」：授予權限、回到應用，頁面立刻說明——不必再重開一次。日誌頁在核心不在時直說狀態，而不是開出一個空盒子；它會留下本次工作階段的最後幾行，手機上也能整份分享日誌。';
-  @override
-  String get wn81Nav => '導覽列有了落地的火花：當選擇的彗星碰到選定的座位，一圈小小的光環連同光線展開又消散。而在從右到左的語言裡，彗星現在落在手指真正選定的座位之下——髮絲與光在那裡曾各自表述。';
-  @override
-  String get wn81About => '關於頁穿上了自己的房間：標誌在主題色的光環裡呼吸，名稱以展示字體朗讀，版本號坐成一枚小片，Play Protect 的說明站在它自己的盾牌之後。';
-  @override
-  String get wn81Font => '文字換上了新的聲音：圓潤的 Rubik 承擔拉丁語言與俄文，海報般的 Lalezar 承擔波斯文與阿拉伯文的標題。每種語言依然完整地讀在應用自帶的一副字體裡。';
-  String get wn82Fixes => '使用情況頁現在出現在系統自己的清單裡：資訊清單檔案已宣告「使用情況存取權」權限，應用程式終於出現在「可查看使用情況的應用程式」清單中，開關終於可以開啟。熱點共用與 Wi-Fi 防護改以文字說明而非例外文字；當 Wi-Fi 名稱被隱藏在定位服務之後時，防護還帶來開啟定位服務的入口。';
-  String get wn82Improved => '關於頁換上作者自己的版面：白色底板上的字標 — 光環圓環已移除 — 名稱、版本徽章與說明排在同一根乾淨的直欄裡。導覽現在浮動：螢幕底緣上方的底座，被選中的座位戴上應用程式自己的漸層光環。';
-  String get wn82Added => '淺色模式抵達每一頁：ur 設計的白晝是它的黑夜在紙上的重讀 — 蒼白底色上的白色卡片，同樣的粉紅與藍色加深到恰好保持清晰。主題設定裡的「淺色」選項現在說到做到。';
 
   @override
-  String get wn72Settings =>
-      '設定頁現在包含全部選項：保護列（緊急斷線開關與系統的永遠開啟）、開機自動連線與自動安裝更新、速率單位、閒置斷線與流量上限、診斷、網路與分流繞過區塊、各應用用量，以及電池指南。';
+  String get wn80Home =>
+      '首頁更輕盈、滑動更順暢：連線進行時狀態點會呼吸，即時速率在刻度間滑行，配額列走到自己的位置，圖表披上漸隱的填色與發亮的邊緣，每個頁面都以一次輕柔的動作展開。';
 
   @override
-  String get changeUi =>
-      '更換介面';
+  String get wn81Fixes =>
+      '電池指南與各應用的流量統計現在聽得見「回來」：授予權限、回到應用，頁面立刻說明——不必再重開一次。日誌頁在核心不在時直說狀態，而不是開出一個空盒子；它會留下本次工作階段的最後幾行，手機上也能整份分享日誌。';
 
   @override
-  String get wn68Toast =>
-      '浮動通知放棄模糊：每則通知少一個沉重特效，弱機保住影格率';
+  String get wn81Nav =>
+      '導覽列有了落地的火花：當選擇的彗星碰到選定的座位，一圈小小的光環連同光線展開又消散。而在從右到左的語言裡，彗星現在落在手指真正選定的座位之下——髮絲與光在那裡曾各自表述。';
 
   @override
-  String get urReadyToConnect =>
-      '準備連線';
+  String get wn81About =>
+      '關於頁穿上了自己的房間：標誌在主題色的光環裡呼吸，名稱以展示字體朗讀，版本號坐成一枚小片，Play Protect 的說明站在它自己的盾牌之後。';
 
   @override
-  String get urConnectFailed =>
-      '連線失敗';
+  String get wn81Font =>
+      '文字換上了新的聲音：圓潤的 Rubik 承擔拉丁語言與俄文，海報般的 Lalezar 承擔波斯文與阿拉伯文的標題。每種語言依然完整地讀在應用自帶的一副字體裡。';
 
   @override
-  String get wn69Ur =>
-      'URnetwork 畫面原樣移植：階梯方角的連線面板、「點擊連線」的脈衝、通道建立時的節點網格，以及連線穩固後落下的色場';
+  String get urShareFailed => '無法設定共用 — 核心沒有回應。請連線 VPN 後再試一次。';
 
   @override
-  String get wn69Stats =>
-      '抽屜保留原版幾何：邊緣是位置列與「連線」，摺線以下是即時速度、工作階段數據、出口位置與上次測試';
+  String get urWifiGuardLocationOff =>
+      '權限已授予，但系統的定位服務處於關閉狀態 — 在其開啟前，Android 會隱藏 Wi-Fi 名稱。請開啟定位後返回。';
 
   @override
-  String get wn68Stats =>
-      '向上拉首頁底邊：即時速度、工作階段曲線、出口位置、IP 和上次測試——不向核心索要它尚未回報的任何東西';
+  String get urWifiGuardOpenLocation => '開啟位置資訊設定';
 
   @override
-  String get wn68Ur =>
-      'URnetwork 設計加入選擇器：圓形連線按鈕隨通道建立收攏它的點、位置卡片和寬大的「連線」——在外觀中選用';
+  String get wn82Fixes =>
+      '使用情況頁現在出現在系統自己的清單裡：資訊清單檔案已宣告「使用情況存取權」權限，應用程式終於出現在「可查看使用情況的應用程式」清單中，開關終於可以開啟。熱點共用與 Wi-Fi 防護改以文字說明而非例外文字；當 Wi-Fi 名稱被隱藏在定位服務之後時，防護還帶來開啟定位服務的入口。 使用情況頁面現在會一步步引導授權 — 對於從商店外安裝的應用程式，Android 的受限設定高牆有了自己的兩步指引，系統的入口只差一次點按。Wi-Fi 守護的說明以卡片整寬閱讀而不是擠成一列，導覽列的選擇環會在兩個分頁之間滑動，主畫面的頁籤與它保持一段呼吸的間距，「關於」頁面的每樣東西都穿著一張安靜卡片。';
+
+  @override
+  String get wn82Improved =>
+      '關於頁換上作者自己的版面：白色底板上的字標 — 光環圓環已移除 — 名稱、版本徽章與說明排在同一根乾淨的直欄裡。導覽現在浮動：螢幕底緣上方的底座，被選中的座位戴上應用程式自己的漸層光環。';
+
+  @override
+  String get wn82Added =>
+      '淺色模式抵達每一頁：ur 設計的白晝是它的黑夜在紙上的重讀 — 蒼白底色上的白色卡片，同樣的粉紅與藍色加深到恰好保持清晰。主題設定裡的「淺色」選項現在說到做到。';
 
   @override
   String get urShareHint => '把通道交給熱點上的裝置';
@@ -6416,4 +6774,263 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get urShareSend => '分享位址';
+
+  @override
+  String get accountsGuideUnlimited => 'Firefox 帳號目前流量不限量。';
+
+  @override
+  String get delayFromLastTest => '來自上次測試';
+
+  @override
+  String get signInDns => 'DNS 沒有回應。請在設定中開啟系統 DNS，或重設設定。';
+
+  @override
+  String get settingsNoMatch => '沒有符合的結果';
+
+  @override
+  String get noLocationAnswered =>
+      '此網路封鎖了伺服器。請在主頁點擊連線按鈕，應用程式會自行找到繞過封鎖的路徑。然後再測試一次。';
+
+  @override
+  String get dataUsage => '流量統計';
+
+  @override
+  String get usageYesterday => '昨天';
+
+  @override
+  String get usageNone => '尚無使用紀錄。';
+
+  @override
+  String get usageDown => '下載';
+
+  @override
+  String get usageUp => '上傳';
+
+  @override
+  String get usageVpn => 'VPN 流量';
+
+  @override
+  String get usageDirect => '直連流量';
+
+  @override
+  String get usageReset => '重設流量統計';
+
+  @override
+  String get usageResetTitle => '重設流量統計';
+
+  @override
+  String get usageResetBody => '所有日期的流量統計都將被刪除，且無法復原。';
+
+  @override
+  String get usageResetConfirm => '重設';
+
+  @override
+  String get usageAll => '全部';
+
+  @override
+  String usagePage(int page, int pages) {
+    return '第 $page 頁，共 $pages 頁';
+  }
+
+  @override
+  String get usageNewer => '較新的日期';
+
+  @override
+  String get usageOlder => '較早的日期';
+
+  @override
+  String delayProgress(int done, int total) {
+    return '已測試 $done/$total';
+  }
+
+  @override
+  String get stopDelayTest => '停止';
+
+  @override
+  String get showAppModeSwitch => '快速切換 VPN 模式';
+
+  @override
+  String get autostartShowsWindow => '顯示應用程式視窗';
+
+  @override
+  String get monthlyData => '流量';
+
+  @override
+  String get appClipboardImport => '從剪貼簿匯入';
+
+  @override
+  String get appClipboardExport => '匯出至剪貼簿';
+
+  @override
+  String get appClipboardUnavailable => '無法存取剪貼簿。';
+
+  @override
+  String get appClipboardNoMatches => '剪貼簿中的套件名稱與任何已安裝的應用程式都不相符。';
+
+  @override
+  String get appClipboardMerge => '合併';
+
+  @override
+  String get appClipboardReplace => '取代';
+
+  @override
+  String appClipboardImportPrompt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '找到 $count 個相符的已安裝應用程式。要加入目前的選取清單，還是取代清單？',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已匯入 $count 個應用程式。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已複製 $count 個套件名稱。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modeAllApps => '所有應用程式';
+
+  @override
+  String get modeAllAppsHint => '所有應用程式都經過 VPN';
+
+  @override
+  String get modeSelectedApps => '選取的應用程式';
+
+  @override
+  String get modeSelectedAppsHint => '僅選取的應用程式';
+
+  @override
+  String selectedAppsCount(String count) {
+    return '選取的應用程式  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn => '手機的所有流量都經過 VPN。';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint => '當您的網路封鎖 Mozilla 時，連線將經由 Cloudflare 的 WARP。';
+
+  @override
+  String get warpUnavailable => '此版本不包含 WARP。';
+
+  @override
+  String get warpServer => 'WARP 伺服器';
+
+  @override
+  String get warpSitesSee => '網站看到的';
+
+  @override
+  String get warpLog => 'WARP 記錄';
+
+  @override
+  String get warpHelped => '已透過 WARP 連線';
+
+  @override
+  String get warpNetwork => '您的網路';
+
+  @override
+  String get warpTest => '測試 WARP';
+
+  @override
+  String get warpTesting => '正在測試…';
+
+  @override
+  String get warpTestFailed => '不可用';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'WARP 自身的出口';
+
+  @override
+  String get warpLogCopy => '複製記錄';
+
+  @override
+  String get warpLogClear => '清除記錄';
+
+  @override
+  String get warpPath => '連線路徑';
+
+  @override
+  String get warpOnlyWarnTitle => '僅使用 WARP？';
+
+  @override
+  String get warpOnlyWarn => '將不使用 Mozilla，所有連線都經過 WARP。確定嗎？';
+
+  @override
+  String get warpOnlyConfirm => '開啟';
+
+  @override
+  String get failWarp => 'WARP 正在尋找連線途徑。請稍候。';
+
+  @override
+  String get upstreamProxyTest => '測試';
+
+  @override
+  String get upstreamProxyWorks => '代理可用';
+
+  @override
+  String get upstreamProxyNoAnswer => '透過此代理沒有收到任何回應。請檢查位址、連接埠和登入資訊。';
+
+  @override
+  String get warpMode => 'WARP 模式';
+
+  @override
+  String get warpModeAuto => '自動';
+
+  @override
+  String get warpModeAutoHint => '先直接連線 Mozilla，不行再透過 WARP。';
+
+  @override
+  String get warpModeAlways => '始終透過 WARP';
+
+  @override
+  String get warpModeAlwaysHint => '與 Mozilla 的連線始終經過 WARP。';
+
+  @override
+  String get warpModeOnly => '僅 WARP';
+
+  @override
+  String get warpModeOnlyHint => '跳過 Mozilla，所有流量都經過 WARP。';
+
+  @override
+  String get warpModeOff => '關閉';
+
+  @override
+  String get warpModeOffHint => '不使用 WARP。';
+
+  @override
+  String get failWarpGaveUp => 'WARP 無法連線。請重試。';
+
+  @override
+  String get resetSettings => '重設設定';
+
+  @override
+  String get resetSettingsText => '確定要恢復為預設設定嗎？';
+
+  @override
+  String get reset => '重設';
+
+  @override
+  String get resetSettingsDone => '設定已重設';
 }

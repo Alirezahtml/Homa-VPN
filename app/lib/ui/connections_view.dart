@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app_settings.dart';
 import '../core/core_api.dart';
@@ -365,6 +365,7 @@ class _Row extends StatelessWidget {
     final (label, color) = switch (c.route) {
       'vpn' => (l.connRouteVpn, StatusColors.good),
       'direct' => (l.connRouteDirect, const Color(0xFF3E8AF0)),
+      'warp' => (l.connRouteWarp, const Color(0xFFF38020)),
       'blocked' => (l.connRouteBlocked, StatusColors.idle),
       'port' => (l.connRoutePort, StatusColors.busy),
       'failed' => (l.connRouteFailed, StatusColors.bad),

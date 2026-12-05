@@ -742,6 +742,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noLogs => 'السجل فارغ حتى الآن.';
 
   @override
+  String get logsCoreOff =>
+      'النواة لا تجيب — سجلّها حيّ فقط ما دام النفق يعمل. تُعرض آخر أسطر هذه الجلسة.';
+
+  @override
+  String get logsShare => 'مشاركة';
+
+  @override
   String get sectionAccounts => 'تبديل الحساب تلقائيًا';
 
   @override
@@ -998,7 +1005,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get upstreamProxyOn => 'بروكسي المنبع قيد التشغيل';
 
   @override
-  String get upstreamProxyAddress => 'عنوان بروكسي SOCKS5';
+  String get upstreamProxyAddress => 'عنوان البروكسي';
 
   @override
   String get upstreamProxyPort => 'المنفذ';
@@ -1083,7 +1090,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get speedInNotification => 'عرض السرعة في الإشعار';
 
   @override
-  String get liveTraffic => 'حركة البيانات الآن';
+  String get liveTraffic => 'السرعة الآن';
 
   @override
   String get totalTraffic => 'إجمالي البيانات';
@@ -2373,6 +2380,27 @@ class AppLocalizationsAr extends AppLocalizations {
       'أندرويد يحفظ استهلاك كل تطبيق خلف إذن الوصول إلى استخدام البيانات. الصفحة التي يفتحها الزر تعود للنظام؛ هذا التطبيق يقرأ الأرقام فقط.';
 
   @override
+  String get usageRestrictedStepTitle => 'الخطوة ١ — اسمح بالإعداد المقيّد';
+
+  @override
+  String get usageRestrictedStepBody =>
+      'يرفض أندرويد أذونات التطبيقات المثبَّتة من خارج المتجر حتى تسمح بها مرة واحدة. افتح صفحة معلومات هذا التطبيق، وانقر على قائمة النقاط الثلاث أعلى اليمين، ثم اختر «السماح بالإعداد المقيّد».';
+
+  @override
+  String get usageAccessStepTitle => 'الخطوة ٢ — شغِّل الوصول إلى الاستخدام';
+
+  @override
+  String get usageAccessStepBody =>
+      'في القائمة التي تفتح، انقر على Homa VPN وشغّل مفتاحها. بمجرد عودتك تقرأ الصفحة الإذن بنفسها.';
+
+  @override
+  String get usageOpenAppInfo => 'افتح معلومات التطبيق';
+
+  @override
+  String get usageGrantReturn =>
+      'حين يصبح الإذن مفعّلاً تفتح القائمة بنفسها — وتعيد الصفحة قراءة الإذن كل عودة.';
+
+  @override
   String get usageEmpty => 'لا استهلاك مسجل في هذه الفترة.';
 
   @override
@@ -2383,6 +2411,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get usageMonth => 'آخر 30 يوماً';
+
+  @override
+  String get usageTotal => 'إجمالي البيانات';
+
+  @override
+  String usageAppsCount(int count) {
+    return 'التطبيقات: $count';
+  }
 
   @override
   String get playProtectTitle => 'حماية Google Play';
@@ -2963,102 +2999,103 @@ class AppLocalizationsAr extends AppLocalizations {
       'الاتصال عاد إلى مكانه — وكل ما عدا ذلك بقي حيث تركه 1.0.65: التصاميم الخمسة وخريطة الرادار والنفق المستقر';
 
   @override
-  String get designUr =>
-      'URnetwork';
+  String get designUr => 'URnetwork';
 
   @override
   String get designUrDesc =>
       'واجهة URnetwork: زر اتصال دائري وبطاقة موقع ولوحة إحصائيات حية تُفتح بالسحب لأعلى';
 
   @override
-  String get urConnect =>
-      'اتصال';
+  String get urConnect => 'اتصال';
 
   @override
-  String get urDisconnect =>
-      'قطع الاتصال';
+  String get urDisconnect => 'قطع الاتصال';
 
   @override
-  String get urChangeLocation =>
-      'تغيير';
+  String get urChangeLocation => 'تغيير';
 
   @override
-  String get urStatsTitle =>
-      'إحصائيات حية';
+  String get urStatsTitle => 'إحصائيات حية';
 
   @override
-  String get urStatsHint =>
-      'اسحب لأعلى';
+  String get urStatsHint => 'اسحب لأعلى';
 
   @override
-  String get urSpeedUp =>
-      'رفع';
+  String get urSpeedUp => 'رفع';
 
   @override
-  String get urSpeedDown =>
-      'تنزيل';
+  String get urSpeedDown => 'تنزيل';
 
   @override
-  String get urSessionTime =>
-      'مدة الاتصال';
+  String get urSessionTime => 'مدة الاتصال';
 
   @override
-  String get urSessionData =>
-      'بيانات الجلسة';
+  String get urSessionData => 'بيانات الجلسة';
 
   @override
-  String get urExitLocation =>
-      'موقع الخروج';
+  String get urExitLocation => 'موقع الخروج';
 
   @override
-  String get urLastTest =>
-      'آخر اختبار';
+  String get urLastTest => 'آخر اختبار';
 
   @override
-  String get urNoData =>
-      'لا بيانات بعد';
+  String get urNoData => 'لا بيانات بعد';
 
   @override
-  String get urSectionGeneral =>
-      'عام';
+  String get wn68Ur =>
+      'تصميم URnetwork ينضم إلى المنتقي: زر الاتصال الدائري الذي تجتمع نقاطه مع قدوم النفق، وبطاقة الموقع وزر «اتصال» العريض — اختره من «المظهر»';
 
   @override
-  String get urSectionConnections =>
-      'الاتصالات';
+  String get wn68Stats =>
+      'اسحب الحافة السفلية للصفحة الرئيسية لأعلى: سرعات حية، ومخطط الجلسة، وموقع الخروج، وعنوان IP وآخر اختبار — لا يطلب من النواة شيئًا لا يقوله أصلًا';
 
   @override
-  String get urSectionAppearance =>
-      'المظهر';
+  String get wn68Toast =>
+      'الإشعارات العائمة تركت تأثير التمويه: تأثير ثقيل أقل في كل إشعار، والهواتف الضعيفة تحفظ إطاراتها';
 
   @override
-  String get urSectionAbout =>
-      'حول';
-
-
-
-
-
-
+  String get changeUi => 'تغيير الواجهة';
 
   @override
-  String get urBatterySaverNote =>
-      'يهدّئ حركة الصفحة الرئيسية أثناء الاتصال.';
+  String get urReadyToConnect => 'جاهز للاتصال';
 
   @override
-  String get urUsageTitle =>
-      'استهلاك الجلسة';
+  String get urConnectFailed => 'فشل الاتصال';
 
   @override
-  String get urUsageTotal =>
-      'الإجمالي';
+  String get wn69Ur =>
+      'شاشة URnetwork منقولة كما هي: وجه اتصال مربع مدرّج، ونبض «انقر للاتصال»، وشبكة النقاط أثناء بناء النفق، وحقول الألوان التي تستقر عند اكتماله';
 
   @override
-  String get urWhatsNew =>
-      'الجديد';
+  String get wn69Stats =>
+      'اللوحة تحتفظ بهندسة الأصل: صف الموقع و«اتصال» عند الحافة، وتحتها السرعات الحية وأرقام الجلسة وموقع الخروج وآخر اختبار';
 
   @override
-  String get urAboutUpdates =>
-      'التطبيق والتحديثات';
+  String get urSectionGeneral => 'عام';
+
+  @override
+  String get urSectionConnections => 'الاتصالات';
+
+  @override
+  String get urSectionAppearance => 'المظهر';
+
+  @override
+  String get urSectionAbout => 'حول';
+
+  @override
+  String get urBatterySaverNote => 'يهدّئ حركة الصفحة الرئيسية أثناء الاتصال.';
+
+  @override
+  String get urUsageTitle => 'استهلاك الجلسة';
+
+  @override
+  String get urUsageTotal => 'الإجمالي';
+
+  @override
+  String get urWhatsNew => 'الجديد';
+
+  @override
+  String get urAboutUpdates => 'التطبيق والتحديثات';
 
   @override
   String get wn70UrNav =>
@@ -3069,40 +3106,32 @@ class AppLocalizationsAr extends AppLocalizations {
       'شاشة إعدادات URnetwork: الأقسام والبطاقات، اللغة، نمط التنقل، وشريط استهلاك الجلسة في الدرج';
 
   @override
-  String get urQuickTitle =>
-      'خيارات سريعة';
+  String get urQuickTitle => 'خيارات سريعة';
 
   @override
-  String get urShare =>
-      'مشاركة نقطة الاتصال';
+  String get urShare => 'مشاركة نقطة الاتصال';
 
   @override
   String get urShareDesc =>
       'اجعل هذا الهاتف بوابة: الأجهزة على نقطة اتصاله تستطيع استخدام VPN عبره. شغّل نقطة الاتصال، وصِل الجهاز الآخر، ثم اجعل بروكسيه على العنوان أدناه.';
 
   @override
-  String get urShareProxy =>
-      'عنوان البروكسي';
+  String get urShareProxy => 'عنوان البروكسي';
 
   @override
-  String get urShareCopied =>
-      'تم النسخ';
+  String get urShareCopied => 'تم النسخ';
 
   @override
-  String get urShareOpenHotspot =>
-      'فتح إعدادات نقطة الاتصال';
+  String get urShareOpenHotspot => 'فتح إعدادات نقطة الاتصال';
 
   @override
-  String get urShareOn =>
-      'المشاركة تعمل — البروكسي يجيب على نقطة الاتصال.';
+  String get urShareOn => 'المشاركة تعمل — البروكسي يجيب على نقطة الاتصال.';
 
   @override
-  String get urShareNeedsVpn =>
-      'صِل VPN أولاً؛ الأجهزة المشتركة تمرّ بنفقه.';
+  String get urShareNeedsVpn => 'صِل VPN أولاً؛ الأجهزة المشتركة تمرّ بنفقه.';
 
   @override
   String get urShareSteps =>
-  String get urShareFailed => 'تعذّر إعداد المشاركة — لم يُجب النواة. صِل الشبكة الخاصة الافتراضية وحاول مرة أخرى.';
       '1. شغّل نقطة اتصال الهاتف\n2. صِل الجهاز الآخر بنقطة الاتصال\n3. على ذلك الجهاز افتح بروكسي شبكة Wi-Fi واختر يدوي\n4. ضع العنوان أعلاه في الخادم — العنوان نفسه يجيب SOCKS5 أيضاً';
 
   @override
@@ -3128,6 +3157,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get wn72Sheet =>
       'اختفت الطبقة السوداء بين اللوحة المرسومة لأعلى وشريط الأسفل: اللوحة الآن تلامس الشريط، وبطاقة الموقع كاملة في مكانها بدل أن تختبى خلف الحافة.';
+
+  @override
+  String get wn72Settings =>
+      'صفحة الإعدادات تحمل كل الخيارات الآن: صفوف الحماية (مفتاح القتل والبدء الدائم للنظام)، الاتصال عند إقلاع الهاتف والتثبيت التلقائي، وحدة السرعة، قطع الخمول وحد البيانات، التشخيص، أقسام الشبكة والتجاوز، استهلاك كل تطبيق، ودليل البطارية.';
 
   @override
   String get wn73Appearance =>
@@ -3156,11 +3189,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get urSplitStarter => '٠ تطبيق مفصول';
 
   @override
-  String urSplitRulesCount(int count) {
+  String urSplitRulesCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '{count} قواعد فصل',
+      other: '$count قواعد فصل',
       one: 'قاعدة فصل واحدة',
     );
     return '$_temp0';
@@ -3200,16 +3233,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get urDnsBlocker => 'حاجب الإعلانات والمتتبعات';
 
   @override
-  String get urDnsBlockerNote => 'يفحص كل اسم على قائمة الحجب، بجانب أي اختيار DNS.';
+  String get urDnsBlockerNote =>
+      'يفحص كل اسم على قائمة الحجب، بجانب أي اختيار DNS.';
 
   @override
-  String get wn74 => 'يحمل الدرج أقسام إحصاءات الأصل: شريط النقل وعائلات العناوين تحت المخطط الحي، وصف التطبيقات المفصولة، وبطاقة المرور المحلي، وبطاقة DNS المخصص بصفحته الخاصة — الإعدادات المسبقة والقائمة اليدوية وحاجب الإعلانات.';
+  String get wn74 =>
+      'يحمل الدرج أقسام إحصاءات الأصل: شريط النقل وعائلات العناوين تحت المخطط الحي، وصف التطبيقات المفصولة، وبطاقة المرور المحلي، وبطاقة DNS المخصص بصفحته الخاصة — الإعدادات المسبقة والقائمة اليدوية وحاجب الإعلانات.';
 
   @override
   String get urNotConnectedMap => 'غير متصل';
-
-
-
 
   @override
   String get urProfile => 'الحساب';
@@ -3221,150 +3253,197 @@ class AppLocalizationsAr extends AppLocalizations {
   String get urUsageAvailable => 'المتاح';
 
   @override
-  String get wn75 => 'يصبح تصميم ur واجهة التطبيق نفسها: الكبسولة الزجاجية العائمة تقود التنقل افتراضيًا، وفي الإعدادات بجانبها الكبسولة المنزلقة والشريط الكلاسيكي؛ الكرة تدور إلى البلد الذي يقف فيه النفق؛ ويلبس الدرج الحساب بشريط استخدامه؛ ويُقرأ نص كل بطاقة كاملًا، لا كلمات مقطوعة بعد اليوم.';
+  String get wn75 =>
+      'يصبح تصميم ur واجهة التطبيق نفسها: الكبسولة الزجاجية العائمة تقود التنقل افتراضيًا، وفي الإعدادات بجانبها الكبسولة المنزلقة والشريط الكلاسيكي؛ الكرة تدور إلى البلد الذي يقف فيه النفق؛ ويلبس الدرج الحساب بشريط استخدامه؛ ويُقرأ نص كل بطاقة كاملًا، لا كلمات مقطوعة بعد اليوم.';
+
   @override
-  String get wn76Mark => 'شعار جديد للتطبيق: الكرة البكسلية — العالم على شبكة مربّعة كما يرسمه تصميم ur، مع بكسل أزرق حيث يقف النفق — على أيقونة المشغّل والأيقونات المكتبية وصفحة «حول».';
+  String get wn76Mark =>
+      'شعار جديد للتطبيق: الكرة البكسلية — العالم على شبكة مربّعة كما يرسمه تصميم ur، مع بكسل أزرق حيث يقف النفق — على أيقونة المشغّل والأيقونات المكتبية وصفحة «حول».';
+
   @override
-  String get wn76Nav => 'يعود التنقّل إلى الشريط الكلاسيكي، أنظف من قبل: خصلة وردية رقيقة تنزلق تحت الحافة العليا للشريط نحو التبويب المختار. رحلت المظاهر العائمة، ومعها صفّ الإعدادات.';
+  String get wn76Nav =>
+      'يعود التنقّل إلى الشريط الكلاسيكي، أنظف من قبل: خصلة وردية رقيقة تنزلق تحت الحافة العليا للشريط نحو التبويب المختار. رحلت المظاهر العائمة، ومعها صفّ الإعدادات.';
+
   @override
-  String get wn76Button => 'يحتفظ زر الاتصال بشكله ويكسب تفاصيله: خيالٌ من النور على حافته العليا، وهالة ناعمة تحته، وانتقال سلس بين الحالات، ونقطة خضراء حيّة بجانب الكلمة ما دام النفق قائماً.';
+  String get wn76Button =>
+      'يحتفظ زر الاتصال بشكله ويكسب تفاصيله: خيالٌ من النور على حافته العليا، وهالة ناعمة تحته، وانتقال سلس بين الحالات، ونقطة خضراء حيّة بجانب الكلمة ما دام النفق قائماً.';
+
   @override
-  String get wn77Mark => 'أيقونة التطبيق الرسمية عادت: الشعار نفسه على بلاطته الليلية، حيث وقفت الكرة البكسلية إصدارًا واحدًا — في أيقونة المشغّل والأيقونات المكتبية والوثائق.';
+  String get wn77Mark =>
+      'أيقونة التطبيق الرسمية عادت: الشعار نفسه على بلاطته الليلية، حيث وقفت الكرة البكسلية إصدارًا واحدًا — في أيقونة المشغّل والأيقونات المكتبية والوثائق.';
+
   @override
-  String get wn77Notes => 'إشعارات التطبيق تُقرأ كإشعارات ثانيةً: العلامة في قرصها الهادئ، والكلمات في المنتصف بخط التطبيق نفسه، بلا تسطير ولا خط أجنبي يتسرب من الصفحة تحتها.';
+  String get wn77Notes =>
+      'إشعارات التطبيق تُقرأ كإشعارات ثانيةً: العلامة في قرصها الهادئ، والكلمات في المنتصف بخط التطبيق نفسه، بلا تسطير ولا خط أجنبي يتسرب من الصفحة تحتها.';
+
   @override
-  String get wn77Button => 'زر الاتصال يجيب لحظةما يقوم النفق: لم يعد ينتظر خلف اختبار التأكيد. والطريق الذي يعود محجوبًا ما زال يقول «جارٍ الاتصال».';
+  String get wn77Button =>
+      'زر الاتصال يجيب لحظةما يقوم النفق: لم يعد ينتظر خلف اختبار التأكيد. والطريق الذي يعود محجوبًا ما زال يقول «جارٍ الاتصال».';
+
   @override
-  String get wn77Globe => 'الكرة الآن تقود كاميرتها على بلد النفق: الصغير يقترب عميقًا، والواسع يبقى مكانه، وتتراجع الكاميرا حين ينام النفق.';
+  String get wn77Globe =>
+      'الكرة الآن تقود كاميرتها على بلد النفق: الصغير يقترب عميقًا، والواسع يبقى مكانه، وتتراجع الكاميرا حين ينام النفق.';
+
   @override
-  String get wn77Bar => 'نور الشريط الكلاسيكي يتبع التبويب المختار: نور ناعم ينزلق خلف الأيقونة، والأيقونة ترتفع في هالتها.';
+  String get wn77Bar =>
+      'نور الشريط الكلاسيكي يتبع التبويب المختار: نور ناعم ينزلق خلف الأيقونة، والأيقونة ترتفع في هالتها.';
+
   @override
-  String get wn78Globe => 'الكرة الأرضية عادت كما كانت: الكرة كاملة، وببلد النفق تحت نقطتها ذات الحلقة — رحل التكبير العميق الذي حوّلها إلى خريطة مسطّحة.';
+  String get wn78Globe =>
+      'الكرة الأرضية عادت كما كانت: الكرة كاملة، وببلد النفق تحت نقطتها ذات الحلقة — رحل التكبير العميق الذي حوّلها إلى خريطة مسطّحة.';
+
   @override
-  String get wn78Sections => 'كل قسم من درج الرئيسية يصل بمشيته الخاص: كل بطاقة ترتفع إلى مقعدها بعد نظيرتها التي فوقها بلمسة.';
+  String get wn78Sections =>
+      'كل قسم من درج الرئيسية يصل بمشيته الخاص: كل بطاقة ترتفع إلى مقعدها بعد نظيرتها التي فوقها بلمسة.';
+
   @override
-  String get wn78Servers => 'صفحة الخوادم تلبس بطاقات التصميم نفسه: بلاطات شبه سوداء بحافة شعرية، حلقة وردية حول البلد المختار، والاختياران التلقائيان بعلامتين متجهتين نظيفتين.';
+  String get wn78Servers =>
+      'صفحة الخوادم تلبس بطاقات التصميم نفسه: بلاطات شبه سوداء بحافة شعرية، حلقة وردية حول البلد المختار، والاختياران التلقائيان بعلامتين متجهتين نظيفتين.';
+
   @override
-  String get wn78Notes => 'الإشعارات العائمة نالت علامتين جديدتين ترسمان نفسيهما: أسهم التحديث المتتبعة، والسهم الذي يهبط في صينية الحفظ.';
+  String get wn78Notes =>
+      'الإشعارات العائمة نالت علامتين جديدتين ترسمان نفسيهما: أسهم التحديث المتتبعة، والسهم الذي يهبط في صينية الحفظ.';
+
   @override
-  String get wn78Nav => 'نور الشريط يتنفس: هالة الموقع المختار تنتفخ ثم تهدأ، والأيقونة تُسلّم خطّها إلى امتلائها، والشعرة الوردية تنزلق بنطّة ناعمة.';
+  String get wn78Nav =>
+      'نور الشريط يتنفس: هالة الموقع المختار تنتفخ ثم تهدأ، والأيقونة تُسلّم خطّها إلى امتلائها، والشعرة الوردية تنزلق بنطّة ناعمة.';
+
   @override
   String get urWifiGuard => 'حارس واي فاي';
+
   @override
-  String get urWifiGuardDesc => 'النفق يتبع شبكات الهاتف نفسها: يتصل وحده حيث أذنتَ، وينسحب على الشبكات التي تثق بها.';
+  String get urWifiGuardDesc =>
+      'النفق يتبع شبكات الهاتف نفسها: يتصل وحده حيث أذنتَ، وينسحب على الشبكات التي تثق بها.';
+
   @override
   String get urWifiGuardNow => 'الشبكة الآن';
+
   @override
   String get urWifiGuardNetCell => 'بيانات الجوال';
+
   @override
   String get urWifiGuardHidden => 'الاسم مخفيّ من النظام';
+
   @override
   String get urWifiGuardTunnelOn => 'النفق يعمل';
+
   @override
   String get urWifiGuardTunnelOff => 'النفق متوقف';
+
   @override
   String get urWifiGuardWillConnect => 'الحارس سيتصل هنا وحده.';
+
   @override
   String get urWifiGuardOn => 'النفق قائم هنا.';
+
   @override
   String get urWifiGuardLeaving => 'الحارس سيوقف النفق هنا.';
+
   @override
   String get urWifiGuardStaysOff => 'النفق يبتعد عن هذه الشبكة.';
+
   @override
   String get urWifiGuardIdle => 'لا قاعدة تطلب شيئًا هنا.';
+
   @override
   String get urWifiGuardRules => 'القواعد';
+
   @override
   String get urWifiRuleWifi => 'الاتصال على واي فاي';
+
   @override
-  String get urWifiRuleWifiHint => 'حين يدخل الهاتف واي فاي غير موثوقًا، يقوم النفق وحده.';
+  String get urWifiRuleWifiHint =>
+      'حين يدخل الهاتف واي فاي غير موثوقًا، يقوم النفق وحده.';
+
   @override
   String get urWifiRuleCell => 'الاتصال على بيانات الجوال';
+
   @override
-  String get urWifiRuleCellHint => 'حين يعود الهاتف إلى بيانات الجوال، يقوم النفق وحده.';
+  String get urWifiRuleCellHint =>
+      'حين يعود الهاتف إلى بيانات الجوال، يقوم النفق وحده.';
+
   @override
   String get urWifiRuleLeave => 'الانسحاب على الشبكات الموثوقة';
+
   @override
-  String get urWifiRuleLeaveHint => 'على شبكة موثوقة وُسمت أدناه، ينقشع النفق — البيت بيت.';
+  String get urWifiRuleLeaveHint =>
+      'على شبكة موثوقة وُسمت أدناه، ينقشع النفق — البيت بيت.';
+
   @override
   String get urWifiGuardTrusted => 'الشبكات الموثوقة';
+
   @override
-  String get urWifiGuardTrustedEmpty => 'لا شيء موثوق بعد. ادخل واي فاي الذي تثق به ووسمه هنا.';
+  String get urWifiGuardTrustedEmpty =>
+      'لا شيء موثوق بعد. ادخل واي فاي الذي تثق به ووسمه هنا.';
+
   @override
   String get urWifiGuardAdd => 'وثق بهذه الشبكة';
+
   @override
-  String get urWifiGuardLocation => 'يخفي أندرويد اسم الشبكة ما لم تقف إذن الموقع — الحارس يحتاجه ليميّز الشبكات. الموقع لا يُقرأ أبدًا.';
+  String get urWifiGuardLocation =>
+      'يخفي أندرويد اسم الشبكة ما لم تقف إذن الموقع — الحارس يحتاجه ليميّز الشبكات. الموقع لا يُقرأ أبدًا.';
+
   @override
   String get urWifiGuardAllow => 'اسمح بالموقع';
-  String get urWifiGuardLocationOff => 'الإذن قائم، لكن خدمات الموقع في النظام مطفأة — يخفي أندرويد اسم شبكة الواي فاي حتى تُشغَّل. شغّل الموقع ثم عُد.';
+
+  @override
+  String get urWifiGuardNote =>
+      'الحارس يصغي ما دام التطبيق حيًّا: مع النفق القائم فهو دائم اليقظة، ومع النفق المتوقف يجيب ما دام التطبيق مفتوحًا أو باقيًا في المستخدم حديثًا. الفتح القادم يطبّق القواعد على الشبكة التي يقف فيها الهاتف. الإطفاء بيد التطبيق نفسه يمسك قواعد الاتصال ساكنة نصف ساعة على الشبكة نفسها.';
+
+  @override
+  String get wn79Guard =>
+      'حارس واي فاي: النفق يتبع شبكات الهاتف نفسها — يتصل وحده على الواي فاي غير الموسوم، يقوم على بيانات الجوال بطلبك، وينسحب على الشبكات الموثوقة.';
+
+  @override
+  String get wn79Nav =>
+      'الشريط يركض: شعرة الاختيار تترك مقعدها مذنّبًا — شريط وردي يتمطط مع الرحلة ويهبط شعرةً منسجمة — تبويب البيت يحمل نقطة النفق نفسها (خضراء ما قامت الجلسة، كهرمانية وهي في الطريق)، والصفحات الآن تأتي من الجهة التي اختارها الإصبع.';
+
+  @override
+  String get wn80Charts =>
+      'رسوم الجلسة تتحرك من جديد: نافذة الإرسال والاستقبال ورسم حركة المرور المباشرة يتقدمان الآن مع الثواني، بعد أن كانا يتوقفان عند الإطار الأول.';
+
+  @override
+  String get wn80Home =>
+      'الصفحة الرئيسية تُقرأ أخف وتنساب ألسن: نقطة الحالة تتنفس أثناء إجراء الاتصال، والمعدلات الحية تنزلق بين علاماتها، وشريط الحصة يمشي إلى مكانه، والرسوم تلبس تعبئة متلاشية مع حافة مضيئة، وكل صفحة تُفتح بحركة واحدة ناعمة.';
+
+  @override
+  String get wn81Fixes =>
+      'دليل البطارية واستخدام كل تطبيق يسمعان العودة الآن: امن الإذن، عُد، فيقولك الصفحة فورًا — لا حاجة لإعادة فتحها. وصفحة السجل تقول حين النواة بعيدة بدل صندوق فارغ، وتحتفظ بآخر أسطر الجلسة، ويُمكن مشاركة السجل كاملًا من الهاتف.';
+
+  @override
+  String get wn81Nav =>
+      'الشريط يكسو شرارة هبوط: حين يلمس مذنّب الاختيار المقعد المختار، تنفتح حلقة صغيرة بأشعتها ثم تتلاشى. وفي اللغات من اليمين إلى اليسار يهبط المذنّب الآن تحت المقعد الذي اختاره الإصبع فعلًا — فالشعرة والضوء كانا مختلفين هناك.';
+
+  @override
+  String get wn81About =>
+      'صفحة «حول» لبست غرفتها الخاصة: الشعار يتنفس داخل حلقة بلون السمة، الاسم يُقرأ بصوت العرض، الإصدار يجلس شارة، وملاحظة Play Protect واقفة خلف درع خاص بها.';
+
+  @override
+  String get wn81Font =>
+      'الكلمات لبست صوتًا جديدًا: Rubik بصوته المستدير يحمل اللغات اللاتينية والروسية، وLalezar — صوت الملصقات — يحمل عناوين العربية والفارسية. كل لغة ما زالت تُقرأ كاملة بخط يحمله التطبيق.';
+
+  @override
+  String get urShareFailed =>
+      'تعذّر إعداد المشاركة — لم يُجب النواة. صِل الشبكة الخاصة الافتراضية وحاول مرة أخرى.';
+
+  @override
+  String get urWifiGuardLocationOff =>
+      'الإذن قائم، لكن خدمات الموقع في النظام مطفأة — يخفي أندرويد اسم شبكة الواي فاي حتى تُشغَّل. شغّل الموقع ثم عُد.';
+
+  @override
   String get urWifiGuardOpenLocation => 'افتح إعدادات الموقع';
-  @override
-  String get urWifiGuardNote => 'الحارس يصغي ما دام التطبيق حيًّا: مع النفق القائم فهو دائم اليقظة، ومع النفق المتوقف يجيب ما دام التطبيق مفتوحًا أو باقيًا في المستخدم حديثًا. الفتح القادم يطبّق القواعد على الشبكة التي يقف فيها الهاتف. الإطفاء بيد التطبيق نفسه يمسك قواعد الاتصال ساكنة نصف ساعة على الشبكة نفسها.';
-  @override
-  String get wn79Guard => 'حارس واي فاي: النفق يتبع شبكات الهاتف نفسها — يتصل وحده على الواي فاي غير الموسوم، يقوم على بيانات الجوال بطلبك، وينسحب على الشبكات الموثوقة.';
-  @override
-  String get wn79Nav => 'الشريط يركض: شعرة الاختيار تترك مقعدها مذنّبًا — شريط وردي يتمطط مع الرحلة ويهبط شعرةً منسجمة — تبويب البيت يحمل نقطة النفق نفسها (خضراء ما قامت الجلسة، كهرمانية وهي في الطريق)، والصفحات الآن تأتي من الجهة التي اختارها الإصبع.';
-  @override
-  String get wn80Charts => 'رسوم الجلسة تتحرك من جديد: نافذة الإرسال والاستقبال ورسم حركة المرور المباشرة يتقدمان الآن مع الثواني، بعد أن كانا يتوقفان عند الإطار الأول.';
-  @override
-  String get wn80Home => 'الصفحة الرئيسية تُقرأ أخف وتنساب ألسن: نقطة الحالة تتنفس أثناء إجراء الاتصال، والمعدلات الحية تنزلق بين علاماتها، وشريط الحصة يمشي إلى مكانه، والرسوم تلبس تعبئة متلاشية مع حافة مضيئة، وكل صفحة تُفتح بحركة واحدة ناعمة.';,
-  @override
-  String get logsCoreOff => 'النواة لا تجيب — سجلّها حيّ فقط ما دام النفق يعمل. تُعرض آخر أسطر هذه الجلسة.';
-  @override
-  String get logsShare => 'مشاركة';
-  @override
-  String get usageTotal => 'إجمالي البيانات';
-  @override
-  String usageAppsCount(int count) {
-    return 'التطبيقات: $count';
-  }
-  @override
-  String get wn81Fixes => 'دليل البطارية واستخدام كل تطبيق يسمعان العودة الآن: امن الإذن، عُد، فيقولك الصفحة فورًا — لا حاجة لإعادة فتحها. وصفحة السجل تقول حين النواة بعيدة بدل صندوق فارغ، وتحتفظ بآخر أسطر الجلسة، ويُمكن مشاركة السجل كاملًا من الهاتف.';
-  @override
-  String get wn81Nav => 'الشريط يكسو شرارة هبوط: حين يلمس مذنّب الاختيار المقعد المختار، تنفتح حلقة صغيرة بأشعتها ثم تتلاشى. وفي اللغات من اليمين إلى اليسار يهبط المذنّب الآن تحت المقعد الذي اختاره الإصبع فعلًا — فالشعرة والضوء كانا مختلفين هناك.';
-  @override
-  String get wn81About => 'صفحة «حول» لبست غرفتها الخاصة: الشعار يتنفس داخل حلقة بلون السمة، الاسم يُقرأ بصوت العرض، الإصدار يجلس شارة، وملاحظة Play Protect واقفة خلف درع خاص بها.';
-  @override
-  String get wn81Font => 'الكلمات لبست صوتًا جديدًا: Rubik بصوته المستدير يحمل اللغات اللاتينية والروسية، وLalezar — صوت الملصقات — يحمل عناوين العربية والفارسية. كل لغة ما زالت تُقرأ كاملة بخط يحمله التطبيق.';
-  String get wn82Fixes => 'صفحة الاستخدام تقف الآن في قائمة النظام نفسها: يصرّح ملف التطبيق بإذن الوصول إلى الاستخدام، فيظهر التطبيق في «التطبيقات ذات صلاحية الوصول إلى الاستخدام» ويمكن أخيرًا تشغيل المفتاح. وتتحدث مشاركة نقطة الاتصال وحارس الواي فاي بالكلمات بدل نصوص الاستثناءات، ويحمل الحارس باب خدمات الموقع حين يخفيها اسم الشبكة.';
-  String get wn82Improved => 'ترتدي صفحة «حول» تخطيط صانع التطبيق نفسه: العلامة على لوحتها البيضاء — بلا حلقة الهالة — والاسم ورقعة الإصدار والملاحظة في عمود نظيف واحد. وتصبح التنقل عائمًا الآن: شريط يطفو فوق أسفل الشاشة، والمقعد المختار يرتدي حلقة من تدرّج التطبيق.';
-  String get wn82Added => 'يصل الوضع الفاتح إلى كل صفحة: نهار تصميم ur هو نفسه ليله معاد قراءته على الورق — بطاقات بيضاء على أرض شاحبة، والوردي والأزرق نفسهان مدفّقان بما يكفي للبقاء مقروءين. خيار «فاتح» في إعدادات السمة يفعل ما يقوله الآن.';
 
   @override
-  String get wn72Settings =>
-      'صفحة الإعدادات تحمل كل الخيارات الآن: صفوف الحماية (مفتاح القتل والبدء الدائم للنظام)، الاتصال عند إقلاع الهاتف والتثبيت التلقائي، وحدة السرعة، قطع الخمول وحد البيانات، التشخيص، أقسام الشبكة والتجاوز، استهلاك كل تطبيق، ودليل البطارية.';
+  String get wn82Fixes =>
+      'صفحة الاستخدام تقف الآن في قائمة النظام نفسها: يصرّح ملف التطبيق بإذن الوصول إلى الاستخدام، فيظهر التطبيق في «التطبيقات ذات صلاحية الوصول إلى الاستخدام» ويمكن أخيرًا تشغيل المفتاح. وتتحدث مشاركة نقطة الاتصال وحارس الواي فاي بالكلمات بدل نصوص الاستثناءات، ويحمل الحارس باب خدمات الموقع حين يخفيها اسم الشبكة. أصبحت صفحة الاستخدام تقود بالإذن خطوة بخطوة — جدار الإعدادات المقيّدة في أندرويد للتطبيقات المثبَّتة من خارج المتجر له دليله من خطوتين، وأبواب النظام على بُعد لمسة واحدة. تُقرأ ملاحظات حارس الواي فاي بعرض البطاقة كاملاً بدل عمود مضغوط، وحلقة الاختيار تسافر بين التبويبات، وتحتفظ ورقة الشاشة الرئيسية بنَفَسٍ بينها وبينه، وتلبس صفحة «حول» بطاقة هادئة لكل شيء.';
 
   @override
-  String get changeUi =>
-      'تغيير الواجهة';
+  String get wn82Improved =>
+      'ترتدي صفحة «حول» تخطيط صانع التطبيق نفسه: العلامة على لوحتها البيضاء — بلا حلقة الهالة — والاسم ورقعة الإصدار والملاحظة في عمود نظيف واحد. وتصبح التنقل عائمًا الآن: شريط يطفو فوق أسفل الشاشة، والمقعد المختار يرتدي حلقة من تدرّج التطبيق.';
 
   @override
-  String get wn68Toast =>
-      'الإشعارات العائمة تركت تأثير التمويه: تأثير ثقيل أقل في كل إشعار، والهواتف الضعيفة تحفظ إطاراتها';
-
-  @override
-  String get urReadyToConnect =>
-      'جاهز للاتصال';
-
-  @override
-  String get urConnectFailed =>
-      'فشل الاتصال';
-
-  @override
-  String get wn69Ur =>
-      'شاشة URnetwork منقولة كما هي: وجه اتصال مربع مدرّج، ونبض «انقر للاتصال»، وشبكة النقاط أثناء بناء النفق، وحقول الألوان التي تستقر عند اكتماله';
-
-  @override
-  String get wn69Stats =>
-      'اللوحة تحتفظ بهندسة الأصل: صف الموقع و«اتصال» عند الحافة، وتحتها السرعات الحية وأرقام الجلسة وموقع الخروج وآخر اختبار';
-
-  @override
-  String get wn68Stats =>
-      'اسحب الحافة السفلية للصفحة الرئيسية لأعلى: سرعات حية، ومخطط الجلسة، وموقع الخروج، وعنوان IP وآخر اختبار — لا يطلب من النواة شيئًا لا يقوله أصلًا';
-
-  @override
-  String get wn68Ur =>
-      'تصميم URnetwork ينضم إلى المنتقي: زر الاتصال الدائري الذي تجتمع نقاطه مع قدوم النفق، وبطاقة الموقع وزر «اتصال» العريض — اختره من «المظهر»';
+  String get wn82Added =>
+      'يصل الوضع الفاتح إلى كل صفحة: نهار تصميم ur هو نفسه ليله معاد قراءته على الورق — بطاقات بيضاء على أرض شاحبة، والوردي والأزرق نفسهان مدفّقان بما يكفي للبقاء مقروءين. خيار «فاتح» في إعدادات السمة يفعل ما يقوله الآن.';
 
   @override
   String get urShareHint => 'مرّر النفق إلى الأجهزة على نقطة الاتصال';
@@ -3390,4 +3469,273 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get urShareSend => 'مشاركة العنوان';
+
+  @override
+  String get accountsGuideUnlimited =>
+      'حسابات Firefox لديها بيانات غير محدودة حاليًا.';
+
+  @override
+  String get delayFromLastTest => 'من الاختبار السابق';
+
+  @override
+  String get signInDns =>
+      'لم يستجب DNS. شغّل DNS النظام في الإعدادات، أو أعد ضبط الإعدادات.';
+
+  @override
+  String get settingsNoMatch => 'لا توجد نتائج';
+
+  @override
+  String get noLocationAnswered =>
+      'الخوادم محجوبة على هذا الإنترنت. اضغط زر الاتصال في الصفحة الرئيسية؛ سيجد التطبيق بنفسه طريقًا لتجاوز الحجب. ثم أعد الاختبار.';
+
+  @override
+  String get dataUsage => 'استهلاك البيانات';
+
+  @override
+  String get usageYesterday => 'أمس';
+
+  @override
+  String get usageNone => 'لم يُستهلك شيء بعد.';
+
+  @override
+  String get usageDown => 'تنزيل';
+
+  @override
+  String get usageUp => 'رفع';
+
+  @override
+  String get usageVpn => 'حركة VPN';
+
+  @override
+  String get usageDirect => 'الحركة المباشرة';
+
+  @override
+  String get usageReset => 'تصفير استهلاك البيانات';
+
+  @override
+  String get usageResetTitle => 'تصفير استهلاك البيانات';
+
+  @override
+  String get usageResetBody =>
+      'سيتم حذف إحصاءات الاستهلاك لكل الأيام، ولا يمكن التراجع عن ذلك.';
+
+  @override
+  String get usageResetConfirm => 'تصفير';
+
+  @override
+  String get usageAll => 'الكل';
+
+  @override
+  String usagePage(int page, int pages) {
+    return 'الصفحة $page من $pages';
+  }
+
+  @override
+  String get usageNewer => 'أيام أحدث';
+
+  @override
+  String get usageOlder => 'أيام أقدم';
+
+  @override
+  String delayProgress(int done, int total) {
+    return 'تم اختبار $done من $total';
+  }
+
+  @override
+  String get stopDelayTest => 'إيقاف';
+
+  @override
+  String get showAppModeSwitch => 'تبديل سريع لوضع VPN';
+
+  @override
+  String get autostartShowsWindow => 'إظهار نافذة التطبيق';
+
+  @override
+  String get monthlyData => 'البيانات';
+
+  @override
+  String get appClipboardImport => 'استيراد من الحافظة';
+
+  @override
+  String get appClipboardExport => 'تصدير إلى الحافظة';
+
+  @override
+  String get appClipboardUnavailable => 'تعذّر الوصول إلى الحافظة.';
+
+  @override
+  String get appClipboardNoMatches =>
+      'لا توجد تطبيقات مثبّتة تطابق أسماء الحزم في الحافظة.';
+
+  @override
+  String get appClipboardMerge => 'دمج';
+
+  @override
+  String get appClipboardReplace => 'استبدال';
+
+  @override
+  String appClipboardImportPrompt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'عدد التطبيقات المثبّتة المطابقة هو $count. هل تريد إضافتها إلى التحديد الحالي أم استبداله بها؟',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم استيراد $count من التطبيقات.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم نسخ $count من أسماء الحزم.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modeAllApps => 'كل التطبيقات';
+
+  @override
+  String get modeAllAppsHint => 'كل التطبيقات تمر عبر VPN';
+
+  @override
+  String get modeSelectedApps => 'التطبيقات المحددة';
+
+  @override
+  String get modeSelectedAppsHint => 'التطبيقات المحددة فقط';
+
+  @override
+  String selectedAppsCount(String count) {
+    return 'التطبيقات المحددة  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn => 'كل حركة بيانات الهاتف تمر عبر VPN.';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint =>
+      'عندما تحجب شبكتك Mozilla، يمر الاتصال عبر WARP من Cloudflare.';
+
+  @override
+  String get warpUnavailable => 'WARP غير مضمّن في هذا الإصدار.';
+
+  @override
+  String get warpServer => 'خادم WARP';
+
+  @override
+  String get warpSitesSee => 'ما تراه المواقع';
+
+  @override
+  String get warpLog => 'سجل WARP';
+
+  @override
+  String get warpHelped => 'متصل عبر WARP';
+
+  @override
+  String get warpNetwork => 'شبكتك';
+
+  @override
+  String get warpTest => 'اختبار WARP';
+
+  @override
+  String get warpTesting => 'جارٍ الاختبار…';
+
+  @override
+  String get warpTestFailed => 'لم ينجح';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'مخرج WARP نفسه';
+
+  @override
+  String get warpLogCopy => 'نسخ السجل';
+
+  @override
+  String get warpLogClear => 'مسح السجل';
+
+  @override
+  String get warpPath => 'مسار الاتصال';
+
+  @override
+  String get warpOnlyWarnTitle => 'استخدام WARP فقط؟';
+
+  @override
+  String get warpOnlyWarn =>
+      'لن يُستخدم Mozilla، وستمر كل الاتصالات عبر WARP. هل أنت متأكد؟';
+
+  @override
+  String get warpOnlyConfirm => 'تشغيل';
+
+  @override
+  String get failWarp => 'يبحث WARP عن طريق للاتصال. يرجى الانتظار.';
+
+  @override
+  String get upstreamProxyTest => 'اختبار';
+
+  @override
+  String get upstreamProxyWorks => 'البروكسي يعمل';
+
+  @override
+  String get upstreamProxyNoAnswer =>
+      'لم يصل أي رد عبر هذا البروكسي. تحقق من العنوان والمنفذ وبيانات الدخول.';
+
+  @override
+  String get warpMode => 'وضع WARP';
+
+  @override
+  String get warpModeAuto => 'تلقائي';
+
+  @override
+  String get warpModeAutoHint =>
+      'يتصل بـ Mozilla مباشرة أولا، وعبر WARP إذا فشل ذلك.';
+
+  @override
+  String get warpModeAlways => 'دائما عبر WARP';
+
+  @override
+  String get warpModeAlwaysHint => 'يمر الاتصال بـ Mozilla دائما عبر WARP.';
+
+  @override
+  String get warpModeOnly => 'WARP فقط';
+
+  @override
+  String get warpModeOnlyHint => 'يتم تجاوز Mozilla ويمر كل شيء عبر WARP.';
+
+  @override
+  String get warpModeOff => 'متوقف';
+
+  @override
+  String get warpModeOffHint => 'لا يُستخدم WARP.';
+
+  @override
+  String get failWarpGaveUp => 'تعذّر اتصال WARP. حاول مرة أخرى.';
+
+  @override
+  String get resetSettings => 'إعادة ضبط الإعدادات';
+
+  @override
+  String get resetSettingsText =>
+      'هل أنت متأكد أنك تريد العودة إلى الإعدادات الافتراضية؟';
+
+  @override
+  String get reset => 'إعادة ضبط';
+
+  @override
+  String get resetSettingsDone => 'أُعيد ضبط الإعدادات';
 }

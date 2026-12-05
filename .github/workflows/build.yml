@@ -3,13 +3,20 @@
 # core, and publishes them as a GitHub release, each file twice: under a
 # fixed name, which the README's releases/latest/download links fetch, and
 # with the version in its name (Homa-VPN-1.2.3-Android-arm64-v8a.apk),
-# which the release notes and older installed apps use during the update
-# manifest transition. "Run workflow" builds without
-# publishing.
+# which older installed apps use during the update manifest transition. "Run workflow" builds without
+# publishing. The same tag publishes the container image
+# (.github/workflows/docker.yml): the Linux core, not the desktop app.
 #
 # Secrets for the Android release key (required for a tag):
 #   ANDROID_KEYSTORE_BASE64    the .jks file, base64-encoded
 #   ANDROID_KEYSTORE_PASSWORD  its password (PKCS12: also the key's)
+#
+# Secrets for the optional build profile (.github/actions/build-profile).
+# Without them every build is the ordinary client, which is what this
+# repository's sources make on their own:
+#   PROFILE_MODULE_REPO        the profile's repository, owner/name
+#   PROFILE_MODULE_KEY         a read-only deploy key for that repository
+#   PROFILE_RELAY_KEY          the key the profile is built with
 name: Build
 
 on:
@@ -33,7 +40,7 @@ concurrency:
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 env:
-  FLUTTER_VERSION: 3.47.7
+  FLUTTER_VERSION: 3.50.1
   GOMOBILE_VERSION: v0.0.0-20260908204917-8b95e45f8d3e
 
 jobs:
@@ -115,10 +122,6 @@ jobs:
         run: |
           flutter pub get
           flutter analyze
-          # The golden tests draw the designs' own pixels (the release's
-          # screenshots); their comparison needs the exact Flutter that
-          # drew the checked-in images, so without GOLDENS in the
-          # environment those files stay empty of tests.
           flutter test
 
   windows:
@@ -140,6 +143,19 @@ jobs:
           cache: true
       - name: Inno Setup
         run: choco upgrade innosetup -y --no-progress
+      # The optional build profile, when this repository has the secrets for
+      # one; without them this does nothing and the ordinary client is built.
+      # The WARP engine for this platform, pinned (.github/actions/warp-engine).
+      - name: WARP engine
+        uses: ./.github/actions/warp-engine
+        with:
+          platforms: windows-x86_64.zip=windows-x64
+      - name: Build profile
+        uses: ./.github/actions/build-profile
+        with:
+          repository: ${{ secrets.PROFILE_MODULE_REPO }}
+          ssh-key: ${{ secrets.PROFILE_MODULE_KEY }}
+          key: ${{ secrets.PROFILE_RELAY_KEY }}
       - name: Build
         shell: pwsh
         env:
@@ -147,6 +163,8 @@ jobs:
           # core and the TUN service take only updates it signed; without
           # it they take none.
           ARMAN_VPN_SIGNING_KEY: ${{ secrets.FIREFOX_VPN_SIGNING_KEY }}
+          # The key the build profile is built with, when there is one.
+          ARMAN_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
         run: ./scripts/build-windows.ps1
       - name: Release names
         shell: pwsh
@@ -201,14 +219,66 @@ jobs:
           fi
           printf '%s' "$KEYSTORE" | base64 -d > app/android/release.jks
           printf 'storeFile=../release.jks\nstorePassword=%s\nkeyAlias=release\nkeyPassword=%s\n' "$PASSWORD" "$PASSWORD" > app/android/key.properties
+      # The optional build profile, when this repository has the secrets for
+      # one; without them this does nothing and the ordinary client is built.
+      # The WARP engine for this platform, pinned (.github/actions/warp-engine).
+      - name: WARP engine
+        uses: ./.github/actions/warp-engine
+        with:
+          platforms: android-arm64-v8a.tar.gz=android-arm64-v8a android-armeabi-v7a.tar.gz=android-armeabi-v7a android-x86_64.tar.gz=android-x86_64
+      - name: Build profile
+        uses: ./.github/actions/build-profile
+        with:
+          repository: ${{ secrets.PROFILE_MODULE_REPO }}
+          ssh-key: ${{ secrets.PROFILE_MODULE_KEY }}
+          key: ${{ secrets.PROFILE_RELAY_KEY }}
       - name: Build
+        env:
+          # The key the build profile is built with, when there is one.
+          ARMAN_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
         run: |
           v='${{ needs.test.outputs.version }}'
           mkdir -p app/android/app/libs
           flags="-s -w -X github.com/armanlife/arman-vpn-client/core/internal/version.Current=$v"
-          (cd core && gomobile bind -target=android -androidapi 24 -trimpath \
-            -ldflags "$flags" \
-            -o ../app/android/app/libs/core.aar ./mobile)
+          # The build scripts' optional local settings (scripts/build-local.sh,
+          # which the step above puts there when there is a profile). Without
+          # it the ordinary library is built, which is what this repository's
+          # sources make on their own; scripts/build-android.ps1 does the same
+          # for a local build.
+          root="$PWD"
+          local_tags=''
+          local_ldflags=''
+          local_module=''
+          local_dir=''
+          if [ -f scripts/build-local.sh ]; then . scripts/build-local.sh; fi
+          flags="$flags$local_ldflags"
+          if [ -n "$local_tags" ]; then
+            # gomobile builds from a temporary module of its own, so the
+            # workspace file cannot reach a local module the way a desktop
+            # build does: gomobile's generated package is not a workspace
+            # member. A replace, added for this build only and taken out
+            # again, links it instead.
+            (
+              cd core
+              trap 'git checkout -- go.mod go.sum' EXIT
+              go mod edit "-require=$local_module@v0.0.0" "-replace=$local_module@v0.0.0=$local_dir"
+              # gomobile runs go mod tidy, which must not look a replaced
+              # local module up on the module proxy or the checksum database.
+              export GOWORK=off GOPRIVATE="$local_module" GOFLAGS=-mod=mod
+              gomobile bind -target=android -androidapi 24 -trimpath -tags "$local_tags" \
+                -ldflags "$flags" \
+                -o ../app/android/app/libs/core.aar ./mobile
+            )
+          else
+            (cd core && gomobile bind -target=android -androidapi 24 -trimpath \
+              -ldflags "$flags" \
+              -o ../app/android/app/libs/core.aar ./mobile)
+          fi
+          # The WARP engine goes into the APK as libaether.so, which Android
+          # unpacks where the app may run it (scripts/build-android.ps1).
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            install -D -m 0755 "third_party/aether/android-$abi/aether" "app/android/app/src/main/jniLibs/$abi/libaether.so"
+          done
           cd app
           flutter pub get
           mkdir -p ../out
@@ -237,18 +307,23 @@ jobs:
         with:
           go-version-file: core/go.mod
           cache-dependency-path: core/go.sum
+      # The optional build profile, when this repository has the secrets for
+      # one; without them this does nothing and the ordinary client is built.
+      - name: Build profile
+        uses: ./.github/actions/build-profile
+        with:
+          repository: ${{ secrets.PROFILE_MODULE_REPO }}
+          ssh-key: ${{ secrets.PROFILE_MODULE_KEY }}
+          key: ${{ secrets.PROFILE_RELAY_KEY }}
       - name: Build
+        env:
+          # The key the build profile is built with, when there is one.
+          ARMAN_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
         run: bash scripts/build-linux-core.sh
-      - name: Release name
-        run: |
-          mkdir out
-          for f in dist/homa-vpn-core-linux-*.tar.gz; do
-            mv "$f" "out/homa-vpn-core-linux-${f#dist/homa-vpn-core-linux-}"
-          done
       - uses: actions/upload-artifact@v7
         with:
           name: linux
-          path: out/*
+          path: dist/arman-vpn-core-linux-*.tar.gz
           if-no-files-found: error
 
   linux-desktop:
@@ -287,16 +362,6 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq clang cmake ninja-build pkg-config libgtk-3-dev
-      # The sounds' own backend on Linux: GStreamer. An image whose
-      # packages cannot install it still builds — the app carries no
-      # sound plugin there and stays silent, everything else working.
-      - name: The sounds' GStreamer
-        run: |
-          if sudo apt-get install -y libunwind-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev; then
-            echo "the sounds' backend is in"
-          else
-            echo "ARMAN_VPN_NO_AUDIO=1" >> "$GITHUB_ENV"
-          fi
       # A real TUN, as root, for a minute (internal/tunservice/e2e_test.go):
       # this computer is CI's.
       - name: TUN end to end
@@ -317,11 +382,26 @@ jobs:
           if systemctl is-active --quiet arman-vpn-tun; then echo "the service still runs"; exit 1; fi
           test ! -e /etc/systemd/system/arman-vpn-tun.service
           test ! -e /opt/arman-vpn-tun
+      # The optional build profile, when this repository has the secrets for
+      # one; without them this does nothing and the ordinary client is built.
+      # The WARP engine for this platform, pinned (.github/actions/warp-engine).
+      - name: WARP engine
+        uses: ./.github/actions/warp-engine
+        with:
+          platforms: ${{ matrix.arch == 'amd64' && 'linux-x86_64.tar.gz=linux-amd64' || 'linux-arm64.tar.gz=linux-arm64' }}
+      - name: Build profile
+        uses: ./.github/actions/build-profile
+        with:
+          repository: ${{ secrets.PROFILE_MODULE_REPO }}
+          ssh-key: ${{ secrets.PROFILE_MODULE_KEY }}
+          key: ${{ secrets.PROFILE_RELAY_KEY }}
       - name: Build
         env:
           # The key updates are signed with: the core and the TUN service
           # take only updates it signed; without it they take none.
           ARMAN_VPN_SIGNING_KEY: ${{ secrets.FIREFOX_VPN_SIGNING_KEY }}
+          # The key the build profile is built with, when there is one.
+          ARMAN_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
         run: bash scripts/build-linux.sh
       - name: Release name
         run: |
@@ -388,11 +468,26 @@ jobs:
           if sudo launchctl print system/com.arman.firefoxvpn.tun >/dev/null 2>&1; then echo "the job is still loaded"; exit 1; fi
           test ! -e /Library/LaunchDaemons/com.arman.firefoxvpn.tun.plist
           test ! -e "/Library/Application Support/Arman VPN TUN"
+      # The optional build profile, when this repository has the secrets for
+      # one; without them this does nothing and the ordinary client is built.
+      # The WARP engine for this platform, pinned (.github/actions/warp-engine).
+      - name: WARP engine
+        uses: ./.github/actions/warp-engine
+        with:
+          platforms: macos-arm64.tar.gz=macos-arm64 macos-x86_64.tar.gz=macos-amd64
+      - name: Build profile
+        uses: ./.github/actions/build-profile
+        with:
+          repository: ${{ secrets.PROFILE_MODULE_REPO }}
+          ssh-key: ${{ secrets.PROFILE_MODULE_KEY }}
+          key: ${{ secrets.PROFILE_RELAY_KEY }}
       - name: Build
         env:
           # The key updates are signed with: the core and the TUN service
           # take only updates it signed; without it they take none.
           ARMAN_VPN_SIGNING_KEY: ${{ secrets.FIREFOX_VPN_SIGNING_KEY }}
+          # The key the build profile is built with, when there is one.
+          ARMAN_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
         run: bash scripts/build-macos.sh
       # The app's own update, end to end: the app just built, in
       # /Applications, updates itself to a test release on loopback
@@ -423,37 +518,8 @@ jobs:
           path: out/*
           if-no-files-found: error
 
-  screenshots:
-    needs: test
-    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v7
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: stable
-          cache: true
-      - name: Draw the designs
-        working-directory: app
-        run: |
-          flutter pub get
-          # The golden tests' --update-goldens run: the drawings are made,
-          # not compared, so CI's Flutter rendering the text its own shade
-          # is fine — these are the release's screenshots, drawn by the
-          # exact build that ships it. The phone homes in every design
-          # (wheel, tiles, compact, aether, zed, gazette, pixel, ios), the
-          # servers, the settings — always current, never stale.
-          GOLDENS=1 flutter test --update-goldens \
-            test/design_goldens_test.dart test/golden_home_test.dart
-      - uses: actions/upload-artifact@v7
-        with:
-          name: screenshots
-          path: app/test/goldens/*.png
-          if-no-files-found: error
-
   release:
-    needs: [test, windows, android, linux, linux-desktop, macos, screenshots]
+    needs: [test, windows, android, linux, linux-desktop, macos]
     # A platform left out by PLATFORMS is skipped, not failed: the release
     # goes on with the rest.
     if: startsWith(github.ref, 'refs/tags/v') && !failure() && !cancelled()
@@ -470,7 +536,10 @@ jobs:
         with:
           path: release
           merge-multiple: true
-      # A copy of each file with the version after the program's name.
+      # A copy of each file with the version after the program's name; and
+      # the app's files under their names before 1.0.9 (Firefox-VPN-*),
+      # which the update and the Android Download button of those versions
+      # look for.
       - name: Versioned names
         working-directory: release
         run: |
@@ -479,8 +548,10 @@ jobs:
             case "$f" in
               Homa-VPN-*)
                 rest="${f#Homa-VPN-}"
-                cp "$f" "Homa-VPN-$v-$rest" ;;
-              homa-vpn-core-*) cp "$f" "homa-vpn-core-$v-${f#homa-vpn-core-}" ;;
+                cp "$f" "Homa-VPN-$v-$rest"
+                cp "$f" "Firefox-VPN-$rest"
+                cp "$f" "Firefox-VPN-$v-$rest" ;;
+              arman-vpn-core-*) cp "$f" "arman-vpn-core-$v-${f#arman-vpn-core-}" ;;
             esac
           done
           ls
@@ -502,14 +573,15 @@ jobs:
             exit 1
           fi
           go run ./tools/sign ../release/SHA256SUMS.txt
-      # The notes are the README's download table only, linking to this
-      # release's files.
+      # The notes are the README's download table only, linking to the
+      # newest release's files (releases/latest/download), so an old
+      # release's table also fetches the newest.
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          bash scripts/release-notes.sh "$GITHUB_REF_NAME" > notes.md
+          bash scripts/release-notes.sh > notes.md
           gh release create "$GITHUB_REF_NAME" release/* \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Homa VPN ${{ needs.test.outputs.version }}" \
+            --title "Arman VPN ${{ needs.test.outputs.version }}" \
             --notes-file notes.md

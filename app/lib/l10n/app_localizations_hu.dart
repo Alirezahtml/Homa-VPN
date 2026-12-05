@@ -746,6 +746,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get noLogs => 'Még nincsenek naplósorok.';
 
   @override
+  String get logsCoreOff =>
+      'A mag nem válaszol — a naplója csak addig él, amíg az alagút áll. A munkamenet utolsó sorai láthatók.';
+
+  @override
+  String get logsShare => 'Megosztás';
+
+  @override
   String get sectionAccounts => 'Automatikus fiókváltás';
 
   @override
@@ -1006,7 +1013,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get upstreamProxyOn => 'A felsőbb szintű proxy be van kapcsolva';
 
   @override
-  String get upstreamProxyAddress => 'SOCKS5-proxy címe';
+  String get upstreamProxyAddress => 'Proxy címe';
 
   @override
   String get upstreamProxyPort => 'Port';
@@ -1086,7 +1093,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get speedInNotification => 'Sebesség megjelenítése az értesítésben';
 
   @override
-  String get liveTraffic => 'Élő forgalom';
+  String get liveTraffic => 'Aktuális sebesség';
 
   @override
   String get totalTraffic => 'Teljes forgalom';
@@ -2382,6 +2389,29 @@ class AppLocalizationsHu extends AppLocalizations {
       'Az Android az apponkénti adathasználatot a használati hozzáférés engedélye mögött tartja. A gomb által nyitott oldal a rendszeré; az app csak a számokat olvassa.';
 
   @override
+  String get usageRestrictedStepTitle =>
+      '1. lépés — a korlátozott beállítás engedélyezése';
+
+  @override
+  String get usageRestrictedStepBody =>
+      'Az Android addig elutasítja az áruházon kívülről telepített alkalmazások engedélyeit, amíg egyszer meg nem engedi őket. Nyissa meg az alkalmazás információs oldalát, koppintson a jobb felül lévő hárompontos menüre, és válassza a \"Korlátozott beállítások engedélyezése\" lehetőséget.';
+
+  @override
+  String get usageAccessStepTitle =>
+      '2. lépés — a használati hozzáférés bekapcsolása';
+
+  @override
+  String get usageAccessStepBody =>
+      'A megnyíló listában koppintson a Homa VPN-re, és kapcsolja be a kapcsolót. Amint visszatér, az oldal magától beolvassa az engedélyt.';
+
+  @override
+  String get usageOpenAppInfo => 'Alkalmazásinfó megnyitása';
+
+  @override
+  String get usageGrantReturn =>
+      'Ha a hozzáférés megvan, a lista magától megnyílik — az oldal minden visszatéréskor újra beolvassa az engedélyt.';
+
+  @override
   String get usageEmpty => 'Ebben az időszakban nincs rögzített használat.';
 
   @override
@@ -2392,6 +2422,14 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get usageMonth => 'Elmúlt 30 nap';
+
+  @override
+  String get usageTotal => 'Összes forgalom';
+
+  @override
+  String usageAppsCount(int count) {
+    return 'Appok: $count';
+  }
 
   @override
   String get playProtectTitle => 'Google Play Protect';
@@ -2974,102 +3012,104 @@ class AppLocalizationsHu extends AppLocalizations {
       'A kapcsolat visszaült a helyére — minden más ott maradt, ahogy az 1.0.65 hagyta: az öt dizájn, a radar-térkép és a stabil alagút';
 
   @override
-  String get designUr =>
-      'URnetwork';
+  String get designUr => 'URnetwork';
 
   @override
   String get designUrDesc =>
       'URnetwork arc: kerek csatlakozás gomb, helykártya és felfelé húzható élő statisztika panel';
 
   @override
-  String get urConnect =>
-      'Csatlakozás';
+  String get urConnect => 'Csatlakozás';
 
   @override
-  String get urDisconnect =>
-      'Leválasztás';
+  String get urDisconnect => 'Leválasztás';
 
   @override
-  String get urChangeLocation =>
-      'Váltás';
+  String get urChangeLocation => 'Váltás';
 
   @override
-  String get urStatsTitle =>
-      'Élő statisztika';
+  String get urStatsTitle => 'Élő statisztika';
 
   @override
-  String get urStatsHint =>
-      'Húzza fel';
+  String get urStatsHint => 'Húzza fel';
 
   @override
-  String get urSpeedUp =>
-      'Feltöltés';
+  String get urSpeedUp => 'Feltöltés';
 
   @override
-  String get urSpeedDown =>
-      'Letöltés';
+  String get urSpeedDown => 'Letöltés';
 
   @override
-  String get urSessionTime =>
-      'Kapcsolat ideje';
+  String get urSessionTime => 'Kapcsolat ideje';
 
   @override
-  String get urSessionData =>
-      'Munkamenet adatai';
+  String get urSessionData => 'Munkamenet adatai';
 
   @override
-  String get urExitLocation =>
-      'Kilépési hely';
+  String get urExitLocation => 'Kilépési hely';
 
   @override
-  String get urLastTest =>
-      'Utolsó teszt';
+  String get urLastTest => 'Utolsó teszt';
 
   @override
-  String get urNoData =>
-      'Még nincs adat';
+  String get urNoData => 'Még nincs adat';
 
   @override
-  String get urSectionGeneral =>
-      'Általános';
+  String get wn68Ur =>
+      'Az URnetwork dizájn a választóba lép: a kerek csatlakozás gomb, amelynek pontjai a tunel érkezésével összegyűlnek, a helykártya és a széles «Csatlakozás» — válaszd a Megjelenésben';
 
   @override
-  String get urSectionConnections =>
-      'Kapcsolatok';
+  String get wn68Stats =>
+      'Húzd fel a főoldal alsó szélét: élő sebességek, a munkamenet grafikonja, a kilépési hely, az IP és az utolsó teszt — semmit, amit a mag már ne mondana';
 
   @override
-  String get urSectionAppearance =>
-      'Megjelenés';
+  String get wn68Toast =>
+      'Az lebegő értesítések elhagyják a elmosást: egy nehéz effekt kevesebb minden értesítésnél, a gyenge telefonok megtartják a képkockáikat';
 
   @override
-  String get urSectionAbout =>
-      'Névjegy';
+  String get changeUi => 'UI/UX váltás';
 
+  @override
+  String get urReadyToConnect => 'Készen áll a csatlakozásra';
 
+  @override
+  String get urConnectFailed => 'Nem sikerült csatlakozni';
 
+  @override
+  String get wn69Ur =>
+      'Az URnetwork képernyő úgy, ahogy megjelenik: a lépcsős sarkú négyzet csatlakozási arc, a «Koppints a csatlakozáshoz» pulzus, a szolgáltatói rács, amíg az alagút épül, és a színmezők, amelyek a stabilizálódáskor ülnek le';
 
+  @override
+  String get wn69Stats =>
+      'A fiók az eredeti geometriáját tartja: a helysor és a Csatlakozás a peremen, alatta a élő sebességek, a munkamenet számai, a kilépés és az utolsó teszt';
 
+  @override
+  String get urSectionGeneral => 'Általános';
 
+  @override
+  String get urSectionConnections => 'Kapcsolatok';
+
+  @override
+  String get urSectionAppearance => 'Megjelenés';
+
+  @override
+  String get urSectionAbout => 'Névjegy';
 
   @override
   String get urBatterySaverNote =>
       'Kapcsolódás közben lecsendesíti a kezdőlap mozgását.';
 
   @override
-  String get urUsageTitle =>
-      'Munkamenet használata';
+  String get urUsageTitle => 'Munkamenet használata';
 
   @override
-  String get urUsageTotal =>
-      'Összesen';
+  String get urUsageTotal => 'Összesen';
 
   @override
-  String get urWhatsNew =>
-      'Újdonságok';
+  String get urWhatsNew => 'Újdonságok';
 
   @override
-  String get urAboutUpdates =>
-      'Alkalmazás és frissítések';
+  String get urAboutUpdates => 'Alkalmazás és frissítések';
 
   @override
   String get wn70UrNav =>
@@ -3080,28 +3120,23 @@ class AppLocalizationsHu extends AppLocalizations {
       'Az URnetwork beállítási képernyője: szakaszok és kártyák, a nyelv, a navigációs stílus és a munkamenet használatának sávja a fiókban';
 
   @override
-  String get urQuickTitle =>
-      'Gyors beállítások';
+  String get urQuickTitle => 'Gyors beállítások';
 
   @override
-  String get urShare =>
-      'Hotspot megosztás';
+  String get urShare => 'Hotspot megosztás';
 
   @override
   String get urShareDesc =>
       'Tedd átjáróvá ezt a telefont: a hotspotjára kapcsolódó eszközök rajta keresztül használhatják a VPN-t. Kapcsold be a hotspotot, csatlakoztasd a másik eszközt, majd állítsd a proxyját a lenti címre.';
 
   @override
-  String get urShareProxy =>
-      'Proxy cím';
+  String get urShareProxy => 'Proxy cím';
 
   @override
-  String get urShareCopied =>
-      'Másolva';
+  String get urShareCopied => 'Másolva';
 
   @override
-  String get urShareOpenHotspot =>
-      'Hotspot beállítások megnyitása';
+  String get urShareOpenHotspot => 'Hotspot beállítások megnyitása';
 
   @override
   String get urShareOn =>
@@ -3113,7 +3148,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get urShareSteps =>
-  String get urShareFailed => 'A megosztást nem sikerült beállítani — a mag nem válaszolt. Csatlakoztassa a VPN-t, és próbálja újra.';
       '1. Kapcsold be a telefon hotspotját\n2. Csatlakoztasd a másik eszközt a hotspotra\n3. Azon az eszközön nyisd meg a Wi-Fi hálózat proxyját, és válaszd a Manuálist\n4. A fenti címet add meg szerverként — ugyanez a cím SOCKS5-re is válaszol';
 
   @override
@@ -3139,6 +3173,10 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get wn72Sheet =>
       'A fekete sáv eltűnt a felhúzható fiók és az alsó sáv közül: a fiók most a sávhoz ér, és a hely kártya egészben marad a helyén, nem bújik el a széle mögé.';
+
+  @override
+  String get wn72Settings =>
+      'A beállítások oldala most mindent hordoz: a védelem sorait (a kill kapcsolót és a rendszer always-on módját), a telefon indításakori csatlakozást és az automatikus telepítést, a sebesség egységét, az üresjárati lekapcsolást és az adatlimitet, a diagnosztikát, a hálózati és kikerülő szakaszokat, az alkalmazásonkénti használatot és az akkumulátor-útmutatót.';
 
   @override
   String get wn73Appearance =>
@@ -3167,11 +3205,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get urSplitStarter => '0 osztott alkalmazás';
 
   @override
-  String urSplitRulesCount(int count) {
+  String urSplitRulesCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '{count} osztási szabály',
+      other: '$count osztási szabály',
       one: '1 osztási szabály',
     );
     return '$_temp0';
@@ -3211,16 +3249,15 @@ class AppLocalizationsHu extends AppLocalizations {
   String get urDnsBlocker => 'Hirdetés- és követésszűrő';
 
   @override
-  String get urDnsBlockerNote => 'Minden nevet a tiltólistával ellenőriz, bármely DNS-választás mellett.';
+  String get urDnsBlockerNote =>
+      'Minden nevet a tiltólistával ellenőriz, bármely DNS-választás mellett.';
 
   @override
-  String get wn74 => 'A fiók az eredeti statisztikaszakaszait hozza: a transportsáv és a címcsoportok az élő grafikon alatt, az osztott alkalmazások sora, a helyi forgalom kártyája, és a saját oldalával járó egyéni DNS-kártya — előbeállítások, kézi lista és hirdetésszűrő.';
+  String get wn74 =>
+      'A fiók az eredeti statisztikaszakaszait hozza: a transportsáv és a címcsoportok az élő grafikon alatt, az osztott alkalmazások sora, a helyi forgalom kártyája, és a saját oldalával járó egyéni DNS-kártya — előbeállítások, kézi lista és hirdetésszűrő.';
 
   @override
   String get urNotConnectedMap => 'Nincs kapcsolat';
-
-
-
 
   @override
   String get urProfile => 'Fiók';
@@ -3232,150 +3269,198 @@ class AppLocalizationsHu extends AppLocalizations {
   String get urUsageAvailable => 'Elérhető';
 
   @override
-  String get wn75 => 'Az ur dizájn most az app sajátja: a lebegő üvegkapszula viszi alapból a navigációt, a beállításokban mellette a csúszó kapszula és a klasszikus sáv; a gömb arra az országra fordul, ahol az alagút áll; a fiók a használati sávjával jelenik meg a fiókban; és minden kártya szövege egészben olvasható, többé nincs szóvágás.';
+  String get wn75 =>
+      'Az ur dizájn most az app sajátja: a lebegő üvegkapszula viszi alapból a navigációt, a beállításokban mellette a csúszó kapszula és a klasszikus sáv; a gömb arra az országra fordul, ahol az alagút áll; a fiók a használati sávjával jelenik meg a fiókban; és minden kártya szövege egészben olvasható, többé nincs szóvágás.';
+
   @override
-  String get wn76Mark => 'Az alkalmazás új jele: a pixelgömb — a világ a négyszögrácson, ahogy az ur dizájn rajzolja, egy kék pixellel ott, ahol az alagút áll — a launcher ikonján, az asztali ikonokon és a Névjegy oldalon.';
+  String get wn76Mark =>
+      'Az alkalmazás új jele: a pixelgömb — a világ a négyszögrácson, ahogy az ur dizájn rajzolja, egy kék pixellel ott, ahol az alagút áll — a launcher ikonján, az asztali ikonokon és a Névjegy oldalon.';
+
   @override
-  String get wn76Nav => 'A navigáció visszatér a klasszikus sávra, tisztábban mint korábban: a sáv felső élének alatt vékony rózsaszín sáv csúszik a választott fülre. A lebegő kinézetek eltűntek, a beállítások sorukkal együtt.';
+  String get wn76Nav =>
+      'A navigáció visszatér a klasszikus sávra, tisztábban mint korábban: a sáv felső élének alatt vékony rózsaszín sáv csúszik a választott fülre. A lebegő kinézetek eltűntek, a beállítások sorukkal együtt.';
+
   @override
-  String get wn76Button => 'A csatlakozás gombja megtartja alakját és részleteket kap: egy fénysugár a kitöltés felső szélén, puha ragyogás alatta, sima átmenet az állapotok közt, és élő zöld pont a szó mellett, amíg az alagút áll.';
+  String get wn76Button =>
+      'A csatlakozás gombja megtartja alakját és részleteket kap: egy fénysugár a kitöltés felső szélén, puha ragyogás alatta, sima átmenet az állapotok közt, és élő zöld pont a szó mellett, amíg az alagút áll.';
+
   @override
-  String get wn77Mark => 'Visszatért az app saját ikonja: a szójel a hajnali csempéjén, ahol egy kiadásig a pixelgömb állt — a launcherben, az asztali ikonokon és a dokumentációban.';
+  String get wn77Mark =>
+      'Visszatért az app saját ikonja: a szójel a hajnali csempéjén, ahol egy kiadásig a pixelgömb állt — a launcherben, az asztali ikonokon és a dokumentációban.';
+
   @override
-  String get wn77Notes => 'Az app jegyzetei megint jegyzetként olvasnak: a jel a saját csendes korongjában, a szavak az app saját betűjén középen, és az alatta lévő oldalról sem aláhúzás, sem idegen betű nem szivárog át.';
+  String get wn77Notes =>
+      'Az app jegyzetei megint jegyzetként olvasnak: a jel a saját csendes korongjában, a szavak az app saját betűjén középen, és az alatta lévő oldalról sem aláhúzás, sem idegen betű nem szivárog át.';
+
   @override
-  String get wn77Button => 'A kapcsolás gombja abban a pillanatban válaszol, amikor az alagút áll: nem vár többé a megerősítő teszt mögött. Az elakadva visszatérő út továbbra is azt mondja: csatlakozás.';
+  String get wn77Button =>
+      'A kapcsolás gombja abban a pillanatban válaszol, amikor az alagút áll: nem vár többé a megerősítő teszt mögött. Az elakadva visszatérő út továbbra is azt mondja: csatlakozás.';
+
   @override
-  String get wn77Globe => 'A gömb most az alagút országára viszi kameráját: a kicsi mélyre közelít, a széles a helyén marad, és kikapcsoláskor a kamera kihátrál.';
+  String get wn77Globe =>
+      'A gömb most az alagút országára viszi kameráját: a kicsi mélyre közelít, a széles a helyén marad, és kikapcsoláskor a kamera kihátrál.';
+
   @override
-  String get wn77Bar => 'A klasszikus sáv fénye a kiválasztott fülre úszik: puha fény csúszik az ikon mögé, és az ikon saját fényébe emelkedik.';
+  String get wn77Bar =>
+      'A klasszikus sáv fénye a kiválasztott fülre úszik: puha fény csúszik az ikon mögé, és az ikon saját fényébe emelkedik.';
+
   @override
-  String get wn78Globe => 'A földgömb megint önmaga: az egész gömb, az alagút országa a gyűrűs pöttye alatt — elment a mély nagyítás, ami térképpé lapította.';
+  String get wn78Globe =>
+      'A földgömb megint önmaga: az egész gömb, az alagút országa a gyűrűs pöttye alatt — elment a mély nagyítás, ami térképpé lapította.';
+
   @override
-  String get wn78Sections => 'A kezdőlap fiók minden szekciója saját járásával érkezik: minden kártya egy ütemmel a felette lévő után ül a helyére.';
+  String get wn78Sections =>
+      'A kezdőlap fiók minden szekciója saját járásával érkezik: minden kártya egy ütemmel a felette lévő után ül a helyére.';
+
   @override
-  String get wn78Servers => 'A szerverek oldal a dizájn saját kártyáit viseli: majdnem fekete csempék szőrszál éllel, a kiválasztott ország rózsaszín gyűrűben, a két automatikus választás tiszta vektorjelekkel.';
+  String get wn78Servers =>
+      'A szerverek oldal a dizájn saját kártyáit viseli: majdnem fekete csempék szőrszál éllel, a kiválasztott ország rózsaszín gyűrűben, a két automatikus választás tiszta vektorjelekkel.';
+
   @override
-  String get wn78Notes => 'A lebegő értesítések két újabb, önmagát rajzoló jelet kaptak: a frissítés egymást kergető nyilai és a mentés tálcáján landoló nyíl.';
+  String get wn78Notes =>
+      'A lebegő értesítések két újabb, önmagát rajzoló jelet kaptak: a frissítés egymást kergető nyilai és a mentés tálcáján landoló nyíl.';
+
   @override
-  String get wn78Nav => 'A sáv fénye lélegzik: a kiválasztott hely halója kiemelkedik és leül, az ikon a vonalát a kitöltésére bízza, a rózsaszín szál puha rugón csúszik.';
+  String get wn78Nav =>
+      'A sáv fénye lélegzik: a kiválasztott hely halója kiemelkedik és leül, az ikon a vonalát a kitöltésére bízza, a rózsaszín szál puha rugón csúszik.';
+
   @override
   String get urWifiGuard => 'Wi-Fi őrszem';
+
   @override
-  String get urWifiGuardDesc => 'Az alagút a telefon saját hálózatait követi: ott kapcsolódik magától, ahol ön engedi, és kihúzza magát a megbízható hálózatokon.';
+  String get urWifiGuardDesc =>
+      'Az alagút a telefon saját hálózatait követi: ott kapcsolódik magától, ahol ön engedi, és kihúzza magát a megbízható hálózatokon.';
+
   @override
   String get urWifiGuardNow => 'A mostani hálózat';
+
   @override
   String get urWifiGuardNetCell => 'Mobiladat';
+
   @override
   String get urWifiGuardHidden => 'A nevet a rendszer elrejti';
+
   @override
   String get urWifiGuardTunnelOn => 'Alagút bekapcsolva';
+
   @override
   String get urWifiGuardTunnelOff => 'Alagút kikapcsolva';
+
   @override
   String get urWifiGuardWillConnect => 'Az őrszem itt magától csatlakozik.';
+
   @override
   String get urWifiGuardOn => 'Az alagút itt áll.';
+
   @override
   String get urWifiGuardLeaving => 'Az őrszem itt lekapcsolja az alagutat.';
+
   @override
   String get urWifiGuardStaysOff => 'Az alagút távol marad ettől a hálózattól.';
+
   @override
   String get urWifiGuardIdle => 'Itt egyetlen szabály sem kér semmit.';
+
   @override
   String get urWifiGuardRules => 'Szabályok';
+
   @override
   String get urWifiRuleWifi => 'Csatlakozás Wi-Fi-n';
+
   @override
-  String get urWifiRuleWifiHint => 'Amikor a telefon megbízhatatlannak jelölt Wi-Fi-re lép, az alagút magától áll fel.';
+  String get urWifiRuleWifiHint =>
+      'Amikor a telefon megbízhatatlannak jelölt Wi-Fi-re lép, az alagút magától áll fel.';
+
   @override
   String get urWifiRuleCell => 'Csatlakozás mobiladaton';
+
   @override
-  String get urWifiRuleCellHint => 'Amikor a telefon mobiladatra esik vissza, az alagút magától áll fel.';
+  String get urWifiRuleCellHint =>
+      'Amikor a telefon mobiladatra esik vissza, az alagút magától áll fel.';
+
   @override
   String get urWifiRuleLeave => 'Kihúzódás a megbízható hálózatokon';
+
   @override
-  String get urWifiRuleLeaveHint => 'A lent megbízhatónak jelölt hálózaton az alagút kihúzza magát — az otthon otthon.';
+  String get urWifiRuleLeaveHint =>
+      'A lent megbízhatónak jelölt hálózaton az alagút kihúzza magát — az otthon otthon.';
+
   @override
   String get urWifiGuardTrusted => 'Megbízható hálózatok';
+
   @override
-  String get urWifiGuardTrustedEmpty => 'Még semmi sem megbízható. Lépjen rá a megbízható Wi-Fi-re, és itt jelölje meg.';
+  String get urWifiGuardTrustedEmpty =>
+      'Még semmi sem megbízható. Lépjen rá a megbízható Wi-Fi-re, és itt jelölje meg.';
+
   @override
   String get urWifiGuardAdd => 'Ez a hálózat megbízható';
+
   @override
-  String get urWifiGuardLocation => 'Az Android addig elrejti a hálózat nevét, amíg a helymeghatározás engedélye nincs — az őrszemnek az kell, hogy megkülönböztesse a hálózatokat. A pozíciót sosem olvassa.';
+  String get urWifiGuardLocation =>
+      'Az Android addig elrejti a hálózat nevét, amíg a helymeghatározás engedélye nincs — az őrszemnek az kell, hogy megkülönböztesse a hálózatokat. A pozíciót sosem olvassa.';
+
   @override
   String get urWifiGuardAllow => 'Hely engedélyezése';
-  String get urWifiGuardLocationOff => 'Az engedély megvan, de a rendszer helymeghatározás-szolgáltatásai kikapcsoltak — az Android addig elrejti a Wi-Fi nevét, amíg be nem kapcsolják. Kapcsolja be a helymeghatározást, majd térjen vissza.';
-  String get urWifiGuardOpenLocation => 'Helymeghatározás beállításainak megnyitása';
-  @override
-  String get urWifiGuardNote => 'Az őrszem addig hallgat, amíg az él: az alagúttal mindig ébren van, alagút nélkül pedig addig válaszol, amíg az alkalmazás nyitva vagy a legutóbbiakban marad. A következő megnyitás az aktuális hálózatra írja a szabályokat. Az alkalmazás saját kézi kikapcsolása fél órára lecsendesíti a csatlakozási szabályokat ugyanazon a hálózaton.';
-  @override
-  String get wn79Guard => 'Wi-Fi őrszem: az alagút a telefon saját hálózatait követi — a meg nem jelölt Wi-Fi-n magától csatlakozik, mobiladaton kérésre áll fel, a megbízható hálózatokon kihúzza magát.';
-  @override
-  String get wn79Nav => 'A sáv vágtat: a kijelölés szőre üstökként indul el üléséből — útközben nyúló rózsaszín szalag, amely sima szőrként ér földet — a nyitó fülke az alagút saját pontját hordja (zöld, míg az ülés tart, borostyán, míg úton van), és az oldalak most onnan jönnek, amerre az ujj választott.';
-  @override
-  String get wn80Charts => 'A munkamenet grafikonjai újra mozognak: a küldés-fogadás ablaka és a közvetlen forgalom saját grafikonja most a másodpercekkel lépked, holott az első képkockánál álltak meg.';
-  @override
-  String get wn80Home => 'A kezdőlap könnyebben olvasható és simábban mozog: az állapotjelző pont lélegzik, amíg a kapcsolat készül, az élő sebességek csúsznak a jeleik között, a kvóta sávja a helyére lép, a grafikonok halványuló kitöltést és világos szélt hordanak, és minden oldal egyetlen lágy mozdulattal nyílik.';,
-  @override
-  String get logsCoreOff => 'A mag nem válaszol — a naplója csak addig él, amíg az alagút áll. A munkamenet utolsó sorai láthatók.';
-  @override
-  String get logsShare => 'Megosztás';
-  @override
-  String get usageTotal => 'Összes forgalom';
-  @override
-  String usageAppsCount(int count) {
-    return 'Appok: $count';
-  }
-  @override
-  String get wn81Fixes => 'Az akkumulátor-útmutató és az alkalmazásonkénti használat már hallja a visszatérést: add meg az engedélyt, jöjj vissza, és az oldal azonnal szól — újranyitás nélkül. A napló oldala kimondja, ha a mag távol van, üres doboz helyett, őrzi a munkamenet utolsó sorait, és a telefonról egészben megosztható.';
-  @override
-  String get wn81Nav => 'A sáv leszállási szikrát kap: amikor a választás üstököse a kiválasztott üléshez ér, egy kis gyűrű sugarával együtt kinyílik és elhalványul. És a jobbról balra író nyelveken az üstökös most valóban az alá az ülés alá száll, amit az ujj választott — a haj és a fény ott nem értett egyet.';
-  @override
-  String get wn81About => 'A Névjegy oldal magára ölti saját szobáját: a logó a téma színű gyűrűben lélegzik, a név a kijelző hangján olvas, a verzió chiként ül, és a Play Protect jegyzete saját pajzsa mögött áll.';
-  @override
-  String get wn81Font => 'A szavak új hangot öltenek: a Rubik kerek arca a latin nyelveket és az oroszt viszi, a Lalezar — a plakát hangja — a perzsa és arab címeket. Minden nyelv továbbra is egészben olvas az app által hordozott arcban.';
-  String get wn82Fixes => 'A használat oldala most már a rendszer saját listájában áll: a manifest deklarálja a használat-hozzáférési engedélyt, így az app megjelenik a „Hozzáférés a használati adatokhoz” listában, és a kapcsolót végre be lehet kapcsolni. A hotspot-megosztás és a Wi-Fi őre kivételszövegek helyett szavakkal beszél, és az őrző megnyitja a helyszolgáltatások ajtaját, ha a Wi-Fi név mögöttük rejtőzik.';
-  String get wn82Improved => 'A névjegy oldal a készítő saját elrendezését viseli: a jelvény a fehér táblán — a glória gyűrűje eltűnt —, a név, a verziócsipka és a jegyzet egy tiszta oszlopban. A navigáció most lebeg: dokk a képernyő alja felett, a választott ülés az app saját színátmenetének gyűrűjét viseli.';
-  String get wn82Added => 'A világos mód minden oldalra elér: az ur dizájn napja az éjszakája papíron újraolvasva — fehér kártyák halvány alapon, ugyanaz a rózsaszín és kék annyira mélyítve, hogy olvasható maradjon. A téma beállításainak Világos választása most azt teszi, amit mond.';
 
   @override
-  String get wn72Settings =>
-      'A beállítások oldala most mindent hordoz: a védelem sorait (a kill kapcsolót és a rendszer always-on módját), a telefon indításakori csatlakozást és az automatikus telepítést, a sebesség egységét, az üresjárati lekapcsolást és az adatlimitet, a diagnosztikát, a hálózati és kikerülő szakaszokat, az alkalmazásonkénti használatot és az akkumulátor-útmutatót.';
+  String get urWifiGuardNote =>
+      'Az őrszem addig hallgat, amíg az él: az alagúttal mindig ébren van, alagút nélkül pedig addig válaszol, amíg az alkalmazás nyitva vagy a legutóbbiakban marad. A következő megnyitás az aktuális hálózatra írja a szabályokat. Az alkalmazás saját kézi kikapcsolása fél órára lecsendesíti a csatlakozási szabályokat ugyanazon a hálózaton.';
 
   @override
-  String get changeUi =>
-      'UI/UX váltás';
+  String get wn79Guard =>
+      'Wi-Fi őrszem: az alagút a telefon saját hálózatait követi — a meg nem jelölt Wi-Fi-n magától csatlakozik, mobiladaton kérésre áll fel, a megbízható hálózatokon kihúzza magát.';
 
   @override
-  String get wn68Toast =>
-      'Az lebegő értesítések elhagyják a elmosást: egy nehéz effekt kevesebb minden értesítésnél, a gyenge telefonok megtartják a képkockáikat';
+  String get wn79Nav =>
+      'A sáv vágtat: a kijelölés szőre üstökként indul el üléséből — útközben nyúló rózsaszín szalag, amely sima szőrként ér földet — a nyitó fülke az alagút saját pontját hordja (zöld, míg az ülés tart, borostyán, míg úton van), és az oldalak most onnan jönnek, amerre az ujj választott.';
 
   @override
-  String get urReadyToConnect =>
-      'Készen áll a csatlakozásra';
+  String get wn80Charts =>
+      'A munkamenet grafikonjai újra mozognak: a küldés-fogadás ablaka és a közvetlen forgalom saját grafikonja most a másodpercekkel lépked, holott az első képkockánál álltak meg.';
 
   @override
-  String get urConnectFailed =>
-      'Nem sikerült csatlakozni';
+  String get wn80Home =>
+      'A kezdőlap könnyebben olvasható és simábban mozog: az állapotjelző pont lélegzik, amíg a kapcsolat készül, az élő sebességek csúsznak a jeleik között, a kvóta sávja a helyére lép, a grafikonok halványuló kitöltést és világos szélt hordanak, és minden oldal egyetlen lágy mozdulattal nyílik.';
 
   @override
-  String get wn69Ur =>
-      'Az URnetwork képernyő úgy, ahogy megjelenik: a lépcsős sarkú négyzet csatlakozási arc, a «Koppints a csatlakozáshoz» pulzus, a szolgáltatói rács, amíg az alagút épül, és a színmezők, amelyek a stabilizálódáskor ülnek le';
+  String get wn81Fixes =>
+      'Az akkumulátor-útmutató és az alkalmazásonkénti használat már hallja a visszatérést: add meg az engedélyt, jöjj vissza, és az oldal azonnal szól — újranyitás nélkül. A napló oldala kimondja, ha a mag távol van, üres doboz helyett, őrzi a munkamenet utolsó sorait, és a telefonról egészben megosztható.';
 
   @override
-  String get wn69Stats =>
-      'A fiók az eredeti geometriáját tartja: a helysor és a Csatlakozás a peremen, alatta a élő sebességek, a munkamenet számai, a kilépés és az utolsó teszt';
+  String get wn81Nav =>
+      'A sáv leszállási szikrát kap: amikor a választás üstököse a kiválasztott üléshez ér, egy kis gyűrű sugarával együtt kinyílik és elhalványul. És a jobbról balra író nyelveken az üstökös most valóban az alá az ülés alá száll, amit az ujj választott — a haj és a fény ott nem értett egyet.';
 
   @override
-  String get wn68Stats =>
-      'Húzd fel a főoldal alsó szélét: élő sebességek, a munkamenet grafikonja, a kilépési hely, az IP és az utolsó teszt — semmit, amit a mag már ne mondana';
+  String get wn81About =>
+      'A Névjegy oldal magára ölti saját szobáját: a logó a téma színű gyűrűben lélegzik, a név a kijelző hangján olvas, a verzió chiként ül, és a Play Protect jegyzete saját pajzsa mögött áll.';
 
   @override
-  String get wn68Ur =>
-      'Az URnetwork dizájn a választóba lép: a kerek csatlakozás gomb, amelynek pontjai a tunel érkezésével összegyűlnek, a helykártya és a széles «Csatlakozás» — válaszd a Megjelenésben';
+  String get wn81Font =>
+      'A szavak új hangot öltenek: a Rubik kerek arca a latin nyelveket és az oroszt viszi, a Lalezar — a plakát hangja — a perzsa és arab címeket. Minden nyelv továbbra is egészben olvas az app által hordozott arcban.';
+
+  @override
+  String get urShareFailed =>
+      'A megosztást nem sikerült beállítani — a mag nem válaszolt. Csatlakoztassa a VPN-t, és próbálja újra.';
+
+  @override
+  String get urWifiGuardLocationOff =>
+      'Az engedély megvan, de a rendszer helymeghatározás-szolgáltatásai kikapcsoltak — az Android addig elrejti a Wi-Fi nevét, amíg be nem kapcsolják. Kapcsolja be a helymeghatározást, majd térjen vissza.';
+
+  @override
+  String get urWifiGuardOpenLocation =>
+      'Helymeghatározás beállításainak megnyitása';
+
+  @override
+  String get wn82Fixes =>
+      'A használat oldala most már a rendszer saját listájában áll: a manifest deklarálja a használat-hozzáférési engedélyt, így az app megjelenik a „Hozzáférés a használati adatokhoz” listában, és a kapcsolót végre be lehet kapcsolni. A hotspot-megosztás és a Wi-Fi őre kivételszövegek helyett szavakkal beszél, és az őrző megnyitja a helyszolgáltatások ajtaját, ha a Wi-Fi név mögöttük rejtőzik. A használat oldala most lépésről lépésre vezeti az engedélyt — az áruházon kívülről telepített alkalmazások Android korlátozott beállítások fala megkapta saját kétlépéses útmutatóját, és a rendszer ajtajai egy koppintásnyira állnak. A Wi-Fi Őrség jegyzetei a kártya teljes szélességében olvashatók egy szorított oszlop helyett, a sáv gyűrűje a lapok közt utazik, a főképernyő lapja tőle egy lélegzetnyit tart, és a Névjegy oldala minden dologra egy-egy nyugodt kártyát ölt.';
+
+  @override
+  String get wn82Improved =>
+      'A névjegy oldal a készítő saját elrendezését viseli: a jelvény a fehér táblán — a glória gyűrűje eltűnt —, a név, a verziócsipka és a jegyzet egy tiszta oszlopban. A navigáció most lebeg: dokk a képernyő alja felett, a választott ülés az app saját színátmenetének gyűrűjét viseli.';
+
+  @override
+  String get wn82Added =>
+      'A világos mód minden oldalra elér: az ur dizájn napja az éjszakája papíron újraolvasva — fehér kártyák halvány alapon, ugyanaz a rózsaszín és kék annyira mélyítve, hogy olvasható maradjon. A téma beállításainak Világos választása most azt teszi, amit mond.';
 
   @override
   String get urShareHint => 'Add át az alagutat a hotspotod eszközeinek';
@@ -3401,4 +3486,275 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get urShareSend => 'Cím megosztása';
+
+  @override
+  String get accountsGuideUnlimited =>
+      'A Firefox-fiókok jelenleg korlátlan adatmennyiséget kapnak.';
+
+  @override
+  String get delayFromLastTest => 'Az előző mérésből';
+
+  @override
+  String get signInDns =>
+      'A DNS nem válaszolt. Kapcsolja be a rendszer-DNS-t a beállításokban, vagy állítsa vissza a beállításokat.';
+
+  @override
+  String get settingsNoMatch => 'Nincs találat';
+
+  @override
+  String get noLocationAnswered =>
+      'A szerverek le vannak tiltva ezen az interneten. Nyomja meg a csatlakozás gombot a kezdőlapon; az alkalmazás magától utat talál a tiltás megkerülésére. Utána teszteljen újra.';
+
+  @override
+  String get dataUsage => 'Adathasználat';
+
+  @override
+  String get usageYesterday => 'Tegnap';
+
+  @override
+  String get usageNone => 'Még nincs adathasználat.';
+
+  @override
+  String get usageDown => 'Letöltés';
+
+  @override
+  String get usageUp => 'Feltöltés';
+
+  @override
+  String get usageVpn => 'VPN-forgalom';
+
+  @override
+  String get usageDirect => 'Közvetlen forgalom';
+
+  @override
+  String get usageReset => 'Adathasználat nullázása';
+
+  @override
+  String get usageResetTitle => 'Adathasználat nullázása';
+
+  @override
+  String get usageResetBody =>
+      'Az összes nap használati adatai törlődnek, és ez nem vonható vissza.';
+
+  @override
+  String get usageResetConfirm => 'Nullázás';
+
+  @override
+  String get usageAll => 'Mind';
+
+  @override
+  String usagePage(int page, int pages) {
+    return '$page. oldal / $pages';
+  }
+
+  @override
+  String get usageNewer => 'Újabb napok';
+
+  @override
+  String get usageOlder => 'Régebbi napok';
+
+  @override
+  String delayProgress(int done, int total) {
+    return '$done/$total tesztelve';
+  }
+
+  @override
+  String get stopDelayTest => 'Leállítás';
+
+  @override
+  String get showAppModeSwitch => 'Gyors VPN-módváltás';
+
+  @override
+  String get autostartShowsWindow => 'Az alkalmazás ablakának megjelenítése';
+
+  @override
+  String get monthlyData => 'Adat';
+
+  @override
+  String get appClipboardImport => 'Importálás a vágólapról';
+
+  @override
+  String get appClipboardExport => 'Exportálás a vágólapra';
+
+  @override
+  String get appClipboardUnavailable => 'Nem sikerült elérni a vágólapot.';
+
+  @override
+  String get appClipboardNoMatches =>
+      'Egyetlen telepített alkalmazás sem egyezik a vágólapon lévő csomagnevekkel.';
+
+  @override
+  String get appClipboardMerge => 'Egyesítés';
+
+  @override
+  String get appClipboardReplace => 'Csere';
+
+  @override
+  String appClipboardImportPrompt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count telepített alkalmazás egyezik. Hozzáadja őket a jelenlegi kijelöléshez, vagy lecseréli a kijelölést?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alkalmazás importálva.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count csomagnév másolva.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modeAllApps => 'Minden alkalmazás';
+
+  @override
+  String get modeAllAppsHint => 'Minden alkalmazás a VPN-en megy';
+
+  @override
+  String get modeSelectedApps => 'Kiválasztott alkalmazások';
+
+  @override
+  String get modeSelectedAppsHint => 'Csak a kiválasztott alkalmazások';
+
+  @override
+  String selectedAppsCount(String count) {
+    return 'Kiválasztott alkalmazások  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn => 'A telefon teljes forgalma a VPN-en megy.';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint =>
+      'Ha a hálózata blokkolja a Mozillát, a kapcsolat a Cloudflare WARP-ján keresztül megy.';
+
+  @override
+  String get warpUnavailable => 'Ez a verzió nem tartalmazza a WARP-ot.';
+
+  @override
+  String get warpServer => 'WARP-szerver';
+
+  @override
+  String get warpSitesSee => 'Amit az oldalak látnak';
+
+  @override
+  String get warpLog => 'WARP-napló';
+
+  @override
+  String get warpHelped => 'WARP-on keresztül csatlakozva';
+
+  @override
+  String get warpNetwork => 'Az Ön hálózata';
+
+  @override
+  String get warpTest => 'WARP tesztelése';
+
+  @override
+  String get warpTesting => 'Tesztelés…';
+
+  @override
+  String get warpTestFailed => 'Nem működött';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'A WARP saját kijárata';
+
+  @override
+  String get warpLogCopy => 'Napló másolása';
+
+  @override
+  String get warpLogClear => 'Napló törlése';
+
+  @override
+  String get warpPath => 'A kapcsolat útja';
+
+  @override
+  String get warpOnlyWarnTitle => 'Csak WARP legyen?';
+
+  @override
+  String get warpOnlyWarn =>
+      'A Mozilla nem lesz használatban, és minden kapcsolat WARP-on át megy. Biztos?';
+
+  @override
+  String get warpOnlyConfirm => 'Bekapcsolás';
+
+  @override
+  String get failWarp => 'A WARP utat keres a csatlakozáshoz. Kérjük, várjon.';
+
+  @override
+  String get upstreamProxyTest => 'Teszt';
+
+  @override
+  String get upstreamProxyWorks => 'A proxy működik';
+
+  @override
+  String get upstreamProxyNoAnswer =>
+      'Ezen a proxyn át nem jött válasz. Ellenőrizze a címet, a portot és a belépési adatokat.';
+
+  @override
+  String get warpMode => 'WARP mód';
+
+  @override
+  String get warpModeAuto => 'Automatikus';
+
+  @override
+  String get warpModeAutoHint =>
+      'Először közvetlenül a Mozillához csatlakozik, ha az nem sikerül, WARP-on át.';
+
+  @override
+  String get warpModeAlways => 'Mindig WARP-on át';
+
+  @override
+  String get warpModeAlwaysHint =>
+      'A Mozillához vezető kapcsolat mindig WARP-on át megy.';
+
+  @override
+  String get warpModeOnly => 'Csak WARP';
+
+  @override
+  String get warpModeOnlyHint =>
+      'A Mozilla kimarad, és minden WARP-on át megy.';
+
+  @override
+  String get warpModeOff => 'Ki';
+
+  @override
+  String get warpModeOffHint => 'A WARP nincs használatban.';
+
+  @override
+  String get failWarpGaveUp => 'A WARP nem tudott csatlakozni. Próbálja újra.';
+
+  @override
+  String get resetSettings => 'Beállítások visszaállítása';
+
+  @override
+  String get resetSettingsText =>
+      'Biztosan vissza szeretne térni az alapértelmezett beállításokhoz?';
+
+  @override
+  String get reset => 'Visszaállítás';
+
+  @override
+  String get resetSettingsDone => 'A beállítások visszaálltak';
 }
