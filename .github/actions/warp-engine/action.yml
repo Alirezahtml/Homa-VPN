@@ -1,10 +1,11 @@
 # Puts the WARP engine (core/internal/warp) where the build scripts look for
 # it: third_party/aether/<dir>/aether (aether.exe on Windows). The engine is
 # Aether built without Tor, Psiphon or the pluggable transports by the
-# homa-build workflow of homa-org/Aether, from the release named below.
-# Every archive is checked against the SHA-256 pinned here, so a release
-# that changed fails the build instead of shipping something else. A new
-# engine: a new tag there, then RELEASE and the checksums here.
+# build workflow of arman-org/Aether, from the public release named below
+# (the same pinned archives upstream ships; the checksums match). Every
+# archive is checked against the SHA-256 pinned here, so a release that
+# changed fails the build instead of shipping something else. A new engine:
+# a new tag there, then RELEASE and the checksums here.
 name: WARP engine
 description: Downloads the pinned WARP engine for the given platforms.
 
@@ -22,7 +23,7 @@ runs:
     - shell: bash
       env:
         PLATFORMS: ${{ inputs.platforms }}
-        RELEASE: https://github.com/homa-org/Aether/releases/download/homa-v2.4.0-1
+        RELEASE: https://github.com/arman-org/Aether/releases/download/arman-v2.4.0-1
       run: |
         set -euo pipefail
         pinned() {
