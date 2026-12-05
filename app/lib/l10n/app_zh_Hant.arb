@@ -1099,5 +1099,8 @@
   "pubImportHint": "每行一個連結：ss://… vmess://… vless://… trojan://…",
   "pubSubscriptionUrl": "https://example.com/subscription",
   "pubDeleteServer": "刪除此伺服器",
-  "pubDown": "無法連線"
+  "pubDown": "無法連線",
+
+  "xrayTitle": "X-ray",
+  "xrayEntryHint": "公共連線的專屬頁面：預設來源已就緒——新增你自己的訂閱或連結，測試伺服器，選擇最快的。"
 }

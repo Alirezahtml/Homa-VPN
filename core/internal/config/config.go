@@ -120,6 +120,13 @@ type Public struct {
 	States []pubengine.Subscription `json:"states,omitempty"`
 }
 
+// The public engine's default subscription: the community source the app
+// seeds the public half with the first time it runs empty — a standard
+// V2Ray subscription (one base64 body of ss:// links) an outside worker
+// refreshes on its own. The user adds their own subscriptions beside it,
+// and removes or replaces it like any other one.
+const DefaultPublicSubscription = "https://raw.githubusercontent.com/kralpo2025/arcveepn-sub/main/sub.txt"
+
 // Tun is the TUN mode's own settings (system_proxy.mode "tun").
 type Tun struct {
 	// Programs skip the VPN while the TUN runs: the TUN service sends their

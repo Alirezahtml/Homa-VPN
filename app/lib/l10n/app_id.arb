@@ -1099,5 +1099,8 @@
   "pubImportHint": "Satu tautan per baris: ss://… vmess://… vless://… trojan://…",
   "pubSubscriptionUrl": "https://example.com/subscription",
   "pubDeleteServer": "Hapus server ini",
-  "pubDown": "tak terjangkau"
+  "pubDown": "tak terjangkau",
+
+  "xrayTitle": "X-ray",
+  "xrayEntryHint": "Halaman khusus koneksi publik: sumber bawaan sudah siap — tambahkan langganan atau tautanmu sendiri, uji servernya, dan pilih yang tercepat."
 }

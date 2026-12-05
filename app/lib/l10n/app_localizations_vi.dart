@@ -3230,6 +3230,14 @@ class AppLocalizationsVi extends AppLocalizations {
       'không tới được';
 
   @override
+  String get xrayTitle =>
+      'X-ray';
+
+  @override
+  String get xrayEntryHint =>
+      'Trang riêng của kết nối công khai: nguồn mặc định đã sẵn sàng — thêm đăng ký hoặc liên kết của bạn, thử nghiệm các máy chủ và chọn nhanh nhất.';
+
+  @override
   String get urTransports => 'Giao thức vận chuyển';
 
   @override

@@ -1099,5 +1099,8 @@
   "pubImportHint": "每行一个链接：ss://… vmess://… vless://… trojan://…",
   "pubSubscriptionUrl": "https://example.com/subscription",
   "pubDeleteServer": "删除此服务器",
-  "pubDown": "无法连接"
+  "pubDown": "无法连接",
+
+  "xrayTitle": "X-ray",
+  "xrayEntryHint": "公共连接的专属页面：默认来源已就绪——添加你自己的订阅或链接，测试服务器，选择最快的。"
 }

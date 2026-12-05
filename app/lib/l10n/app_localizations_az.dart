@@ -3230,6 +3230,14 @@ class AppLocalizationsAz extends AppLocalizations {
       'əlçatmaz';
 
   @override
+  String get xrayTitle =>
+      'X-ray';
+
+  @override
+  String get xrayEntryHint =>
+      'İctimai qoşulmanın öz səhifəsi: standart mənbə hazırdır — öz abunəliklərinizi və ya linklərinizi əlavə edin, serverləri sınayın və ən sürətlini seçin.';
+
+  @override
   String get urTransports => 'Daşımalar';
 
   @override

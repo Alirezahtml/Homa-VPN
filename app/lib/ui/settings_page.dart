@@ -28,7 +28,7 @@ import 'motion.dart';
 import 'port_dialog.dart';
 import 'relay_test_dialog.dart';
 import 'reset_settings.dart';
-import 'public_page.dart';
+import 'xray_page.dart';
 import 'warp_details.dart';
 import 'widgets.dart';
 import 'world_map.dart' show GlobePalette, GlobeStyle, MapKind;
@@ -1835,10 +1835,11 @@ class _SettingsPageState extends State<SettingsPage> {
 
   /// The public engine (the app's عمومی): the connection through servers
   /// the user brings — subscriptions and pasted links of ss, vmess, vless,
-  /// and trojan — instead of Mozilla's relay. The engine switch and the
-  /// servers live in the one widget, which reads its own state. Last in
-  /// the group, so the entries before it keep their place in the lists
-  /// whose view is short.
+  /// and trojan — instead of Mozilla's relay. The panel keeps the hint and
+  /// the door; the engine switch and the servers live in the X-ray page
+  /// the door opens, so the whole feature sits in one room every design
+  /// reaches the same way. Last in the group, so the entries before it
+  /// keep their place in the lists whose view is short.
   Widget _public(AppLocalizations l) {
     return Panel(
       title: l.publicEngine,
@@ -1847,11 +1848,20 @@ class _SettingsPageState extends State<SettingsPage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            l.publicEngineHint,
+            l.xrayEntryHint,
             style: Theme.of(context).textTheme.bodyMedium,
           ),
-          const SizedBox(height: 14),
-          PublicEngine(core: _core),
+          const SizedBox(height: 8),
+          _Row(
+            icon: Icons.travel_explore_rounded,
+            label: l.xrayTitle,
+            child: const Icon(Icons.chevron_right_rounded),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => XrayPage(core: _core),
+              ),
+            ),
+          ),
         ],
       ),
     );

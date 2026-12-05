@@ -3245,6 +3245,14 @@ class AppLocalizationsRu extends AppLocalizations {
       'недоступен';
 
   @override
+  String get xrayTitle =>
+      'X-ray';
+
+  @override
+  String get xrayEntryHint =>
+      'Отдельная страница публичного подключения: источник по умолчанию готов — добавьте свои подписки или ссылки, проверьте серверы и выберите самый быстрый.';
+
+  @override
   String get urTransports => 'Транспорты';
 
   @override

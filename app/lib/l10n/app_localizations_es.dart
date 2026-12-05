@@ -3251,6 +3251,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'inaccesible';
 
   @override
+  String get xrayTitle =>
+      'X-ray';
+
+  @override
+  String get xrayEntryHint =>
+      'La página propia de la conexión pública: la fuente predeterminada está lista; añade tus suscripciones o enlaces, prueba los servidores y elige el más rápido.';
+
+  @override
   String get urTransports => 'Transportes';
 
   @override

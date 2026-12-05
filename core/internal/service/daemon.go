@@ -374,6 +374,10 @@ func (d *Daemon) Run() error {
 	go d.runRoutingUpdates()
 	go d.watchNetwork()
 	go d.recordUsage()
+	// The public half's first fill and the subscriptions' refresh run
+	// beside the engine: they wait for the network themselves, and a
+	// fetch that brings nothing leaves the config alone.
+	go d.seedPublicDefaults()
 	d.superviseEngine()
 	d.CloseTunListener()
 	d.signInProxy.close()

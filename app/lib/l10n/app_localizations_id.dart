@@ -3233,6 +3233,14 @@ class AppLocalizationsId extends AppLocalizations {
       'tak terjangkau';
 
   @override
+  String get xrayTitle =>
+      'X-ray';
+
+  @override
+  String get xrayEntryHint =>
+      'Halaman khusus koneksi publik: sumber bawaan sudah siap — tambahkan langganan atau tautanmu sendiri, uji servernya, dan pilih yang tercepat.';
+
+  @override
   String get urTransports => 'Transport';
 
   @override

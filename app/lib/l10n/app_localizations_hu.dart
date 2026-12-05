@@ -3247,6 +3247,14 @@ class AppLocalizationsHu extends AppLocalizations {
       'elérhetetlen';
 
   @override
+  String get xrayTitle =>
+      'X-ray';
+
+  @override
+  String get xrayEntryHint =>
+      'A nyilvános kapcsolat saját oldala: az alapértelmezett forrás készen áll — add hozzá saját feliratkozásaidat vagy linkjeidet, teszteld a kiszolgálókat, és válaszd a leggyorsabbat.';
+
+  @override
   String get urTransports => 'Szállítások';
 
   @override

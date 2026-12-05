@@ -210,6 +210,97 @@ func pubDedup(servers []pubengine.Server) []pubengine.Server {
 	return out
 }
 
+// pubApplyFetch merges one subscription fetch into the config's public
+// half: the URLs replace the saved ones, the subscriptions own the
+// servers they produced (hand-pasted ones — whose source no subscription
+// names — survive), and the selection survives only when its server
+// still does. The answer says whether the running engine must pick the
+// change up: its selected server is gone, so the engine restarts onto
+// the next pick.
+func pubApplyFetch(cfg *config.Config, urls []string, servers []pubengine.Server, states []pubengine.Subscription) bool {
+	subNames := make(map[string]bool, len(states))
+	for _, st := range states {
+		subNames[st.Name] = true
+	}
+	kept := make([]pubengine.Server, 0, len(cfg.Public.Servers)+len(servers))
+	for _, s := range cfg.Public.Servers {
+		if !subNames[s.Source] {
+			kept = append(kept, s)
+		}
+	}
+	kept = pubDedup(append(kept, servers...))
+	selected := cfg.Public.Selected
+	if selected != "" && !pubHasServer(kept, selected) {
+		selected = ""
+	}
+	restart := pubEngineOn(*cfg) && selected != cfg.Public.Selected
+	cfg.Public.Subscriptions = urls
+	cfg.Public.Servers = kept
+	cfg.Public.States = states
+	cfg.Public.Selected = selected
+	return restart
+}
+
+// seedPublicDefaults fills and refreshes the public half in the
+// background, once per start. A config that carries neither
+// subscriptions nor servers — a first run, or a reset — is seeded with
+// the default subscription (config.DefaultPublicSubscription), so the
+// engine has servers to pick from the moment the user opens it.
+// Subscriptions already carried are refreshed instead, so the server
+// list follows its source without the user asking. A fetch that brings
+// nothing (offline, or the source down) leaves the config alone: the
+// last server list survives, and the next start tries again.
+func (d *Daemon) seedPublicDefaults() {
+	// The network may still be coming up (the phone's radio connects
+	// after the process starts); wait for it here, quietly — the
+	// engine's own state is not this wait's business.
+	deadline := time.Now().Add(2 * time.Minute)
+	for !networkConnected() {
+		if time.Now().After(deadline) {
+			return
+		}
+		select {
+		case <-d.stop:
+			return
+		case <-time.After(5 * time.Second):
+		}
+	}
+	cfg := d.config()
+	urls := cfg.Public.Subscriptions
+	if len(urls) == 0 && len(cfg.Public.Servers) == 0 {
+		urls = []string{config.DefaultPublicSubscription}
+	}
+	if len(urls) == 0 {
+		return
+	}
+	servers, states := pubengine.FetchAll(nil, urls)
+	if len(servers) == 0 {
+		return
+	}
+	restart := false
+	err := d.savePublic(func(c *config.Config) {
+		restart = pubApplyFetch(c, urls, servers, states)
+	}, false)
+	if err != nil {
+		logx.Warn("the public subscriptions' refresh did not save err=%s", logx.Err(err))
+		return
+	}
+	if restart {
+		d.RequestRestart()
+	}
+	subNames := make(map[string]bool, len(states))
+	for _, st := range states {
+		subNames[st.Name] = true
+	}
+	n := len(servers)
+	for _, s := range cfg.Public.Servers {
+		if !subNames[s.Source] {
+			n++
+		}
+	}
+	logx.Info("public subscriptions refreshed urls=%d servers=%d", len(urls), n)
+}
+
 // pubServerName is a server's display name, with a fallback for links that
 // carry none.
 func pubServerName(s pubengine.Server) string {

@@ -3231,6 +3231,14 @@ class AppLocalizationsAr extends AppLocalizations {
       'غير متاح';
 
   @override
+  String get xrayTitle =>
+      'X-ray';
+
+  @override
+  String get xrayEntryHint =>
+      'صفحة الاتصال العام المخصصة: المصدر الافتراضي جاهز — أضف اشتراكاتك أو روابطك، واختبر الخوادم، واختر الأسرع.';
+
+  @override
   String get urTransports => 'النقل';
 
   @override

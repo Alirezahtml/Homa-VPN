@@ -3213,6 +3213,14 @@ class AppLocalizationsFa extends AppLocalizations {
       'در دسترس نیست';
 
   @override
+  String get xrayTitle =>
+      'X-ray';
+
+  @override
+  String get xrayEntryHint =>
+      'صفحه اختصاصی اتصال عمومی: منبع پیش‌فرض آماده است — اشتراک یا پیوند سرورهای خودت را هم اضافه کن، سرورها را بیازما و سریع‌ترین را انتخاب کن.';
+
+  @override
   String get urTransports => 'ترنسپورت‌ها';
 
   @override

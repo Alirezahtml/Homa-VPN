@@ -3228,6 +3228,14 @@ class AppLocalizationsTr extends AppLocalizations {
       'erişilemiyor';
 
   @override
+  String get xrayTitle =>
+      'X-ray';
+
+  @override
+  String get xrayEntryHint =>
+      'Genel bağlantının kendi sayfası: varsayılan kaynak hazır — kendi aboneliklerinizi veya bağlantılarınızı ekleyin, sunucuları test edin ve en hızlıyı seçin.';
+
+  @override
   String get urTransports => 'Taşımalar';
 
   @override

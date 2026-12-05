@@ -3235,6 +3235,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'unreachable';
 
   @override
+  String get xrayTitle =>
+      'X-ray';
+
+  @override
+  String get xrayEntryHint =>
+      'The public connection\'s own page: the default source is ready — add your own subscriptions or links, test the servers, and pick the fastest.';
+
+  @override
   String get urTransports => 'Transports';
 
   @override

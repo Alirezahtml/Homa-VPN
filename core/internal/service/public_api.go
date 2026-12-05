@@ -181,38 +181,23 @@ func (s *dashboardServer) handlePublicSubscriptions(w http.ResponseWriter, r *ht
 		}
 	}
 	servers, states := pubengine.FetchAll(nil, urls)
-	cfg := s.d.config()
-	// The subscriptions own the servers they produced; hand-pasted ones
-	// (whose source is not a subscription's host) survive.
-	subNames := make(map[string]bool, len(states))
-	for _, st := range states {
-		subNames[st.Name] = true
-	}
-	var kept []pubengine.Server
-	for _, s := range cfg.Public.Servers {
-		if !subNames[s.Source] {
-			kept = append(kept, s)
-		}
-	}
-	kept = pubDedup(append(kept, servers...))
-	// The selection survives a refresh only when its server still does.
-	selected := cfg.Public.Selected
-	if selected != "" && !pubHasServer(kept, selected) {
-		selected = ""
-	}
-	restart := pubEngineOn(cfg) && selected != cfg.Public.Selected
+	// The merge (the subscriptions own the servers they produced,
+	// hand-pasted ones survive, the selection survives its server) is
+	// the one pubApplyFetch shares with the start's own refresh.
+	restart := false
 	err := s.d.savePublic(func(c *config.Config) {
-		c.Public.Subscriptions = urls
-		c.Public.Servers = kept
-		c.Public.States = states
-		c.Public.Selected = selected
-	}, restart)
+		restart = pubApplyFetch(c, urls, servers, states)
+	}, false)
 	if err != nil {
 		writeError(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	logx.Info("subscriptions refreshed urls=%d servers=%d", len(urls), len(kept))
-	writeJSON(w, http.StatusOK, s.d.publicState())
+	if restart {
+		s.d.RequestRestart()
+	}
+	state := s.d.publicState()
+	logx.Info("subscriptions refreshed urls=%d servers=%d", len(urls), len(state.Servers))
+	writeJSON(w, http.StatusOK, state)
 }
 
 // pubHasServer says the server list holds the given ID.

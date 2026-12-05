@@ -1099,5 +1099,8 @@
   "pubImportHint": "Um link por linha: ss://… vmess://… vless://… trojan://…",
   "pubSubscriptionUrl": "https://example.com/assinatura",
   "pubDeleteServer": "Eliminar este servidor",
-  "pubDown": "inalcançável"
+  "pubDown": "inalcançável",
+
+  "xrayTitle": "X-ray",
+  "xrayEntryHint": "A página própria da conexão pública: a fonte predefinida está pronta — acrescente as suas assinaturas ou ligações, teste os servidores e escolha o mais rápido."
 }

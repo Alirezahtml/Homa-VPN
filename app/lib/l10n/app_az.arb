@@ -1099,5 +1099,8 @@
   "pubImportHint": "Hər sətirdə bir link: ss://… vmess://… vless://… trojan://…",
   "pubSubscriptionUrl": "https://example.com/subscription",
   "pubDeleteServer": "Bu serveri sil",
-  "pubDown": "əlçatmaz"
+  "pubDown": "əlçatmaz",
+
+  "xrayTitle": "X-ray",
+  "xrayEntryHint": "İctimai qoşulmanın öz səhifəsi: standart mənbə hazırdır — öz abunəliklərinizi və ya linklərinizi əlavə edin, serverləri sınayın və ən sürətlini seçin."
 }

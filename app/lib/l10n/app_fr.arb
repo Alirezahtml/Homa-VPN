@@ -1099,5 +1099,8 @@
   "pubImportHint": "Un lien par ligne : ss://… vmess://… vless://… trojan://…",
   "pubSubscriptionUrl": "https://example.com/abonnement",
   "pubDeleteServer": "Supprimer ce serveur",
-  "pubDown": "injoignable"
+  "pubDown": "injoignable",
+
+  "xrayTitle": "X-ray",
+  "xrayEntryHint": "La page propre de la connexion publique : la source par défaut est prête — ajoutez vos abonnements ou vos liens, testez les serveurs et choisissez le plus rapide."
 }

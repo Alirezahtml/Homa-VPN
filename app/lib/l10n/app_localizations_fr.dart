@@ -3256,6 +3256,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'injoignable';
 
   @override
+  String get xrayTitle =>
+      'X-ray';
+
+  @override
+  String get xrayEntryHint =>
+      'La page propre de la connexion publique : la source par défaut est prête — ajoutez vos abonnements ou vos liens, testez les serveurs et choisissez le plus rapide.';
+
+  @override
   String get urTransports => 'Transports';
 
   @override

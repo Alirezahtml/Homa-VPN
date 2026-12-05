@@ -3239,6 +3239,14 @@ class AppLocalizationsPt extends AppLocalizations {
       'inalcançável';
 
   @override
+  String get xrayTitle =>
+      'X-ray';
+
+  @override
+  String get xrayEntryHint =>
+      'A página própria da conexão pública: a fonte predefinida está pronta — acrescente as suas assinaturas ou ligações, teste os servidores e escolha o mais rápido.';
+
+  @override
   String get urTransports => 'Transportes';
 
   @override

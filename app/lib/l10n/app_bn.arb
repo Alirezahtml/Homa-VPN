@@ -1099,5 +1099,8 @@
   "pubImportHint": "প্রতি লাইনে একটি লিঙ্ক: ss://… vmess://… vless://… trojan://…",
   "pubSubscriptionUrl": "https://example.com/subscription",
   "pubDeleteServer": "এই সার্ভার মুছুন",
-  "pubDown": "পাওয়া যাচ্ছে না"
+  "pubDown": "পাওয়া যাচ্ছে না",
+
+  "xrayTitle": "X-ray",
+  "xrayEntryHint": "পাবলিক সংযোগের নিজস্ব পাতা: ডিফল্ট উৎস প্রস্তুত — নিজের সাবস্ক্রিপশন বা লিংক যোগ করুন, সার্ভারগুলো পরীক্ষা করুন এবং দ্রুততমটি বেছে নিন।"
 }

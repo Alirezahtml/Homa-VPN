@@ -3221,6 +3221,14 @@ class AppLocalizationsBn extends AppLocalizations {
       'পাওয়া যাচ্ছে না';
 
   @override
+  String get xrayTitle =>
+      'X-ray';
+
+  @override
+  String get xrayEntryHint =>
+      'পাবলিক সংযোগের নিজস্ব পাতা: ডিফল্ট উৎস প্রস্তুত — নিজের সাবস্ক্রিপশন বা লিংক যোগ করুন, সার্ভারগুলো পরীক্ষা করুন এবং দ্রুততমটি বেছে নিন।';
+
+  @override
   String get urTransports => 'ট্রান্সপোর্ট';
 
   @override

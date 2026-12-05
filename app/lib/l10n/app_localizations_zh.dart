@@ -3038,6 +3038,14 @@ class AppLocalizationsZh extends AppLocalizations {
       '无法连接';
 
   @override
+  String get xrayTitle =>
+      'X-ray';
+
+  @override
+  String get xrayEntryHint =>
+      '公共连接的专属页面：默认来源已就绪——添加你自己的订阅或链接，测试服务器，选择最快的。';
+
+  @override
   String get urTransports => '传输层';
 
   @override
@@ -3582,6 +3590,14 @@ class AppLocalizationsZh extends AppLocalizations {
 /// The translations for Chinese, using the Han script (`zh_Hant`).
 class AppLocalizationsZhHant extends AppLocalizationsZh {
   AppLocalizationsZhHant() : super('zh_Hant');
+
+  @override
+  String get xrayTitle =>
+      'X-ray';
+
+  @override
+  String get xrayEntryHint =>
+      '公共連線的專屬頁面：預設來源已就緒——新增你自己的訂閱或連結，測試伺服器，選擇最快的。';
 
   @override
   String get appTitle => 'Homa VPN';

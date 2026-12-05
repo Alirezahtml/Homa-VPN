@@ -5551,6 +5551,19 @@ abstract class AppLocalizations {
   String get pubDeleteServer;
   String get pubDown;
 
+  /// The X-ray page: the public connection's own room.
+  ///
+  /// In en, this message translates to:
+  /// **'X-ray'**
+  String get xrayTitle;
+
+  /// The hint under the public connection panel: the page holds the
+  /// engine switch, the servers and the tests.
+  ///
+  /// In en, this message translates to:
+  /// **'The public connection's own page: the default source is ready — add your own subscriptions or links, test the servers, and pick the fastest.'**
+  String get xrayEntryHint;
+
   /// No description provided for @urTransports.
   ///
   /// In en, this message translates to:

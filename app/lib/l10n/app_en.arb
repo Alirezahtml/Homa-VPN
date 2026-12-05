@@ -1826,5 +1826,8 @@
   "pubImportHint": "One link per line: ss://… vmess://… vless://… trojan://…",
   "pubSubscriptionUrl": "https://example.com/subscription",
   "pubDeleteServer": "Delete this server",
-  "pubDown": "unreachable"
+  "pubDown": "unreachable",
+
+  "xrayTitle": "X-ray",
+  "xrayEntryHint": "The public connection's own page: the default source is ready — add your own subscriptions or links, test the servers, and pick the fastest."
 }
