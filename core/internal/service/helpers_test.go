@@ -24,6 +24,11 @@ func init() {
 	proxy.DeviceRegistration.Store(false)
 	// Nor may a test fetch Mozilla's Firefox versions.
 	latestFirefoxVersion = func(context.Context) (string, error) { return "", errors.New("offline in tests") }
+	// Nor may a test's daemon fill the public half in the background
+	// (the default subscription's first seed, the subscriptions'
+	// refresh): it reaches the real sources and saves a config behind
+	// the test's back.
+	publicDefaultsFill = false
 	// The network wait must not depend on the test machine's network.
 	networkConnected = func() bool { return true }
 	// Nor may the test machine's networks changing restart anything.

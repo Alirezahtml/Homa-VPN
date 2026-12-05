@@ -241,6 +241,12 @@ func pubApplyFetch(cfg *config.Config, urls []string, servers []pubengine.Server
 	return restart
 }
 
+// publicDefaultsFill says the daemon fills the public half in the
+// background (the first seed and the subscriptions' refresh). Tests
+// turn it off, so no test's daemon reaches the sources or saves a
+// config behind their back.
+var publicDefaultsFill = true
+
 // seedPublicDefaults fills and refreshes the public half in the
 // background, once per start. A config that carries neither
 // subscriptions nor servers — a first run, or a reset — is seeded with
