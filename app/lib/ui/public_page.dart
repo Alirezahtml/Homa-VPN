@@ -4,12 +4,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/core_controller.dart';
 import '../l10n/app_localizations.dart';
+import 'format.dart' show ltr;
 
-/// The public engine's own part of the settings page, under the engine
-/// switch: the servers the user brings — subscriptions and pasted links of
-/// ss, vmess, vless, and trojan —, their latencies, the server the engine
-/// connects through, and whether traffic really passes it. Read again
-/// every few seconds while shown, like WARP's details.
+/// The public engine's own widget, on the X-ray page: the servers the
+/// user brings — subscriptions and pasted links of ss, vmess, vless, and
+/// trojan —, their latencies, the server the engine connects through, and
+/// whether traffic really passes it. Read again every few seconds while
+/// shown, like WARP's details.
 class PublicEngine extends StatefulWidget {
   const PublicEngine({super.key, required this.core});
 
@@ -346,7 +347,7 @@ class _ServerRow extends StatelessWidget {
             : const Icon(Icons.dns_rounded),
         title: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
         subtitle: Text(
-          '$proto · ${server['host'] ?? ''}:${server['port'] ?? ''}'
+          '$proto · ${ltr('${server['host'] ?? ''}:${server['port'] ?? ''}')}'
           '${latency.isEmpty ? '' : ' · $latency'}',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,

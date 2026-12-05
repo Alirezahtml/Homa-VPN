@@ -429,9 +429,15 @@ class _BoardTile extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 4),
+              // One line, cut with an ellipsis: the tile's height is
+              // its content's, and a long name in a wordy language (the
+              // Persian ones run long) wrapped into the tile's next
+              // rows and tore the board's layout.
               Text(
                 name,
                 textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 10.5,
                   height: 1.1,
@@ -588,14 +594,21 @@ class _FlagChipsState extends State<FlagChips> with FlagChoices {
                       ),
                     ),
                     const SizedBox(width: 6),
-                    Text(
-                      locationName(l, loc.code, loc.name),
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: chosen ? FontWeight.w700 : FontWeight.w600,
-                        color: chosen
-                            ? scheme.onSecondaryContainer
-                            : scheme.onSurfaceVariant,
+                    // The chip is 40 tall: a long name in a wordy
+                    // language wrapped and pushed the row over its
+                    // edges, so the name keeps to one line.
+                    Flexible(
+                      child: Text(
+                        locationName(l, loc.code, loc.name),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: chosen ? FontWeight.w700 : FontWeight.w600,
+                          color: chosen
+                              ? scheme.onSecondaryContainer
+                              : scheme.onSurfaceVariant,
+                        ),
                       ),
                     ),
                     if (chosen) ...[
@@ -792,9 +805,14 @@ class _FlagMedalDeckState extends State<FlagMedalDeck> with FlagChoices {
                         child: flagArt(context, loc.code, 78, 78, cover: true),
                       ),
                       const SizedBox(height: 6),
+                      // One line under the 78-wide plate: the column's
+                      // height is its content's, and a wrapped name in
+                      // the wordy languages pushed the card over.
                       Text(
                         locationName(l, loc.code, loc.name),
                         textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: i == index
@@ -1172,8 +1190,13 @@ class _RegionRow extends StatelessWidget {
             ),
             Expanded(
               flex: 5,
+              // One line: the paper's ruled index keeps every place's
+              // figure at its line's end, and a wrapped name broke the
+              // rule's rhythm in the wordy languages.
               child: Text(
                 name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 13.5,
                   height: 1.1,

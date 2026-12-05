@@ -880,9 +880,12 @@ class _FlagCard extends StatelessWidget {
                 clipBehavior: Clip.none,
                 children: [
                   _content(scheme, w, cover: medal),
+                  // The badge sits on the card's own corner: outside the
+                  // edges it landed under the card's rounded clip, and the
+                  // favorite read as a broken sliver of a star.
                   PositionedDirectional(
-                    top: -5,
-                    end: -5,
+                    top: 3,
+                    end: 3,
                     child: Container(
                       padding: const EdgeInsets.all(2.5),
                       decoration: BoxDecoration(
@@ -940,9 +943,11 @@ class _FlagCard extends StatelessWidget {
             clipBehavior: Clip.none,
             children: [
               child,
+              // The same coin, inside the frame's bounds: a negative
+              // offset rides outside the card and the clip cuts it.
               PositionedDirectional(
-                top: -5,
-                end: -5,
+                top: 3,
+                end: 3,
                 child: Container(
                   padding: const EdgeInsets.all(2.5),
                   decoration: BoxDecoration(
