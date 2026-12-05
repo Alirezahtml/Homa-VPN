@@ -54,7 +54,7 @@ class _PublicEngineState extends State<PublicEngine> {
     }
   }
 
-  Future<void> _run(Future<Object?> Function() work) async {
+  Future<void> _run(Future<void> Function() work) async {
     setState(() {
       _busy = true;
       _error = '';
@@ -263,6 +263,7 @@ class _PublicEngineState extends State<PublicEngine> {
           Wrap(
             spacing: 8,
             runSpacing: 8,
+            alignment: WrapAlignment.start,
             children: [
               FilledButton.tonalIcon(
                 onPressed: _busy ? null : _askSubscription,
@@ -280,7 +281,6 @@ class _PublicEngineState extends State<PublicEngine> {
                 label: Text(l.pubPingAll),
               ),
             ],
-            alignment: WrapAlignment.start,
           ),
           for (final url in _urls())
             _SubscriptionRow(
