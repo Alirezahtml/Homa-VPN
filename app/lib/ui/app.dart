@@ -504,10 +504,13 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   void _connectionCue() {
     final status = widget.core.status;
     if (status == null) return;
-    final phase = status.proxyOn
-        ? _CuePhase.up
-        : status.connectPending
+    // The walk's own order, not the shorthand's: connectPending already
+    // makes proxyOn true, so the old order never reached "connecting" and
+    // the sounds skipped both the work's swell and the arrival's chord.
+    final phase = status.connectPending
         ? _CuePhase.connecting
+        : status.proxyOn
+        ? _CuePhase.up
         : _CuePhase.rest;
     final before = _cuePhase;
     _cuePhase = phase;

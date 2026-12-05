@@ -477,7 +477,12 @@ class _DesktopHome extends StatelessWidget {
         Center(
           child: _PowerOrb(
             palette: p,
-            on: on,
+            // The connected face — the colors, the phone's breath and the
+            // check's badge — waits for the real arrival: while the
+            // connection is still being made the disc rests, the ring
+            // carries the working color, and the label below says the
+            // wait's own word.
+            on: connected,
             accent: accent,
             busy: core.switchingProxy,
             batterySaver: settings.batterySaver,
@@ -1880,7 +1885,13 @@ class _PhoneHome extends StatelessWidget {
                         palette: p,
                         place: place,
                         on: on,
-                        busy: core.switchingProxy || status.connectPending,
+                        // The light stays amber through the whole walk —
+                        // the making and the confirming test after it —
+                        // and only the confirmed arrival turns it green.
+                        busy:
+                            core.switchingProxy ||
+                            status.connectPending ||
+                            confirming,
                         error: confirming &&
                             ((proxy?.wakeError.isNotEmpty ?? false) ||
                                 (test?.ok == false)),
@@ -1910,8 +1921,14 @@ class _PhoneHome extends StatelessWidget {
                 child: _PixelHomeCard(
                   palette: p,
                   place: place,
-                  on: on,
-                  busy: core.switchingProxy || status.connectPending,
+                  // The pill's filled look waits for the real arrival;
+                  // the spinner and the word carry the whole walk, the
+                  // confirming test included.
+                  on: connected,
+                  busy:
+                      core.switchingProxy ||
+                      status.connectPending ||
+                      confirming,
                   tooltip: press,
                   onOpenServers: onOpenServers,
                   onPressed: () => status.totalAccounts == 0
