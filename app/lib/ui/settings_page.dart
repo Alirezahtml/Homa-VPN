@@ -141,10 +141,10 @@ List<(String, List<SettingsEntry>)> settingsGroups(
     l.sectionBypass,
     [
       (SettingsSection.warp, Icons.cloud_outlined, l.warp),
-      (SettingsSection.public, Icons.public_rounded, l.publicEngine),
       (SettingsSection.relay, Icons.cloud_sync_outlined, l.apiRelay),
       (SettingsSection.fragment, Icons.content_cut_rounded, l.tlsFragment),
       (SettingsSection.upstreamProxy, Icons.lan_outlined, l.upstreamProxy),
+      (SettingsSection.public, Icons.public_rounded, l.publicEngine),
     ],
   ),
   (
@@ -1836,7 +1836,9 @@ class _SettingsPageState extends State<SettingsPage> {
   /// The public engine (the app's عمومی): the connection through servers
   /// the user brings — subscriptions and pasted links of ss, vmess, vless,
   /// and trojan — instead of Mozilla's relay. The engine switch and the
-  /// servers live in the one widget, which reads its own state.
+  /// servers live in the one widget, which reads its own state. Last in
+  /// the group, so the entries before it keep their place in the lists
+  /// whose view is short.
   Widget _public(AppLocalizations l) {
     return Panel(
       title: l.publicEngine,

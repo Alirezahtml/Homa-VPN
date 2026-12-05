@@ -1527,8 +1527,8 @@ void main() {
     expect(texts(0), 'General, General, Appearance, Connection, Routing, DNS');
     expect(
       texts(1),
-      'If Mozilla is blocked, WARP, Public connection, Relay server, '
-      'TLS fragmentation, Upstream proxy',
+      'If Mozilla is blocked, WARP, Relay server, TLS fragmentation, '
+      'Upstream proxy, Public connection',
     );
     expect(texts(2), 'App, Data usage, Logs, Advanced, Reset settings');
 
