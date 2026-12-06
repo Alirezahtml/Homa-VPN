@@ -20,7 +20,6 @@ import 'browser_signin.dart';
 import 'connection_mode.dart';
 import 'design.dart';
 import 'design_style.dart';
-import 'engine_choice.dart';
 import 'flag_carousel.dart';
 import 'flag_modes.dart';
 import 'format.dart';
@@ -2110,15 +2109,6 @@ class _PhoneHome extends StatelessWidget {
               ],
               ),
             ),
-          ),
-          // The engine's own choice, on the home page: which engine the
-          // connection rides — Mozilla's relay, or the user's own servers —
-          // picked where the connect button stands, with the details under
-          // the switch. One shared widget, so every design's home carries
-          // the same choice at the same place.
-          Padding(
-            padding: const EdgeInsets.only(top: 12),
-            child: _HomeCard(palette: p, child: EngineChoiceContent(core: core)),
           ),
           // The iOS home's own doors: the quick actions in their grouped
           // card under the status card — the speed test's measurement,

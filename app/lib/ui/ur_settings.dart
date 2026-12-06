@@ -504,19 +504,6 @@ class UrSettingsPage extends StatelessWidget {
                     ),
                   ),
                 ),
-                _HairLine(),
-                _NavRow(
-                  icon: Icons.public_rounded,
-                  label: l.publicEngine,
-                  onTap: () => push(
-                    l.publicEngine,
-                    SettingsPage(
-                      core: core,
-                      settings: settings,
-                      section: SettingsSection.public,
-                    ),
-                  ),
-                ),
               ],
             ),
           ),

@@ -30,7 +30,6 @@ import 'relay_test_dialog.dart';
 import 'reset_settings.dart';
 import 'ur_share.dart';
 import 'ur_wifi_guard.dart';
-import 'xray_page.dart';
 import 'warp_details.dart';
 import 'widgets.dart';
 import 'world_map.dart' show GlobePalette, GlobeStyle, MapKind;
@@ -102,7 +101,6 @@ enum SettingsSection {
   appearance,
   connection,
   warp,
-  public,
   relay,
   upstreamProxy,
   fragment,
@@ -146,7 +144,6 @@ List<(String, List<SettingsEntry>)> settingsGroups(
       (SettingsSection.relay, Icons.cloud_sync_outlined, l.apiRelay),
       (SettingsSection.fragment, Icons.content_cut_rounded, l.tlsFragment),
       (SettingsSection.upstreamProxy, Icons.lan_outlined, l.upstreamProxy),
-      (SettingsSection.public, Icons.public_rounded, l.publicEngine),
     ],
   ),
   (
@@ -256,8 +253,6 @@ List<(SettingsSection, String)> settingsIndex(AppLocalizations l) => [
   (SettingsSection.fragment, l.tlsFragment),
   (SettingsSection.warp, l.warp),
   (SettingsSection.warp, l.warpMode),
-  (SettingsSection.public, l.publicEngine),
-  (SettingsSection.public, l.xrayTitle),
   (SettingsSection.routing, l.blockAds),
   (SettingsSection.routing, l.blockRules),
   (SettingsSection.routing, l.bypassApps),
@@ -760,7 +755,6 @@ class _SettingsPageState extends State<SettingsPage> {
                 SettingsSection.relay => _bypass(l),
                 SettingsSection.upstreamProxy => _upstreamProxy(l),
                 SettingsSection.warp => _warp(l),
-                SettingsSection.public => _public(l),
                 SettingsSection.fragment => _fragment(l),
                 SettingsSection.routing => _routing(l),
                 SettingsSection.tun => _tun(l),
@@ -1355,9 +1349,6 @@ class _SettingsPageState extends State<SettingsPage> {
           icon: Icons.cloud_outlined,
           child: Column(
             children: [
-              // The engine's word first: when the عمومی engine carries
-              // the connection, these options shape nothing it reads.
-              _EngineNote(core: _core),
               // The location, measured: the core starts on the server its
               // own latency test says is fastest (proxy.country "fastest"),
               // and the wheel and the servers page read the choice back.
@@ -1468,9 +1459,6 @@ class _SettingsPageState extends State<SettingsPage> {
           icon: Icons.speed_rounded,
           child: Column(
             children: [
-              // The engine's word here too: the pool and its cap are the
-              // relay's own economy, not the عمومی engine's.
-              _EngineNote(core: _core),
               _Choice<int>(
                 icon: Icons.multiple_stop_rounded,
                 title: l.parallelTunnels,
@@ -1653,9 +1641,6 @@ class _SettingsPageState extends State<SettingsPage> {
   Widget _bypass(AppLocalizations l) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      // The engine's word first: the relays help the Firefox relay's
-      // road; the عمومی engine rides its own servers and reads none.
-      _EngineNote(core: _core),
       const SizedBox(height: 12),
       Panel(
         title: l.sharedRelay,
@@ -1764,9 +1749,6 @@ class _SettingsPageState extends State<SettingsPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // The engine's word first: WARP walks with the Firefox relay's
-          // road; the عمومی engine rides its own servers and reads none.
-          _EngineNote(core: _core),
           Text(l.warpHint, style: Theme.of(context).textTheme.bodyMedium),
           const SizedBox(height: 8),
           _Choice<String>(
@@ -1831,40 +1813,6 @@ class _SettingsPageState extends State<SettingsPage> {
     });
   }
 
-  /// The public engine (the app's عمومی): the connection through servers
-  /// the user brings — subscriptions and pasted links of ss, vmess, vless,
-  /// and trojan — instead of Mozilla's relay. The panel keeps the hint and
-  /// the door; the engine switch and the servers live in the X-ray page
-  /// the door opens, so the whole feature sits in one room every design
-  /// reaches the same way. Last in the group, so the entries before it
-  /// keep their place in the lists whose view is short.
-  Widget _public(AppLocalizations l) {
-    return Panel(
-      title: l.publicEngine,
-      icon: Icons.public_rounded,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            l.xrayEntryHint,
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-          const SizedBox(height: 8),
-          _Row(
-            icon: Icons.travel_explore_rounded,
-            label: l.xrayTitle,
-            child: const Icon(Icons.chevron_right_rounded),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => XrayPage(core: _core),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   /// How the TLS connections to Mozilla and the relay start, for a network
   /// that filters by server name (network.hello_split).
   Widget _fragment(AppLocalizations l) {
@@ -1884,9 +1832,6 @@ class _SettingsPageState extends State<SettingsPage> {
         },
         child: Column(
           children: [
-            // The engine's word first: the fragment breaks up the Firefox
-            // relay's own handshakes; the عمومی engine's TLS is its own.
-            _EngineNote(core: _core),
             for (final (value, label, hint) in [
               ('auto', l.tlsFragmentAuto, l.tlsFragmentAutoHint),
               ('off', l.tlsFragmentOff, l.tlsFragmentOffHint),
@@ -2698,63 +2643,6 @@ Future<T?> _pickOne<T>(
     ],
   ),
 );
-
-/// The engine's own note: a quiet amber line that stands only while the
-/// connection engine is عمومی — the section's options around it shape the
-/// Firefox relay's connection, and the عمومی engine rides its own servers
-/// and reads none of them. Asked once as the panel builds; the engine
-/// rarely flips while one settings page stands open.
-class _EngineNote extends StatelessWidget {
-  const _EngineNote({required this.core});
-
-  final CoreController core;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return FutureBuilder<Map<String, Object?>>(
-      future: core.call((api) => api.publicState()),
-      builder: (context, snap) {
-        final state = snap.data ?? const <String, Object?>{};
-        if ('${state['engine'] ?? 'firefox'}' != 'public') {
-          return const SizedBox.shrink();
-        }
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 10),
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: StatusColors.busy.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: StatusColors.busy.withValues(alpha: 0.45),
-              ),
-            ),
-            child: Row(
-              children: [
-                Icon(
-                  Icons.info_outline_rounded,
-                  size: 17,
-                  color: StatusColors.busy,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    AppLocalizations.of(context).engineFirefoxNote,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurface,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
 
 /// A program that skips the VPN: its file name and the path it was chosen
 /// from, left to right from the left in every language (file names read

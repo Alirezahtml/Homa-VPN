@@ -14,7 +14,6 @@ const _builders = {
   'bypass': SettingsSection.relay,
   'upstreamProxy': SettingsSection.upstreamProxy,
   'warp': SettingsSection.warp,
-  'public': SettingsSection.public,
   'fragment': SettingsSection.fragment,
   'routing': SettingsSection.routing,
   'tun': SettingsSection.tun,

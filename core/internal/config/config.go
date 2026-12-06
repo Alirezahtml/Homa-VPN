@@ -93,14 +93,12 @@ const (
 	EnginePublic  = "public"
 )
 
-// EngineName normalizes an engine name; empty keeps the Firefox engine.
+// EngineName normalizes an engine name; the app rides Mozilla's relay
+// alone now, so every name keeps the Firefox engine: the public half is
+// retired, and a configuration that still carries the old "public" mark
+// lands on Firefox the same way an empty one does.
 func EngineName(name string) string {
-	switch strings.ToLower(strings.TrimSpace(name)) {
-	case EnginePublic:
-		return EnginePublic
-	default:
-		return EngineFirefox
-	}
+	return EngineFirefox
 }
 
 // Public is the public engine's saved state: subscription URLs, the
