@@ -135,6 +135,17 @@ func (e *proxyEngine) retryNow() {
 // useController returns the engine's controller, waking the engine when
 // it sleeps, and marks it in use until release is called.
 func (d *Daemon) useController(e *proxyEngine, why wakeReason) (c *proxy.Controller, release func(), err error) {
+	if e.pub != nil {
+		// The public engine has no Mozilla controller to wake: its
+		// tunnels open through sing-box when a client dials
+		// (pubUpstream), and the engine running is its being
+		// connected. Answering at once ends the connect attempt
+		// here; the wake below would run Mozilla's account flow,
+		// whose "no usable account" turned the freshly started
+		// engine off again a second later — the عمومی page's
+		// connect that never came up without an account.
+		return nil, func() {}, nil
+	}
 	if c := e.reserve(); c != nil {
 		return c, e.releaseFunc(), nil
 	}

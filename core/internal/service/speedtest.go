@@ -108,6 +108,16 @@ func (c *counting64) get() int64 {
 // [speedTestDialTimeout] at the most.
 func (d *Daemon) dialSpeedConn(parent context.Context) (net.Conn, bool, error) {
 	if engine := d.currentEngine(); engine != nil {
+		if engine.pub != nil {
+			// The public engine's measuring path is its own
+			// tunnel: the same dial a client's connection
+			// takes, through sing-box and the user's server.
+			conn, err := engine.pub.DialTCP(net.JoinHostPort(speedTestHost, "443"))
+			if err != nil {
+				return nil, true, err
+			}
+			return conn, true, nil
+		}
 		controller, release, err := d.useController(engine, wakeForTest)
 		if err != nil {
 			return nil, true, err

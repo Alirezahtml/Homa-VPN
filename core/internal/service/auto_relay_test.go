@@ -20,10 +20,10 @@ import (
 	"time"
 
 	"github.com/armanlife/arman-vpn-client/core/internal/config"
-	"github.com/armanlife/arman-vpn-client/core/internal/update"
 	"github.com/armanlife/arman-vpn-client/core/internal/controlplane"
 	"github.com/armanlife/arman-vpn-client/core/internal/evasion"
 	"github.com/armanlife/arman-vpn-client/core/internal/guardian"
+	"github.com/armanlife/arman-vpn-client/core/internal/update"
 )
 
 func TestAutomaticRelayKeepsCustomControlPlaneIsolated(t *testing.T) {

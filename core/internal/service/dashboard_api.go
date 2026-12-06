@@ -700,6 +700,12 @@ func (d *Daemon) ConnectionTest() (proxy.ConnectionTestResult, error) {
 	if engine == nil {
 		return proxy.ConnectionTestResult{}, errProxyNotRunning
 	}
+	if engine.pub != nil {
+		// The public engine's test rides its own tunnel: the same
+		// stages and the public-IP check, through sing-box and the
+		// user's server, with no Mozilla session in the path.
+		return d.pubConnectionTest(engine), nil
+	}
 	controller, release, err := d.useController(engine, wakeForTest)
 	if err != nil {
 		return proxy.ConnectionTestResult{}, err

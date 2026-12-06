@@ -25,6 +25,11 @@ var errPingWarpOnly = errors.New("through WARP alone no location of Mozilla's is
 // errPingNeedsProxy reports a latency measurement without a running proxy.
 var errPingNeedsProxy = errors.New("start the proxy first: latency is measured through the tunnel with the active account's proxy pass")
 
+// errPingPublicEngine reports a locations measurement with the public
+// engine on: it carries no Mozilla locations — its own servers' latencies
+// live on the عمومی page's own ping.
+var errPingPublicEngine = errors.New("the public engine has no Mozilla locations to measure; its servers are pinged on the X-ray page")
+
 // PingProgress follows a measurement while it runs (the streamed
 // POST /api/locations/ping). The zero value follows nothing.
 type PingProgress struct {
@@ -55,6 +60,13 @@ func (d *Daemon) PingAll(ctx context.Context, codes []string, fresh bool, progre
 		}
 		results, at := d.measureLocations(ctx, token, codes, fresh, progress)
 		return results, at, nil
+	}
+	if engine.pub != nil {
+		// The public engine has no Mozilla locations; asking for
+		// them here would dereference the controller it does not
+		// carry. Its servers' latencies come from the X-ray page's
+		// own sweep instead.
+		return nil, time.Time{}, errPingPublicEngine
 	}
 	// A real-delay test wakes a sleeping proxy and keeps it awake.
 	controller, release, err := d.useController(engine, wakeForPing)

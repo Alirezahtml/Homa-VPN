@@ -96,11 +96,18 @@ func Ping(s Server, timeout time.Duration) (int64, error) {
 	return time.Since(start).Milliseconds(), nil
 }
 
+// pingConcurrency caps a sweep's simultaneous dials. A phone's radio
+// turns hundreds of parallel handshakes into stalls — a subscription can
+// carry hundreds of servers —, and a sweep that finishes beats one that
+// times out in its own crowd.
+const pingConcurrency = 32
+
 // PingAll pings every server at once, with each one's latency or error.
 func PingAll(servers []Server, timeout time.Duration) map[string]PingResult {
 	out := make(map[string]PingResult, len(servers))
 	var mu sync.Mutex
 	var wg sync.WaitGroup
+	sem := make(chan struct{}, pingConcurrency)
 	for _, s := range servers {
 		s := s
 		if s.ID == "" {
@@ -109,6 +116,8 @@ func PingAll(servers []Server, timeout time.Duration) map[string]PingResult {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
+			sem <- struct{}{}
+			defer func() { <-sem }()
 			ms, err := Ping(s, timeout)
 			res := PingResult{MS: ms}
 			if err != nil {

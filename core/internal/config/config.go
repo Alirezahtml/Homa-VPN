@@ -122,10 +122,16 @@ type Public struct {
 
 // The public engine's default subscription: the community source the app
 // seeds the public half with the first time it runs empty — a standard
-// V2Ray subscription (one base64 body of ss:// links) an outside worker
-// refreshes on its own. The user adds their own subscriptions beside it,
-// and removes or replaces it like any other one.
-const DefaultPublicSubscription = "https://raw.githubusercontent.com/kralpo2025/arcveepn-sub/main/sub.txt"
+// V2Ray subscription (vmess and vless links) an outside worker refreshes
+// on its own. The user adds their own subscriptions beside it, and removes
+// or replaces it like any other one.
+const DefaultPublicSubscription = "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/sub.txt"
+
+// OldPublicSubscription is the first default, whose servers stopped
+// carrying traffic entirely — every port opened its TCP and no tunnel
+// answered behind any of them. A config that still carries it follows the
+// new default on the next start.
+const OldPublicSubscription = "https://raw.githubusercontent.com/kralpo2025/arcveepn-sub/main/sub.txt"
 
 // Tun is the TUN mode's own settings (system_proxy.mode "tun").
 type Tun struct {
