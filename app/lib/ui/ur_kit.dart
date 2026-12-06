@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'design_style.dart' show scriptSpacing;
 
 /// URnetwork's own widgets, ported as they ship.
 ///
@@ -751,7 +752,10 @@ class _UrNavBarState extends State<UrNavBar>
                       style: TextStyle(
                         fontSize: 13.5,
                         height: 1.0,
-                        letterSpacing: 0.2 + 0.2 * ring,
+                        letterSpacing: scriptSpacing(
+                          item.label,
+                          0.2 + 0.2 * ring,
+                        ),
                         fontWeight: FontWeight.lerp(
                           FontWeight.w500,
                           FontWeight.w700,

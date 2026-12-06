@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'widgets.dart' show CountryFlag;
+import 'design_style.dart' show scriptSpacing;
 
 /// The home page's world, drawn for real: every country's own official
 /// outline from one compact vector file (assets/map/world.bin, generated
@@ -1208,7 +1209,7 @@ class _FloatingCard extends StatelessWidget {
                     color: dark ? Colors.white : scheme.onSurface,
                     fontWeight: FontWeight.w700,
                     fontSize: 12.5,
-                    letterSpacing: 0.2,
+                    letterSpacing: scriptSpacing(label, 0.2),
                   ),
                 ),
               ),
@@ -2598,7 +2599,7 @@ class _WorldPainter extends CustomPainter {
               text: name,
               style: TextStyle(
                 fontSize: 11,
-                letterSpacing: 1.6,
+                letterSpacing: scriptSpacing(label, 1.6),
                 fontWeight: FontWeight.w800,
                 color: dark ? Colors.white : const Color(0xFF241A28),
                 fontFamily: 'HudDisplay',

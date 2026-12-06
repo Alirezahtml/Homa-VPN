@@ -1145,7 +1145,7 @@ class Panel extends StatelessWidget {
                     title!,
                     style: theme.textTheme.labelLarge?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
-                      letterSpacing: 0.4,
+                      letterSpacing: scriptSpacing(title!, 0.4),
                     ),
                   ),
                 ),
@@ -1448,7 +1448,6 @@ class _ToastNoteState extends State<_ToastNote> with TickerProviderStateMixin {
       fontSize: 14.5,
       height: 1.25,
       fontWeight: FontWeight.w600,
-      letterSpacing: 0.15,
       decoration: TextDecoration.none,
       fontFamily: base?.fontFamily,
       fontFamilyFallback: base?.fontFamilyFallback,

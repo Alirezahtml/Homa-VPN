@@ -14,6 +14,7 @@ import 'settings_page.dart' show dnsPresets;
 import 'ur_dns.dart' show UrDnsPage;
 import 'ur_kit.dart';
 import 'widgets.dart' show runShowingErrors;
+import 'design_style.dart' show scriptSpacing;
 
 /// The connect drawer's statistics sections, ported as the original ships
 /// them — the cards under the fold (stats/ConnectStatsSections.kt): the
@@ -907,7 +908,7 @@ class _StatsCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    letterSpacing: 0.3,
+                    letterSpacing: scriptSpacing(title, 0.3),
                     color: UrTokens.muted,
                   ),
                 ),

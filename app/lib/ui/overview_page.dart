@@ -1686,7 +1686,7 @@ class _PhoneHome extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: theme.textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w800,
-                      letterSpacing: 0.3,
+                      letterSpacing: scriptSpacing(label, 0.3),
                       height: 1.15,
                       // The state's word wears the display's own voice —
                       // the face nobody would mistake for the phone's.
@@ -4550,7 +4550,12 @@ class _PixelConnect extends StatelessWidget {
                           style: theme.textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w700,
                             fontSize: 16,
-                            letterSpacing: 0.1,
+                            letterSpacing: scriptSpacing(
+                              busy
+                                  ? AppLocalizations.of(context).stateConnecting
+                                  : label,
+                              0.1,
+                            ),
                             color: ink,
                           ),
                         ),
@@ -4923,7 +4928,7 @@ class _IosStatusCard extends StatelessWidget {
                           style: theme.textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w800,
                             fontSize: 17,
-                            letterSpacing: 0.2,
+                            letterSpacing: scriptSpacing(label, 0.2),
                             color: state,
                           ),
                         ),
@@ -5093,7 +5098,12 @@ class _IosStatusCard extends StatelessWidget {
                           style: theme.textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w700,
                             fontSize: 16.5,
-                            letterSpacing: 0.2,
+                            letterSpacing: scriptSpacing(
+                              busy
+                                  ? AppLocalizations.of(context).stateConnecting
+                                  : press,
+                              0.2,
+                            ),
                             color: on && !busy && !error
                                 ? state
                                 : Colors.white,

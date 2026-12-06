@@ -700,7 +700,12 @@ class _FlagCarouselState extends State<FlagCarousel>
             color: dark ? Colors.white : widget.text,
             fontWeight: FontWeight.w800,
             fontSize: 17,
-            letterSpacing: 0.3,
+            letterSpacing: scriptSpacing(
+              centered == null
+                  ? (_selection == 'fastest' ? l.modeFastest : '')
+                  : locationName(l, centered.code, centered.name),
+              0.3,
+            ),
           ),
         ),
       ),

@@ -5,6 +5,7 @@ import '../core/android_core.dart';
 import '../app_settings.dart';
 import '../l10n/app_localizations.dart';
 import 'ur_kit.dart';
+import 'design_style.dart' show scriptSpacing;
 
 /// The Wi-Fi guard: the phone's own networks answering the tunnel's
 /// rules.
@@ -209,7 +210,7 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      letterSpacing: 0.3,
+                      letterSpacing: scriptSpacing(l.urWifiGuardNow, 0.3),
                       color: UrTokens.muted,
                     ),
                   ),
@@ -297,7 +298,7 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        letterSpacing: 0.3,
+                        letterSpacing: scriptSpacing(l.urWifiGuardRules, 0.3),
                         color: UrTokens.muted,
                       ),
                     ),
@@ -349,7 +350,7 @@ class _UrWifiGuardPageState extends State<UrWifiGuardPage>
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        letterSpacing: 0.3,
+                        letterSpacing: scriptSpacing(l.urWifiGuardTrusted, 0.3),
                         color: UrTokens.muted,
                       ),
                     ),

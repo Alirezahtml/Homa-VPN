@@ -9,6 +9,7 @@ import '../core/core_controller.dart';
 import '../l10n/app_localizations.dart';
 import 'ur_kit.dart';
 import 'widgets.dart' show showToast;
+import 'design_style.dart' show scriptSpacing;
 
 /// The hotspot share page: this phone's tunnel opened to the devices on
 /// its own hotspot.
@@ -446,7 +447,7 @@ class _UrSharePageState extends State<UrSharePage> with WidgetsBindingObserver {
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            letterSpacing: 0.3,
+                            letterSpacing: scriptSpacing(l.urShareProxy, 0.3),
                             color: UrTokens.muted,
                           ),
                         ),

@@ -207,7 +207,7 @@ class _UrDelayBadge extends StatelessWidget {
           fontSize: 12.5,
           height: 1.15,
           fontWeight: FontWeight.w700,
-          letterSpacing: 0.2,
+          letterSpacing: scriptSpacing(text, 0.2),
           color: color,
         ),
       ),

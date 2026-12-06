@@ -1024,7 +1024,8 @@ class _GazetteRegionBoxState extends State<GazetteRegionBox>
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 2.2,
+                  // the wide Latin tracking; Persian keeps its joins
+                  letterSpacing: scriptSpacing(l.gazetteRegions, 2.2),
                   color: widget.text,
                   fontFamily: widget.display,
                   fontFamilyFallback: widget.displayFallback,

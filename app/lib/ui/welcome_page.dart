@@ -290,7 +290,6 @@ class _WelcomePageState extends State<WelcomePage>
                               textStyle: const TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w800,
-                                letterSpacing: 0.2,
                               ),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(18),

@@ -2,9 +2,11 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../core/core_api.dart' show CoreApiException, CoreUnavailable;
 import '../core/core_controller.dart';
 import '../l10n/app_localizations.dart';
 import 'format.dart' show ltr;
+import 'widgets.dart' show describeProblem;
 
 /// The public engine's own widget, on the X-ray page: the servers the
 /// user brings — subscriptions and pasted links of ss, vmess, vless, and
@@ -41,6 +43,18 @@ class _PublicEngineState extends State<PublicEngine> {
     super.dispose();
   }
 
+  /// An error's words for people: the problem's own sentence (the core
+  /// away, the port taken), then the detail under it — never the raw
+  /// English exception the console would carry.
+  String _words(AppLocalizations l, Object error) {
+    if (error is CoreUnavailable) {
+      final said = describeProblem(l, error);
+      return error.detail.isEmpty ? said : '$said\n${error.detail}';
+    }
+    if (error is CoreApiException) return error.message;
+    return '$error';
+  }
+
   Future<void> _read() async {
     try {
       final state = await widget.core.call((api) => api.publicState());
@@ -51,7 +65,7 @@ class _PublicEngineState extends State<PublicEngine> {
       });
     } catch (e) {
       if (!mounted) return;
-      setState(() => _error = '$e');
+      setState(() => _error = _words(AppLocalizations.of(context), e));
     }
   }
 
@@ -64,7 +78,9 @@ class _PublicEngineState extends State<PublicEngine> {
       await work();
       await _read();
     } catch (e) {
-      if (mounted) setState(() => _error = '$e');
+      if (mounted) {
+        setState(() => _error = _words(AppLocalizations.of(context), e));
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -248,18 +264,15 @@ class _PublicEngineState extends State<PublicEngine> {
           if (servers.isEmpty)
             _Note(icon: Icons.help_outline_rounded, text: l.pubServersEmpty, bad: false)
           else
-            ...[
-              for (final s in servers)
-                _ServerRow(
-                  server: s,
-                  selected: '${s['id'] ?? ''}' == selected,
-                  ms: _ms['${s['id'] ?? ''}'],
-                  down: _down['${s['id'] ?? ''}'],
-                  busy: _busy,
-                  onSelect: () => _select('${s['id'] ?? ''}'),
-                  onDelete: () => _delete('${s['id'] ?? ''}'),
-                ),
-            ],
+            _ServerList(
+              servers: servers,
+              selected: selected,
+              ms: _ms,
+              down: _down,
+              busy: _busy,
+              onSelect: _select,
+              onDelete: _delete,
+            ),
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
@@ -303,6 +316,58 @@ class _PublicEngineState extends State<PublicEngine> {
           _Note(icon: Icons.error_outline_rounded, text: _error, bad: true),
         ],
       ],
+    );
+  }
+}
+
+/// The servers' list, lazy and bounded: the rows build as they scroll,
+/// so a subscription with hundreds of servers never lays out its whole
+/// room at once — that whole-room rebuild on every tap and every poll was
+/// the wait the عمومی page put on a slow phone.
+class _ServerList extends StatelessWidget {
+  const _ServerList({
+    required this.servers,
+    required this.selected,
+    required this.ms,
+    required this.down,
+    required this.busy,
+    required this.onSelect,
+    required this.onDelete,
+  });
+
+  final List<Map> servers;
+  final String selected;
+  final Map<String, int> ms;
+  final Map<String, String> down;
+  final bool busy;
+  final void Function(String id) onSelect;
+  final void Function(String id) onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget row(Map s) {
+      final id = '${s['id'] ?? ''}';
+      return _ServerRow(
+        server: s,
+        selected: id == selected,
+        ms: ms[id],
+        down: down[id],
+        busy: busy,
+        onSelect: () => onSelect(id),
+        onDelete: () => onDelete(id),
+      );
+    }
+
+    if (servers.length <= 5) {
+      return Column(children: [for (final s in servers) row(s)]);
+    }
+    return SizedBox(
+      height: 440,
+      child: ListView.builder(
+        padding: const EdgeInsets.symmetric(vertical: 2),
+        itemCount: servers.length,
+        itemBuilder: (context, i) => row(servers[i]),
+      ),
     );
   }
 }

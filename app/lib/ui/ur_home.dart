@@ -26,6 +26,7 @@ import 'ur_stats.dart' show
     UrTransportBar,
     transportShares;
 import 'widgets.dart';
+import 'design_style.dart' show scriptSpacing;
 
 /// The ur home: URnetwork's connect screen, ported as it ships.
 ///
@@ -1590,7 +1591,10 @@ class _ConnectAction extends StatelessWidget {
                             fontSize: 22,
                             height: 1.0,
                             fontWeight: FontWeight.w700,
-                            letterSpacing: 0.3,
+                            letterSpacing: scriptSpacing(
+                              on ? l.urDisconnect : l.urConnect,
+                              0.3,
+                            ),
                             color: on ? _Ur.muted : Colors.white,
                             fontFamily: typefaces.display,
                             fontFamilyFallback: typefaces.displayFallback,
@@ -1672,7 +1676,7 @@ class _StatsCard extends StatelessWidget {
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              letterSpacing: 0.3,
+              letterSpacing: scriptSpacing(l.urStatsTitle, 0.3),
               color: _Ur.muted,
             ),
           ),
@@ -2029,7 +2033,7 @@ class _QuickCard extends StatelessWidget {
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              letterSpacing: 0.3,
+              letterSpacing: scriptSpacing(l.urQuickTitle, 0.3),
               color: _Ur.muted,
             ),
           ),

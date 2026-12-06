@@ -397,7 +397,7 @@ class SettingsGroup extends StatelessWidget {
                   style: theme.textTheme.labelLarge?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                     fontWeight: FontWeight.w600,
-                    letterSpacing: 0.3,
+                    letterSpacing: scriptSpacing(title, 0.3),
                   ),
                 ),
               ),

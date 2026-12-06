@@ -30,6 +30,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'design.dart';
+import 'design_style.dart' show scriptSpacing;
 
 /// The shared 0→1 tween: one instance, so a parent's rebuild never
 /// restarts a finished entrance (TweenAnimationBuilder compares identity).
@@ -662,7 +663,10 @@ class _SlideToConnectState extends State<SlideToConnect>
                                                   color: w.muted,
                                                   fontWeight: FontWeight.w700,
                                                   fontSize: 15.5,
-                                                  letterSpacing: 0.2,
+                                                  letterSpacing: scriptSpacing(
+                                                    word,
+                                                    0.2,
+                                                  ),
                                                 ),
                                               ),
                                             ),

@@ -574,12 +574,17 @@ class CoreApi {
           .postUrl(endpoint.baseUri.replace(path: '/api/speedtest'))
           .timeout(_normal);
       req.headers.set('X-Local-Token', endpoint.token);
-      req.headers.contentType = ContentType.json;
-      req.write(jsonEncode(<String, Object?>{
+      // The body goes as its own bytes with the length declared up front:
+      // a write the framework buffers can flush after headers that already
+      // promised an empty body, and the answer dies on the length it broke.
+      final body = utf8.encode(jsonEncode(<String, Object?>{
         'down_bytes': downBytes,
         'up_bytes': upBytes,
         'stream': onProgress != null,
       }));
+      req.headers.contentType = ContentType.json;
+      req.contentLength = body.length;
+      req.add(body);
       final res = await req.close().timeout(_slow);
       if (res.statusCode != 200) {
         throw CoreApiException(
@@ -712,8 +717,12 @@ class CoreApi {
               .postUrl(endpoint.baseUri.replace(path: '/api/relay/test'))
               .timeout(_normal);
           req.headers.set('X-Local-Token', endpoint.token);
+          final body = utf8.encode(
+            jsonEncode({'url': url, 'stream': true}),
+          );
           req.headers.contentType = ContentType.json;
-          req.write(jsonEncode({'url': url, 'stream': true}));
+          req.contentLength = body.length;
+          req.add(body);
           final res = await req.close().timeout(_slow);
           if (res.statusCode != 200) {
             // Never expose an echoed input address from an older API.
@@ -870,8 +879,16 @@ class CoreApi {
       final payload =
           body ?? (method == 'GET' ? null : const <String, Object?>{});
       if (payload != null) {
+        // The body as bytes with its length declared before anything goes
+        // out: a write the framework buffers can otherwise flush after
+        // headers that promised an empty body, and the request dies on the
+        // two bytes it added (the answer the عمومی page showed as an
+        // unreadable "contentLength" error). Declared here, the length can
+        // never disagree with the body.
+        final bytes = utf8.encode(jsonEncode(payload));
         req.headers.contentType = ContentType.json;
-        req.write(jsonEncode(payload));
+        req.contentLength = bytes.length;
+        req.add(bytes);
       }
       final res = await req.close().timeout(timeout);
       final text = await res.transform(utf8.decoder).join().timeout(timeout);

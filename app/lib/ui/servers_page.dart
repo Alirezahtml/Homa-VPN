@@ -779,11 +779,11 @@ class _SmartPickCard extends StatelessWidget {
                 children: [
                   Text(
                     l.smartPickTitle,
-                    style:  TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       height: 1.15,
                       fontWeight: FontWeight.w700,
-                      letterSpacing: 0.3,
+                      letterSpacing: scriptSpacing(l.smartPickTitle, 0.3),
                       color: UrTokens.pink,
                     ),
                   ),
@@ -909,11 +909,11 @@ class _SectionHeader extends StatelessWidget {
             const SizedBox(width: 8),
             Text(
               title,
-              style:  TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 height: 1.1,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 0.4,
+                letterSpacing: scriptSpacing(title, 0.4),
                 color: UrTokens.muted,
               ),
             ),
@@ -928,7 +928,7 @@ class _SectionHeader extends StatelessWidget {
         style: theme.textTheme.labelLarge?.copyWith(
           color: theme.colorScheme.onSurfaceVariant,
           fontWeight: FontWeight.w600,
-          letterSpacing: 0.3,
+          letterSpacing: scriptSpacing(title, 0.3),
         ),
       ),
     );

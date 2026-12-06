@@ -32,6 +32,7 @@ import 'widgets.dart'
     show languageNames, languageStyle, runShowingErrors, showToast;
 import 'whats_new.dart' show showWhatsNew, whatsNewSections;
 import 'world_map.dart' show GlobeStyle, MapKind;
+import 'design_style.dart' show scriptSpacing;
 
 /// The URnetwork settings screen, ported as it ships — and carrying every
 /// option the app really has.
@@ -1222,7 +1223,7 @@ class UrPlanCard extends StatelessWidget {
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              letterSpacing: 0.3,
+              letterSpacing: scriptSpacing(l.urProfile, 0.3),
               color: UrTokens.muted,
             ),
           ),

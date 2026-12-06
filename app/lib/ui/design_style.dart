@@ -586,6 +586,13 @@ class GazetteNav extends StatelessWidget {
   }
 }
 
+/// The letter spacing a text may carry: zero for the letters that join
+/// (Arabic script keeps its word whole), the Latin value otherwise — a
+/// gap between joined letters tears every word apart on the page, the
+/// separate shapes the Persian pages showed.
+double scriptSpacing(String? text, double latin) =>
+    text == null || text.isEmpty || _arabicScriptWord(text) ? 0 : latin;
+
 /// Whether [text] carries Arabic-script letters — the script the letter
 /// tracking would tear apart.
 bool _arabicScriptWord(String text) => text.contains(
@@ -900,7 +907,7 @@ class M3BarNav extends StatelessWidget {
             style: TextStyle(
               fontSize: 12,
               fontWeight: chosen ? FontWeight.w700 : FontWeight.w500,
-              letterSpacing: 0.2,
+              letterSpacing: scriptSpacing(tab.$3, 0.2),
               color: chosen ? style.navActive : style.navInactive,
               fontFamily: Theme.of(
                 context,

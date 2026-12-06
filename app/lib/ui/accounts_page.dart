@@ -162,9 +162,10 @@ class _AddAccountButton extends StatelessWidget {
       ),
       'gazette' => (
         RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+        // No letter spacing here: this face styles every language's
+        // names, and the joined scripts must keep their words whole.
         const TextStyle(
           fontWeight: FontWeight.w700,
-          letterSpacing: 0.2,
         ),
       ),
       'pixel' => (
@@ -299,7 +300,7 @@ class _QuotaHero extends StatelessWidget {
                   l.accountsUsageTitle,
                   style: theme.textTheme.labelLarge?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
-                    letterSpacing: 0.4,
+                    letterSpacing: scriptSpacing(l.accountsUsageTitle, 0.4),
                   ),
                 ),
               ),

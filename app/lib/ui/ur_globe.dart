@@ -8,6 +8,7 @@ import 'package:flutter/services.dart' show rootBundle;
 
 import '../l10n/app_localizations.dart';
 import 'ur_globe_data.dart';
+import 'design_style.dart' show scriptSpacing;
 
 /// The provider globe, ported as URnetwork's ships it: the dark sphere
 /// with the light land, the graticule over it, and one dot per country —
@@ -861,10 +862,13 @@ class UrGlobeCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   connected ? l.urExitLocation : l.urNotConnectedMap,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    letterSpacing: 0.3,
+                    letterSpacing: scriptSpacing(
+                      connected ? l.urExitLocation : l.urNotConnectedMap,
+                      0.3,
+                    ),
                     color: Color(0xFF989898),
                   ),
                 ),
