@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 
@@ -29,6 +30,11 @@ class _PublicEngineState extends State<PublicEngine> {
   String _error = '';
   Map<String, int> _ms = const {};
   Map<String, String> _down = const {};
+  // The page's own one-shot: the first read that finds the public engine
+  // chosen and the tunnel up sends one real request through it at once —
+  // the connected check answers by itself, without the user finding the
+  // test button first.
+  bool _autoProbed = false;
 
   @override
   void initState() {
@@ -63,6 +69,12 @@ class _PublicEngineState extends State<PublicEngine> {
         _state = state;
         _error = '';
       });
+      if (!_autoProbed &&
+          state['engine'] == 'public' &&
+          (widget.core.status?.proxyOn ?? false)) {
+        _autoProbed = true;
+        unawaited(_probe());
+      }
     } catch (e) {
       if (!mounted) return;
       setState(() => _error = _words(AppLocalizations.of(context), e));
@@ -139,6 +151,13 @@ class _PublicEngineState extends State<PublicEngine> {
     await widget.core.call((api) => api.publicProbe());
   });
 
+  /// The core's probe errors arrive in the core's own English; the ones a
+  /// user meets get their sentence in the app's language here.
+  String _probeWords(AppLocalizations l, String text) =>
+      text.contains('the public engine is not running')
+      ? l.pubProbeEngineOff
+      : text;
+
   Future<void> _askLinks() async {
     final l = AppLocalizations.of(context);
     final controller = TextEditingController();
@@ -201,6 +220,15 @@ class _PublicEngineState extends State<PublicEngine> {
     await _subscribe([...urls, url]);
   }
 
+  /// The manual add: the form's fields become one ordinary share link,
+  /// which rides the same import door a pasted link does — one parser,
+  /// one merge, one source of truth.
+  Future<void> _askManual() async {
+    final link = await showManualServerDialog(context);
+    if (link == null || link.isEmpty) return;
+    await _import(link);
+  }
+
   List<String> _urls() {
     final subs = _state?['subscriptions'];
     if (subs is! List) return const [];
@@ -258,7 +286,7 @@ class _PublicEngineState extends State<PublicEngine> {
               icon: probeOk
                   ? Icons.check_circle_outline_rounded
                   : Icons.error_outline_rounded,
-              text: probeOk ? l.pubProbePass : probeError,
+              text: probeOk ? l.pubProbePass : _probeWords(l, probeError),
               bad: !probeOk,
             ),
           if (servers.isEmpty)
@@ -288,6 +316,11 @@ class _PublicEngineState extends State<PublicEngine> {
                 onPressed: _busy ? null : _askLinks,
                 icon: const Icon(Icons.content_paste_rounded),
                 label: Text(l.pubPasteLinks),
+              ),
+              FilledButton.tonalIcon(
+                onPressed: _busy ? null : _askManual,
+                icon: const Icon(Icons.edit_note_rounded),
+                label: Text(l.pubAddManual),
               ),
               FilledButton.tonalIcon(
                 onPressed: _busy || servers.isEmpty ? null : _ping,
@@ -483,6 +516,304 @@ class _Note extends StatelessWidget {
             style: theme.textTheme.bodyMedium,
           ),
         ),
+      ],
+    );
+  }
+}
+
+/// Opens the manual add's dialog; the answer is the composed link, or
+/// null when the dialog was dismissed.
+Future<String?> showManualServerDialog(BuildContext context) =>
+    showDialog<String>(context: context, builder: (_) => const _ManualServerDialog());
+
+/// The manual add's own dialog: the fields one server needs — the name,
+/// the protocol, the address and the port, the secret — and the transport's
+/// advanced fields behind a fold, only the ones the protocol reads. The
+/// fields compose one ordinary share link, the core's own parser reads it
+/// back, so a hand-added server is exactly a pasted one.
+class _ManualServerDialog extends StatefulWidget {
+  const _ManualServerDialog();
+
+  @override
+  State<_ManualServerDialog> createState() => _ManualServerDialogState();
+}
+
+class _ManualServerDialogState extends State<_ManualServerDialog> {
+  String _proto = 'ss';
+  String _tls = 'none';
+  String _fail = '';
+  final _name = TextEditingController();
+  final _host = TextEditingController();
+  final _port = TextEditingController();
+  final _secret = TextEditingController();
+  final _method = TextEditingController(text: 'aes-256-gcm');
+  final _network = TextEditingController();
+  final _path = TextEditingController();
+  final _sni = TextEditingController();
+  final _pbk = TextEditingController();
+  final _sid = TextEditingController();
+
+  @override
+  void dispose() {
+    for (final c in [
+      _name,
+      _host,
+      _port,
+      _secret,
+      _method,
+      _network,
+      _path,
+      _sni,
+      _pbk,
+      _sid,
+    ]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  bool get _showMethod => _proto == 'ss';
+  bool get _showTransport => _proto != 'ss';
+  bool get _showTls => _proto == 'vmess' || _proto == 'vless';
+  bool get _showReality => _proto == 'vless' && _tls == 'reality';
+
+  /// The form's fields, as one share link the core's parser reads back.
+  /// Null when the required fields are missing.
+  String? _compose() {
+    final host = _host.text.trim();
+    final port = int.tryParse(_port.text.trim());
+    final secret = _secret.text.trim();
+    if (host.isEmpty ||
+        port == null ||
+        port < 1 ||
+        port > 65535 ||
+        secret.isEmpty) {
+      return null;
+    }
+    final name = _name.text.trim();
+    final tag = name.isEmpty ? '' : '#${Uri.encodeComponent(name)}';
+    switch (_proto) {
+      case 'ss':
+        final method = _method.text.trim();
+        if (method.isEmpty) return null;
+        final cred = base64Url
+            .encode(utf8.encode('$method:$secret'))
+            .replaceAll('=', '');
+        return 'ss://$cred@$host:$port$tag';
+      case 'vmess':
+        final body = jsonEncode(<String, Object?>{
+          'v': '2',
+          'ps': name,
+          'add': host,
+          'port': port,
+          'id': secret,
+          'aid': 0,
+          'net': _network.text.trim().isEmpty
+              ? 'tcp'
+              : _network.text.trim().toLowerCase(),
+          if (_path.text.trim().isNotEmpty) 'path': _path.text.trim(),
+          'tls': _tls == 'none' ? '' : 'tls',
+          if (_sni.text.trim().isNotEmpty) 'sni': _sni.text.trim(),
+        });
+        return 'vmess://${base64.encode(utf8.encode(body))}';
+      case 'vless':
+        return 'vless://$secret@$host:$port${_query(allowReality: true)}$tag';
+      case 'trojan':
+        return 'trojan://$secret@$host:$port${_query(allowReality: false)}$tag';
+    }
+    return null;
+  }
+
+  /// The query of a vless or trojan link: the transport and TLS the form
+  /// holds, in the words the core's parser reads.
+  String _query({required bool allowReality}) {
+    final q = <String>[];
+    final net = _network.text.trim().toLowerCase();
+    if (net.isNotEmpty && net != 'tcp') q.add('type=$net');
+    if (_path.text.trim().isNotEmpty) {
+      q.add('path=${Uri.encodeComponent(_path.text.trim())}');
+    }
+    if (allowReality && _tls == 'reality') {
+      q.add('security=reality');
+      q.add('fp=chrome');
+      if (_pbk.text.trim().isNotEmpty) {
+        q.add('pbk=${Uri.encodeComponent(_pbk.text.trim())}');
+      }
+      if (_sid.text.trim().isNotEmpty) {
+        q.add('sid=${Uri.encodeComponent(_sid.text.trim())}');
+      }
+    } else if (_tls == 'tls') {
+      q.add('security=tls');
+    }
+    if (_sni.text.trim().isNotEmpty) {
+      q.add('sni=${Uri.encodeComponent(_sni.text.trim())}');
+    }
+    return q.isEmpty ? '' : '?${q.join('&')}';
+  }
+
+  void _add() {
+    final link = _compose();
+    if (link == null) {
+      setState(() => _fail = AppLocalizations.of(context).pubManualEmpty);
+      return;
+    }
+    Navigator.pop(context, link);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l.pubManualTitle),
+      content: SizedBox(
+        width: 420,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: _name,
+                decoration: InputDecoration(labelText: l.pubManualName),
+              ),
+              const SizedBox(height: 10),
+              DropdownButtonFormField<String>(
+                initialValue: _proto,
+                decoration: InputDecoration(labelText: l.pubManualProto),
+                items: [
+                  for (final p in const ['ss', 'vmess', 'vless', 'trojan'])
+                    DropdownMenuItem(value: p, child: Text(p)),
+                ],
+                onChanged: (v) => setState(() {
+                  _proto = v ?? 'ss';
+                  if (_proto == 'trojan') _tls = 'tls';
+                }),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: _host,
+                autocorrect: false,
+                enableSuggestions: false,
+                decoration: InputDecoration(labelText: l.pubManualHost),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: _port,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(labelText: l.pubManualPort),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: _secret,
+                autocorrect: false,
+                enableSuggestions: false,
+                decoration: InputDecoration(labelText: l.pubManualSecret),
+              ),
+              if (_showMethod) ...[
+                const SizedBox(height: 10),
+                TextField(
+                  controller: _method,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  decoration: InputDecoration(labelText: l.pubManualMethod),
+                ),
+              ],
+              if (_showTransport || _showTls)
+                ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  childrenPadding: EdgeInsets.zero,
+                  title: Text(
+                    l.pubManualAdvanced,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                  children: [
+                    if (_showTransport) ...[
+                      TextField(
+                        controller: _network,
+                        autocorrect: false,
+                        enableSuggestions: false,
+                        decoration: InputDecoration(
+                          labelText: l.pubManualNetwork,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      TextField(
+                        controller: _path,
+                        autocorrect: false,
+                        enableSuggestions: false,
+                        decoration: InputDecoration(labelText: l.pubManualPath),
+                      ),
+                      const SizedBox(height: 10),
+                    ],
+                    if (_showTls)
+                      DropdownButtonFormField<String>(
+                        initialValue: _tls,
+                        decoration: InputDecoration(labelText: l.pubManualTls),
+                        items: [
+                          DropdownMenuItem(
+                            value: 'none',
+                            child: Text(l.pubManualTlsOff),
+                          ),
+                          DropdownMenuItem(
+                            value: 'tls',
+                            child: Text(l.pubManualTlsTls),
+                          ),
+                          if (_proto == 'vless')
+                            DropdownMenuItem(
+                              value: 'reality',
+                              child: Text(l.pubManualTlsReality),
+                            ),
+                        ],
+                        onChanged: (v) => setState(() => _tls = v ?? 'none'),
+                      ),
+                    if (_showTls) const SizedBox(height: 10),
+                    TextField(
+                      controller: _sni,
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      decoration: InputDecoration(labelText: l.pubManualSni),
+                    ),
+                    if (_showReality) ...[
+                      const SizedBox(height: 10),
+                      TextField(
+                        controller: _pbk,
+                        autocorrect: false,
+                        enableSuggestions: false,
+                        decoration: InputDecoration(
+                          labelText: l.pubManualRealityKey,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      TextField(
+                        controller: _sid,
+                        autocorrect: false,
+                        enableSuggestions: false,
+                        decoration: InputDecoration(
+                          labelText: l.pubManualRealityID,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              if (_fail.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  _fail,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.error),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+        ),
+        FilledButton(onPressed: _add, child: Text(l.pubAdd)),
       ],
     );
   }

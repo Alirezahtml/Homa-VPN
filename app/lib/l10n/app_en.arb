@@ -1827,9 +1827,49 @@
   "pubSubscriptionUrl": "https://example.com/subscription",
   "pubDeleteServer": "Delete this server",
   "pubDown": "unreachable",
-
   "xrayTitle": "X-ray",
   "xrayEntryHint": "The public connection's own page: the default source is ready — add your own subscriptions or links, test the servers, and pick the fastest.",
-
-  "engineFirefoxNote": "The connection rides the Public engine now; the options in this section shape the Firefox relay only and do not apply to it."
+  "engineFirefoxNote": "The connection rides the Public engine now; the options in this section shape the Firefox relay only and do not apply to it.",
+  "engineChoiceTitle": "Connection engine",
+  "engineChoiceHint": "Which engine carries the connection.",
+  "engineChoiceFirefoxDetail": "Through Mozilla's relay.",
+  "engineChoicePublicDetail": "Through your own servers ({count} available).",
+  "@engineChoicePublicDetail": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "engineChoicePublicEmpty": "Through your own servers; no server yet.",
+  "engineChoiceAutoPick": "the fastest server (automatic)",
+  "engineChoiceActiveServer": "Active server: {name}",
+  "@engineChoiceActiveServer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "engineChoiceOpen": "Details and servers",
+  "pubAddManual": "Add manually",
+  "pubManualTitle": "Add a server by hand",
+  "pubManualName": "Name (optional)",
+  "pubManualProto": "Protocol",
+  "pubManualHost": "Address (host)",
+  "pubManualPort": "Port",
+  "pubManualSecret": "Password or UUID",
+  "pubManualMethod": "Cipher (ss)",
+  "pubManualNetwork": "Transport (tcp, ws, grpc)",
+  "pubManualPath": "Path (ws/grpc)",
+  "pubManualTls": "TLS",
+  "pubManualTlsOff": "Off",
+  "pubManualTlsTls": "TLS",
+  "pubManualTlsReality": "Reality",
+  "pubManualSni": "SNI",
+  "pubManualRealityKey": "Reality public key (pbk)",
+  "pubManualRealityID": "Reality short ID (sid)",
+  "pubManualAdvanced": "Advanced fields",
+  "pubManualEmpty": "Fill the address and the port first.",
+  "pubProbeEngineOff": "The public engine is not running yet: connect first, then test."
 }
