@@ -1528,7 +1528,7 @@ void main() {
     expect(
       texts(1),
       'If Mozilla is blocked, WARP, Relay server, TLS fragmentation, '
-      'Upstream proxy, Public connection',
+      'Upstream proxy',
     );
     expect(texts(2), 'App, Data usage, Logs, Advanced, Reset settings');
 
@@ -1835,7 +1835,7 @@ void main() {
       await settle(tester);
       await tester.tap(find.text('Settings'));
       await settle(tester);
-      // The Public connection entry above pushed the relay below the fold.
+      // The relay may sit below the fold on a short view; bring it up.
       await tester.ensureVisible(find.text('Relay server'));
       await tester.tap(find.text('Relay server'));
       await settle(tester);
