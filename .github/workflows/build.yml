@@ -232,6 +232,20 @@ jobs:
           repository: ${{ secrets.PROFILE_MODULE_REPO }}
           ssh-key: ${{ secrets.PROFILE_MODULE_KEY }}
           key: ${{ secrets.PROFILE_RELAY_KEY }}
+      # Maven Central has been answering the runners with 429 (the two
+      # android attempts of 2.3.2 died on Kotlin artifacts it would not
+      # serve). Gradle's own retry knobs, set for every build this job
+      # runs — the app's and the Flutter tools' included build both read
+      # them — plus the Central mirror the gradle files name first.
+      - name: Gradle retries for the throttled Central
+        run: |
+          mkdir -p ~/.gradle
+          touch ~/.gradle/gradle.properties
+          grep -q 'repository.max.tentatives' ~/.gradle/gradle.properties || cat >> ~/.gradle/gradle.properties <<'PROPS'
+
+          systemProp.org.gradle.internal.repository.max.tentatives=10
+          systemProp.org.gradle.internal.repository.initial.backoff=5000
+          PROPS
       - name: Build
         env:
           # The key the build profile is built with, when there is one.

@@ -1,5 +1,9 @@
 allprojects {
     repositories {
+        // The Central mirror first, the same reason settings.gradle.kts
+        // names it: the throttle on Central's own host must not stop the
+        // build.
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
         google()
         mavenCentral()
     }

@@ -11,6 +11,11 @@ pluginManagement {
     includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
 
     repositories {
+        // Google's mirror of Maven Central first: Central itself has been
+        // answering the runners with 429 and the build died on the Kotlin
+        // artifacts it could not fetch. The mirror serves the same
+        // artifacts without the throttle; the originals stay behind it.
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
         google()
         mavenCentral()
         gradlePluginPortal()
