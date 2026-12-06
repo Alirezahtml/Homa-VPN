@@ -1,5 +1,3 @@
-import 'dart:collection';
-
 import 'android_core.dart' show InstalledApp;
 
 /// The Iranian apps on the phone, found by themselves: the routing region's
@@ -84,11 +82,11 @@ class IranianApps {
   /// [suggested] counts whatever it carries on this phone; the phone's
   /// own launcher apps are asked by package and by name. The order never
   /// matters — the answer is a set.
-  static LinkedHashSet<String> detect(
+  static Set<String> detect(
     Iterable<InstalledApp> apps, {
     Set<String> suggested = const {},
   }) {
-    final found = LinkedHashSet<String>();
+    final found = <String>{};
     for (final app in apps) {
       if (suggested.contains(app.package) ||
           (app.launcher &&
