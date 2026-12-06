@@ -204,9 +204,20 @@ class AndroidCore {
   static Future<bool> routingEnabled() async =>
       await _channel.invokeMethod<bool>('routingEnabled') ?? false;
 
-  /// Sets whether per-app routing is enabled.
-  static Future<void> setRoutingEnabled(bool on) async =>
-      await _channel.invokeMethod<void>('setRoutingEnabled', {'on': on});
+  /// Sets whether per-app routing is enabled. The notifiers follow at
+  /// once, so the home pages' bar and the settings read the same truth
+  /// without a round trip through the channel first.
+  static Future<void> setRoutingEnabled(bool on) async {
+    await _channel.invokeMethod<void>('setRoutingEnabled', {'on': on});
+    appRoutingMode.value = on ? 'selected' : 'all';
+    try {
+      final r = await appRouting();
+      selectedAppsCount.value = r.chosenCount;
+    } catch (_) {
+      // The count stays as it was; the choice stands, the number follows
+      // the next read (the bar's return from the apps' page).
+    }
+  }
 
   static Future<void> loadMode() async {
     mode.value = await _channel.invokeMethod<String>('connectionMode') ?? 'vpn';

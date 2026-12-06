@@ -11,6 +11,7 @@ import '../core/android_core.dart';
 import '../core/core_controller.dart';
 import '../core/models.dart';
 import '../l10n/app_localizations.dart';
+import 'app_mode_bar.dart';
 import 'format.dart';
 import 'motion.dart';
 import 'ur_globe.dart' show UrGlobeCard;
@@ -1310,13 +1311,32 @@ class _UrDrawer extends StatelessWidget {
               ),
             ),
           ),
+          if (Platform.isAndroid) ...[
+            const SizedBox(height: 16),
+            // The phone's own door: which apps the tunnel takes — the
+            // same bar every design's home carries under the connect
+            // control. A computer has its modes in the settings by name;
+            // the bar is the phone's alone, and the drawer keeps its
+            // pace without it.
+            UrEntrance(
+              index: 1,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: _Ur.bgTinted,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                padding: const EdgeInsets.all(12),
+                child: const AppModeBar(),
+              ),
+            ),
+          ],
           const SizedBox(height: 16),
           // The globe, the original's own, in the drawer's seat: the sphere
           // with the connected country under its ringed dot — the answer
           // to "which country is the tunnel in", from the core's own IP
           // check, dragged free and tapped back home.
           UrEntrance(
-            index: 1,
+            index: 2,
             child: UrGlobeCard(
               exitCountryCode: _mapCountryCode,
               exitCity: _mapCity,
@@ -1330,10 +1350,10 @@ class _UrDrawer extends StatelessWidget {
           // below the fold: the carrier the tunnel rides (the segmented
           // row) and the switches that shape the walk — all settings the
           // core keeps.
-          UrEntrance(index: 2, child: _ConnectOptions(core: core)),
+          UrEntrance(index: 3, child: _ConnectOptions(core: core)),
           const SizedBox(height: 16),
           UrEntrance(
-            index: 3,
+            index: 4,
             child: _StatsCard(
               status: status,
               connected: phase == _Phase.connected,
@@ -1348,7 +1368,7 @@ class _UrDrawer extends StatelessWidget {
           // original's usage bar — the account's own quota when it has one,
           // the session's traffic when it does not.
           UrEntrance(
-            index: 4,
+            index: 5,
             child: UrPlanCard(status: status, settings: settings),
           ),
           const SizedBox(height: 16),
@@ -1356,35 +1376,35 @@ class _UrDrawer extends StatelessWidget {
           // transports and the address families inside the card, then the
           // split apps row, the local statistics, the custom DNS summary
           // and the blocker's own panel.
-          UrEntrance(index: 5, child: _TransportsSection(core: core, exit: status.exit)),
+          UrEntrance(index: 6, child: _TransportsSection(core: core, exit: status.exit)),
           const SizedBox(height: 16),
-          UrEntrance(index: 6, child: UrSplitPanel(push: push)),
+          UrEntrance(index: 7, child: UrSplitPanel(push: push)),
           const SizedBox(height: 16),
-          UrEntrance(index: 7, child: UrLocalStatsCard(core: core, push: push)),
+          UrEntrance(index: 8, child: UrLocalStatsCard(core: core, push: push)),
           const SizedBox(height: 16),
           UrEntrance(
-            index: 8,
+            index: 9,
             child: UrDnsCard(core: core, settings: settings, push: push),
           ),
           const SizedBox(height: 16),
-          UrEntrance(index: 9, child: UrBlockerPanel(core: core)),
+          UrEntrance(index: 10, child: UrBlockerPanel(core: core)),
           // The quick options and the hotspot share: the phone's own
           // settings, one card of switches and one row that opens the
           // share page.
           if (Platform.isAndroid) ...[
             const SizedBox(height: 16),
-            UrEntrance(index: 10, child: _QuickCard(onOpenRouting: onOpenRouting)),
+            UrEntrance(index: 11, child: _QuickCard(onOpenRouting: onOpenRouting)),
             // The share and the guard cards stand only where their doors
             // open: without the callbacks a card would carry nothing but
             // its own padding.
             if (onOpenShare != null) ...[
               const SizedBox(height: 16),
-              UrEntrance(index: 11, child: _ShareCard(onOpen: onOpenShare)),
+              UrEntrance(index: 12, child: _ShareCard(onOpen: onOpenShare)),
             ],
             if (onOpenWifiGuard != null) ...[
               const SizedBox(height: 16),
               UrEntrance(
-                index: 12,
+                index: 13,
                 child: _WifiGuardCard(onOpen: onOpenWifiGuard),
               ),
             ],
@@ -2530,6 +2550,23 @@ class _TransportsSectionState extends State<_TransportsSection> {
         _ => 'h2',
       };
       if (!mounted) return;
+      // The same rows and the same word are not a change: an idle tunnel
+      // answers every walk with what the last walk carried, and a build
+      // that draws it again is a frame the phone spends for nothing — the
+      // lag's own small tax, paid every two seconds.
+      final same = _configured == transport &&
+          _connections.length == conns.length &&
+          () {
+            for (var i = 0; i < conns.length; i++) {
+              if (_connections[i].id != conns[i].id ||
+                  _connections[i].up != conns[i].up ||
+                  _connections[i].down != conns[i].down) {
+                return false;
+              }
+            }
+            return true;
+          }();
+      if (same) return;
       setState(() {
         _connections = conns;
         _configured = transport;

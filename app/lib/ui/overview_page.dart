@@ -16,6 +16,7 @@ import '../core/ports.dart';
 import '../l10n/app_localizations.dart';
 import '../platform.dart';
 import 'accent.dart';
+import 'app_mode_bar.dart';
 import 'browser_signin.dart';
 import 'connection_mode.dart';
 import 'design.dart';
@@ -2110,6 +2111,16 @@ class _PhoneHome extends StatelessWidget {
               ),
             ),
           ),
+          // The phone's own door: which apps the tunnel takes — every
+          // app, only the chosen ones, or the proxy alone. The same bar
+          // every design's home carries under the connect control, the
+          // original's own words and order; a computer has its modes by
+          // name in the settings, so the bar stands on the phone alone.
+          if (Platform.isAndroid)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: _HomeCard(palette: p, child: const AppModeBar()),
+            ),
           // The iOS home's own doors: the quick actions in their grouped
           // card under the status card — the speed test's measurement,
           // the connection's settings, the accounts' page. The system's
