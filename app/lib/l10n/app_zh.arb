@@ -1104,5 +1104,27 @@
   "xrayTitle": "X-ray",
   "xrayEntryHint": "公共连接的专属页面：默认来源已就绪——添加你自己的订阅或链接，测试服务器，选择最快的。",
 
-  "engineFirefoxNote": "当前连接使用“公共”引擎；本节选项只作用于 Firefox 连接，对公共引擎无效。"
+  "engineFirefoxNote": "当前连接使用“公共”引擎；本节选项只作用于 Firefox 连接，对公共引擎无效。",
+
+  "autoSelectApps": "自动选择伊朗应用",
+
+  "autoSelectTitle": "找到伊朗应用",
+
+  "autoSelectExplain": "这些看起来是伊朗服务：知名名称、伊朗 .ir 域名下的包，以及波斯语名称的应用。取消勾选不需要的。",
+
+  "autoSelectConfirm": "选择 {count} 个",
+
+  "autoSelectNone": "这部手机上没有找到伊朗应用",
+
+  "autoSelectSelected": "已选择 {count} 个伊朗应用",
+
+  "wn241Bar": "主页的应用栏，和原应用一样：全部应用、已选应用和代理；已选数量打开它们的页面。",
+
+  "wn241Auto": "自动选择：找到伊朗应用，一次轻点即可选中。",
+
+  "wn241Cards": "所有设计里卡片的排布和入场都更轻更干净；文字带着完整的词。",
+
+  "wn241Lag": "应用走得更轻：造成卡顿的空轮询和重绘已经移除。",
+
+  "wn241Engine": "公共引擎的分区已移除；应用只走 Mozilla 的中继。"
 }

@@ -1104,5 +1104,27 @@
   "xrayTitle": "X-ray",
   "xrayEntryHint": "Genel bağlantının kendi sayfası: varsayılan kaynak hazır — kendi aboneliklerinizi veya bağlantılarınızı ekleyin, sunucuları test edin ve en hızlıyı seçin.",
 
-  "engineFirefoxNote": "Bağlantı şu anda \"Genel\" motoruyla gidiyor; bu bölümün seçenekleri yalnızca Firefox bağlantısını biçimlendirir ve Genel motoru etkilemez."
+  "engineFirefoxNote": "Bağlantı şu anda \"Genel\" motoruyla gidiyor; bu bölümün seçenekleri yalnızca Firefox bağlantısını biçimlendirir ve Genel motoru etkilemez.",
+
+  "autoSelectApps": "İran uygulamalarını otomatik seç",
+
+  "autoSelectTitle": "İran uygulamaları bulundu",
+
+  "autoSelectExplain": "Bunlar İran hizmetlerine benziyor: bilinen adlar, İran'ın .ir alan adındaki paketler ve Farsça adlı uygulamalar. İstemediklerinin işaretini kaldır.",
+
+  "autoSelectConfirm": "{count} tanesini seç",
+
+  "autoSelectNone": "Bu telefonda İran uygulaması bulunamadı",
+
+  "autoSelectSelected": "{count} İran uygulaması seçildi",
+
+  "wn241Bar": "Ana sayfanın uygulama şeridi, asıl uygulamanınki: tüm uygulamalar, seçilenler ve vekil; seçilen sayısı sayfalarını açar.",
+
+  "wn241Auto": "Otomatik seçim: İran uygulamaları bulunur ve bir dokunuşla seçilir.",
+
+  "wn241Cards": "Kartların düzeni ve girişi her tasarımda daha hafif ve temiz; metinler bütün kelimeleriyle.",
+
+  "wn241Lag": "Uygulama daha hafif yürüyor: takılmasına yol açan boş sorgular ve yeniden çizimler gitti.",
+
+  "wn241Engine": "Genel motorun bölümü gitti; uygulama yalnızca Mozilla'nın rölesinde yürüyor."
 }

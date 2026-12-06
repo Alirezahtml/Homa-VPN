@@ -3265,7 +3265,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get engineFirefoxNote =>
-      'La connexion passe par le moteur Public ; les options de cette section ne concernent que la connexion Firefox et ne s'appliquent pas au moteur Public.';
+      'La connexion passe par le moteur Public ; les options de cette section ne concernent que la connexion Firefox et ne s\'appliquent pas au moteur Public.';
 
   @override
   String get urTransports => 'Transports';
@@ -3721,6 +3721,43 @@ class AppLocalizationsFr extends AppLocalizations {
   String selectedAppsCount(String count) {
     return 'Apps sélectionnées  $count';
   }
+
+  @override
+  String get autoSelectApps => 'Sélection automatique des applications iraniennes';
+
+  @override
+  String get autoSelectTitle => 'Applications iraniennes trouvées';
+
+  @override
+  String get autoSelectExplain => 'Celles-ci ressemblent à des services iraniens : les noms connus, les paquets sous le .ir de l\'Iran et les applications au nom persan. Décochez ce que vous ne voulez pas.';
+
+  @override
+  String autoSelectConfirm(int count) {
+    return 'Sélectionner $count';
+  }
+
+  @override
+  String get autoSelectNone => 'Aucune application iranienne trouvée sur ce téléphone';
+
+  @override
+  String autoSelectSelected(int count) {
+    return '$count applications iraniennes sélectionnées';
+  }
+
+  @override
+  String get wn241Bar => 'La barre d\'applications de l\'accueil, celle de l\'application d\'origine : toutes les applications, les sélectionnées et le proxy ; leur nombre ouvre leur page.';
+
+  @override
+  String get wn241Auto => 'Sélection automatique : les applications iraniennes sont trouvées et choisies en un geste.';
+
+  @override
+  String get wn241Cards => 'La disposition et l\'entrée des cartes sont plus légères et plus nettes dans chaque design ; les textes portent leurs mots entiers.';
+
+  @override
+  String get wn241Lag => 'L\'application marche plus légère : les sondes oisives et les redessins qui la faisaient traîner sont partis.';
+
+  @override
+  String get wn241Engine => 'La section du moteur public est partie ; l\'application ne roule plus que sur le relais de Mozilla.';
 
   @override
   String get allTrafficThroughVpn =>

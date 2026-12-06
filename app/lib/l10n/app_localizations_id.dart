@@ -3696,6 +3696,43 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get autoSelectApps => 'Pilih otomatis aplikasi Iran';
+
+  @override
+  String get autoSelectTitle => 'Aplikasi Iran ditemukan';
+
+  @override
+  String get autoSelectExplain => 'Ini tampak seperti layanan Iran: nama yang dikenal, paket di bawah .ir Iran, dan aplikasi bernama Persia. Hilangkan centang yang tak diinginkan.';
+
+  @override
+  String autoSelectConfirm(int count) {
+    return 'Pilih $count';
+  }
+
+  @override
+  String get autoSelectNone => 'Tidak ada aplikasi Iran di ponsel ini';
+
+  @override
+  String autoSelectSelected(int count) {
+    return '$count aplikasi Iran dipilih';
+  }
+
+  @override
+  String get wn241Bar => 'Bilah aplikasi beranda, milik aplikasi asli: semua aplikasi, yang dipilih, dan proksi; jumlahnya membuka halamannya.';
+
+  @override
+  String get wn241Auto => 'Pilihan otomatis: aplikasi Iran ditemukan dan dipilih dengan satu ketukan.';
+
+  @override
+  String get wn241Cards => 'Tata letak dan masuk kartu lebih ringan dan bersih di semua desain; teks dengan kata utuhnya.';
+
+  @override
+  String get wn241Lag => 'Aplikasi melangkah lebih ringan: polling kosong dan gambar ulang yang membuatnya tersendat sudah pergi.';
+
+  @override
+  String get wn241Engine => 'Bagian mesin publik pergi; aplikasi hanya berjalan di relay Mozilla.';
+
+  @override
   String get allTrafficThroughVpn => 'Semua lalu lintas ponsel lewat VPN.';
 
   @override

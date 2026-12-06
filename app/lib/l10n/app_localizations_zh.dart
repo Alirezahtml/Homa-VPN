@@ -3477,6 +3477,43 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get autoSelectApps => '自动选择伊朗应用';
+
+  @override
+  String get autoSelectTitle => '找到伊朗应用';
+
+  @override
+  String get autoSelectExplain => '这些看起来是伊朗服务：知名名称、伊朗 .ir 域名下的包，以及波斯语名称的应用。取消勾选不需要的。';
+
+  @override
+  String autoSelectConfirm(int count) {
+    return '选择 $count 个';
+  }
+
+  @override
+  String get autoSelectNone => '这部手机上没有找到伊朗应用';
+
+  @override
+  String autoSelectSelected(int count) {
+    return '已选择 $count 个伊朗应用';
+  }
+
+  @override
+  String get wn241Bar => '主页的应用栏，和原应用一样：全部应用、已选应用和代理；已选数量打开它们的页面。';
+
+  @override
+  String get wn241Auto => '自动选择：找到伊朗应用，一次轻点即可选中。';
+
+  @override
+  String get wn241Cards => '所有设计里卡片的排布和入场都更轻更干净；文字带着完整的词。';
+
+  @override
+  String get wn241Lag => '应用走得更轻：造成卡顿的空轮询和重绘已经移除。';
+
+  @override
+  String get wn241Engine => '公共引擎的分区已移除；应用只走 Mozilla 的中继。';
+
+  @override
   String get allTrafficThroughVpn => '手机的所有流量都经过 VPN。';
 
   @override

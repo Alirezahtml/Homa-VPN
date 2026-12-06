@@ -1104,5 +1104,27 @@
   "xrayTitle": "X-ray",
   "xrayEntryHint": "公共連線的專屬頁面：預設來源已就緒——新增你自己的訂閱或連結，測試伺服器，選擇最快的。",
 
-  "engineFirefoxNote": "目前連線使用「公共」引擎；本節選項只作用於 Firefox 連線，對公共引擎無效。"
+  "engineFirefoxNote": "目前連線使用「公共」引擎；本節選項只作用於 Firefox 連線，對公共引擎無效。",
+
+  "autoSelectApps": "自動選擇伊朗應用",
+
+  "autoSelectTitle": "找到伊朗應用",
+
+  "autoSelectExplain": "這些看起來是伊朗服務：知名名稱、伊朗 .ir 網域下的套件，以及波斯語名稱的應用。取消勾選不需要的。",
+
+  "autoSelectConfirm": "選擇 {count} 個",
+
+  "autoSelectNone": "這支手機上沒有找到伊朗應用",
+
+  "autoSelectSelected": "已選擇 {count} 個伊朗應用",
+
+  "wn241Bar": "首頁的應用列，和原應用一樣：全部應用、已選應用和代理；已選數量會開啟它們的頁面。",
+
+  "wn241Auto": "自動選擇：找到伊朗應用，一次輕觸即可選取。",
+
+  "wn241Cards": "所有設計裡卡片的排版與進場都更輕更乾淨；文字帶著完整的詞。",
+
+  "wn241Lag": "應用走得更輕：造成卡頓的空輪詢與重繪已經移除。",
+
+  "wn241Engine": "公共引擎的分區已移除；應用只走 Mozilla 的中繼。"
 }

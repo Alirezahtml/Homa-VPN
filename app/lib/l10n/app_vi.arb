@@ -1104,5 +1104,27 @@
   "xrayTitle": "X-ray",
   "xrayEntryHint": "Trang riêng của kết nối công khai: nguồn mặc định đã sẵn sàng — thêm đăng ký hoặc liên kết của bạn, thử nghiệm các máy chủ và chọn nhanh nhất.",
 
-  "engineFirefoxNote": "Kết nối hiện đi bằng máy công khai; các tùy chọn trong mục này chỉ định hình kết nối Firefox và không áp dụng cho máy công khai."
+  "engineFirefoxNote": "Kết nối hiện đi bằng máy công khai; các tùy chọn trong mục này chỉ định hình kết nối Firefox và không áp dụng cho máy công khai.",
+
+  "autoSelectApps": "Tự chọn ứng dụng Iran",
+
+  "autoSelectTitle": "Đã tìm thấy ứng dụng Iran",
+
+  "autoSelectExplain": "Những app này giống dịch vụ Iran: tên quen thuộc, gói dưới miền .ir của Iran và app mang tên Ba Tư. Bỏ chọn app bạn không muốn.",
+
+  "autoSelectConfirm": "Chọn {count}",
+
+  "autoSelectNone": "Không tìm thấy ứng dụng Iran nào trên điện thoại này",
+
+  "autoSelectSelected": "Đã chọn {count} ứng dụng Iran",
+
+  "wn241Bar": "Thanh ứng dụng ở trang chủ, của app gốc: tất cả ứng dụng, app đã chọn và proxy; số app đã chọn mở trang của chúng.",
+
+  "wn241Auto": "Tự chọn: ứng dụng Iran được tìm thấy và chọn với một lần chạm.",
+
+  "wn241Cards": "Bố cục và lần xuất hiện của thẻ nhẹ và sạch hơn ở mọi thiết kế; chữ mang trọn vẹn từ của mình.",
+
+  "wn241Lag": "App đi nhẹ hơn: những lần hỏi rỗi và vẽ lại từng làm app trễ đã đi rồi.",
+
+  "wn241Engine": "Phần máy cộng đồng đã đi; app chỉ đi qua chuyển tiếp của Mozilla."
 }

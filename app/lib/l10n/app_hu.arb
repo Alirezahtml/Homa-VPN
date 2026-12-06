@@ -1104,5 +1104,27 @@
   "xrayTitle": "X-ray",
   "xrayEntryHint": "A nyilvános kapcsolat saját oldala: az alapértelmezett forrás készen áll — add hozzá saját feliratkozásaidat vagy linkjeidet, teszteld a kiszolgálókat, és válaszd a leggyorsabbat.",
 
-  "engineFirefoxNote": "A kapcsolat most a Nyilvános motort használja; e szakasz beállításai csak a Firefox-kapcsolatot alakítják, a Nyilvános motorra nem hatnak."
+  "engineFirefoxNote": "A kapcsolat most a Nyilvános motort használja; e szakasz beállításai csak a Firefox-kapcsolatot alakítják, a Nyilvános motorra nem hatnak.",
+
+  "autoSelectApps": "Iráni alkalmazások automatikus kiválasztása",
+
+  "autoSelectTitle": "Iráni alkalmazások találva",
+
+  "autoSelectExplain": "Ezek iráni szolgáltatásoknak tűnnek: az ismert nevek, az Irán .ir tartományának csomagjai és a perzsa nevű alkalmazások. Vedd ki a jelölést, amit nem kérsz.",
+
+  "autoSelectConfirm": "{count} kijelölése",
+
+  "autoSelectNone": "Nem található iráni alkalmazás ezen a telefonon",
+
+  "autoSelectSelected": "{count} iráni alkalmazás kijelölve",
+
+  "wn241Bar": "A főoldal alkalmazássávja, mint az eredetiben: minden alkalmazás, a kijelöltek és a proxy; a kijélöltek száma megnyitja oldalukat.",
+
+  "wn241Auto": "Automatikus kiválasztás: az iráni alkalmazások megtalálása és egy koppintással való kiválasztása.",
+
+  "wn241Cards": "A kártyák elrendezése és érkezése minden dizájnban könnyebb és tisztább; a szövegek teljes szavaikkal.",
+
+  "wn241Lag": "Az alkalmazás könnyebben jár: elmaradt a tétlen kérdezés és az újrarajzolás, ami akadályozta.",
+
+  "wn241Engine": "A nyilvános motor szakasza eltűnt; az alkalmazás csak a Mozilla reléjén jár."
 }

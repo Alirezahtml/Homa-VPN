@@ -71,13 +71,13 @@ class Reveal extends StatelessWidget {
       _ => (14.0, 0.985, false), // the fade-and-lift
     };
     final curve = Interval(
-      math.min(index * 0.07, 0.45),
+      math.min(index * 0.06, 0.32),
       1,
       curve: spring ? Curves.easeOutBack : Curves.easeOutCubic,
     );
     return TweenAnimationBuilder(
       tween: _unit,
-      duration: Duration(milliseconds: 420 + math.min(index, 8) * 60),
+      duration: Duration(milliseconds: 340 + math.min(index, 8) * 45),
       curve: curve,
       builder: (context, v, child) => Opacity(
         opacity: v.clamp(0, 1).toDouble(),

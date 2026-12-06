@@ -3693,6 +3693,43 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get autoSelectApps => 'اختيار التطبيقات الإيرانية تلقائيًا';
+
+  @override
+  String get autoSelectTitle => 'التطبيقات الإيرانية المكتشفة';
+
+  @override
+  String get autoSelectExplain => 'هذه تبدو خدمات إيرانية: الأسماء المعروفة، والحزم تحت نطاق إيران .ir، والتطبيقات بأسماء فارسية. ألغِ ما لا تريده.';
+
+  @override
+  String autoSelectConfirm(int count) {
+    return 'اختيار $count';
+  }
+
+  @override
+  String get autoSelectNone => 'لم يُعثر على تطبيق إيراني في هذا الهاتف';
+
+  @override
+  String autoSelectSelected(int count) {
+    return 'تم اختيار $count تطبيق إيراني';
+  }
+
+  @override
+  String get wn241Bar => 'شريط تطبيقات الصفحة الرئيسية كما في التطبيق الأصلي: كل التطبيقات، المختارة، والوكيل؛ وعدد المختارة يفتح صفحتها.';
+
+  @override
+  String get wn241Auto => 'الاختيار التلقائي: تُكتشف التطبيقات الإيرانية وتُختار بلمسة واحدة.';
+
+  @override
+  String get wn241Cards => 'أصبح ترتيب البطاقات ودخولها أخف وأصفى في كل التصاميم؛ والنصوص بكلماتها الكاملة.';
+
+  @override
+  String get wn241Lag => 'يسير التطبيق أخف: حُذف الاستطلاعات الخاملة وإعادة الرسم التي كانت تسبب التعثر.';
+
+  @override
+  String get wn241Engine => 'حُذف قسم المحرك العام؛ ويعمل التطبيق عبر مرحل موزيلا وحده.';
+
+  @override
   String get allTrafficThroughVpn => 'كل حركة بيانات الهاتف تمر عبر VPN.';
 
   @override

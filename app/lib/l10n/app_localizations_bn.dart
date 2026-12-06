@@ -3683,6 +3683,43 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String get autoSelectApps => 'ইরানি অ্যাপ স্বয়ংক্রিয়ভাবে নির্বাচন';
+
+  @override
+  String get autoSelectTitle => 'ইরানি অ্যাপ পাওয়া গেছে';
+
+  @override
+  String get autoSelectExplain => 'এগুলো ইরানি সেবার মতো দেখাচ্ছে: পরিচিত নাম, ইরানের .ir ডোমেনের প্যাকেজ এবং ফারসি নামের অ্যাপ। যেগুলো চান না বাদ দিন।';
+
+  @override
+  String autoSelectConfirm(int count) {
+    return '$countটি নির্বাচন';
+  }
+
+  @override
+  String get autoSelectNone => 'এই ফোনে কোনো ইরানি অ্যাপ পাওয়া যায়নি';
+
+  @override
+  String autoSelectSelected(int count) {
+    return '$countটি ইরানি অ্যাপ নির্বাচিত হয়েছে';
+  }
+
+  @override
+  String get wn241Bar => 'হোম পেজের অ্যাপ বার, মূল অ্যাপের মতো: সব অ্যাপ, নির্বাচিত অ্যাপ এবং প্রক্সি; নির্বাচিত সংখ্যা তাদের পেজ খোলে।';
+
+  @override
+  String get wn241Auto => 'স্বয়ংক্রিয় নির্বাচন: ইরানি অ্যাপগুলো খুঁজে পাওয়া যায় এবং এক টোকায় নির্বাচিত হয়।';
+
+  @override
+  String get wn241Cards => 'সব ডিজাইনে কার্ডের বিন্যাস ও প্রবেশ হালকা ও পরিষ্কার; লেখাগুলো সম্পূর্ণ শব্দে।';
+
+  @override
+  String get wn241Lag => 'অ্যাপ হালকা চলে: যে অলস পোল ও পুনরায় আঁকা আটকে দিত, সেগুলো সরানো হয়েছে।';
+
+  @override
+  String get wn241Engine => 'পাবলিক ইঞ্জিনের অংশ সরানো হয়েছে; অ্যাপ শুধু মোজিলার রিলেতে চলে।';
+
+  @override
   String get allTrafficThroughVpn => 'ফোনের সব ট্রাফিক VPN দিয়ে যায়।';
 
   @override

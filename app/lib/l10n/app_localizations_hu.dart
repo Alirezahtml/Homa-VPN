@@ -3710,6 +3710,43 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String get autoSelectApps => 'Iráni alkalmazások automatikus kiválasztása';
+
+  @override
+  String get autoSelectTitle => 'Iráni alkalmazások találva';
+
+  @override
+  String get autoSelectExplain => 'Ezek iráni szolgáltatásoknak tűnnek: az ismert nevek, az Irán .ir tartományának csomagjai és a perzsa nevű alkalmazások. Vedd ki a jelölést, amit nem kérsz.';
+
+  @override
+  String autoSelectConfirm(int count) {
+    return '$count kijelölése';
+  }
+
+  @override
+  String get autoSelectNone => 'Nem található iráni alkalmazás ezen a telefonon';
+
+  @override
+  String autoSelectSelected(int count) {
+    return '$count iráni alkalmazás kijelölve';
+  }
+
+  @override
+  String get wn241Bar => 'A főoldal alkalmazássávja, mint az eredetiben: minden alkalmazás, a kijelöltek és a proxy; a kijélöltek száma megnyitja oldalukat.';
+
+  @override
+  String get wn241Auto => 'Automatikus kiválasztás: az iráni alkalmazások megtalálása és egy koppintással való kiválasztása.';
+
+  @override
+  String get wn241Cards => 'A kártyák elrendezése és érkezése minden dizájnban könnyebb és tisztább; a szövegek teljes szavaikkal.';
+
+  @override
+  String get wn241Lag => 'Az alkalmazás könnyebben jár: elmaradt a tétlen kérdezés és az újrarajzolás, ami akadályozta.';
+
+  @override
+  String get wn241Engine => 'A nyilvános motor szakasza eltűnt; az alkalmazás csak a Mozilla reléjén jár.';
+
+  @override
   String get allTrafficThroughVpn => 'A telefon teljes forgalma a VPN-en megy.';
 
   @override

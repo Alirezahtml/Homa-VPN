@@ -1104,5 +1104,27 @@
   "xrayTitle": "X-ray",
   "xrayEntryHint": "İctimai qoşulmanın öz səhifəsi: standart mənbə hazırdır — öz abunəliklərinizi və ya linklərinizi əlavə edin, serverləri sınayın və ən sürətlini seçin.",
 
-  "engineFirefoxNote": "Hazırkı bağlantı «Ümumi» mühərriki ilə gedir; bu bölmənin seçimləri yalnız Firefox bağlantısına aiddir və Ümumi mühərrikə təsir etmir."
+  "engineFirefoxNote": "Hazırkı bağlantı «Ümumi» mühərriki ilə gedir; bu bölmənin seçimləri yalnız Firefox bağlantısına aiddir və Ümumi mühərrikə təsir etmir.",
+
+  "autoSelectApps": "İran tətbiqlərini avtomatik seç",
+
+  "autoSelectTitle": "İran tətbiqləri tapıldı",
+
+  "autoSelectExplain": "Bunlar İran xidmətlərinə bənzəyir: tanınan adlar, İranın .ir domenindəki paketlər və farsca adlı tətbiqlər. İstəmədiklərinizi çıxarın.",
+
+  "autoSelectConfirm": "{count} ədəd seç",
+
+  "autoSelectNone": "Bu telefonda İran tətbiqi tapılmadı",
+
+  "autoSelectSelected": "{count} İran tətbiqi seçildi",
+
+  "wn241Bar": "Əsas səhifənin tətbiq zolağı, əsl tətbiqin özü: bütün tətbiqlər, seçilmişlər və proksi; seçilmişlərin sayı səhifələrini açır.",
+
+  "wn241Auto": "Avtomatik seçim: İran tətbiqləri tapılır və bir toxunuşla seçilir.",
+
+  "wn241Cards": "Kartların düzülüşü və girişi bütün dizaynlarda yüngül və təmiz oldu; mətnlər tam sözləri ilə.",
+
+  "wn241Lag": "Tətbiq yüngül gəzir: ləngidən boş sorğular və yenidən çəkilişlər silindi.",
+
+  "wn241Engine": "Ümumi mühərrik bölməsi silindi; tətbiq yalnız Mozillanın relesində gəzir."
 }

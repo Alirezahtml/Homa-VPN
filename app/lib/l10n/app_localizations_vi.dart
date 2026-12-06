@@ -3693,6 +3693,43 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get autoSelectApps => 'Tự chọn ứng dụng Iran';
+
+  @override
+  String get autoSelectTitle => 'Đã tìm thấy ứng dụng Iran';
+
+  @override
+  String get autoSelectExplain => 'Những app này giống dịch vụ Iran: tên quen thuộc, gói dưới miền .ir của Iran và app mang tên Ba Tư. Bỏ chọn app bạn không muốn.';
+
+  @override
+  String autoSelectConfirm(int count) {
+    return 'Chọn $count';
+  }
+
+  @override
+  String get autoSelectNone => 'Không tìm thấy ứng dụng Iran nào trên điện thoại này';
+
+  @override
+  String autoSelectSelected(int count) {
+    return 'Đã chọn $count ứng dụng Iran';
+  }
+
+  @override
+  String get wn241Bar => 'Thanh ứng dụng ở trang chủ, của app gốc: tất cả ứng dụng, app đã chọn và proxy; số app đã chọn mở trang của chúng.';
+
+  @override
+  String get wn241Auto => 'Tự chọn: ứng dụng Iran được tìm thấy và chọn với một lần chạm.';
+
+  @override
+  String get wn241Cards => 'Bố cục và lần xuất hiện của thẻ nhẹ và sạch hơn ở mọi thiết kế; chữ mang trọn vẹn từ của mình.';
+
+  @override
+  String get wn241Lag => 'App đi nhẹ hơn: những lần hỏi rỗi và vẽ lại từng làm app trễ đã đi rồi.';
+
+  @override
+  String get wn241Engine => 'Phần máy cộng đồng đã đi; app chỉ đi qua chuyển tiếp của Mozilla.';
+
+  @override
   String get allTrafficThroughVpn =>
       'Toàn bộ lưu lượng của điện thoại đi qua VPN.';
 

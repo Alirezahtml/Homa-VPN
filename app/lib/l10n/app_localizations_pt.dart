@@ -3703,6 +3703,43 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get autoSelectApps => 'Selecionar apps iranianos automaticamente';
+
+  @override
+  String get autoSelectTitle => 'Apps iranianos encontrados';
+
+  @override
+  String get autoSelectExplain => 'Estes parecem serviços iranianos: os nomes conhecidos, os pacotes sob o .ir do Irã e os apps com nome persa. Desmarque o que não quiser.';
+
+  @override
+  String autoSelectConfirm(int count) {
+    return 'Selecionar $count';
+  }
+
+  @override
+  String get autoSelectNone => 'Nenhum app iraniano foi encontrado neste telefone';
+
+  @override
+  String autoSelectSelected(int count) {
+    return '$count apps iranianos selecionados';
+  }
+
+  @override
+  String get wn241Bar => 'A barra de apps da página inicial, como no app original: todos os apps, os selecionados e o proxy; o número dos selecionados abre a página deles.';
+
+  @override
+  String get wn241Auto => 'Seleção automática: os apps iranianos são encontrados e escolhidos com um toque.';
+
+  @override
+  String get wn241Cards => 'A disposição e a entrada dos cartões ficaram mais leves e limpas em todos os desenhos; os textos com as palavras inteiras.';
+
+  @override
+  String get wn241Lag => 'O app anda mais leve: as consultas ociosas e os redesenhos que o travavam se foram.';
+
+  @override
+  String get wn241Engine => 'A seção do motor público se foi; o app anda só pelo relé da Mozilla.';
+
+  @override
   String get allTrafficThroughVpn =>
       'Todo o tráfego do telefone passa pela VPN.';
 

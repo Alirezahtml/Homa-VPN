@@ -1104,5 +1104,27 @@
   "xrayTitle": "X-ray",
   "xrayEntryHint": "La page propre de la connexion publique : la source par défaut est prête — ajoutez vos abonnements ou vos liens, testez les serveurs et choisissez le plus rapide.",
 
-  "engineFirefoxNote": "La connexion passe par le moteur Public ; les options de cette section ne concernent que la connexion Firefox et ne s'appliquent pas au moteur Public."
+  "engineFirefoxNote": "La connexion passe par le moteur Public ; les options de cette section ne concernent que la connexion Firefox et ne s'appliquent pas au moteur Public.",
+
+  "autoSelectApps": "Sélection automatique des applications iraniennes",
+
+  "autoSelectTitle": "Applications iraniennes trouvées",
+
+  "autoSelectExplain": "Celles-ci ressemblent à des services iraniens : les noms connus, les paquets sous le .ir de l'Iran et les applications au nom persan. Décochez ce que vous ne voulez pas.",
+
+  "autoSelectConfirm": "Sélectionner {count}",
+
+  "autoSelectNone": "Aucune application iranienne trouvée sur ce téléphone",
+
+  "autoSelectSelected": "{count} applications iraniennes sélectionnées",
+
+  "wn241Bar": "La barre d'applications de l'accueil, celle de l'application d'origine : toutes les applications, les sélectionnées et le proxy ; leur nombre ouvre leur page.",
+
+  "wn241Auto": "Sélection automatique : les applications iraniennes sont trouvées et choisies en un geste.",
+
+  "wn241Cards": "La disposition et l'entrée des cartes sont plus légères et plus nettes dans chaque design ; les textes portent leurs mots entiers.",
+
+  "wn241Lag": "L'application marche plus légère : les sondes oisives et les redessins qui la faisaient traîner sont partis.",
+
+  "wn241Engine": "La section du moteur public est partie ; l'application ne roule plus que sur le relais de Mozilla."
 }

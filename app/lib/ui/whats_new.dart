@@ -15,6 +15,24 @@ List<({String title, List<String> lines})> whatsNewSections(
   AppLocalizations l,
   String version,
 ) => switch (version) {
+  // 2.4.1's own page: the first one the 2.x story carries — every page
+  // before it stopped at 1.0.82, so the changes of 2.3.5 and 2.4.0 stood
+  // unwritten and the update opened without its word. Everything the last
+  // three versions brought stands here together.
+  '2.4.1' => [
+    (
+      title: l.whatsNewAdded,
+      lines: [l.wn241Bar, l.wn241Auto],
+    ),
+    (
+      title: l.whatsNewImproved,
+      lines: [l.wn241Cards],
+    ),
+    (
+      title: l.whatsNewFixed,
+      lines: [l.wn241Lag, l.wn241Engine],
+    ),
+  ],
   '1.0.82' => [
     (
       title: l.whatsNewFixed,
@@ -394,6 +412,7 @@ List<({String title, List<String> lines})> whatsNewSections(
 /// the update — the story 1.0.60 through 1.0.79 told sat behind the
 /// settings row only.
 const _whatsNewVersions = {
+  '2.4.1',
   '1.0.52',
   '1.0.30',
   '1.0.31',

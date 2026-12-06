@@ -1104,5 +1104,27 @@
   "xrayTitle": "X-ray",
   "xrayEntryHint": "A página própria da conexão pública: a fonte predefinida está pronta — acrescente as suas assinaturas ou ligações, teste os servidores e escolha o mais rápido.",
 
-  "engineFirefoxNote": "A conexão agora segue pelo motor Público; as opções desta seção moldam apenas a conexão do Firefox e não se aplicam ao motor Público."
+  "engineFirefoxNote": "A conexão agora segue pelo motor Público; as opções desta seção moldam apenas a conexão do Firefox e não se aplicam ao motor Público.",
+
+  "autoSelectApps": "Selecionar apps iranianos automaticamente",
+
+  "autoSelectTitle": "Apps iranianos encontrados",
+
+  "autoSelectExplain": "Estes parecem serviços iranianos: os nomes conhecidos, os pacotes sob o .ir do Irã e os apps com nome persa. Desmarque o que não quiser.",
+
+  "autoSelectConfirm": "Selecionar {count}",
+
+  "autoSelectNone": "Nenhum app iraniano foi encontrado neste telefone",
+
+  "autoSelectSelected": "{count} apps iranianos selecionados",
+
+  "wn241Bar": "A barra de apps da página inicial, como no app original: todos os apps, os selecionados e o proxy; o número dos selecionados abre a página deles.",
+
+  "wn241Auto": "Seleção automática: os apps iranianos são encontrados e escolhidos com um toque.",
+
+  "wn241Cards": "A disposição e a entrada dos cartões ficaram mais leves e limpas em todos os desenhos; os textos com as palavras inteiras.",
+
+  "wn241Lag": "O app anda mais leve: as consultas ociosas e os redesenhos que o travavam se foram.",
+
+  "wn241Engine": "A seção do motor público se foi; o app anda só pelo relé da Mozilla."
 }

@@ -3693,6 +3693,43 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
+  String get autoSelectApps => 'İran tətbiqlərini avtomatik seç';
+
+  @override
+  String get autoSelectTitle => 'İran tətbiqləri tapıldı';
+
+  @override
+  String get autoSelectExplain => 'Bunlar İran xidmətlərinə bənzəyir: tanınan adlar, İranın .ir domenindəki paketlər və farsca adlı tətbiqlər. İstəmədiklərinizi çıxarın.';
+
+  @override
+  String autoSelectConfirm(int count) {
+    return '$count ədəd seç';
+  }
+
+  @override
+  String get autoSelectNone => 'Bu telefonda İran tətbiqi tapılmadı';
+
+  @override
+  String autoSelectSelected(int count) {
+    return '$count İran tətbiqi seçildi';
+  }
+
+  @override
+  String get wn241Bar => 'Əsas səhifənin tətbiq zolağı, əsl tətbiqin özü: bütün tətbiqlər, seçilmişlər və proksi; seçilmişlərin sayı səhifələrini açır.';
+
+  @override
+  String get wn241Auto => 'Avtomatik seçim: İran tətbiqləri tapılır və bir toxunuşla seçilir.';
+
+  @override
+  String get wn241Cards => 'Kartların düzülüşü və girişi bütün dizaynlarda yüngül və təmiz oldu; mətnlər tam sözləri ilə.';
+
+  @override
+  String get wn241Lag => 'Tətbiq yüngül gəzir: ləngidən boş sorğular və yenidən çəkilişlər silindi.';
+
+  @override
+  String get wn241Engine => 'Ümumi mühərrik bölməsi silindi; tətbiq yalnız Mozillanın relesində gəzir.';
+
+  @override
   String get allTrafficThroughVpn => 'Telefonun bütün trafiki VPN-dən keçir.';
 
   @override

@@ -46,6 +46,10 @@ class AppModeBar extends StatelessWidget {
           bool picked,
           VoidCallback onTap,
         ) {
+          // The word stands whole: the icon rides above the label and the
+          // label shrinks to the seat it has, never cut — the Persian words
+          // ("برنامه‌های انتخابی") are longer than a third of the phone's
+          // width, and a squeezed word is not the bar the original shows.
           return Expanded(
             child: InkWell(
               onTap: onTap,
@@ -53,35 +57,38 @@ class AppModeBar extends StatelessWidget {
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 180),
                 curve: Curves.easeOut,
-                padding: const EdgeInsets.symmetric(vertical: 9),
+                padding: const EdgeInsets.symmetric(vertical: 8),
                 decoration: BoxDecoration(
                   color: picked
                       ? theme.colorScheme.secondaryContainer
                       : Colors.transparent,
                   borderRadius: shape,
                 ),
-                child: Row(
+                child: Column(
                   mainAxisSize: MainAxisSize.min,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(
                       icon,
-                      size: 15,
+                      size: 17,
                       color: picked
                           ? theme.colorScheme.onSecondaryContainer
                           : theme.colorScheme.onSurfaceVariant,
                     ),
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: picked
-                              ? theme.colorScheme.onSecondaryContainer
-                              : theme.colorScheme.onSurfaceVariant,
+                    const SizedBox(height: 3),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            color: picked
+                                ? theme.colorScheme.onSecondaryContainer
+                                : theme.colorScheme.onSurfaceVariant,
+                          ),
                         ),
                       ),
                     ),
@@ -169,15 +176,17 @@ class AppModeBar extends StatelessWidget {
                           ),
                           const SizedBox(width: 6),
                           Flexible(
-                            child: Text(
-                              count > 0
-                                  ? l.selectedAppsCount('$count')
-                                  : l.bypassApps,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.labelSmall?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                color: theme.colorScheme.onSecondaryContainer,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                count > 0
+                                    ? l.selectedAppsCount('$count')
+                                    : l.bypassApps,
+                                maxLines: 1,
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  color: theme.colorScheme.onSecondaryContainer,
+                                ),
                               ),
                             ),
                           ),

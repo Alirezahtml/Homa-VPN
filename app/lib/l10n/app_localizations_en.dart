@@ -3700,6 +3700,43 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get autoSelectApps => 'Auto-select Iranian apps';
+
+  @override
+  String get autoSelectTitle => 'Iranian apps found';
+
+  @override
+  String get autoSelectExplain => 'These look like Iranian services — the known names, packages under Iran\'s .ir, and apps with Persian names. Uncheck what you don\'t want.';
+
+  @override
+  String autoSelectConfirm(int count) {
+    return 'Select $count';
+  }
+
+  @override
+  String get autoSelectNone => 'No Iranian app was found on this phone';
+
+  @override
+  String autoSelectSelected(int count) {
+    return '$count Iranian apps selected';
+  }
+
+  @override
+  String get wn241Bar => 'The home\'s apps bar, the original\'s own: all apps, the selected ones, and the proxy — the chosen apps\' count opens their page.';
+
+  @override
+  String get wn241Auto => 'Auto-select: the Iranian apps are found — the known names, the .ir packages, the Persian names — and chosen with one tap.';
+
+  @override
+  String get wn241Cards => 'The cards\' layout and entrance are lighter and cleaner in every design; the texts wear their full words — nothing squeezed, nothing cut.';
+
+  @override
+  String get wn241Lag => 'The app walks lighter: the idle polls and the redraws that made it lag are gone.';
+
+  @override
+  String get wn241Engine => 'The public engine\'s section is gone; the app rides Mozilla\'s relay alone.';
+
+  @override
   String get allTrafficThroughVpn =>
       'All of the phone\'s traffic goes through the VPN.';
 

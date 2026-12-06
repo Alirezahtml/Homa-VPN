@@ -1104,5 +1104,27 @@
   "xrayTitle": "X-ray",
   "xrayEntryHint": "Halaman khusus koneksi publik: sumber bawaan sudah siap — tambahkan langganan atau tautanmu sendiri, uji servernya, dan pilih yang tercepat.",
 
-  "engineFirefoxNote": "Koneksi kini berjalan dengan mesin Publik; opsi di bagian ini hanya membentuk koneksi Firefox dan tidak berlaku untuk mesin Publik."
+  "engineFirefoxNote": "Koneksi kini berjalan dengan mesin Publik; opsi di bagian ini hanya membentuk koneksi Firefox dan tidak berlaku untuk mesin Publik.",
+
+  "autoSelectApps": "Pilih otomatis aplikasi Iran",
+
+  "autoSelectTitle": "Aplikasi Iran ditemukan",
+
+  "autoSelectExplain": "Ini tampak seperti layanan Iran: nama yang dikenal, paket di bawah .ir Iran, dan aplikasi bernama Persia. Hilangkan centang yang tak diinginkan.",
+
+  "autoSelectConfirm": "Pilih {count}",
+
+  "autoSelectNone": "Tidak ada aplikasi Iran di ponsel ini",
+
+  "autoSelectSelected": "{count} aplikasi Iran dipilih",
+
+  "wn241Bar": "Bilah aplikasi beranda, milik aplikasi asli: semua aplikasi, yang dipilih, dan proksi; jumlahnya membuka halamannya.",
+
+  "wn241Auto": "Pilihan otomatis: aplikasi Iran ditemukan dan dipilih dengan satu ketukan.",
+
+  "wn241Cards": "Tata letak dan masuk kartu lebih ringan dan bersih di semua desain; teks dengan kata utuhnya.",
+
+  "wn241Lag": "Aplikasi melangkah lebih ringan: polling kosong dan gambar ulang yang membuatnya tersendat sudah pergi.",
+
+  "wn241Engine": "Bagian mesin publik pergi; aplikasi hanya berjalan di relay Mozilla."
 }

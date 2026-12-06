@@ -6314,6 +6314,72 @@ abstract class AppLocalizations {
   /// **'Selected apps  {count}'**
   String selectedAppsCount(String count);
 
+  /// No description provided for @autoSelectApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-select Iranian apps'**
+  String get autoSelectApps;
+
+  /// No description provided for @autoSelectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Iranian apps found'**
+  String get autoSelectTitle;
+
+  /// No description provided for @autoSelectExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'These look like Iranian services — the known names, packages under Iran\'s .ir, and apps with Persian names. Uncheck what you don\'t want.'**
+  String get autoSelectExplain;
+
+  /// No description provided for @autoSelectConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Select {count}'**
+  String autoSelectConfirm(int count);
+
+  /// No description provided for @autoSelectNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No Iranian app was found on this phone'**
+  String get autoSelectNone;
+
+  /// No description provided for @autoSelectSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Iranian apps selected'**
+  String autoSelectSelected(int count);
+
+  /// No description provided for @wn241Bar.
+  ///
+  /// In en, this message translates to:
+  /// **'The home\'s apps bar, the original\'s own: all apps, the selected ones, and the proxy — the chosen apps\' count opens their page.'**
+  String get wn241Bar;
+
+  /// No description provided for @wn241Auto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-select: the Iranian apps are found — the known names, the .ir packages, the Persian names — and chosen with one tap.'**
+  String get wn241Auto;
+
+  /// No description provided for @wn241Cards.
+  ///
+  /// In en, this message translates to:
+  /// **'The cards\' layout and entrance are lighter and cleaner in every design; the texts wear their full words — nothing squeezed, nothing cut.'**
+  String get wn241Cards;
+
+  /// No description provided for @wn241Lag.
+  ///
+  /// In en, this message translates to:
+  /// **'The app walks lighter: the idle polls and the redraws that made it lag are gone.'**
+  String get wn241Lag;
+
+  /// No description provided for @wn241Engine.
+  ///
+  /// In en, this message translates to:
+  /// **'The public engine\'s section is gone; the app rides Mozilla\'s relay alone.'**
+  String get wn241Engine;
+
   /// No description provided for @allTrafficThroughVpn.
   ///
   /// In en, this message translates to:

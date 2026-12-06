@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/android_core.dart';
+import '../core/iranian_apps.dart';
 import '../l10n/app_localizations.dart';
 import 'format.dart';
 import 'widgets.dart';
@@ -125,6 +126,103 @@ class _BypassAppsPageState extends State<BypassAppsPage> {
     _notify(l.appClipboardImported(packages.length));
   }
 
+  /// The Iranian apps the phone carries, found by themselves
+  /// (IranianApps): the region's own list, the packages under Iran's
+  /// .ir, the known services' names, and the Persian-named apps. The
+  /// found ones stand in a dialog of their own, every one checked — the
+  /// choice the user keeps lands in the current mode's set, saved like
+  /// any hand-ticked row.
+  Future<void> _autoSelectIranian() async {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final routing = _routing!;
+    final found = IranianApps.detect(_apps!, suggested: routing.suggested).toList();
+    if (found.isEmpty) {
+      _notify(l.autoSelectNone);
+      return;
+    }
+    final byPackage = {for (final a in _apps!) a.package: a};
+    final picked = {for (final package in found) package};
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: Row(
+            children: [
+              const Icon(Icons.auto_fix_high_rounded),
+              const SizedBox(width: 10),
+              Expanded(child: Text(l.autoSelectTitle)),
+            ],
+          ),
+          content: SizedBox(
+            width: 360,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l.autoSelectExplain,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxHeight: 340),
+                  child: ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: found.length,
+                    itemBuilder: (context, i) {
+                      final package = found[i];
+                      final app = byPackage[package];
+                      return CheckboxListTile(
+                        dense: true,
+                        value: picked.contains(package),
+                        onChanged: (v) => setDialogState(() {
+                          if (v ?? false) {
+                            picked.add(package);
+                          } else {
+                            picked.remove(package);
+                          }
+                        }),
+                        title: Text(app?.label ?? package),
+                        subtitle: Text(package),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(l.cancel),
+            ),
+            FilledButton(
+              onPressed:
+                  picked.isEmpty ? null : () => Navigator.of(context).pop(true),
+              child: Text(l.autoSelectConfirm(picked.length)),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || ok != true) return;
+    setState(() {
+      for (final package in picked) {
+        routing.toggle(package, true);
+      }
+      _sort();
+    });
+    _save();
+    showToast(
+      context,
+      l.autoSelectSelected(picked.length),
+      mark: ToastMark.check,
+    );
+  }
+
   Future<void> _exportApps() async {
     final packages = _routing!.chosenPackages;
     final l = AppLocalizations.of(context);
@@ -228,29 +326,40 @@ class _BypassAppsPageState extends State<BypassAppsPage> {
                               color: theme.colorScheme.onSurfaceVariant,
                             ),
                           ),
-                          if (!routing.onlyChosen &&
-                              routing.suggested.isNotEmpty) ...[
-                            const SizedBox(height: 8),
-                            Align(
-                              alignment: AlignmentDirectional.centerStart,
-                              child: OutlinedButton.icon(
-                                onPressed: () {
-                                  final added = routing.checkSuggested(
-                                    _apps!.map((a) => a.package),
-                                  );
-                                  setState(_sort);
-                                  _save();
-                                  showToast(
-                                    context,
-                                    l.suggestedAdded(added),
-                                    mark: ToastMark.check,
-                                  );
-                                },
-                                icon: const Icon(Icons.auto_awesome_rounded),
-                                label: Text(l.suggestedApps),
+                          const SizedBox(height: 8),
+                          // The auto-select first — the phone's own
+                          // Iranian apps found offline and offered whole;
+                          // the region's own list, when the core carries
+                          // one, keeps its place beside it.
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: [
+                              OutlinedButton.icon(
+                                onPressed: _autoSelectIranian,
+                                icon: const Icon(Icons.auto_fix_high_rounded),
+                                label: Text(l.autoSelectApps),
                               ),
-                            ),
-                          ],
+                              if (!routing.onlyChosen &&
+                                  routing.suggested.isNotEmpty)
+                                OutlinedButton.icon(
+                                  onPressed: () {
+                                    final added = routing.checkSuggested(
+                                      _apps!.map((a) => a.package),
+                                    );
+                                    setState(_sort);
+                                    _save();
+                                    showToast(
+                                      context,
+                                      l.suggestedAdded(added),
+                                      mark: ToastMark.check,
+                                    );
+                                  },
+                                  icon: const Icon(Icons.auto_awesome_rounded),
+                                  label: Text(l.suggestedApps),
+                                ),
+                            ],
+                          ),
                           const SizedBox(height: 12),
                           TextField(
                             decoration: InputDecoration(

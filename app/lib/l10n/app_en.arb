@@ -1871,5 +1871,31 @@
   "pubManualRealityID": "Reality short ID (sid)",
   "pubManualAdvanced": "Advanced fields",
   "pubManualEmpty": "Fill the address and the port first.",
-  "pubProbeEngineOff": "The public engine is not running yet: connect first, then test."
+  "pubProbeEngineOff": "The public engine is not running yet: connect first, then test.",
+
+  "autoSelectApps": "Auto-select Iranian apps",
+
+  "autoSelectTitle": "Iranian apps found",
+
+  "autoSelectExplain": "These look like Iranian services — the known names, packages under Iran's .ir, and apps with Persian names. Uncheck what you don't want.",
+
+  "autoSelectConfirm": "Select {count}",
+
+  "@autoSelectConfirm": {"placeholders": {"count": {"type": "int"}}},
+
+  "autoSelectNone": "No Iranian app was found on this phone",
+
+  "autoSelectSelected": "{count} Iranian apps selected",
+
+  "@autoSelectSelected": {"placeholders": {"count": {"type": "int"}}},
+
+  "wn241Bar": "The home's apps bar, the original's own: all apps, the selected ones, and the proxy — the chosen apps' count opens their page.",
+
+  "wn241Auto": "Auto-select: the Iranian apps are found — the known names, the .ir packages, the Persian names — and chosen with one tap.",
+
+  "wn241Cards": "The cards' layout and entrance are lighter and cleaner in every design; the texts wear their full words — nothing squeezed, nothing cut.",
+
+  "wn241Lag": "The app walks lighter: the idle polls and the redraws that made it lag are gone.",
+
+  "wn241Engine": "The public engine's section is gone; the app rides Mozilla's relay alone."
 }

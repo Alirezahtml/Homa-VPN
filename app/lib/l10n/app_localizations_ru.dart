@@ -3708,6 +3708,43 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get autoSelectApps => 'Автовыбор иранских приложений';
+
+  @override
+  String get autoSelectTitle => 'Найдены иранские приложения';
+
+  @override
+  String get autoSelectExplain => 'Это похоже на иранские сервисы: известные имена, пакеты под иранским .ir и приложения с персидскими именами. Снимите отметку с ненужных.';
+
+  @override
+  String autoSelectConfirm(int count) {
+    return 'Выбрать $count';
+  }
+
+  @override
+  String get autoSelectNone => 'На этом телефоне иранских приложений не найдено';
+
+  @override
+  String autoSelectSelected(int count) {
+    return 'Выбрано иранских приложений: $count';
+  }
+
+  @override
+  String get wn241Bar => 'Полоса приложений на главной, как в исходном приложении: все приложения, выбранные и прокси; их число открывает их страницу.';
+
+  @override
+  String get wn241Auto => 'Автовыбор: иранские приложения находятся и выбираются одним касанием.';
+
+  @override
+  String get wn241Cards => 'Раскладка и появление карточек легче и чище во всех дизайнах; тексты несут свои слова целиком.';
+
+  @override
+  String get wn241Lag => 'Приложение ходит легче: ушли холостые опросы и перерисовки, что тянули его назад.';
+
+  @override
+  String get wn241Engine => 'Раздел общего движка ушёл; приложение ходит только через релей Mozilla.';
+
+  @override
   String get allTrafficThroughVpn => 'Весь трафик телефона идёт через VPN.';
 
   @override

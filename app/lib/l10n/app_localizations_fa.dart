@@ -3674,6 +3674,43 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String get autoSelectApps => 'انتخاب خودکار برنامه‌های ایرانی';
+
+  @override
+  String get autoSelectTitle => 'برنامه‌های ایرانی شناسایی‌شده';
+
+  @override
+  String get autoSelectExplain => 'این‌ها شبیه سرویس‌های ایرانی‌اند: نام‌های شناخته‌شده، بسته‌های دامنه ایران (.ir) و برنامه‌هایی با نام فارسی. هر کدام را نخواستی، تیکش را بردار.';
+
+  @override
+  String autoSelectConfirm(int count) {
+    return 'انتخاب $count برنامه';
+  }
+
+  @override
+  String get autoSelectNone => 'برنامه ایرانی روی این گوشی پیدا نشد';
+
+  @override
+  String autoSelectSelected(int count) {
+    return '$count برنامه ایرانی انتخاب شد';
+  }
+
+  @override
+  String get wn241Bar => 'نوار برنامه‌های صفحه اصلی، همان برنامه اصلی: تمام برنامه‌ها، برنامه‌های انتخابی و پروکسی؛ شمار برنامه‌های انتخاب‌شده صفحه‌شان را باز می‌کند.';
+
+  @override
+  String get wn241Auto => 'انتخاب خودکار: برنامه‌های ایرانی پیدا می‌شوند — نام‌های شناخته‌شده، بسته‌های .ir و نام‌های فارسی — و با یک ضربه انتخاب می‌شوند.';
+
+  @override
+  String get wn241Cards => 'چیدمان کارت‌ها و ورودشان در همه طرح‌ها سبک‌تر و تمیزتر شد؛ متن‌ها واژه‌های کامل‌شان را دارند — نه فشرده، نه بریده.';
+
+  @override
+  String get wn241Lag => 'برنامه سبک‌تر راه می‌رود: خواندن‌های بی‌کار و رسم‌های دوباره‌ای که لنگ می‌دادند برداشته شد.';
+
+  @override
+  String get wn241Engine => 'بخش کانفیگ عمومی حذف شد؛ برنامه فقط با رله موزیلا راه می‌رود.';
+
+  @override
   String get allTrafficThroughVpn => 'کل ترافیک گوشی از VPN عبور می‌کند.';
 
   @override
