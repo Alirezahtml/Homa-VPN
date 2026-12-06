@@ -1105,7 +1105,7 @@
   "engineFirefoxNote": "اتصال فعلی با موتور «عمومی» می‌رود؛ گزینه‌های این بخش مخصوص اتصال فایرفاکس‌اند و روی موتور عمومی اثری ندارند.",
   "engineChoiceTitle": "موتور اتصال",
   "engineChoiceHint": "اینکه اتصال از کدام موتور برود.",
-  "engineChoiceFirefoxDetail": "از رلهٔ موزیلا.",
+  "engineChoiceFirefoxDetail": "از رله موزیلا.",
   "engineChoicePublicDetail": "از سرورهای خودت ({count} سرور در دسترس).",
   "engineChoicePublicEmpty": "از سرورهای خودت؛ هنوز سروری نیست.",
   "engineChoiceAutoPick": "سریع‌ترین سرور (خودکار)",
@@ -1127,7 +1127,7 @@
   "pubManualTlsReality": "Reality",
   "pubManualSni": "SNI",
   "pubManualRealityKey": "کلید عمومی Reality (pbk)",
-  "pubManualRealityID": "شناسهٔ کوتاه Reality (sid)",
+  "pubManualRealityID": "شناسه کوتاه Reality (sid)",
   "pubManualAdvanced": "فیلدهای پیشرفته",
   "pubManualEmpty": "اول نشانی و پورت را پر کن.",
   "pubProbeEngineOff": "موتور عمومی هنوز روشن نیست؛ اول وصل شو، بعد تست بگیر."
