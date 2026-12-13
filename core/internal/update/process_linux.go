@@ -8,18 +8,10 @@ import (
 	"path/filepath"
 	"syscall"
 	"time"
-
-	"github.com/armanlife/arman-vpn-client/core/internal/appimage"
 )
 
-// On Linux the app is the release's tar.gz, or its AppImage when it runs
-// from one.
-func init() {
-	thePackage = linuxPackage
-	if image, _, ok := appimage.Image(); ok {
-		thePackage = appImagePackage(image)
-	}
-}
+// On Linux the app is the release's tar.gz.
+func init() { thePackage = linuxPackage }
 
 // startTime is a process's start time from /proc/<pid>/stat (field 22), so
 // a finished process's id that another program took meanwhile does not
