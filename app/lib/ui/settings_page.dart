@@ -3630,7 +3630,7 @@ class _TextSettingState extends State<_TextSetting> {
                 // The one in use now in the colour of what works, picked
                 // or not; its name in the tooltip.
                 side: s == widget.inUse
-                    ? const BorderSide(color: StatusColors.good, width: 1.5)
+                    ? BorderSide(color: StatusColors.good, width: 1.5)
                     : null,
                 backgroundColor: s == widget.inUse
                     ? StatusColors.good.withValues(alpha: 0.10)
