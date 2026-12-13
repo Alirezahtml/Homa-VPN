@@ -1126,5 +1126,23 @@
 
   "wn241Lag": "Tətbiq yüngül gəzir: ləngidən boş sorğular və yenidən çəkilişlər silindi.",
 
-  "wn241Engine": "Ümumi mühərrik bölməsi silindi; tətbiq yalnız Mozillanın relesində gəzir."
+  "wn241Engine": "Ümumi mühərrik bölməsi silindi; tətbiq yalnız Mozillanın relesində gəzir.",
+  "designM3e": "Material 3 Expressive",
+  "designM3eDesc": "Material 3 Expressive: tonal lavanda səthlər, böyük dolu formalar və yay hərəkəti",
+  "profileTitle": "Bağlantı profili",
+  "profileCustom": "Fərdi",
+  "profileStandard": "Standart",
+  "profileStandardHint": "Tətbiqin öz standart qurğuları — hər şey balanslaşdırılıb",
+  "profileGaming": "Oyun",
+  "profileGamingHint": "Ana səhifədə canlı gecikmə, təzə pinglər və ekranın yanması",
+  "profileStability": "Maksimum sabitlik",
+  "profileStabilityHint": "Tunnel öz-özünə yenidən qoşulur və pinglər təzə qalır",
+  "profileSaver": "Batareya qənaəti",
+  "profileSaverHint": "Animasiyalar və nabizlər yavaşıyır, batareya daha uzun davam edir",
+  "urSectionNotifications": "Bildirişlər və rəy",
+  "urSectionSession": "Sessiya",
+  "wn243Designs": "Material 3 Expressive görünüşü dizayn seçicisinə qoşuldu: tonal lavanda səthlər, böyük dolu formalar və yay hərəkəti",
+  "wn243Profiles": "Bağlantı profilləri: standart, oyun, maksimum sabitlik və batareya qənaəti — hər paket bir toxunuşla tətbiq olunur",
+  "wn243FlagMap": "Seçilmiş ölkə xəritədə öz bayrağını geyir: ölkənin forması rəngləriylə dolur və sərhədi çəkilir — başqa işarə yoxdur",
+  "wn243UrSections": "Qurğuların düzəlişi: ümumi açarlar öz bölmələrinə ayrılır — bildirişlər və rəy, sessiya — yenidən qoşulma qoruma bölməsinə qoşulur"
 }

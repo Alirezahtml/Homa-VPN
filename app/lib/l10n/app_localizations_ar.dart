@@ -3847,4 +3847,59 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'أُعيد ضبط الإعدادات';
+
+
+  @override
+  String get designM3e => 'Material 3 Expressive';
+
+  @override
+  String get designM3eDesc => 'Material 3 Expressive: الأسطح اللوندية النغمية والأشكال الممتلئة الكبيرة وحركة النابض';
+
+  @override
+  String get profileTitle => 'ملف تعريف الاتصال';
+
+  @override
+  String get profileCustom => 'مخصص';
+
+  @override
+  String get profileStandard => 'قياسي';
+
+  @override
+  String get profileStandardHint => 'الإعدادات الافتراضية للتطبيق — كل شيء متوازن';
+
+  @override
+  String get profileGaming => 'الألعاب';
+
+  @override
+  String get profileGamingHint => 'التأخير الحي في الصفحة الرئيسية وفحص أحدث وترك الشاشة مضاءة';
+
+  @override
+  String get profileStability => 'أقصى ثبات';
+
+  @override
+  String get profileStabilityHint => 'يعود النفق للاتصال وحده وتبقى الفحوصات حديثة';
+
+  @override
+  String get profileSaver => 'موفر البطارية';
+
+  @override
+  String get profileSaverHint => 'تخف الحركات والنبضات فتدوم البطارية أطول';
+
+  @override
+  String get urSectionNotifications => 'الإشعارات والاستجابة';
+
+  @override
+  String get urSectionSession => 'الجلسة';
+
+  @override
+  String get wn243Designs => 'انضم مظهر Material 3 Expressive إلى منتقي التصاميم: الأسطح اللوندية النغمية والأشكال الممتلئة الكبيرة وحركة النابض';
+
+  @override
+  String get wn243Profiles => 'ملفات الاتصال الجاهزة: قياسي، الألعاب، أقصى ثبات وموفر البطارية — كل حزمة بضغطة واحدة من الإعدادات';
+
+  @override
+  String get wn243FlagMap => 'تلبس الدولة المختارة علمها على الخريطة: شكل الدولة يمتلئ بألوانه ويرسم حدّه — دون أي علامة أخرى';
+
+  @override
+  String get wn243UrSections => 'ترتيب الإعدادات: توزّع المفاتيح العامة على أقسامها — الإشعارات والاستجابة، الجلسة — وينضم إعادة الاتصال إلى الحماية والفحص إلى التطبيق';
 }

@@ -3857,4 +3857,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'Settings reset';
+
+
+  @override
+  String get designM3e => 'Material 3 Expressive';
+
+  @override
+  String get designM3eDesc => 'Material 3 Expressive: the tonal lavender surfaces, the big filled shapes, the spring\'s own motion';
+
+  @override
+  String get profileTitle => 'Connection profile';
+
+  @override
+  String get profileCustom => 'Custom';
+
+  @override
+  String get profileStandard => 'Standard';
+
+  @override
+  String get profileStandardHint => 'The app\'s own defaults — nothing special, everything balanced';
+
+  @override
+  String get profileGaming => 'Gaming';
+
+  @override
+  String get profileGamingHint => 'The live delay on the home, fresher pings, the screen kept on';
+
+  @override
+  String get profileStability => 'Maximum stability';
+
+  @override
+  String get profileStabilityHint => 'The tunnel reconnects by itself and the pings stay fresh';
+
+  @override
+  String get profileSaver => 'Battery saver';
+
+  @override
+  String get profileSaverHint => 'The animations and the pulses step down, the battery lasts longer';
+
+  @override
+  String get urSectionNotifications => 'Notifications & feedback';
+
+  @override
+  String get urSectionSession => 'Session';
+
+  @override
+  String get wn243Designs => 'The Material 3 Expressive look joins the design picker: the tonal lavender surfaces, the big filled shapes, the spring\'s own motion';
+
+  @override
+  String get wn243Profiles => 'The connection profiles: standard, gaming, maximum stability and the battery saver, each bundle applied in one tap from the settings';
+
+  @override
+  String get wn243FlagMap => 'The chosen country wears its own flag on the map: the country\'s shape filled with its colors and its border drawn — no other marker';
+
+  @override
+  String get wn243UrSections => 'The settings\' own tidying: the general switches part into their sections — notifications and feedback, the session — the auto-reconnect joins protection and the diagnostics join the app';
 }

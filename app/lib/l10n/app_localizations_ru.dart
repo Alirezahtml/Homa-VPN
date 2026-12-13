@@ -3865,4 +3865,59 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'Настройки сброшены';
+
+
+  @override
+  String get designM3e => 'Material 3 Expressive';
+
+  @override
+  String get designM3eDesc => 'Material 3 Expressive: тоновые лавандовые поверхности, крупные заполненные формы и пружинное движение';
+
+  @override
+  String get profileTitle => 'Профиль подключения';
+
+  @override
+  String get profileCustom => 'Свой';
+
+  @override
+  String get profileStandard => 'Обычный';
+
+  @override
+  String get profileStandardHint => 'Собственные настройки приложения — всё сбалансировано';
+
+  @override
+  String get profileGaming => 'Игры';
+
+  @override
+  String get profileGamingHint => 'Живая задержка на главном экране, свежие пинги и включённый экран';
+
+  @override
+  String get profileStability => 'Максимальная стабильность';
+
+  @override
+  String get profileStabilityHint => 'Туннель переподключается сам, пинги остаются свежими';
+
+  @override
+  String get profileSaver => 'Экономия батареи';
+
+  @override
+  String get profileSaverHint => 'Анимации и пульсации снижаются, батарея живёт дольше';
+
+  @override
+  String get urSectionNotifications => 'Уведомления и отклик';
+
+  @override
+  String get urSectionSession => 'Сеанс';
+
+  @override
+  String get wn243Designs => 'Стиль Material 3 Expressive присоединился к выбору оформления: тоновые лавандовые поверхности, крупные заполненные формы и пружинное движение';
+
+  @override
+  String get wn243Profiles => 'Профили подключения: обычный, игры, максимальная стабильность и экономия батареи — каждый набор в одно касание';
+
+  @override
+  String get wn243FlagMap => 'Выбранная страна носит на карте собственный флаг: силуэт залит цветами флага и проведена граница — без других отметок';
+
+  @override
+  String get wn243UrSections => 'Порядок в настройках: общие переключатели расходятся по разделам — уведомления и отклик, сеанс — переподключение встаёт к защите';
 }

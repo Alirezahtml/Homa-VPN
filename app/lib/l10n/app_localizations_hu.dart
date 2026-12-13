@@ -3866,4 +3866,59 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'A beállítások visszaálltak';
+
+
+  @override
+  String get designM3e => 'Material 3 Expressive';
+
+  @override
+  String get designM3eDesc => 'Material 3 Expressive: tónusú levendula felületek, nagy kitöltött formák és rugós mozgás';
+
+  @override
+  String get profileTitle => 'Kapcsolati profil';
+
+  @override
+  String get profileCustom => 'Egyéni';
+
+  @override
+  String get profileStandard => 'Standard';
+
+  @override
+  String get profileStandardHint => 'Az alkalmazás saját alapbeállításai, minden kiegyensúlyozott';
+
+  @override
+  String get profileGaming => 'Játék';
+
+  @override
+  String get profileGamingHint => 'Élő késleltetés a főoldalon, frissebb pingek és a bekapcsolt képernyő';
+
+  @override
+  String get profileStability => 'Maximális stabilitás';
+
+  @override
+  String get profileStabilityHint => 'Az alagút magától újracsatlakozik, a pingek frissek maradnak';
+
+  @override
+  String get profileSaver => 'Akkumulátorkímélő';
+
+  @override
+  String get profileSaverHint => 'Az animációk és a pulzusok visszafognak, az akkumulátor tovább bírja';
+
+  @override
+  String get urSectionNotifications => 'Értesítések és visszajelzés';
+
+  @override
+  String get urSectionSession => 'Munkamenet';
+
+  @override
+  String get wn243Designs => 'A Material 3 Expressive megjelenés a dizájnvalasztóhoz érkezett: tónusú levendula felületek, nagy kitöltött formák és rugós mozgás';
+
+  @override
+  String get wn243Profiles => 'A kapcsolati profilok: standard, játék, maximális stabilitás és akkumulátorkímélő, mindegyik egy koppintással';
+
+  @override
+  String get wn243FlagMap => 'A választott ország a térképen a saját zászlaját viseli: az ország alakja a színeivel kitöltve és a határa megrajzolva';
+
+  @override
+  String get wn243UrSections => 'A beállítások rendje: az általános kapcsolók saját szekciókra oszlanak — értesítések és visszajelzés, munkamenet — az újracsatlakozás a védelemhez áll';
 }

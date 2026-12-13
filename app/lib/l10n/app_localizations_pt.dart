@@ -3862,4 +3862,59 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'Configurações redefinidas';
+
+
+  @override
+  String get designM3e => 'Material 3 Expressive';
+
+  @override
+  String get designM3eDesc => 'Material 3 Expressive: superfícies lavanda tonais, formas preenchidas grandes e movimento elástico';
+
+  @override
+  String get profileTitle => 'Perfil de conexão';
+
+  @override
+  String get profileCustom => 'Personalizado';
+
+  @override
+  String get profileStandard => 'Padrão';
+
+  @override
+  String get profileStandardHint => 'Os ajustes próprios da app, tudo equilibrado';
+
+  @override
+  String get profileGaming => 'Jogos';
+
+  @override
+  String get profileGamingHint => 'A latência em direto no início, pings mais frescos e o ecrã ligado';
+
+  @override
+  String get profileStability => 'Estabilidade máxima';
+
+  @override
+  String get profileStabilityHint => 'O túnel reconecta-se sozinho e os pings mantêm-se frescos';
+
+  @override
+  String get profileSaver => 'Poupança de bateria';
+
+  @override
+  String get profileSaverHint => 'As animações e os pulsos abrandam e a bateria dura mais';
+
+  @override
+  String get urSectionNotifications => 'Notificações e resposta';
+
+  @override
+  String get urSectionSession => 'Sessão';
+
+  @override
+  String get wn243Designs => 'O look Material 3 Expressive junta-se ao seletor de designs: superfícies lavanda tonais, formas preenchidas grandes e movimento elástico';
+
+  @override
+  String get wn243Profiles => 'Os perfis de conexão: padrão, jogos, estabilidade máxima e poupança de bateria, cada pacote aplicado com um toque';
+
+  @override
+  String get wn243FlagMap => 'O país escolhido veste a própria bandeira no mapa: a forma do país preenchida com as suas cores e a fronteira desenhada — sem outro marcador';
+
+  @override
+  String get wn243UrSections => 'A arrumação dos ajustes: os interruptores gerais repartem-se por secções — notificações e resposta, sessão — e a reconexão junta-se à proteção';
 }

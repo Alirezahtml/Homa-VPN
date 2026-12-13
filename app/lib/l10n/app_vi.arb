@@ -1126,5 +1126,23 @@
 
   "wn241Lag": "App đi nhẹ hơn: những lần hỏi rỗi và vẽ lại từng làm app trễ đã đi rồi.",
 
-  "wn241Engine": "Phần máy cộng đồng đã đi; app chỉ đi qua chuyển tiếp của Mozilla."
+  "wn241Engine": "Phần máy cộng đồng đã đi; app chỉ đi qua chuyển tiếp của Mozilla.",
+  "designM3e": "Material 3 Expressive",
+  "designM3eDesc": "Material 3 Expressive: bề mặt tím oai hương, hình dạng tô lớn và chuyển động lò xo",
+  "profileTitle": "Hồ sơ kết nối",
+  "profileCustom": "Tuỳ chỉnh",
+  "profileStandard": "Tiêu chuẩn",
+  "profileStandardHint": "Cài đặt mặc định của ứng dụng — mọi thứ cân bằng",
+  "profileGaming": "Chơi game",
+  "profileGamingHint": "Độ trễ trực tiếp trên trang chính, ping mới hơn và màn hình sáng",
+  "profileStability": "Ổn định tối đa",
+  "profileStabilityHint": "Đường hầm tự kết nối lại và ping luôn mới",
+  "profileSaver": "Tiết kiệm pin",
+  "profileSaverHint": "Hoạt ảnh và nhịp đập giảm xuống, pin kéo dài hơn",
+  "urSectionNotifications": "Thông báo & phản hồi",
+  "urSectionSession": "Phiên",
+  "wn243Designs": "Diện mạo Material 3 Expressive gia nhập bộ chọn thiết kế: bề mặt tím oai hương, hình dạng tô lớn và chuyển động lò xo",
+  "wn243Profiles": "Hồ sơ kết nối: tiêu chuẩn, chơi game, ổn định tối đa và tiết kiệm pin, mỗi gói áp dụng bằng một chạm",
+  "wn243FlagMap": "Quốc gia được chọn mặc cờ của mình trên bản đồ: hình dạng quốc gia tô bằng màu cờ và biên giới được vẽ — không còn dấu hiệu nào khác",
+  "wn243UrSections": "Dọn dẹp cài đặt: các công tắc chung chia về từng mục — thông báo & phản hồi, phiên — kết nối lại về với bảo vệ"
 }

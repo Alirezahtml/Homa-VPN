@@ -3847,4 +3847,59 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'Ayarlar sıfırlandı';
+
+
+  @override
+  String get designM3e => 'Material 3 Expressive';
+
+  @override
+  String get designM3eDesc => 'Material 3 Expressive: tonal lavanta yüzeyler, büyük dolu şekiller ve yay hareketi';
+
+  @override
+  String get profileTitle => 'Bağlantı profili';
+
+  @override
+  String get profileCustom => 'Özel';
+
+  @override
+  String get profileStandard => 'Standart';
+
+  @override
+  String get profileStandardHint => 'Uygulamanın kendi varsayılanları — her şey dengeli';
+
+  @override
+  String get profileGaming => 'Oyun';
+
+  @override
+  String get profileGamingHint => 'Ana sayfada canlı gecikme, daha taze pingler ve açık ekran';
+
+  @override
+  String get profileStability => 'Maksimum kararlılık';
+
+  @override
+  String get profileStabilityHint => 'Tünel kendisi yeniden bağlanır ve pingler taze kalır';
+
+  @override
+  String get profileSaver => 'Pil tasarrufu';
+
+  @override
+  String get profileSaverHint => 'Animasyonlar ve nabızlar azalır, pil daha uzun dayanır';
+
+  @override
+  String get urSectionNotifications => 'Bildirimler ve geri bildirim';
+
+  @override
+  String get urSectionSession => 'Oturum';
+
+  @override
+  String get wn243Designs => 'Material 3 Expressive görünümü tasarım seçicisine katıldı: tonal lavanta yüzeyler, büyük dolu şekiller ve yay hareketi';
+
+  @override
+  String get wn243Profiles => 'Bağlantı profilleri: standart, oyun, maksimum kararlılık ve pil tasarrufu — her paket tek dokunuşta uygulanır';
+
+  @override
+  String get wn243FlagMap => 'Seçilen ülke haritada kendi bayrağını taşır: ülkenin şekli bayrak renkleriyle dolar ve sınırı çizilir — başka işaret yok';
+
+  @override
+  String get wn243UrSections => 'Ayarların düzeni: genel anahtarlar kendi bölümlerine ayrılır — bildirimler ve geri bildirim, oturum — yeniden bağlanma korumaya katılır';
 }

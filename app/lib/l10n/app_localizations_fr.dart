@@ -3880,4 +3880,59 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'Réglages réinitialisés';
+
+
+  @override
+  String get designM3e => 'Material 3 Expressive';
+
+  @override
+  String get designM3eDesc => 'Material 3 Expressive : surfaces lavande tonales, grandes formes remplies et mouvement à ressort';
+
+  @override
+  String get profileTitle => 'Profil de connexion';
+
+  @override
+  String get profileCustom => 'Personnalisé';
+
+  @override
+  String get profileStandard => 'Standard';
+
+  @override
+  String get profileStandardHint => 'Les réglages propres à l\'app, tout équilibré';
+
+  @override
+  String get profileGaming => 'Jeux';
+
+  @override
+  String get profileGamingHint => 'La latence en direct sur l\'accueil, des pings plus frais et l\'écran allumé';
+
+  @override
+  String get profileStability => 'Stabilité maximale';
+
+  @override
+  String get profileStabilityHint => 'Le tunnel se reconnecte tout seul et les pings restent frais';
+
+  @override
+  String get profileSaver => 'Économie de batterie';
+
+  @override
+  String get profileSaverHint => 'Les animations et les pulsations ralentissent, la batterie dure plus longtemps';
+
+  @override
+  String get urSectionNotifications => 'Notifications et retour';
+
+  @override
+  String get urSectionSession => 'Session';
+
+  @override
+  String get wn243Designs => 'Le look Material 3 Expressive rejoint le sélecteur de designs : surfaces lavande tonales, grandes formes remplies et mouvement à ressort';
+
+  @override
+  String get wn243Profiles => 'Les profils de connexion : standard, jeux, stabilité maximale et économie de batterie, chaque paquet appliqué en un geste';
+
+  @override
+  String get wn243FlagMap => 'Le pays choisi porte son propre drapeau sur la carte : la forme du pays remplie de ses couleurs et sa frontière tracée — sans autre marqueur';
+
+  @override
+  String get wn243UrSections => 'Le rangement des réglages : les interrupteurs généraux se répartissent en sections — notifications et retour, session — et la reconnexion rejoint la protection';
 }

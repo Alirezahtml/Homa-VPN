@@ -1126,5 +1126,23 @@
 
   "wn241Lag": "Uygulama daha hafif yürüyor: takılmasına yol açan boş sorgular ve yeniden çizimler gitti.",
 
-  "wn241Engine": "Genel motorun bölümü gitti; uygulama yalnızca Mozilla'nın rölesinde yürüyor."
+  "wn241Engine": "Genel motorun bölümü gitti; uygulama yalnızca Mozilla'nın rölesinde yürüyor.",
+  "designM3e": "Material 3 Expressive",
+  "designM3eDesc": "Material 3 Expressive: tonal lavanta yüzeyler, büyük dolu şekiller ve yay hareketi",
+  "profileTitle": "Bağlantı profili",
+  "profileCustom": "Özel",
+  "profileStandard": "Standart",
+  "profileStandardHint": "Uygulamanın kendi varsayılanları — her şey dengeli",
+  "profileGaming": "Oyun",
+  "profileGamingHint": "Ana sayfada canlı gecikme, daha taze pingler ve açık ekran",
+  "profileStability": "Maksimum kararlılık",
+  "profileStabilityHint": "Tünel kendisi yeniden bağlanır ve pingler taze kalır",
+  "profileSaver": "Pil tasarrufu",
+  "profileSaverHint": "Animasyonlar ve nabızlar azalır, pil daha uzun dayanır",
+  "urSectionNotifications": "Bildirimler ve geri bildirim",
+  "urSectionSession": "Oturum",
+  "wn243Designs": "Material 3 Expressive görünümü tasarım seçicisine katıldı: tonal lavanta yüzeyler, büyük dolu şekiller ve yay hareketi",
+  "wn243Profiles": "Bağlantı profilleri: standart, oyun, maksimum kararlılık ve pil tasarrufu — her paket tek dokunuşta uygulanır",
+  "wn243FlagMap": "Seçilen ülke haritada kendi bayrağını taşır: ülkenin şekli bayrak renkleriyle dolar ve sınırı çizilir — başka işaret yok",
+  "wn243UrSections": "Ayarların düzeni: genel anahtarlar kendi bölümlerine ayrılır — bildirimler ve geri bildirim, oturum — yeniden bağlanma korumaya katılır"
 }

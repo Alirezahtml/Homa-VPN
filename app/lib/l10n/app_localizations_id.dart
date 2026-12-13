@@ -3849,4 +3849,59 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'Pengaturan diatur ulang';
+
+
+  @override
+  String get designM3e => 'Material 3 Expressive';
+
+  @override
+  String get designM3eDesc => 'Material 3 Expressive: permukaan tonal lavender, bentuk terisi besar, dan gerak pegas';
+
+  @override
+  String get profileTitle => 'Profil koneksi';
+
+  @override
+  String get profileCustom => 'Kustom';
+
+  @override
+  String get profileStandard => 'Standar';
+
+  @override
+  String get profileStandardHint => 'Pengaturan bawaan aplikasi — semuanya seimbang';
+
+  @override
+  String get profileGaming => 'Game';
+
+  @override
+  String get profileGamingHint => 'Latensi langsung di beranda, ping lebih segar, layar tetap menyala';
+
+  @override
+  String get profileStability => 'Stabilitas maksimum';
+
+  @override
+  String get profileStabilityHint => 'Terhubung kembali sendiri dan ping tetap segar';
+
+  @override
+  String get profileSaver => 'Penghemat baterai';
+
+  @override
+  String get profileSaverHint => 'Animasi dan pulsa dikurangi, baterai lebih tahan lama';
+
+  @override
+  String get urSectionNotifications => 'Notifikasi & umpan balik';
+
+  @override
+  String get urSectionSession => 'Sesi';
+
+  @override
+  String get wn243Designs => 'Tampilan Material 3 Expressive bergabung ke pemilih desain: permukaan tonal lavender, bentuk terisi besar, dan gerak pegas';
+
+  @override
+  String get wn243Profiles => 'Profil koneksi: standar, game, stabilitas maksimum, dan penghemat baterai, tiap paket diterapkan sekali ketuk';
+
+  @override
+  String get wn243FlagMap => 'Negara yang dipilih memakai bendernya sendiri di peta: bentuk negara diisi warna bendera dan perbatasannya digambar — tanpa penanda lain';
+
+  @override
+  String get wn243UrSections => 'Perapian pengaturan: sakelar umum terbagi ke bagiannya — notifikasi & umpan balik, sesi — sambung-ulang bergabung ke proteksi';
 }

@@ -3849,4 +3849,59 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'Ayarlar sıfırlandı';
+
+
+  @override
+  String get designM3e => 'Material 3 Expressive';
+
+  @override
+  String get designM3eDesc => 'Material 3 Expressive: tonal lavanda səthlər, böyük dolu formalar və yay hərəkəti';
+
+  @override
+  String get profileTitle => 'Bağlantı profili';
+
+  @override
+  String get profileCustom => 'Fərdi';
+
+  @override
+  String get profileStandard => 'Standart';
+
+  @override
+  String get profileStandardHint => 'Tətbiqin öz standart qurğuları — hər şey balanslaşdırılıb';
+
+  @override
+  String get profileGaming => 'Oyun';
+
+  @override
+  String get profileGamingHint => 'Ana səhifədə canlı gecikmə, təzə pinglər və ekranın yanması';
+
+  @override
+  String get profileStability => 'Maksimum sabitlik';
+
+  @override
+  String get profileStabilityHint => 'Tunnel öz-özünə yenidən qoşulur və pinglər təzə qalır';
+
+  @override
+  String get profileSaver => 'Batareya qənaəti';
+
+  @override
+  String get profileSaverHint => 'Animasiyalar və nabizlər yavaşıyır, batareya daha uzun davam edir';
+
+  @override
+  String get urSectionNotifications => 'Bildirişlər və rəy';
+
+  @override
+  String get urSectionSession => 'Sessiya';
+
+  @override
+  String get wn243Designs => 'Material 3 Expressive görünüşü dizayn seçicisinə qoşuldu: tonal lavanda səthlər, böyük dolu formalar və yay hərəkəti';
+
+  @override
+  String get wn243Profiles => 'Bağlantı profilləri: standart, oyun, maksimum sabitlik və batareya qənaəti — hər paket bir toxunuşla tətbiq olunur';
+
+  @override
+  String get wn243FlagMap => 'Seçilmiş ölkə xəritədə öz bayrağını geyir: ölkənin forması rəngləriylə dolur və sərhədi çəkilir — başqa işarə yoxdur';
+
+  @override
+  String get wn243UrSections => 'Qurğuların düzəlişi: ümumi açarlar öz bölmələrinə ayrılır — bildirişlər və rəy, sessiya — yenidən qoşulma qoruma bölməsinə qoşulur';
 }

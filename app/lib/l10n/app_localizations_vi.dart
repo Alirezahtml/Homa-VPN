@@ -3848,4 +3848,59 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'Đã đặt lại cài đặt';
+
+
+  @override
+  String get designM3e => 'Material 3 Expressive';
+
+  @override
+  String get designM3eDesc => 'Material 3 Expressive: bề mặt tím oai hương, hình dạng tô lớn và chuyển động lò xo';
+
+  @override
+  String get profileTitle => 'Hồ sơ kết nối';
+
+  @override
+  String get profileCustom => 'Tuỳ chỉnh';
+
+  @override
+  String get profileStandard => 'Tiêu chuẩn';
+
+  @override
+  String get profileStandardHint => 'Cài đặt mặc định của ứng dụng — mọi thứ cân bằng';
+
+  @override
+  String get profileGaming => 'Chơi game';
+
+  @override
+  String get profileGamingHint => 'Độ trễ trực tiếp trên trang chính, ping mới hơn và màn hình sáng';
+
+  @override
+  String get profileStability => 'Ổn định tối đa';
+
+  @override
+  String get profileStabilityHint => 'Đường hầm tự kết nối lại và ping luôn mới';
+
+  @override
+  String get profileSaver => 'Tiết kiệm pin';
+
+  @override
+  String get profileSaverHint => 'Hoạt ảnh và nhịp đập giảm xuống, pin kéo dài hơn';
+
+  @override
+  String get urSectionNotifications => 'Thông báo & phản hồi';
+
+  @override
+  String get urSectionSession => 'Phiên';
+
+  @override
+  String get wn243Designs => 'Diện mạo Material 3 Expressive gia nhập bộ chọn thiết kế: bề mặt tím oai hương, hình dạng tô lớn và chuyển động lò xo';
+
+  @override
+  String get wn243Profiles => 'Hồ sơ kết nối: tiêu chuẩn, chơi game, ổn định tối đa và tiết kiệm pin, mỗi gói áp dụng bằng một chạm';
+
+  @override
+  String get wn243FlagMap => 'Quốc gia được chọn mặc cờ của mình trên bản đồ: hình dạng quốc gia tô bằng màu cờ và biên giới được vẽ — không còn dấu hiệu nào khác';
+
+  @override
+  String get wn243UrSections => 'Dọn dẹp cài đặt: các công tắc chung chia về từng mục — thông báo & phản hồi, phiên — kết nối lại về với bảo vệ';
 }

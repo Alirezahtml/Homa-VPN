@@ -6380,6 +6380,114 @@ abstract class AppLocalizations {
   /// **'The public engine\'s section is gone; the app rides Mozilla\'s relay alone.'**
   String get wn241Engine;
 
+  /// No description provided for @designM3e.
+  ///
+  /// In en, this message translates to:
+  /// **'Material 3 Expressive'**
+  String get designM3e;
+
+  /// No description provided for @designM3eDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Material 3 Expressive: the tonal lavender surfaces, the big filled shapes, the spring\'s own motion'**
+  String get designM3eDesc;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection profile'**
+  String get profileTitle;
+
+  /// No description provided for @profileCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get profileCustom;
+
+  /// No description provided for @profileStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get profileStandard;
+
+  /// No description provided for @profileStandardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The app\'s own defaults — nothing special, everything balanced'**
+  String get profileStandardHint;
+
+  /// No description provided for @profileGaming.
+  ///
+  /// In en, this message translates to:
+  /// **'Gaming'**
+  String get profileGaming;
+
+  /// No description provided for @profileGamingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The live delay on the home, fresher pings, the screen kept on'**
+  String get profileGamingHint;
+
+  /// No description provided for @profileStability.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum stability'**
+  String get profileStability;
+
+  /// No description provided for @profileStabilityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The tunnel reconnects by itself and the pings stay fresh'**
+  String get profileStabilityHint;
+
+  /// No description provided for @profileSaver.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery saver'**
+  String get profileSaver;
+
+  /// No description provided for @profileSaverHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The animations and the pulses step down, the battery lasts longer'**
+  String get profileSaverHint;
+
+  /// No description provided for @urSectionNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications & feedback'**
+  String get urSectionNotifications;
+
+  /// No description provided for @urSectionSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Session'**
+  String get urSectionSession;
+
+  /// No description provided for @wn243Designs.
+  ///
+  /// In en, this message translates to:
+  /// **'The Material 3 Expressive look joins the design picker: the tonal lavender surfaces, the big filled shapes, the spring\'s own motion'**
+  String get wn243Designs;
+
+  /// No description provided for @wn243Profiles.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection profiles: standard, gaming, maximum stability and the battery saver, each bundle applied in one tap from the settings'**
+  String get wn243Profiles;
+
+  /// No description provided for @wn243FlagMap.
+  ///
+  /// In en, this message translates to:
+  /// **'The chosen country wears its own flag on the map: the country\'s shape filled with its colors and its border drawn — no other marker'**
+  String get wn243FlagMap;
+
+  /// No description provided for @wn243UrSections.
+  ///
+  /// In en, this message translates to:
+  /// **'The settings\' own tidying: the general switches part into their sections — notifications and feedback, the session — the auto-reconnect joins protection and the diagnostics join the app'**
+  String get wn243UrSections;
+
   /// No description provided for @allTrafficThroughVpn.
   ///
   /// In en, this message translates to:

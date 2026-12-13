@@ -1126,5 +1126,23 @@
 
   "wn241Lag": "L'application marche plus légère : les sondes oisives et les redessins qui la faisaient traîner sont partis.",
 
-  "wn241Engine": "La section du moteur public est partie ; l'application ne roule plus que sur le relais de Mozilla."
+  "wn241Engine": "La section du moteur public est partie ; l'application ne roule plus que sur le relais de Mozilla.",
+  "designM3e": "Material 3 Expressive",
+  "designM3eDesc": "Material 3 Expressive : surfaces lavande tonales, grandes formes remplies et mouvement à ressort",
+  "profileTitle": "Profil de connexion",
+  "profileCustom": "Personnalisé",
+  "profileStandard": "Standard",
+  "profileStandardHint": "Les réglages propres à l'app, tout équilibré",
+  "profileGaming": "Jeux",
+  "profileGamingHint": "La latence en direct sur l'accueil, des pings plus frais et l'écran allumé",
+  "profileStability": "Stabilité maximale",
+  "profileStabilityHint": "Le tunnel se reconnecte tout seul et les pings restent frais",
+  "profileSaver": "Économie de batterie",
+  "profileSaverHint": "Les animations et les pulsations ralentissent, la batterie dure plus longtemps",
+  "urSectionNotifications": "Notifications et retour",
+  "urSectionSession": "Session",
+  "wn243Designs": "Le look Material 3 Expressive rejoint le sélecteur de designs : surfaces lavande tonales, grandes formes remplies et mouvement à ressort",
+  "wn243Profiles": "Les profils de connexion : standard, jeux, stabilité maximale et économie de batterie, chaque paquet appliqué en un geste",
+  "wn243FlagMap": "Le pays choisi porte son propre drapeau sur la carte : la forme du pays remplie de ses couleurs et sa frontière tracée — sans autre marqueur",
+  "wn243UrSections": "Le rangement des réglages : les interrupteurs généraux se répartissent en sections — notifications et retour, session — et la reconnexion rejoint la protection"
 }

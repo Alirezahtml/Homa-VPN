@@ -3828,4 +3828,59 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'تنظیمات به حالت پیش‌فرض برگشت';
+
+
+  @override
+  String get designM3e => 'Material 3 Expressive';
+
+  @override
+  String get designM3eDesc => 'متریال ۳ اکسپرسیو: سطوح لوند تنال، شکل‌های توپُر بزرگ و حرکت فنری';
+
+  @override
+  String get profileTitle => 'پروفایل اتصال';
+
+  @override
+  String get profileCustom => 'سفارشی';
+
+  @override
+  String get profileStandard => 'استاندارد';
+
+  @override
+  String get profileStandardHint => 'تنظیم‌های پیش‌فرض خود اپ — همه‌چیز متعادل';
+
+  @override
+  String get profileGaming => 'گیمینگ';
+
+  @override
+  String get profileGamingHint => 'تأخیر زنده در صفحه اصلی، پینگ تازه‌تر و روشن ماندن صفحه';
+
+  @override
+  String get profileStability => 'حداکثر پایداری';
+
+  @override
+  String get profileStabilityHint => 'تانل خودش دوباره وصل می‌شود و پینگ‌ها تازه می‌مانند';
+
+  @override
+  String get profileSaver => 'صرفه‌جویی باتری';
+
+  @override
+  String get profileSaverHint => 'انیمیشن‌ها و پالس‌ها کم‌فشار می‌شوند و باتری بیشتر دوام می‌آورد';
+
+  @override
+  String get urSectionNotifications => 'اعلان‌ها و بازخورد';
+
+  @override
+  String get urSectionSession => 'نشست';
+
+  @override
+  String get wn243Designs => 'ظاهر متریال ۳ اکسپرسیو به انتخابگر طرح پیوست: سطوح تنال لوند، شکل‌های توپُر بزرگ و حرکت فنری — از بخش ظاهر انتخابش کنید';
+
+  @override
+  String get wn243Profiles => 'پروفایل‌های اتصال: استاندارد، گیمینگ، حداکثر پایداری و صرفه‌جویی باتری — هر بسته با یک ضربه از تنظیمات اعمال می‌شود';
+
+  @override
+  String get wn243FlagMap => 'کشور انتخاب‌شده روی نقشه پرچم خودش را می‌پوشد: شکل کشور با رنگ‌های پرچم پر می‌شود و مرزش کشیده می‌شود — بدون هیچ نشان دیگری';
+
+  @override
+  String get wn243UrSections => 'مرتب‌سازی تنظیمات: کلیدهای عمومی به بخش‌های خودشان می‌روند — اعلان‌ها و بازخورد، نشست — اتصال خودکار به بخش محافظت می‌پیوندد و عیب‌یاب به بخش اپ';
 }

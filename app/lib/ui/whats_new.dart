@@ -15,6 +15,19 @@ List<({String title, List<String> lines})> whatsNewSections(
   AppLocalizations l,
   String version,
 ) => switch (version) {
+  // 2.4.3's own page: the Expressive look, the ready-made profiles, the
+  // flag the chosen country wears on the map, and the settings' own
+  // tidying.
+  '2.4.3' => [
+    (
+      title: l.whatsNewAdded,
+      lines: [l.wn243Designs, l.wn243Profiles, l.wn243FlagMap],
+    ),
+    (
+      title: l.whatsNewImproved,
+      lines: [l.wn243UrSections],
+    ),
+  ],
   // 2.4.1's own page: the first one the 2.x story carries — every page
   // before it stopped at 1.0.82, so the changes of 2.3.5 and 2.4.0 stood
   // unwritten and the update opened without its word. Everything the last

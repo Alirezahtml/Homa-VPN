@@ -1126,5 +1126,23 @@
 
   "wn241Lag": "应用走得更轻：造成卡顿的空轮询和重绘已经移除。",
 
-  "wn241Engine": "公共引擎的分区已移除；应用只走 Mozilla 的中继。"
+  "wn241Engine": "公共引擎的分区已移除；应用只走 Mozilla 的中继。",
+  "designM3e": "Material 3 Expressive",
+  "designM3eDesc": "Material 3 Expressive：薰衣草色调表面、大填充形状与弹簧动效",
+  "profileTitle": "连接预设",
+  "profileCustom": "自定义",
+  "profileStandard": "标准",
+  "profileStandardHint": "应用自身的默认设置，一切均衡",
+  "profileGaming": "游戏",
+  "profileGamingHint": "首页实时延迟、更及时的测速，并保持屏幕常亮",
+  "profileStability": "最大稳定性",
+  "profileStabilityHint": "隧道自动重连，测速保持及时",
+  "profileSaver": "省电模式",
+  "profileSaverHint": "动画与脉冲减弱，电池更耐用",
+  "urSectionNotifications": "通知与反馈",
+  "urSectionSession": "会话",
+  "wn243Designs": "Material 3 Expressive 外观加入设计选择器：薰衣草色调表面、大填充形状与弹簧动效",
+  "wn243Profiles": "连接预设：标准、游戏、最大稳定性与省电模式，每一组一键套用",
+  "wn243FlagMap": "所选国家在地图上穿上自己的国旗：国土轮廓以国旗颜色填充并描出边界——再无其他标记",
+  "wn243UrSections": "设置条理化：通用开关分流到各自分区——通知与反馈、会话——自动重连归入保护"
 }

@@ -3872,4 +3872,59 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'Ajustes restablecidos';
+
+
+  @override
+  String get designM3e => 'Material 3 Expressive';
+
+  @override
+  String get designM3eDesc => 'Material 3 Expressive: superficies lavanda tonales, formas rellenas grandes y movimiento con muelle';
+
+  @override
+  String get profileTitle => 'Perfil de conexión';
+
+  @override
+  String get profileCustom => 'Personalizado';
+
+  @override
+  String get profileStandard => 'Estándar';
+
+  @override
+  String get profileStandardHint => 'Los ajustes propios de la app, todo equilibrado';
+
+  @override
+  String get profileGaming => 'Juegos';
+
+  @override
+  String get profileGamingHint => 'La latencia en vivo en el inicio, pings más frescos y la pantalla encendida';
+
+  @override
+  String get profileStability => 'Máxima estabilidad';
+
+  @override
+  String get profileStabilityHint => 'El túnel se reconecta solo y los pings se mantienen frescos';
+
+  @override
+  String get profileSaver => 'Ahorro de batería';
+
+  @override
+  String get profileSaverHint => 'Las animaciones y los pulsos se reducen y la batería dura más';
+
+  @override
+  String get urSectionNotifications => 'Notificaciones y respuesta';
+
+  @override
+  String get urSectionSession => 'Sesión';
+
+  @override
+  String get wn243Designs => 'El look de Material 3 Expressive se une al selector de diseños: superficies lavanda tonales, formas rellenas grandes y movimiento con muelle';
+
+  @override
+  String get wn243Profiles => 'Los perfiles de conexión: estándar, juegos, máxima estabilidad y ahorro de batería, cada paquete aplicado con un toque';
+
+  @override
+  String get wn243FlagMap => 'El país elegido luce su propia bandera en el mapa: la forma del país rellena con sus colores y su frontera trazada, sin otro marcador';
+
+  @override
+  String get wn243UrSections => 'El orden de los ajustes: los interruptores generales se reparten por secciones — avisos y respuesta, sesión — y la reconexión se une a la protección';
 }
