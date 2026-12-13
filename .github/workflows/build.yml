@@ -136,6 +136,10 @@ jobs:
         with:
           go-version-file: core/go.mod
           cache-dependency-path: core/go.sum
+      # The runner image no longer carries unzip, and the flutter action's
+      # own setup script needs it — the archive it fetches must open.
+      - name: Unzip
+        run: choco install unzip -y --no-progress
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
