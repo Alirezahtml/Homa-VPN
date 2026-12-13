@@ -1146,3 +1146,12 @@ type WarpStatus struct {
 	SNINames []string `json:"sni_names,omitempty"`
 	SNI      string   `json:"sni,omitempty"`
 }
+
+// passStands reports whether the failed test result leaves last, the
+// recorded test, in place: last passed, and was recorded at passedAt after
+// result started. Two tests run at once as the proxy connects, the proxy's
+// own and the app's, and one connection failing at Mozilla's exit while the
+// other got through says nothing against the connection.
+func passStands(last *proxy.ConnectionTestResult, passedAt time.Time, result proxy.ConnectionTestResult) bool {
+	return !result.OK && last != nil && last.OK && passedAt.After(result.At)
+}
