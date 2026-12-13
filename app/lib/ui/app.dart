@@ -17,6 +17,7 @@ import 'app_lock.dart';
 import 'design.dart';
 import 'design_style.dart';
 import 'focus_ring.dart';
+import 'still_when_hidden.dart';
 import 'format.dart';
 import 'logs_page.dart';
 import 'mobile_shell.dart';
@@ -363,12 +364,17 @@ class VpnApp extends StatelessWidget {
             locale,
             AppAccent.current,
           ),
-          // A clear ring around what a remote or the keyboard chose.
+          // A clear ring around what a remote or the keyboard chose; and
+          // nothing draws while nobody looks: every animation below stops
+          // while the app cannot be seen, so a connection that takes
+          // minutes does not keep the GPU turning an arc in the dark.
           child: FocusRing(
             atStart: Platform.isAndroid && AndroidCore.isTv,
-            child: Platform.isAndroid && AndroidCore.isTv
-                ? Shortcuts(shortcuts: _tvArrows, child: child!)
-                : child!,
+            child: StillWhenHidden(
+              child: Platform.isAndroid && AndroidCore.isTv
+                  ? Shortcuts(shortcuts: _tvArrows, child: child!)
+                  : child!,
+            ),
           ),
         );
       },

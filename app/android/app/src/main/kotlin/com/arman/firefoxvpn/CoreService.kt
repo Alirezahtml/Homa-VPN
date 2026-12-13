@@ -817,6 +817,19 @@ class CoreService : VpnService() {
             }
         }
 
+        // Which seat the phone's apps bar lights while the routing stands
+        // on: "selected" (the chosen apps) or "app" (one chosen app). The
+        // tunnel behaves the same — the include list carries both — the
+        // word only says which picker the bar opens.
+        const val APP_MODE_BAR = "app_mode_bar"
+
+        fun appBarMode(context: Context): String =
+            prefs(context).getString(APP_MODE_BAR, "selected") ?: "selected"
+
+        fun setAppBarMode(context: Context, mode: String) {
+            prefs(context).edit().putString(APP_MODE_BAR, mode).apply()
+        }
+
         fun setRoutingEnabled(context: Context, on: Boolean) {
             val p = prefs(context)
             if (p.contains(ROUTING_ENABLED) && p.getBoolean(ROUTING_ENABLED, false) == on) return

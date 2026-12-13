@@ -9,16 +9,14 @@ import 'sound.dart' show AppSounds, SoundCue;
 import 'widgets.dart' show runShowingErrors;
 
 /// The phone's own door on the home page: which apps the tunnel takes —
-/// every app on the phone, only the chosen ones, or none of them (the
-/// local proxy alone, where the apps set up by hand find it). The same
-/// pill every design's home carries under the connect control, and under
-/// it the chosen apps' count, a tap on the count walking to the apps' own
-/// page — the original's words and order: all apps, selected apps, proxy.
+/// one chosen app, the local proxy alone, every app on the phone, or the
+/// chosen apps. Four seats, the original's words and order: the chosen
+/// app, the proxy, all apps, the chosen apps.
 ///
-/// The bar listens to the three notifiers [AndroidCore] keeps, so it
-/// never polls: a change from the settings or the apps' page lands here
-/// the moment it happens. A computer has its modes by name instead, so
-/// the page mounts the bar on the phone alone.
+/// The bar listens to the notifiers [AndroidCore] keeps, so it never
+/// polls: a change from the settings or the apps' page lands here the
+/// moment it happens. A computer has its modes by name instead, so the
+/// page mounts the bar on the phone alone.
 class AppModeBar extends StatelessWidget {
   const AppModeBar({super.key});
 
@@ -29,14 +27,16 @@ class AppModeBar extends StatelessWidget {
       animation: Listenable.merge([
         AndroidCore.mode,
         AndroidCore.appRoutingMode,
+        AndroidCore.appBarMode,
         AndroidCore.selectedAppsCount,
       ]),
       builder: (context, _) {
         final l = AppLocalizations.of(context);
         final theme = Theme.of(context);
         final proxy = AndroidCore.mode.value == 'proxy';
-        final selected =
+        final routingOn =
             !proxy && AndroidCore.appRoutingMode.value == 'selected';
+        final single = routingOn && AndroidCore.appBarMode.value == 'app';
         final count = AndroidCore.selectedAppsCount.value;
         final shape = BorderRadius.circular(999);
 
@@ -48,7 +48,7 @@ class AppModeBar extends StatelessWidget {
         ) {
           // The word stands whole: the icon rides above the label and the
           // label shrinks to the seat it has, never cut — the Persian words
-          // ("برنامه‌های انتخابی") are longer than a third of the phone's
+          // ("برنامه‌های انتخابی") are longer than a quarter of the phone's
           // width, and a squeezed word is not the bar the original shows.
           return Expanded(
             child: InkWell(
@@ -77,7 +77,7 @@ class AppModeBar extends StatelessWidget {
                     ),
                     const SizedBox(height: 3),
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
@@ -113,48 +113,42 @@ class AppModeBar extends StatelessWidget {
               child: Row(
                 children: [
                   segment(
-                    l.modeAllApps,
-                    Icons.public_rounded,
-                    !proxy && !selected,
-                    () => _choose(
-                      context,
-                      proxy: false,
-                      selected: false,
-                    ),
-                  ),
-                  segment(
-                    l.modeSelectedApps,
-                    Icons.grid_view_rounded,
-                    selected,
-                    () => _choose(
-                      context,
-                      proxy: false,
-                      selected: true,
-                    ),
+                    l.modeChosenApp,
+                    Icons.smartphone_rounded,
+                    single,
+                    () => _choose(context, seat: 'app'),
                   ),
                   segment(
                     l.modeProxy,
                     Icons.code_rounded,
                     proxy,
-                    () => _choose(
-                      context,
-                      proxy: true,
-                      selected: false,
-                    ),
+                    () => _choose(context, seat: 'proxy'),
+                  ),
+                  segment(
+                    l.modeAllApps,
+                    Icons.public_rounded,
+                    !proxy && !routingOn,
+                    () => _choose(context, seat: 'all'),
+                  ),
+                  segment(
+                    l.modeSelectedApps,
+                    Icons.grid_view_rounded,
+                    routingOn && !single,
+                    () => _choose(context, seat: 'selected'),
                   ),
                 ],
               ),
             ),
-            // The chosen apps' own row, where the choice stands: the
-            // count of the apps the tunnel takes, and a tap that opens
-            // their page. The picker keeps its own count fresh, and the
-            // bar reads the same notifier — nothing more to wire.
-            if (selected)
+            // The chosen apps' own row, where the choice stands: the count
+            // of the apps the tunnel takes (or the one chosen app's seat),
+            // and a tap that opens their page. The picker keeps its own
+            // count fresh, and the bar reads the same notifier.
+            if (routingOn)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: Center(
                   child: InkWell(
-                    onTap: () => _openApps(context),
+                    onTap: () => _openApps(context, single: single),
                     borderRadius: shape,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
@@ -179,9 +173,13 @@ class AppModeBar extends StatelessWidget {
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Text(
-                                count > 0
-                                    ? l.selectedAppsCount('$count')
-                                    : l.bypassApps,
+                                single
+                                    ? (count > 0
+                                          ? l.selectedAppsCount('$count')
+                                          : l.modeChosenAppPick)
+                                    : (count > 0
+                                          ? l.selectedAppsCount('$count')
+                                          : l.bypassApps),
                                 maxLines: 1,
                                 style: theme.textTheme.labelSmall?.copyWith(
                                   fontWeight: FontWeight.w600,
@@ -210,41 +208,55 @@ class AppModeBar extends StatelessWidget {
 
   /// One choice, one call each: the VPN modes first make sure the VPN
   /// itself stands (the proxy's apps keep their answer otherwise), then
-  /// the routing follows. A mode the bar already carries is a tap on a
-  /// standing pill — nothing to say to the channel, no reconnect.
-  Future<void> _choose(
-    BuildContext context, {
-    required bool proxy,
-    required bool selected,
-  }) async {
+  /// the routing follows, then the seat's word is kept. A mode the bar
+  /// already carries is a tap on a standing pill — the picker opens,
+  /// nothing says to the channel, no reconnect.
+  Future<void> _choose(BuildContext context, {required String seat}) async {
     AppSounds.play(SoundCue.tap);
-    final wantProxy = proxy;
-    final wantRouting = selected;
-    if (AndroidCore.mode.value == (wantProxy ? 'proxy' : 'vpn') &&
-        AndroidCore.appRoutingMode.value ==
-            (wantRouting ? 'selected' : 'all')) {
+    if (seat == 'proxy') {
+      if (AndroidCore.mode.value != 'proxy') {
+        await runShowingErrors(context, () => AndroidCore.setMode('proxy'));
+      }
       return;
     }
-    final mode = wantProxy ? 'proxy' : 'vpn';
-    if (AndroidCore.mode.value != mode) {
-      await runShowingErrors(context, () => AndroidCore.setMode(mode));
+    if (seat == 'all') {
+      if (AndroidCore.mode.value != 'vpn') {
+        await runShowingErrors(context, () => AndroidCore.setMode('vpn'));
+        if (!context.mounted) return;
+      }
+      if (AndroidCore.appRoutingMode.value != 'all') {
+        await runShowingErrors(context, () => AndroidCore.setRoutingEnabled(false));
+      }
+      return;
+    }
+    // 'app' and 'selected': the routing stands on, the seat's word kept.
+    if (AndroidCore.mode.value != 'vpn') {
+      await runShowingErrors(context, () => AndroidCore.setMode('vpn'));
       if (!context.mounted) return;
     }
-    if (AndroidCore.appRoutingMode.value != (wantRouting ? 'selected' : 'all')) {
-      await runShowingErrors(
-        context,
-        () => AndroidCore.setRoutingEnabled(wantRouting),
-      );
+    if (AndroidCore.appRoutingMode.value != 'selected') {
+      await runShowingErrors(context, () => AndroidCore.setRoutingEnabled(true));
+      if (!context.mounted) return;
+    }
+    await AndroidCore.setAppBarMode(seat);
+    if (seat == 'app' && context.mounted) {
+      // The one chosen app's own picker opens at once: the seat is
+      // standing, and the choice waits one tap away.
+      await _openApps(context, single: true);
     }
   }
 
   /// The apps' own page: the choice of which packages the tunnel takes,
   /// bypassed or only-these, kept by the service and applied when the
-  /// page closes. The bar's notifiers follow the page's own writes.
-  Future<void> _openApps(BuildContext context) async {
+  /// page closes. In the one chosen app's seat the include list stands
+  /// alone, so a tap picks the one app the tunnel takes. The bar's
+  /// notifiers follow the page's own writes.
+  Future<void> _openApps(BuildContext context, {required bool single}) async {
     AppSounds.play(SoundCue.tap);
     await Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const BypassAppsPage()),
+      MaterialPageRoute<void>(
+        builder: (_) => BypassAppsPage(singleApp: single),
+      ),
     );
   }
 }

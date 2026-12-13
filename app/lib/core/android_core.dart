@@ -197,6 +197,12 @@ class AndroidCore {
   /// The routing sub-mode on Android: 'all' (all apps) or 'selected' (bypass/only apps).
   static final appRoutingMode = ValueNotifier<String>('all');
 
+  /// Which seat the phone's apps bar lights while the routing stands on:
+  /// 'selected' (the chosen apps) or 'app' (one chosen app). The tunnel
+  /// behaves the same either way — the include list carries both — the
+  /// word only says which picker the bar opens.
+  static final appBarMode = ValueNotifier<String>('selected');
+
   /// The count of selected apps in app routing.
   static final selectedAppsCount = ValueNotifier<int>(0);
 
@@ -219,6 +225,17 @@ class AndroidCore {
     }
   }
 
+  /// Sets which seat the bar lights ('selected' or 'app'); the service
+  /// keeps it, so the bar comes back the way it stood.
+  static Future<void> setAppBarMode(String m) async {
+    appBarMode.value = m;
+    try {
+      await _channel.invokeMethod<void>('setAppBarMode', {'mode': m});
+    } catch (_) {
+      // The word stays for this run; the saved one follows the next read.
+    }
+  }
+
   static Future<void> loadMode() async {
     mode.value = await _channel.invokeMethod<String>('connectionMode') ?? 'vpn';
     showSpeed.value = await _channel.invokeMethod<bool>('showSpeed') ?? false;
@@ -229,6 +246,7 @@ class AndroidCore {
       final enabled = await routingEnabled();
       final r = await appRouting();
       appRoutingMode.value = enabled ? 'selected' : 'all';
+      appBarMode.value = await _channel.invokeMethod<String>('appBarMode') ?? 'selected';
       selectedAppsCount.value = r.chosenCount;
     } catch (_) {}
   }

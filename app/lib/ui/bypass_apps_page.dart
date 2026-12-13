@@ -14,10 +14,14 @@ import 'widgets.dart';
 /// (mostly the system's) show on request, or when chosen. The choice is
 /// kept by the app (CoreService.kt) and applied when the page closes.
 class BypassAppsPage extends StatefulWidget {
-  const BypassAppsPage({super.key, this.region});
+  const BypassAppsPage({super.key, this.region, this.singleApp = false});
 
-  /// The routing region's name while routing is on; its apps are marked.
+  /// The routing region's name while routing on; its apps are marked.
   final String? region;
+
+  /// The one chosen app's own seat: the include list stands alone, a tap
+  /// picks the one app the tunnel takes, and the page closes on the pick.
+  final bool singleApp;
 
   @override
   State<BypassAppsPage> createState() => _BypassAppsPageState();
@@ -45,6 +49,7 @@ class _BypassAppsPageState extends State<BypassAppsPage> {
     final apps = await AndroidCore.installedApps();
     final routing = await AndroidCore.appRouting();
     if (!mounted) return;
+    if (widget.singleApp) routing.onlyChosen = true;
     setState(() {
       _routing = routing;
       _initial = routing.key;
@@ -296,36 +301,46 @@ class _BypassAppsPageState extends State<BypassAppsPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          SegmentedButton<bool>(
-                            showSelectedIcon: false,
-                            segments: [
-                              ButtonSegment(
-                                value: false,
-                                label: Text(l.appModeExclude),
+                          if (widget.singleApp) ...[
+                            Text(
+                              l.modeChosenAppHint,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
                               ),
-                              ButtonSegment(
-                                value: true,
-                                label: Text(l.appModeInclude),
-                              ),
-                            ],
-                            selected: {routing.onlyChosen},
-                            onSelectionChanged: (v) {
-                              setState(() {
-                                routing.onlyChosen = v.first;
-                                _sort();
-                              });
-                              _save();
-                            },
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            routing.onlyChosen
-                                ? l.appModeIncludeHint
-                                : l.appModeExcludeHint,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
                             ),
-                          ),
+                          ] else ...[
+                            SegmentedButton<bool>(
+                              showSelectedIcon: false,
+                              segments: [
+                                ButtonSegment(
+                                  value: false,
+                                  label: Text(l.appModeExclude),
+                                ),
+                                ButtonSegment(
+                                  value: true,
+                                  label: Text(l.appModeInclude),
+                                ),
+                              ],
+                              selected: {routing.onlyChosen},
+                              onSelectionChanged: (v) {
+                                setState(() {
+                                  routing.onlyChosen = v.first;
+                                  _sort();
+                                });
+                                _save();
+                              },
+                            ),
+                          ],
+                          const SizedBox(height: 10),
+                          if (!widget.singleApp)
+                            Text(
+                              routing.onlyChosen
+                                  ? l.appModeIncludeHint
+                                  : l.appModeExcludeHint,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
                           const SizedBox(height: 8),
                           // The auto-select first — the phone's own
                           // Iranian apps found offline and offered whole;
@@ -385,6 +400,14 @@ class _BypassAppsPageState extends State<BypassAppsPage> {
                   return CheckboxListTile(
                     value: routing.checked(app.package),
                     onChanged: (v) {
+                      if (widget.singleApp && (v ?? false)) {
+                        // The one chosen app's seat: the pick replaces the
+                        // list, and the page closes on it.
+                        routing.importPackages({app.package}, merge: false);
+                        _save();
+                        if (context.mounted) Navigator.of(context).pop();
+                        return;
+                      }
                       setState(() => routing.toggle(app.package, v ?? false));
                       _save();
                     },
