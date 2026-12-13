@@ -314,6 +314,10 @@ var earlierWarpRules = []string{
 type Proxy struct {
         // Listen is the local SOCKS5 address.
         Listen string `json:"listen"`
+        // Engine names the upstream: "" or "firefox" (Mozilla's relay), or
+        // "public" (the user's own servers through sing-box). config.EngineName
+        // normalizes what arrives.
+        Engine string `json:"engine,omitempty"`
         // Username and Password, when set, require SOCKS5 username/password
         // authentication (RFC 1929) from every client. Both or neither.
         Username string `json:"username"`
