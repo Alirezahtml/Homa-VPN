@@ -325,6 +325,7 @@ class AppSettings extends ChangeNotifier {
     'aether' => 'ios',
     'zed' => 'bento',
     'gazette' => 'gazette',
+    'm3e' => 'm3e',
     _ => 'ur',
   };
 

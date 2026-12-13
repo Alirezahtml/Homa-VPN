@@ -177,6 +177,7 @@ class DesignStyle {
     'pixel' => _pixel(dark),
     'ios' => _ios(dark),
     'bento' => _bento(dark),
+    'm3e' => _m3e(dark),
     'ur' => _ur(dark),
     _ => _mono(dark),
   };
@@ -356,6 +357,33 @@ class DesignStyle {
     navActive: dark ? const Color(0xFFFF8B5E) : const Color(0xFFE05D2A),
     navInactive: dark ? const Color(0xFFA39C90) : const Color(0xFF6F6A61),
     switchTrack: dark ? const Color(0xFFFF8B5E) : const Color(0xFFE05D2A),
+  );
+
+  /// The m3e's structure: Material 3 Expressive's own — the full-width
+  /// M3 bar with its pill indicator, the large title, the big filled
+  /// tonal cards with no outline, and the largest rounds the app carries
+  /// (the shape speaking louder than the pixel's). The purple carries,
+  /// the amber reaches, the M3 red blocks.
+  static DesignStyle _m3e(bool dark) => DesignStyle._(
+    nav: NavVariant.m3Bar,
+    header: HeaderVariant.m3,
+    group: GroupVariant.m3Card,
+    flagShape: FlagShape.rounded,
+    flagRound: 26,
+    smallFlagRound: 8,
+    fx: FxMood.tonal,
+    scroll: ScrollMood.springy,
+    cardRadius: 28,
+    listRadius: 20,
+    dialogRadius: 28,
+    iconBadge: false,
+    connected: dark ? const Color(0xFF6DD58C) : const Color(0xFF146C2E),
+    scanning: dark ? const Color(0xFFFCC64B) : const Color(0xFFB45309),
+    danger: dark ? const Color(0xFFF2B8B5) : const Color(0xFFB3261E),
+    navBackground: dark ? const Color(0xFF211F26) : const Color(0xFFF3EDF7),
+    navActive: dark ? const Color(0xFFD0BCFF) : const Color(0xFF6750A4),
+    navInactive: dark ? const Color(0xFFCAC4D0) : const Color(0xFF49454F),
+    switchTrack: dark ? const Color(0xFFD0BCFF) : const Color(0xFF6750A4),
   );
 
   /// The ur's structure: the URnetwork's own — the floating glass pill
