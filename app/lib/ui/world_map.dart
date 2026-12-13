@@ -2521,10 +2521,11 @@ class _WorldPainter extends CustomPainter {
             ..color = Colors.black.withValues(alpha: dark ? 0.65 : 0.5),
         );
       }
-      // With the flag-map marker standing, the country itself is the
-      // marker: the pulse, the beam, the disc and the plate leave, and
-      // only the other countries' blips stay.
-      if (chosen != null && flagImage == null) {
+      // The chosen country's blip is the waypoint: the purple disc with
+      // the white ring, its beam of light rising off the map, its pulse
+      // walking the rings out around it, and the area's own name on the
+      // plate above it — the name the map hangs over the marker.
+      if (chosen != null) {
         final at = chosen.anchor;
         // The pulse rings: the waypoint's own ripple, riding the breath.
         canvas.drawCircle(
@@ -2629,7 +2630,6 @@ class _WorldPainter extends CustomPainter {
       old.accent != accent ||
       old.ink != ink ||
       old.label != label ||
-      old.flagImage != flagImage ||
       !identical(old.blips, blips) ||
       old.finish != finish ||
       old.skin != skin ||
