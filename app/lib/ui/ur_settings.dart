@@ -16,6 +16,11 @@ import 'app_usage_page.dart' show AppUsagePage;
 import 'format.dart' show formatBytes, formatDate, ltr;
 import 'logs_page.dart' show LogsPage;
 import 'servers_page.dart';
+import 'profiles.dart'
+    show
+        profileName,
+        profileOf,
+        showProfilePicker;
 import 'settings_page.dart'
     show
         SettingsPage,
@@ -35,19 +40,16 @@ import 'world_map.dart' show GlobeStyle, MapKind;
 import 'design_style.dart' show scriptSpacing;
 
 /// The URnetwork settings screen, ported as it ships — and carrying every
-/// option the app really has.
-///
-/// The original's layout: the big headline, the sections one under the
-/// other with their twelve-point labels, each row a full-width tap that
-/// answers with the soft bounce, the switches the app's own 36×20, the
-/// links in the pink and the labels in the muted ink. The rows carry the
-/// app's real settings: the servers and the accounts, the protection (the
-/// kill switch and the system's always-on guard), the general switches
-/// from the boot connect to the data limit, the appearance (the home's
-/// design — the classic layouts and this one —, the theme's mode, the
-/// accent, and the map's kind and style), the network's and the bypass
-/// sections (each on the page it always had), the battery guide, and the
-/// app's own pages — the usage, the logs, the version's story.
+/// option the app really has, each in its own section: the connections
+/// (the servers and the accounts), the protection (the kill switch, the
+/// system's always-on guard, the auto-reconnect), the general (the
+/// ready-made profiles, the language, the app's own doors), the
+/// notifications and the feedback, the session (the idle hang-up, the
+/// data limit), the appearance (the home's design — the classic layouts,
+/// the Expressive and this one —, the theme's mode, the accent, the map's
+/// kind and style), the network and the bypass (each on the page it
+/// always had), the battery (the saver and the guide), and the app's own
+/// pages — the usage, the diagnostics, the logs, the version's story.
 class UrSettingsPage extends StatelessWidget {
   const UrSettingsPage({
     super.key,
@@ -133,20 +135,45 @@ class UrSettingsPage extends StatelessWidget {
                       () => AndroidCore.openVpnSettings(),
                     ),
                   ),
+                  _HairLine(),
+                  // The caretaker: the tunnel comes back by itself when
+                  // the path drops — protection's own third hand.
+                  _SwitchRow(
+                    label: l.autoReconnect,
+                    subtitle: l.autoReconnectHint,
+                    value: settings.autoReconnect,
+                    onChanged: (v) => settings.update(autoReconnect: v),
+                  ),
                 ],
               ),
             ),
             const SizedBox(height: 32),
           ],
 
-          // General: the language, and every switch the app really has —
-          // from the boot connect and the auto-install to the idle
-          // hang-up and the session's data limit.
+          // General: the app's own comings and goings — the ready-made
+          // profiles first, then the language and the doors the app opens
+          // by itself (the connect at open, the boot connect, the
+          // auto-install, the address shown). The switches that carry the
+          // tunnel's manners live in their own sections now: the
+          // notifications and the feedback together, the session's hang-up
+          // and the data limit together.
           UrEntrance(index: 3, child: _SectionLabel(l.urSectionGeneral)),
           UrEntrance(
             index: 3,
             child: _Card(
               children: [
+                // The profile: the ready-made bundles the app's own
+                // switches make, applied in one tap — custom when the
+                // settings match none of them.
+                _NavRow(
+                  icon: Icons.tune_rounded,
+                  label: l.profileTitle,
+                  value: profileOf(settings) == null
+                      ? l.profileCustom
+                      : profileName(l, profileOf(settings)!),
+                  onTap: () => showProfilePicker(context, settings),
+                ),
+                _HairLine(),
                 _NavRow(
                   icon: Icons.translate_rounded,
                   label: l.language,
@@ -158,21 +185,60 @@ class UrSettingsPage extends StatelessWidget {
                   value: settings.connectOnOpen,
                   onChanged: (v) => settings.update(connectOnOpen: v),
                 ),
+                if (Platform.isAndroid)
+                  ValueListenableBuilder<bool>(
+                    valueListenable: AndroidCore.autoConnectBoot,
+                    builder: (context, on, _) => _SwitchRow(
+                      label: l.connectAtBoot,
+                      subtitle: l.connectAtBootHint,
+                      value: on,
+                      onChanged: (v) => runShowingErrors(
+                        context,
+                        () => AndroidCore.setAutoConnectBoot(v),
+                      ),
+                    ),
+                  ),
                 _SwitchRow(
-                  label: l.autoReconnect,
-                  value: settings.autoReconnect,
-                  onChanged: (v) => settings.update(autoReconnect: v),
+                  label: l.autoInstallApk,
+                  subtitle: l.autoInstallApkHint,
+                  value: settings.autoInstallApk,
+                  onChanged: (v) => settings.update(autoInstallApk: v),
                 ),
                 _SwitchRow(
-                  label: l.keepScreenOn,
-                  value: settings.keepScreenOn,
-                  onChanged: (v) => settings.update(keepScreenOn: v),
+                  label: l.showPublicIp,
+                  value: settings.showPublicIp,
+                  onChanged: (v) => settings.update(showPublicIp: v),
                 ),
-                _SwitchRow(
-                  label: l.showTraffic,
-                  value: settings.showTraffic,
-                  onChanged: (v) => settings.update(showTraffic: v),
-                ),
+                if (settings.lockHash.isNotEmpty)
+                  _ChoiceRow<int>(
+                    icon: Icons.lock_clock_rounded,
+                    title: l.lockInBackground,
+                    value: settings.lockBackgroundMin,
+                    options: [
+                      (0, l.lockBgNever),
+                      (1, l.lockBgNow),
+                      (5, l.lockBgMin5),
+                      (15, l.lockBgMin15),
+                    ],
+                    onChanged: (v) => settings.update(lockBackgroundMin: v),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 32),
+
+          // Notifications and feedback: everything the app says while it
+          // runs — the notification's live speed and its flag, the
+          // traffic on the page and its unit, the sounds, the haptics,
+          // and the screen kept on while the tunnel carries.
+          UrEntrance(
+            index: 4,
+            child: _SectionLabel(l.urSectionNotifications),
+          ),
+          UrEntrance(
+            index: 4,
+            child: _Card(
+              children: [
                 if (Platform.isAndroid) ...[
                   ValueListenableBuilder<bool>(
                     valueListenable: AndroidCore.showSpeed,
@@ -199,6 +265,18 @@ class UrSettingsPage extends StatelessWidget {
                   ),
                 ],
                 _SwitchRow(
+                  label: l.showTraffic,
+                  value: settings.showTraffic,
+                  onChanged: (v) => settings.update(showTraffic: v),
+                ),
+                _ChoiceRow<bool>(
+                  icon: Icons.numbers_rounded,
+                  title: l.rateUnit,
+                  value: settings.rateBits,
+                  options: [(false, 'KB/s'), (true, 'Mbps')],
+                  onChanged: (v) => settings.update(rateBits: v),
+                ),
+                _SwitchRow(
                   label: l.soundFeedback,
                   value: settings.soundFeedback,
                   onChanged: (v) => settings.update(soundFeedback: v),
@@ -209,58 +287,23 @@ class UrSettingsPage extends StatelessWidget {
                   onChanged: (v) => settings.update(hapticFeedback: v),
                 ),
                 _SwitchRow(
-                  label: l.batterySaver,
-                  subtitle: l.urBatterySaverNote,
-                  value: settings.batterySaver,
-                  onChanged: (v) => settings.update(batterySaver: v),
+                  label: l.keepScreenOn,
+                  value: settings.keepScreenOn,
+                  onChanged: (v) => settings.update(keepScreenOn: v),
                 ),
-                if (Platform.isAndroid)
-                  ValueListenableBuilder<bool>(
-                    valueListenable: AndroidCore.autoConnectBoot,
-                    builder: (context, on, _) => _SwitchRow(
-                      label: l.connectAtBoot,
-                      subtitle: l.connectAtBootHint,
-                      value: on,
-                      onChanged: (v) => runShowingErrors(
-                        context,
-                        () => AndroidCore.setAutoConnectBoot(v),
-                      ),
-                    ),
-                  ),
-                _SwitchRow(
-                  label: l.autoInstallApk,
-                  subtitle: l.autoInstallApkHint,
-                  value: settings.autoInstallApk,
-                  onChanged: (v) => settings.update(autoInstallApk: v),
-                ),
-                _SwitchRow(
-                  label: l.showPublicIp,
-                  value: settings.showPublicIp,
-                  onChanged: (v) => settings.update(showPublicIp: v),
-                ),
-                _SwitchRow(
-                  label: l.gamingProfile,
-                  subtitle: l.gamingProfileHint,
-                  value: settings.gamingProfile,
-                  onChanged: (v) {
-                    settings.update(gamingProfile: v);
-                    if (v &&
-                        Platform.isAndroid &&
-                        !AndroidCore.showSpeed.value) {
-                      runShowingErrors(
-                        context,
-                        () => AndroidCore.setShowSpeed(true),
-                      );
-                    }
-                  },
-                ),
-                _ChoiceRow<bool>(
-                  icon: Icons.numbers_rounded,
-                  title: l.rateUnit,
-                  value: settings.rateBits,
-                  options: [(false, 'KB/s'), (true, 'Mbps')],
-                  onChanged: (v) => settings.update(rateBits: v),
-                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 32),
+
+          // The session: how the tunnel hangs up and how much it carries —
+          // the idle hang-up and its timer, the session's data limit and
+          // its amount.
+          UrEntrance(index: 5, child: _SectionLabel(l.urSectionSession)),
+          UrEntrance(
+            index: 5,
+            child: _Card(
+              children: [
                 _SwitchRow(
                   label: l.idleDisconnect,
                   subtitle: l.idleDisconnectHint,
@@ -313,35 +356,16 @@ class UrSettingsPage extends StatelessWidget {
                         : null,
                   ),
                 ),
-                _VerboseRow(core: core),
-                _NavRow(
-                  icon: Icons.healing_rounded,
-                  label: l.diagnosticsRun,
-                  value: l.diagnosticsHint,
-                  onTap: () => showDiagnostics(context, core),
-                ),
-                if (settings.lockHash.isNotEmpty)
-                  _ChoiceRow<int>(
-                    icon: Icons.lock_clock_rounded,
-                    title: l.lockInBackground,
-                    value: settings.lockBackgroundMin,
-                    options: [
-                      (0, l.lockBgNever),
-                      (1, l.lockBgNow),
-                      (5, l.lockBgMin5),
-                      (15, l.lockBgMin15),
-                    ],
-                    onChanged: (v) => settings.update(lockBackgroundMin: v),
-                  ),
               ],
             ),
           ),
           const SizedBox(height: 32),
 
-          // Appearance: the home's own design — the classic layouts and
-          // this one, one tap away —, the theme's mode, the accent's
-          // light, and the map's kind and style the other homes carry.
-          UrEntrance(index: 4, child: _SectionLabel(l.urSectionAppearance)),
+          // Appearance: the home's own design — the classic layouts, the
+          // Expressive, and this one, one tap away —, the theme's mode,
+          // the accent's light, and the map's kind and style the other
+          // homes carry.
+          UrEntrance(index: 6, child: _SectionLabel(l.urSectionAppearance)),
           UrEntrance(
             index: 4,
             child: _Card(
@@ -400,9 +424,9 @@ class UrSettingsPage extends StatelessWidget {
 
           // Network: how the traffic goes — each section keeps the page
           // it always had, the port opens it as the home does.
-          UrEntrance(index: 5, child: _SectionLabel(l.groupNetwork)),
+          UrEntrance(index: 7, child: _SectionLabel(l.groupNetwork)),
           UrEntrance(
-            index: 5,
+            index: 7,
             child: _Card(
               children: [
                 _NavRow(
@@ -448,9 +472,9 @@ class UrSettingsPage extends StatelessWidget {
           // every design's settings carry: WARP first, the relays, the
           // TLS fragment, the upstream proxy, and the عمومی connection
           // last — no design's list a row short.
-          UrEntrance(index: 6, child: _SectionLabel(l.sectionBypass)),
+          UrEntrance(index: 8, child: _SectionLabel(l.sectionBypass)),
           UrEntrance(
-            index: 6,
+            index: 10,
             child: _Card(
               children: [
                 _NavRow(
@@ -512,16 +536,33 @@ class UrSettingsPage extends StatelessWidget {
           // Battery: the OEMs' battery killers — the one card that keeps
           // the tunnel alive after the screen locks.
           if (Platform.isAndroid) ...[
-            UrEntrance(index: 7, child: _SectionLabel(l.batteryWizardTitle)),
-            UrEntrance(index: 7, child: _BatteryCard()),
+            UrEntrance(index: 9, child: _SectionLabel(l.batteryWizardTitle)),
+            UrEntrance(
+              index: 9,
+              child: _Card(
+                children: [
+                  // The saver's own quiet: the animations and the pulses
+                  // step down — the switch that lives beside the battery
+                  // guide, where the question "why does my battery drain"
+                  // is answered from both sides.
+                  _SwitchRow(
+                    label: l.batterySaver,
+                    subtitle: l.urBatterySaverNote,
+                    value: settings.batterySaver,
+                    onChanged: (v) => settings.update(batterySaver: v),
+                  ),
+                ],
+              ),
+            ),
+            UrEntrance(index: 9, child: _BatteryCard()),
             const SizedBox(height: 32),
           ],
 
           // App: the usage, the logs, the version's story and the app's
           // own page.
-          UrEntrance(index: 8, child: _SectionLabel(l.groupApp)),
+          UrEntrance(index: 10, child: _SectionLabel(l.groupApp)),
           UrEntrance(
-            index: 8,
+            index: 10,
             child: _Card(
               children: [
                 if (Platform.isAndroid) ...[
@@ -532,7 +573,16 @@ class UrSettingsPage extends StatelessWidget {
                     onTap: () => push(l.usageTitle, const AppUsagePage()),
                   ),
                   _HairLine(),
+                  _NavRow(
+                    icon: Icons.healing_rounded,
+                    label: l.diagnosticsRun,
+                    value: l.diagnosticsHint,
+                    onTap: () => showDiagnostics(context, core),
+                  ),
+                  _HairLine(),
                 ],
+                _VerboseRow(core: core),
+                _HairLine(),
                 _NavRow(
                   icon: Icons.receipt_long_outlined,
                   label: l.navLogs,
