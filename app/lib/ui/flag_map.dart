@@ -66,7 +66,7 @@ abstract final class FlagMap {
       // 640 across, the flag's own proportions kept.
       final w = info.size.width <= 0 ? 640.0 : info.size.width;
       final scale = 640.0 / w;
-      final image = info.picture.toImage(
+      final image = await info.picture.toImage(
         (w * scale).round().clamp(16, 1280),
         (info.size.height * scale).round().clamp(16, 1280),
       );
