@@ -702,6 +702,20 @@ func Load(path string) (cfg Config, created bool, err error) {
                 cfg.Routing.Direct = routing.WithRegionRules(cfg.Routing.Region, cfg.Routing.Direct)
                 rewrite = true
         }
+        // A former build offered the "smart" transport (and "smart" IP
+        // version, tun.smart_mtu): one choice that measured the network and
+        // followed it. This build carries the plain transports again, so a
+        // config saved with the smart choice would fail validation and keep
+        // the core from starting. It lands on the plain defaults instead, the
+        // way the file itself would have been written without the choice.
+        if cfg.Proxy.Transport == "smart" {
+                cfg.Proxy.Transport = "h2"
+                rewrite = true
+        }
+        if cfg.Proxy.IPVersion == "smart" {
+                cfg.Proxy.IPVersion = "auto"
+                rewrite = true
+        }
         if err := cfg.Validate(); err != nil {
                 return Config{}, false, fmt.Errorf("invalid %s: %w", path, err)
         }
@@ -1059,7 +1073,7 @@ const DataDirName = "user-data"
 // (inside the macOS bundle). A core started from either place uses the
 // app's data folder, so it sees the app's accounts and settings.
 const (
-        AppFolder      = "Arman VPN"
+        AppFolder      = "Homa VPN"
         PortableMarker = "portable"
         CoreFolder     = "core"
 )
@@ -1083,7 +1097,7 @@ func DefaultDataDir() (string, error) {
 
 // The app's data folder on macOS and Linux before 1.0.9, when the program
 // was called Firefox VPN: beside the new one, by its new name.
-var legacyDataFolders = map[string]string{AppFolder: "Firefox VPN Client", linuxDataFolder: "firefox-vpn-client"}
+var legacyDataFolders = map[string]string{AppFolder: "Arman VPN", linuxDataFolder: "arman-vpn"}
 
 // MoveLegacyDataDir moves the app's data folder of a version before 1.0.9
 // to dir, the app's data folder now, when the old one exists and the new
@@ -1179,7 +1193,7 @@ func defaultDataDirFor(exeDir, goos string, getenv func(string) string, exists f
 }
 
 // linuxDataFolder is the app's data folder on Linux, in XDG_DATA_HOME.
-const linuxDataFolder = "arman-vpn"
+const linuxDataFolder = "homa-vpn"
 
 // CheckWritable verifies that dir can be created and written, so a
 // read-only installation folder fails with a clear message at startup.

@@ -1035,8 +1035,15 @@ const WarpLocation = "warp"
 // A given-up connect's failure (connect_failure) was about the location
 // before, so another location clears it.
 func (d *Daemon) SetLocation(country string) error {
+	if strings.EqualFold(strings.TrimSpace(country), WarpLocation) {
+		return d.chooseWarp(true)
+	}
+	if err := d.chooseWarp(false); err != nil {
+		return err
+	}
 	prev := d.config()
 	cfg := prev
+	cfg.Network.WarpOnly = false
 	cfg.Proxy.Country = strings.TrimSpace(country)
 	if strings.EqualFold(cfg.Proxy.Country, serverlist.RecommendedCountryCode) {
 		cfg.Proxy.Country = ""
