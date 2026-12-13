@@ -3834,7 +3834,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get designM3e => 'Material 3 Expressive';
 
   @override
-  String get designM3eDesc => 'متریال ۳ اکسپرسیو: سطوح لوند تنال، شکل‌های توپُر بزرگ و حرکت فنری';
+  String get designM3eDesc => 'متریال ۳ اکسپرسیو: سطوح لوند تنال، شکل‌های توپر بزرگ و حرکت فنری';
 
   @override
   String get profileTitle => 'پروفایل اتصال';
@@ -3852,7 +3852,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get profileGaming => 'گیمینگ';
 
   @override
-  String get profileGamingHint => 'تأخیر زنده در صفحه اصلی، پینگ تازه‌تر و روشن ماندن صفحه';
+  String get profileGamingHint => 'تاخیر زنده در صفحه اصلی، پینگ تازه‌تر و روشن ماندن صفحه';
 
   @override
   String get profileStability => 'حداکثر پایداری';
@@ -3873,7 +3873,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get urSectionSession => 'نشست';
 
   @override
-  String get wn243Designs => 'ظاهر متریال ۳ اکسپرسیو به انتخابگر طرح پیوست: سطوح تنال لوند، شکل‌های توپُر بزرگ و حرکت فنری — از بخش ظاهر انتخابش کنید';
+  String get wn243Designs => 'ظاهر متریال ۳ اکسپرسیو به انتخابگر طرح پیوست: سطوح تنال لوند، شکل‌های توپر بزرگ و حرکت فنری — از بخش ظاهر انتخابش کنید';
 
   @override
   String get wn243Profiles => 'پروفایل‌های اتصال: استاندارد، گیمینگ، حداکثر پایداری و صرفه‌جویی باتری — هر بسته با یک ضربه از تنظیمات اعمال می‌شود';
