@@ -1,6 +1,5 @@
 import 'dart:convert' show jsonDecode;
 import 'dart:math' as math;
-import 'dart:ui' as ui show Image;
 
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,7 +7,6 @@ import 'package:flutter/physics.dart' show SpringDescription, SpringSimulation;
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../l10n/app_localizations.dart';
-import 'flag_map.dart' show FlagMap;
 import 'ur_globe_data.dart';
 import 'design_style.dart' show scriptSpacing;
 
@@ -516,7 +514,6 @@ class _UrGlobePainter extends CustomPainter {
     required this.exitLat,
     required this.exitColor,
     this.exitCode = '',
-    this.flagImage,
   });
 
   final WorldTopology? topology;
@@ -526,14 +523,10 @@ class _UrGlobePainter extends CustomPainter {
   final double? exitLat;
   final Color exitColor;
 
-  /// The exit country's alpha-2 code: with [flagImage] standing, its own
-  /// shape is drawn filled with its flag — the country itself is the
-  /// marker, and the ringed dot leaves.
+  /// The exit country's alpha-2 code: its own outline is drawn as the
+  /// lit border line over the land, so the country reads whole while it
+  /// turns under the finger.
   final String exitCode;
-
-  /// The exit country's flag, rasterized ([FlagMap]); null keeps the
-  /// ringed dot the original wears.
-  final ui.Image? flagImage;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -553,15 +546,11 @@ class _UrGlobePainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = _landStrokeWidth * unit;
     final topo = topology;
-    final image = flagImage;
-    final exitShape = topo != null && image != null && exitCode.length == 2
+    final exitShape = topo != null && exitCode.length == 2
         ? _shapeOf(topo, exitCode)
         : null;
     if (topo != null) {
       for (final country in topo.countries) {
-        // The exit country's own shape leaves the plain land: it is
-        // drawn under its flag below.
-        if (identical(country, exitShape)) continue;
         for (final ring in country.rings) {
           final path = Path();
           var anyVisible = false;
@@ -594,30 +583,12 @@ class _UrGlobePainter extends CustomPainter {
       }
     }
 
-    // The exit country as its own flag-map: every ring projected at
-    // once, the flag's art stretched over the shape's bounds and clipped
-    // to it — the flag shows first, then the border drawn on the globe —
-    // and nothing else hangs over it.
-    if (exitShape != null && image != null) {
-      final path = _pathOf(exitShape, lambda, phi, size);
-      canvas.save();
-      canvas.clipPath(path);
-      canvas.drawImageRect(
-        image,
-        Rect.fromLTWH(
-          0,
-          0,
-          image.width.toDouble(),
-          image.height.toDouble(),
-        ),
-        path.getBounds(),
-        Paint()
-          ..filterQuality = FilterQuality.medium
-          ..isAntiAlias = true,
-      );
-      canvas.restore();
+    // The exit country's border line: its own outline in the white the
+    // globe draws its light with — the country reads whole, no flag, no
+    // fill, nothing else hung over it.
+    if (exitShape != null) {
       canvas.drawPath(
-        path,
+        _pathOf(exitShape, lambda, phi, size),
         Paint()
           ..color = Colors.white.withValues(alpha: 0.85)
           ..style = PaintingStyle.stroke
@@ -663,10 +634,9 @@ class _UrGlobePainter extends CustomPainter {
 
     // the exit's dot, the selected one of the original: the darkened core
     // inside its own full-strength ring, so the country reads at a glance
-    // — gone when the flag-map stands, the country itself the marker
     final lon = exitLon;
     final lat = exitLat;
-    if (lon != null && lat != null && exitShape == null) {
+    if (lon != null && lat != null) {
       final point = GlobeGeometry.project(lon, lat, lambda, phi, _globeScale);
       if (point != null) {
         final c = GlobeGeometry.toCanvas(point, size.width, size.height);
@@ -740,7 +710,6 @@ class _UrGlobePainter extends CustomPainter {
       old.exitLat != exitLat ||
       old.exitColor != exitColor ||
       old.exitCode != exitCode ||
-      old.flagImage != flagImage ||
       old.topology != topology;
 }
 
@@ -769,13 +738,6 @@ class _UrGlobeState extends State<UrGlobe> with TickerProviderStateMixin {
   double? _exitLon;
   double? _exitLat;
 
-  /// The exit country's flag, rasterized ([FlagMap]): the globe draws it
-  /// over the country's own shape in the painter's place. Null while it
-  /// loads, and null for good when the code has no flag — the ringed dot
-  /// stands in again.
-  ui.Image? _flagImage;
-  String _flagFor = '';
-
   // The rotation in degrees, each axis its own unbounded controller; the
   // drag offsets ride on top of the animated values.
   late final AnimationController _lambdaC =
@@ -800,20 +762,6 @@ class _UrGlobeState extends State<UrGlobe> with TickerProviderStateMixin {
     if (old.exitCountryCode != widget.exitCountryCode) {
       _setExitTarget();
     }
-  }
-
-  /// The flag's raster for the exit country, asked once per change of
-  /// [UrGlobe.exitCountryCode]; the answer repaints the globe.
-  void _ensureFlag() {
-    final code = widget.exitCountryCode.toUpperCase();
-    if (code == _flagFor) return;
-    _flagFor = code;
-    _flagImage = code.length == 2 ? FlagMap.get(code) : null;
-    if (code.length != 2) return;
-    FlagMap.load(code).then((image) {
-      if (!mounted || _flagFor != code) return;
-      setState(() => _flagImage = image);
-    });
   }
 
   /// Where the globe belongs: the exit country's centroid. A code the
@@ -895,7 +843,6 @@ class _UrGlobeState extends State<UrGlobe> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    _ensureFlag();
     final color = urCountryLight(widget.exitCountryCode);
     return AspectRatio(
       aspectRatio: _globeAspect,
@@ -933,7 +880,6 @@ class _UrGlobeState extends State<UrGlobe> with TickerProviderStateMixin {
                   exitLat: _exitLat,
                   exitColor: color,
                   exitCode: widget.exitCountryCode,
-                  flagImage: _flagImage,
                 ),
               );
             },

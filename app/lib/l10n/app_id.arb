@@ -1127,8 +1127,6 @@
   "wn241Lag": "Aplikasi melangkah lebih ringan: polling kosong dan gambar ulang yang membuatnya tersendat sudah pergi.",
 
   "wn241Engine": "Bagian mesin publik pergi; aplikasi hanya berjalan di relay Mozilla.",
-  "designM3e": "Material 3 Expressive",
-  "designM3eDesc": "Material 3 Expressive: permukaan tonal lavender, bentuk terisi besar, dan gerak pegas",
   "profileTitle": "Profil koneksi",
   "profileCustom": "Kustom",
   "profileStandard": "Standar",
@@ -1141,8 +1139,6 @@
   "profileSaverHint": "Animasi dan pulsa dikurangi, baterai lebih tahan lama",
   "urSectionNotifications": "Notifikasi & umpan balik",
   "urSectionSession": "Sesi",
-  "wn243Designs": "Tampilan Material 3 Expressive bergabung ke pemilih desain: permukaan tonal lavender, bentuk terisi besar, dan gerak pegas",
   "wn243Profiles": "Profil koneksi: standar, game, stabilitas maksimum, dan penghemat baterai, tiap paket diterapkan sekali ketuk",
-  "wn243FlagMap": "Negara yang dipilih memakai bendernya sendiri di peta: bentuk negara diisi warna bendera dan perbatasannya digambar — tanpa penanda lain",
   "wn243UrSections": "Perapian pengaturan: sakelar umum terbagi ke bagiannya — notifikasi & umpan balik, sesi — sambung-ulang bergabung ke proteksi"
 }

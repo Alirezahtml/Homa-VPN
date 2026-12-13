@@ -1928,8 +1928,6 @@
   "wn241Lag": "The app walks lighter: the idle polls and the redraws that made it lag are gone.",
 
   "wn241Engine": "The public engine's section is gone; the app rides Mozilla's relay alone.",
-  "designM3e": "Material 3 Expressive",
-  "designM3eDesc": "Material 3 Expressive: the tonal lavender surfaces, the big filled shapes, the spring's own motion",
   "profileTitle": "Connection profile",
   "profileCustom": "Custom",
   "profileStandard": "Standard",
@@ -1942,8 +1940,6 @@
   "profileSaverHint": "The animations and the pulses step down, the battery lasts longer",
   "urSectionNotifications": "Notifications & feedback",
   "urSectionSession": "Session",
-  "wn243Designs": "The Material 3 Expressive look joins the design picker: the tonal lavender surfaces, the big filled shapes, the spring's own motion",
   "wn243Profiles": "The connection profiles: standard, gaming, maximum stability and the battery saver, each bundle applied in one tap from the settings",
-  "wn243FlagMap": "The chosen country wears its own flag on the map: the country's shape filled with its colors and its border drawn — no other marker",
   "wn243UrSections": "The settings' own tidying: the general switches part into their sections — notifications and feedback, the session — the auto-reconnect joins protection and the diagnostics join the app"
 }

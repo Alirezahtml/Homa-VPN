@@ -3869,10 +3869,8 @@ class AppLocalizationsHu extends AppLocalizations {
 
 
   @override
-  String get designM3e => 'Material 3 Expressive';
 
   @override
-  String get designM3eDesc => 'Material 3 Expressive: tónusú levendula felületek, nagy kitöltött formák és rugós mozgás';
 
   @override
   String get profileTitle => 'Kapcsolati profil';
@@ -3911,13 +3909,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get urSectionSession => 'Munkamenet';
 
   @override
-  String get wn243Designs => 'A Material 3 Expressive megjelenés a dizájnvalasztóhoz érkezett: tónusú levendula felületek, nagy kitöltött formák és rugós mozgás';
 
   @override
   String get wn243Profiles => 'A kapcsolati profilok: standard, játék, maximális stabilitás és akkumulátorkímélő, mindegyik egy koppintással';
 
   @override
-  String get wn243FlagMap => 'A választott ország a térképen a saját zászlaját viseli: az ország alakja a színeivel kitöltve és a határa megrajzolva';
 
   @override
   String get wn243UrSections => 'A beállítások rendje: az általános kapcsolók saját szekciókra oszlanak — értesítések és visszajelzés, munkamenet — az újracsatlakozás a védelemhez áll';

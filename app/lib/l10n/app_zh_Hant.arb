@@ -1127,8 +1127,6 @@
   "wn241Lag": "應用走得更輕：造成卡頓的空輪詢與重繪已經移除。",
 
   "wn241Engine": "公共引擎的分區已移除；應用只走 Mozilla 的中繼。",
-  "designM3e": "Material 3 Expressive",
-  "designM3eDesc": "Material 3 Expressive：薰衣草色調表面、大填滿形狀與彈簧動效",
   "profileTitle": "連線預設集",
   "profileCustom": "自訂",
   "profileStandard": "標準",
@@ -1141,8 +1139,6 @@
   "profileSaverHint": "動畫與脈衝減弱，電池更耐用",
   "urSectionNotifications": "通知與回饋",
   "urSectionSession": "工作階段",
-  "wn243Designs": "Material 3 Expressive 外觀加入設計選擇器：薰衣草色調表面、大填滿形狀與彈簧動效",
   "wn243Profiles": "連線預設集：標準、遊戲、最大穩定性與省電模式，每一組一鍵套用",
-  "wn243FlagMap": "所選國家在地圖上穿上自己的國旗：國土輪廓以國旗顏色填充並描出邊界——再無其他標記",
   "wn243UrSections": "設定條理化：通用開關分流到各自分區——通知與回饋、工作階段——自動重連歸入保護"
 }

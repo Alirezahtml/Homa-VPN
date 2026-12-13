@@ -313,10 +313,10 @@ class AppSettings extends ChangeNotifier {
   /// stand (the ur, the wheel, the bento, the pixel, the ios, and the
   /// gazette); anything else — the looks that left, or a value a newer
   /// or older build wrote — lands on the ur: the app's own home now,
-  /// until the user picks one of the looks that stand. The two looks
-  /// that retired (the aether's iOS look, the zed's bento look) walk
-  /// their users to the design that wears the same structure: the aether
-  /// to the ios, the zed to the bento.
+  /// until the user picks one of the looks that stand. The looks that
+  /// retired walk their users to the design that wears the same
+  /// structure: the aether to the ios, the zed to the bento, the
+  /// Expressive look to the pixel (the Material You tone it shared).
   static String homeDesignFor(String? key) => switch (key) {
     'wheel' => 'wheel',
     'bento' => 'bento',
@@ -325,7 +325,7 @@ class AppSettings extends ChangeNotifier {
     'aether' => 'ios',
     'zed' => 'bento',
     'gazette' => 'gazette',
-    'm3e' => 'm3e',
+    'm3e' => 'pixel',
     _ => 'ur',
   };
 

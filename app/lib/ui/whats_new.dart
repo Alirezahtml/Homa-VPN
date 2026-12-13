@@ -15,13 +15,12 @@ List<({String title, List<String> lines})> whatsNewSections(
   AppLocalizations l,
   String version,
 ) => switch (version) {
-  // 2.4.3's own page: the Expressive look, the ready-made profiles, the
-  // flag the chosen country wears on the map, and the settings' own
-  // tidying.
+  // 2.4.3's own page: the ready-made profiles and the settings' own
+  // tidying — the words the version really shipped with.
   '2.4.3' => [
     (
       title: l.whatsNewAdded,
-      lines: [l.wn243Designs, l.wn243Profiles, l.wn243FlagMap],
+      lines: [l.wn243Profiles],
     ),
     (
       title: l.whatsNewImproved,

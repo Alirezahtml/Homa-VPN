@@ -2457,28 +2457,6 @@ class _HomeCard extends StatelessWidget {
         ),
       );
     }
-    // The m3e's card: Material 3 Expressive's filled shape — the tonal
-    // surface with no outline and no glass, the shape's largest round
-    // carrying it. The containment speaks, never a line.
-    if (AppDesign.current.key == 'm3e') {
-      return Material(
-        color: AppDesign.current.look(palette.dark).containerHighest,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(28),
-        ),
-        clipBehavior: Clip.antiAlias,
-        elevation: 0,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: compact
-                ? const EdgeInsetsDirectional.fromSTEB(14, 10, 8, 10)
-                : const EdgeInsetsDirectional.fromSTEB(16, 14, 10, 14),
-            child: child,
-          ),
-        ),
-      );
-    }
     // The iOS card: the system's raised sheet — the surface's own white
     // (the night's raised gray), the hairline's edge, the grouped
     // table's round. No glass, no shadow; the clarity is the style.

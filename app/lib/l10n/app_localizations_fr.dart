@@ -3883,10 +3883,8 @@ class AppLocalizationsFr extends AppLocalizations {
 
 
   @override
-  String get designM3e => 'Material 3 Expressive';
 
   @override
-  String get designM3eDesc => 'Material 3 Expressive : surfaces lavande tonales, grandes formes remplies et mouvement à ressort';
 
   @override
   String get profileTitle => 'Profil de connexion';
@@ -3925,13 +3923,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get urSectionSession => 'Session';
 
   @override
-  String get wn243Designs => 'Le look Material 3 Expressive rejoint le sélecteur de designs : surfaces lavande tonales, grandes formes remplies et mouvement à ressort';
 
   @override
   String get wn243Profiles => 'Les profils de connexion : standard, jeux, stabilité maximale et économie de batterie, chaque paquet appliqué en un geste';
 
   @override
-  String get wn243FlagMap => 'Le pays choisi porte son propre drapeau sur la carte : la forme du pays remplie de ses couleurs et sa frontière tracée — sans autre marqueur';
 
   @override
   String get wn243UrSections => 'Le rangement des réglages : les interrupteurs généraux se répartissent en sections — notifications et retour, session — et la reconnexion rejoint la protection';

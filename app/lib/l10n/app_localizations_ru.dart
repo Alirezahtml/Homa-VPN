@@ -3868,10 +3868,8 @@ class AppLocalizationsRu extends AppLocalizations {
 
 
   @override
-  String get designM3e => 'Material 3 Expressive';
 
   @override
-  String get designM3eDesc => 'Material 3 Expressive: тоновые лавандовые поверхности, крупные заполненные формы и пружинное движение';
 
   @override
   String get profileTitle => 'Профиль подключения';
@@ -3910,13 +3908,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get urSectionSession => 'Сеанс';
 
   @override
-  String get wn243Designs => 'Стиль Material 3 Expressive присоединился к выбору оформления: тоновые лавандовые поверхности, крупные заполненные формы и пружинное движение';
 
   @override
   String get wn243Profiles => 'Профили подключения: обычный, игры, максимальная стабильность и экономия батареи — каждый набор в одно касание';
 
   @override
-  String get wn243FlagMap => 'Выбранная страна носит на карте собственный флаг: силуэт залит цветами флага и проведена граница — без других отметок';
 
   @override
   String get wn243UrSections => 'Порядок в настройках: общие переключатели расходятся по разделам — уведомления и отклик, сеанс — переподключение встаёт к защите';

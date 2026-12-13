@@ -1127,8 +1127,6 @@
   "wn241Lag": "Az alkalmazás könnyebben jár: elmaradt a tétlen kérdezés és az újrarajzolás, ami akadályozta.",
 
   "wn241Engine": "A nyilvános motor szakasza eltűnt; az alkalmazás csak a Mozilla reléjén jár.",
-  "designM3e": "Material 3 Expressive",
-  "designM3eDesc": "Material 3 Expressive: tónusú levendula felületek, nagy kitöltött formák és rugós mozgás",
   "profileTitle": "Kapcsolati profil",
   "profileCustom": "Egyéni",
   "profileStandard": "Standard",
@@ -1141,8 +1139,6 @@
   "profileSaverHint": "Az animációk és a pulzusok visszafognak, az akkumulátor tovább bírja",
   "urSectionNotifications": "Értesítések és visszajelzés",
   "urSectionSession": "Munkamenet",
-  "wn243Designs": "A Material 3 Expressive megjelenés a dizájnvalasztóhoz érkezett: tónusú levendula felületek, nagy kitöltött formák és rugós mozgás",
   "wn243Profiles": "A kapcsolati profilok: standard, játék, maximális stabilitás és akkumulátorkímélő, mindegyik egy koppintással",
-  "wn243FlagMap": "A választott ország a térképen a saját zászlaját viseli: az ország alakja a színeivel kitöltve és a határa megrajzolva",
   "wn243UrSections": "A beállítások rendje: az általános kapcsolók saját szekciókra oszlanak — értesítések és visszajelzés, munkamenet — az újracsatlakozás a védelemhez áll"
 }

@@ -7,7 +7,6 @@ import 'package:flutter/services.dart';
 
 import 'widgets.dart' show CountryFlag;
 import 'design_style.dart' show scriptSpacing;
-import 'flag_map.dart' show FlagMap;
 
 /// The home page's world, drawn for real: every country's own official
 /// outline from one compact vector file (assets/map/world.bin, generated
@@ -2095,27 +2094,6 @@ class _WorldMapBackdropState extends State<WorldMapBackdrop>
   List<WorldCountry>? _builtFrom;
   double? _builtForW;
 
-  /// The chosen country's flag, rasterized ([FlagMap]): the map draws it
-  /// over the country's own shape instead of the lit fill and the halo —
-  /// the flag the marker wears. Null while it loads, and null for good
-  /// when the code has no flag, which leaves the old marker standing.
-  ui.Image? _flagImage;
-  String _flagFor = '';
-
-  /// The flag's raster for the chosen country, asked once per change of
-  /// [WorldMapBackdrop.selected]; the answer repaints the map.
-  void _ensureFlag() {
-    final code = widget.selected.toUpperCase();
-    if (code == _flagFor) return;
-    _flagFor = code;
-    _flagImage = code.length == 2 ? FlagMap.get(code) : null;
-    if (code.length != 2) return;
-    FlagMap.load(code).then((image) {
-      if (!mounted || _flagFor != code) return;
-      setState(() => _flagImage = image);
-    });
-  }
-
   void _ensureShapes(double mapW, double mapH) {
     if (widget.countries.isEmpty) return;
     if (identical(_builtFrom, widget.countries) && _builtForW == mapW) return;
@@ -2183,7 +2161,6 @@ class _WorldMapBackdropState extends State<WorldMapBackdrop>
           if (box.maxWidth <= 0 || widget.countries.isEmpty) {
             return const SizedBox.expand();
           }
-          _ensureFlag();
           // The Mercator world is its own width tall (the standard
           // ±85° cut): it is drawn wider than the page (scale), floats
           // where asked, and what runs over the page's edge is clipped
@@ -2231,7 +2208,6 @@ class _WorldMapBackdropState extends State<WorldMapBackdrop>
                           t: widget.animated ? _breath.value : 0.5,
                           blips: widget.blips,
                           label: widget.label,
-                          flagImage: _flagImage,
                         ),
                       ),
                     ),
@@ -2261,7 +2237,6 @@ class _WorldPainter extends CustomPainter {
     this.skin,
     this.blips = const [],
     this.label = '',
-    this.flagImage,
   });
 
   final List<WorldShape> shapes;
@@ -2282,12 +2257,6 @@ class _WorldPainter extends CustomPainter {
 
   /// The chosen country's name: the hud's area label above the waypoint.
   final String label;
-
-  /// The chosen country's flag, rasterized ([FlagMap]): when it stands,
-  /// the country is its own marker — the art stretched over the country's
-  /// bounds and clipped to its shape, the border drawn on top, and none
-  /// of the halo the plain lit country wears. Null keeps the old marker.
-  final ui.Image? flagImage;
 
   /// The ink-based finishes: the ones the design's own map colors can
   /// carry (the night, the terrain and the hud paint themselves).
@@ -2458,87 +2427,38 @@ class _WorldPainter extends CustomPainter {
     final breathe = 0.5 - 0.5 * math.cos(2 * math.pi * t);
 
     if (chosen != null) {
-      final litEdge = Paint()
-        ..color = accent.withValues(
-          alpha: finish == FlatFinish.classic
-              ? (dark ? 0.85 : 0.70)
-              : (dark ? 0.92 : 0.80),
-        )
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = finish == FlatFinish.classic ? 1.5 : 1.6
-        ..isAntiAlias = true
-        ..strokeJoin = StrokeJoin.round
-        ..strokeCap = StrokeCap.round;
-      final image = flagImage;
-      if (image != null) {
-        // The flag-map marker: the flag's art stretched over the
-        // country's bounds and clipped to its shape — the flag shows
-        // first, then the border drawn on the map above it — and the
-        // map adds nothing else (no halo, no rings, no dot): the country
-        // itself is the marker, exactly the picture the design gives.
-        canvas.save();
-        canvas.clipPath(chosen.path);
-        canvas.drawImageRect(
-          image,
-          Rect.fromLTWH(
-            0,
-            0,
-            image.width.toDouble(),
-            image.height.toDouble(),
-          ),
-          chosen.path.getBounds(),
-          Paint()
-            ..filterQuality = FilterQuality.medium
-            ..isAntiAlias = true,
-        );
-        canvas.restore();
-        canvas.drawPath(chosen.path, litEdge);
-      } else {
-        // The lit country: a fill in the state's color, soft, over an
-        // edge more present than the ink's own.
-        final fill = Paint()
+      // Just the border line: the chosen country reads by its outline
+      // alone — a soft glow of the same accent under a crisp line, both
+      // breathing gently while the map animates — and nothing else hangs
+      // over the country (no fill, no marker, no rings).
+      final width = finish == FlatFinish.classic ? 1.5 : 1.6;
+      canvas.drawPath(
+        chosen.path,
+        Paint()
+          ..color = accent.withValues(
+            alpha: (dark ? 0.34 : 0.24) * (0.45 + 0.55 * breathe),
+          )
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = width + 3.4
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4.5)
+          ..isAntiAlias = true
+          ..strokeJoin = StrokeJoin.round
+          ..strokeCap = StrokeCap.round,
+      );
+      canvas.drawPath(
+        chosen.path,
+        Paint()
           ..color = accent.withValues(
             alpha: finish == FlatFinish.classic
-                ? (dark ? 0.30 : 0.22)
-                : (dark ? 0.36 : 0.28),
+                ? (dark ? 0.85 : 0.70)
+                : (dark ? 0.92 : 0.80),
           )
-          ..style = PaintingStyle.fill
-          ..isAntiAlias = true;
-        canvas.drawPath(chosen.path, fill);
-        canvas.drawPath(chosen.path, litEdge);
-        // The anchor's halo: a soft bloom of light first — blurred, so it
-        // glows rather than rings — then three rings that swell and shrink
-        // with the breath, and the dot at the middle of them.
-        final anchor = chosen.anchor;
-        canvas.drawCircle(
-          anchor,
-          26 * (0.9 + 0.25 * breathe),
-          Paint()
-            ..color = accent.withValues(
-              alpha: (dark ? 0.30 : 0.20) * (0.45 + 0.55 * breathe),
-            )
-            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 16)
-            ..isAntiAlias = true,
-        );
-        for (final (r, a) in [(30.0, 0.14), (20.0, 0.24), (12.0, 0.40)]) {
-          canvas.drawCircle(
-            anchor,
-            r * (0.85 + 0.3 * breathe),
-            Paint()
-              ..color = accent.withValues(
-                alpha: a * (dark ? 1.0 : 0.7) * (0.5 + 0.5 * breathe),
-              )
-              ..isAntiAlias = true,
-          );
-        }
-        canvas.drawCircle(
-          anchor,
-          3.0 + 1.4 * breathe,
-          Paint()
-            ..color = accent.withValues(alpha: dark ? 0.9 : 0.75)
-            ..isAntiAlias = true,
-        );
-      }
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = width
+          ..isAntiAlias = true
+          ..strokeJoin = StrokeJoin.round
+          ..strokeCap = StrokeCap.round,
+      );
     }
 
     // The hud's radar sweep: a band of amber light walking the world

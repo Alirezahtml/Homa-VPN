@@ -3852,10 +3852,8 @@ class AppLocalizationsId extends AppLocalizations {
 
 
   @override
-  String get designM3e => 'Material 3 Expressive';
 
   @override
-  String get designM3eDesc => 'Material 3 Expressive: permukaan tonal lavender, bentuk terisi besar, dan gerak pegas';
 
   @override
   String get profileTitle => 'Profil koneksi';
@@ -3894,13 +3892,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get urSectionSession => 'Sesi';
 
   @override
-  String get wn243Designs => 'Tampilan Material 3 Expressive bergabung ke pemilih desain: permukaan tonal lavender, bentuk terisi besar, dan gerak pegas';
 
   @override
   String get wn243Profiles => 'Profil koneksi: standar, game, stabilitas maksimum, dan penghemat baterai, tiap paket diterapkan sekali ketuk';
 
   @override
-  String get wn243FlagMap => 'Negara yang dipilih memakai bendernya sendiri di peta: bentuk negara diisi warna bendera dan perbatasannya digambar — tanpa penanda lain';
 
   @override
   String get wn243UrSections => 'Perapian pengaturan: sakelar umum terbagi ke bagiannya — notifikasi & umpan balik, sesi — sambung-ulang bergabung ke proteksi';

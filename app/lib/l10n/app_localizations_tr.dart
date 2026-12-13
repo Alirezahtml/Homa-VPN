@@ -3850,10 +3850,8 @@ class AppLocalizationsTr extends AppLocalizations {
 
 
   @override
-  String get designM3e => 'Material 3 Expressive';
 
   @override
-  String get designM3eDesc => 'Material 3 Expressive: tonal lavanta yüzeyler, büyük dolu şekiller ve yay hareketi';
 
   @override
   String get profileTitle => 'Bağlantı profili';
@@ -3892,13 +3890,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get urSectionSession => 'Oturum';
 
   @override
-  String get wn243Designs => 'Material 3 Expressive görünümü tasarım seçicisine katıldı: tonal lavanta yüzeyler, büyük dolu şekiller ve yay hareketi';
 
   @override
   String get wn243Profiles => 'Bağlantı profilleri: standart, oyun, maksimum kararlılık ve pil tasarrufu — her paket tek dokunuşta uygulanır';
 
   @override
-  String get wn243FlagMap => 'Seçilen ülke haritada kendi bayrağını taşır: ülkenin şekli bayrak renkleriyle dolar ve sınırı çizilir — başka işaret yok';
 
   @override
   String get wn243UrSections => 'Ayarların düzeni: genel anahtarlar kendi bölümlerine ayrılır — bildirimler ve geri bildirim, oturum — yeniden bağlanma korumaya katılır';

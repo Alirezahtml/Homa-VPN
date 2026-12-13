@@ -5197,7 +5197,6 @@ String designName(AppLocalizations l, AppSettings s) => switch (s.homeDesign) {
   'pixel' => l.designPixel,
   'ios' => l.designIos,
   'gazette' => l.designGazette,
-  'm3e' => l.designM3e,
   'ur' => l.designUr,
   _ => l.designWheel,
 };
@@ -5231,7 +5230,6 @@ Future<void> showDesignPicker(BuildContext context, AppSettings s) async {
                   'pixel',
                   'ios',
                   'gazette',
-                  'm3e',
                   'ur',
                 ]) ...[
                   _DesignCard(
@@ -5280,7 +5278,6 @@ class _DesignCard extends StatelessWidget {
       'pixel' => (l.designPixel, l.designPixelDesc),
       'ios' => (l.designIos, l.designIosDesc),
       'gazette' => (l.designGazette, l.designGazetteDesc),
-      'm3e' => (l.designM3e, l.designM3eDesc),
       'ur' => (l.designUr, l.designUrDesc),
       _ => (l.designWheel, l.designWheelDesc),
     };
@@ -5470,52 +5467,6 @@ class _DesignMockup extends StatelessWidget {
                 color: lit,
               ),
               child: Center(child: tile(w: 26, h: 6, r: 3)),
-            ),
-          ],
-        );
-      case 'm3e':
-        // Material 3 Expressive: the tonal card in the primary
-        // container's own lavender — the hero's seat — with the big
-        // round state in the purple, and the pill indicator's bar under
-        // it. The shape's largest rounds the app carries.
-        return Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 76,
-              height: 52,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
-                color: lit.withValues(alpha: 0.22),
-              ),
-              child: Center(
-                child: Container(
-                  width: 28,
-                  height: 28,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: lit,
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            // The M3 bar: the pill indicator around the chosen icon.
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  width: 26,
-                  height: 12,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(6),
-                    color: lit.withValues(alpha: 0.25),
-                  ),
-                  child: Center(child: tile(w: 8, h: 8, color: lit, r: 4)),
-                ),
-                const SizedBox(width: 10),
-                tile(w: 10, h: 10, r: 5),
-              ],
             ),
           ],
         );

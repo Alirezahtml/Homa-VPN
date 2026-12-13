@@ -3851,10 +3851,8 @@ class AppLocalizationsVi extends AppLocalizations {
 
 
   @override
-  String get designM3e => 'Material 3 Expressive';
 
   @override
-  String get designM3eDesc => 'Material 3 Expressive: bề mặt tím oai hương, hình dạng tô lớn và chuyển động lò xo';
 
   @override
   String get profileTitle => 'Hồ sơ kết nối';
@@ -3893,13 +3891,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get urSectionSession => 'Phiên';
 
   @override
-  String get wn243Designs => 'Diện mạo Material 3 Expressive gia nhập bộ chọn thiết kế: bề mặt tím oai hương, hình dạng tô lớn và chuyển động lò xo';
 
   @override
   String get wn243Profiles => 'Hồ sơ kết nối: tiêu chuẩn, chơi game, ổn định tối đa và tiết kiệm pin, mỗi gói áp dụng bằng một chạm';
 
   @override
-  String get wn243FlagMap => 'Quốc gia được chọn mặc cờ của mình trên bản đồ: hình dạng quốc gia tô bằng màu cờ và biên giới được vẽ — không còn dấu hiệu nào khác';
 
   @override
   String get wn243UrSections => 'Dọn dẹp cài đặt: các công tắc chung chia về từng mục — thông báo & phản hồi, phiên — kết nối lại về với bảo vệ';

@@ -6380,17 +6380,7 @@ abstract class AppLocalizations {
   /// **'The public engine\'s section is gone; the app rides Mozilla\'s relay alone.'**
   String get wn241Engine;
 
-  /// No description provided for @designM3e.
-  ///
-  /// In en, this message translates to:
-  /// **'Material 3 Expressive'**
-  String get designM3e;
 
-  /// No description provided for @designM3eDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Material 3 Expressive: the tonal lavender surfaces, the big filled shapes, the spring\'s own motion'**
-  String get designM3eDesc;
 
   /// No description provided for @profileTitle.
   ///
@@ -6464,11 +6454,6 @@ abstract class AppLocalizations {
   /// **'Session'**
   String get urSectionSession;
 
-  /// No description provided for @wn243Designs.
-  ///
-  /// In en, this message translates to:
-  /// **'The Material 3 Expressive look joins the design picker: the tonal lavender surfaces, the big filled shapes, the spring\'s own motion'**
-  String get wn243Designs;
 
   /// No description provided for @wn243Profiles.
   ///
@@ -6476,11 +6461,6 @@ abstract class AppLocalizations {
   /// **'The connection profiles: standard, gaming, maximum stability and the battery saver, each bundle applied in one tap from the settings'**
   String get wn243Profiles;
 
-  /// No description provided for @wn243FlagMap.
-  ///
-  /// In en, this message translates to:
-  /// **'The chosen country wears its own flag on the map: the country\'s shape filled with its colors and its border drawn — no other marker'**
-  String get wn243FlagMap;
 
   /// No description provided for @wn243UrSections.
   ///

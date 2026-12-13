@@ -3875,10 +3875,8 @@ class AppLocalizationsEs extends AppLocalizations {
 
 
   @override
-  String get designM3e => 'Material 3 Expressive';
 
   @override
-  String get designM3eDesc => 'Material 3 Expressive: superficies lavanda tonales, formas rellenas grandes y movimiento con muelle';
 
   @override
   String get profileTitle => 'Perfil de conexión';
@@ -3917,13 +3915,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get urSectionSession => 'Sesión';
 
   @override
-  String get wn243Designs => 'El look de Material 3 Expressive se une al selector de diseños: superficies lavanda tonales, formas rellenas grandes y movimiento con muelle';
 
   @override
   String get wn243Profiles => 'Los perfiles de conexión: estándar, juegos, máxima estabilidad y ahorro de batería, cada paquete aplicado con un toque';
 
   @override
-  String get wn243FlagMap => 'El país elegido luce su propia bandera en el mapa: la forma del país rellena con sus colores y su frontera trazada, sin otro marcador';
 
   @override
   String get wn243UrSections => 'El orden de los ajustes: los interruptores generales se reparten por secciones — avisos y respuesta, sesión — y la reconexión se une a la protección';

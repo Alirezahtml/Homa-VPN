@@ -3628,10 +3628,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get resetSettingsDone => '设置已重置';
 
   @override
-  String get designM3e => 'Material 3 Expressive';
 
   @override
-  String get designM3eDesc => 'Material 3 Expressive：薰衣草色调表面、大填充形状与弹簧动效';
 
   @override
   String get profileTitle => '连接预设';
@@ -3670,13 +3668,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get urSectionSession => '会话';
 
   @override
-  String get wn243Designs => 'Material 3 Expressive 外观加入设计选择器：薰衣草色调表面、大填充形状与弹簧动效';
 
   @override
   String get wn243Profiles => '连接预设：标准、游戏、最大稳定性与省电模式，每一组一键套用';
 
   @override
-  String get wn243FlagMap => '所选国家在地图上穿上自己的国旗：国土轮廓以国旗颜色填充并描出边界——再无其他标记';
 
   @override
   String get wn243UrSections => '设置条理化：通用开关分流到各自分区——通知与反馈、会话——自动重连归入保护';
@@ -7271,7 +7267,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get resetSettingsDone => '設定已重設';
 
   @override
-  String get designM3eDesc => 'Material 3 Expressive：薰衣草色調表面、大填滿形狀與彈簧動效';
 
   @override
   String get profileTitle => '連線預設集';
@@ -7310,13 +7305,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get urSectionSession => '工作階段';
 
   @override
-  String get wn243Designs => 'Material 3 Expressive 外觀加入設計選擇器：薰衣草色調表面、大填滿形狀與彈簧動效';
 
   @override
   String get wn243Profiles => '連線預設集：標準、遊戲、最大穩定性與省電模式，每一組一鍵套用';
 
   @override
-  String get wn243FlagMap => '所選國家在地圖上穿上自己的國旗：國土輪廓以國旗顏色填充並描出邊界——再無其他標記';
 
   @override
   String get wn243UrSections => '設定條理化：通用開關分流到各自分區——通知與回饋、工作階段——自動重連歸入保護';

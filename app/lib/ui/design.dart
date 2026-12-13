@@ -35,7 +35,6 @@ abstract final class AppDesign {
     'pixel' => DesignTheme.pixel,
     'ios' => DesignTheme.ios,
     'bento' => DesignTheme.bento,
-    'm3e' => DesignTheme.m3e,
     'ur' => DesignTheme.ur,
     _ => DesignTheme.mono,
   };
@@ -265,48 +264,6 @@ class DesignTheme {
       homeBottom: Color(0xFF0C0B0A),
       homeCard: Color(0xFF1C1A18),
       homeCardBorder: Color(0xFF332F2A),
-    ),
-  );
-
-  /// The m3e: Material 3 Expressive's own look — the tonal surfaces the
-  /// baseline purple seeds (the lavender-tinted neutrals, never pure
-  /// gray), the big filled shapes with no outline, and the shape's own
-  /// voice: the largest rounds the app carries. The day is the porcelain
-  /// with the violet breath; the night is the warm near-black the M3
-  /// palettes carry, the light coming down to the lavender.
-  static const m3e = DesignTheme._(
-    key: 'm3e',
-    day: DesignLook(
-      scaffold: Color(0xFFFEF7FF),
-      scaffoldBottom: Color(0xFFF7F2FA),
-      surface: Color(0xFFFFFFFF),
-      surfaceHigh: Color(0xFFF3EDF7),
-      containerHighest: Color(0xFFECE6F0),
-      ink: Color(0xFF1D1B20),
-      muted: Color(0xFF49454F),
-      outline: Color(0xFFCAC4D0),
-      accent: Color(0xFF6750A4),
-      cardShadow: [],
-      homeTop: Color(0xFFFEF7FF),
-      homeBottom: Color(0xFFF7F2FA),
-      homeCard: Color(0xFFFFFFFF),
-      homeCardBorder: Color(0xFFCAC4D0),
-    ),
-    night: DesignLook(
-      scaffold: Color(0xFF141218),
-      scaffoldBottom: Color(0xFF0F0D13),
-      surface: Color(0xFF211F26),
-      surfaceHigh: Color(0xFF2B2930),
-      containerHighest: Color(0xFF36343B),
-      ink: Color(0xFFE6E0E9),
-      muted: Color(0xFFCAC4D0),
-      outline: Color(0xFF49454F),
-      accent: Color(0xFFD0BCFF),
-      cardShadow: [],
-      homeTop: Color(0xFF141218),
-      homeBottom: Color(0xFF0F0D13),
-      homeCard: Color(0xFF211F26),
-      homeCardBorder: Color(0xFF49454F),
     ),
   );
 

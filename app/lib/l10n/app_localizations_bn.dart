@@ -3840,10 +3840,8 @@ class AppLocalizationsBn extends AppLocalizations {
 
 
   @override
-  String get designM3e => 'Material 3 Expressive';
 
   @override
-  String get designM3eDesc => 'Material 3 Expressive: টোনাল ল্যাভেন্ডার পৃষ্ঠ, বড় ভরাট আকৃতি ও স্প্রিং গতি';
 
   @override
   String get profileTitle => 'সংযোগ প্রোফাইল';
@@ -3882,13 +3880,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get urSectionSession => 'সেশন';
 
   @override
-  String get wn243Designs => 'Material 3 Expressive লুক ডিজাইন পিকারে যোগ হলো: টোনাল ল্যাভেন্ডার পৃষ্ঠ, বড় ভরাট আকৃতি ও স্প্রিং গতি';
 
   @override
   String get wn243Profiles => 'সংযোগ প্রোফাইল: স্ট্যান্ডার্ড, গেমিং, সর্বোচ্চ স্থিরতা ও ব্যাটারি সেভার — প্রতিটি বান্ডল এক ট্যাপে প্রয়োগ হয়';
 
   @override
-  String get wn243FlagMap => 'নির্বাচিত দেশ ম্যাপে তার নিজের পতাকা পরে: দেশের আকৃতি পতাকার রঙে ভরা এবং সীমানা আঁকা — অন্য কোনো চিহ্ন নেই';
 
   @override
   String get wn243UrSections => 'সেটিংসের গোছানো: সাধারণ সুইচগুলো নিজেদের সেকশনে ভাগ হয় — বিজ্ঞপ্তি ও প্রতিক্রিয়া, সেশন — অটো-রিকানেক্ট প্রোটেকশনে যোগ হয়';
