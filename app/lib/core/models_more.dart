@@ -71,10 +71,15 @@ class LocationList {
         for (final l in (j['locations'] as List<Object?>? ?? const []))
           Location.fromJson(_map(l)),
       ],
-      pingedAt = _time(j['pinged_at']);
+      pingedAt = _time(j['pinged_at']),
+      pingedThroughWarp = _bool(j['pinged_through_warp']);
 
   final List<Location> locations;
   final DateTime? pingedAt;
+
+  /// The last measurement went through WARP (it carried the connections,
+  /// or the network needed it).
+  final bool pingedThroughWarp;
 }
 
 /// One record of a streamed real-delay test (`POST /api/locations/ping`
@@ -212,15 +217,39 @@ class RoutingInfo {
             name: _str(_map(s)['name']),
             geositeUrl: _str(_map(s)['geosite_url']),
             geoipUrl: _str(_map(s)['geoip_url']),
+            missingRegions: [
+              for (final r
+                  in (_map(s)['missing_regions'] as List<Object?>? ?? const []))
+                if (r is String) r,
+            ],
           ),
-      ];
+      ],
+      missingTags = [
+        for (final t in (j['missing_tags'] as List<Object?>? ?? const []))
+          if (t is String) t,
+      ],
+      region = _str(j['region']);
 
   final bool enabled;
 
   /// The offered list set the lists come from; "" for lists set by hand.
   final String source;
-  final List<({String id, String name, String geositeUrl, String geoipUrl})>
+  final List<
+    ({
+      String id,
+      String name,
+      String geositeUrl,
+      String geoipUrl,
+      List<String> missingRegions,
+    })
+  >
   sources;
+
+  /// The rules left out because the lists have no such tag.
+  final List<String> missingTags;
+
+  /// routing.region: the country whose sites go directly ("" for none).
+  final String region;
 
   /// The Direct rules the routing region adds by itself.
   final List<String> regionRules;
@@ -244,7 +273,7 @@ class DestinationTest {
 
   final String host;
 
-  /// direct, proxy, or block.
+  /// direct, proxy, warp, or block.
   final String route;
   final String rule;
   final String resolved;
