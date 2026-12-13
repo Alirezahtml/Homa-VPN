@@ -1127,11 +1127,22 @@ func hostIsLoopbackListen(addr string) bool {
 type WarpStatus struct {
 	Available bool `json:"available"`
 	// Only: everything goes through WARP alone, never Mozilla.
-	Only   bool `json:"only"`
+	Only bool `json:"only"`
+	// Chosen: because WARP is the location chosen for now (WarpLocation),
+	// not network.warp_only.
+	Chosen bool `json:"chosen,omitempty"`
 	On     bool `json:"on"`
 	Active bool `json:"active"`
 	Ready  bool `json:"ready"`
 	// Starting: a connection waits for WARP to come up (a search on a new
 	// network can take a minute or two).
 	Starting bool `json:"starting,omitempty"`
+	// Ways are the ways this build reaches WARP's gateways by, for
+	// network.warp_way.
+	Ways []string `json:"ways,omitempty"`
+	// SNINames are the server names the app suggests for network.warp_sni:
+	// the update manifest's, then the build's own; SNI is the one the
+	// engine uses now, when it chose one.
+	SNINames []string `json:"sni_names,omitempty"`
+	SNI      string   `json:"sni,omitempty"`
 }

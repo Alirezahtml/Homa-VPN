@@ -429,14 +429,15 @@ class _BoardTile extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 4),
-              // One line, cut with an ellipsis: the tile's height is
-              // its content's, and a long name in a wordy language (the
-              // Persian ones run long) wrapped into the tile's next
-              // rows and tore the board's layout.
+              // Two lines at most, cut with an ellipsis: the tile's height
+              // is its content's, and a long name in a wordy language (the
+              // Persian ones run long) wrapped without bound into the
+              // tile's next rows and tore the board's layout. Two lines:
+              // the Persian words stand whole.
               Text(
                 name,
                 textAlign: TextAlign.center,
-                maxLines: 1,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 10.5,
@@ -805,13 +806,15 @@ class _FlagMedalDeckState extends State<FlagMedalDeck> with FlagChoices {
                         child: flagArt(context, loc.code, 78, 78, cover: true),
                       ),
                       const SizedBox(height: 6),
-                      // One line under the 78-wide plate: the column's
-                      // height is its content's, and a wrapped name in
-                      // the wordy languages pushed the card over.
+                      // Two lines at most under the 78-wide plate: the
+                      // column's height is its content's, and a name
+                      // wrapped without bound in the wordy languages
+                      // pushed the card over. Two lines: the Persian
+                      // words stand whole.
                       Text(
                         locationName(l, loc.code, loc.name),
                         textAlign: TextAlign.center,
-                        maxLines: 1,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 11,
