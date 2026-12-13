@@ -2605,7 +2605,96 @@ class CheckBloom extends StatelessWidget {
   }
 }
 
-/// 23. LiftHover: the card rises to the pointer — a small lift and a
+/// 23. ConnectBurst: the arrival's own light — when [connected] first
+/// stands true, two rings walk out from under the child and melt into
+/// the page. One pass per arrival, and none again until the connection
+/// has stood down and come back. Reduce-motion keeps the page quiet.
+class ConnectBurst extends StatefulWidget {
+  const ConnectBurst({
+    super.key,
+    required this.child,
+    required this.connected,
+    required this.color,
+    this.size = 130,
+  });
+
+  final Widget child;
+  final bool connected;
+  final Color color;
+  final double size;
+
+  @override
+  State<ConnectBurst> createState() => _ConnectBurstState();
+}
+
+class _ConnectBurstState extends State<ConnectBurst>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 980),
+  );
+  bool _was = false;
+
+  @override
+  void didUpdateWidget(ConnectBurst old) {
+    super.didUpdateWidget(old);
+    if (widget.connected && !_was) {
+      _c.forward(from: 0);
+    }
+    _was = widget.connected;
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_still(context)) return widget.child;
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (context, child) {
+        final t = _c.value;
+        return Stack(
+          alignment: Alignment.center,
+          clipBehavior: Clip.none,
+          children: [
+            for (final (delay, seed) in const [(0.0, 0.0), (1.0, 0.22)])
+              if (t > delay)
+                Container(
+                  width:
+                      widget.size * (0.45 + 0.55 * _burstT(t - delay)),
+                  height:
+                      widget.size * (0.45 + 0.55 * _burstT(t - delay)),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: widget.color.withValues(
+                        alpha:
+                            (1 - _burstT(t - delay)) * (0.38 - seed * 0.1),
+                      ),
+                      width: 1.8,
+                    ),
+                  ),
+                ),
+            child!,
+          ],
+        );
+      },
+      child: widget.child,
+    );
+  }
+
+  /// The ring's own walk: quick out, gentle in — the eased share of the
+  /// pass the ring is on, clamped so a lagging ring waits at its start.
+  static double _burstT(double t) => Curves.easeOutCubic.transform(
+    t.clamp(0.0, 1.0),
+  );
+}
+
+/// 25. LiftHover: the card rises to the pointer — a small lift and a
 /// shadow, the desktop's own invitation. Nothing moves without a pointer.
 class LiftHover extends StatefulWidget {
   const LiftHover({super.key, required this.child, this.height = 2});

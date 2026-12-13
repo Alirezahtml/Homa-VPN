@@ -528,6 +528,35 @@
   "dataLimit": "Oturum veri sınırı",
   "dataLimitHint": "Trafik sınıra ulaştığında oturumu sonlandırır.",
   "dataLimitAmount": "Sınır",
+  "dataLimitClose": "Veri sınırına yakın",
+  "dataLimitCloseHint": "Veri sınırının %{percent}'i kullanıldı — sınıra ulaşınca oturum kendiliğinden biter",
+  "@dataLimitCloseHint": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "pausedTitle": "Tünel duraklatıldı",
+  "pausedResumeHint": "{duration} sonra yeniden bağlanır",
+  "@pausedResumeHint": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "pauseHint": "Şimdi kapatır, duraklatma bitince yeniden bağlanır",
+  "pauseMinutes": "{minutes} dk",
+  "@pauseMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "pauseTitle": "Tüneli duraklat",
+  "resumeNow": "Şimdi bağlan",
   "mb256": "256 MB",
   "mb512": "512 MB",
   "mb1024": "1 GB",
@@ -1140,5 +1169,10 @@
   "urSectionNotifications": "Bildirimler ve geri bildirim",
   "urSectionSession": "Oturum",
   "wn243Profiles": "Bağlantı profilleri: standart, oyun, maksimum kararlılık ve pil tasarrufu — her paket tek dokunuşta uygulanır",
-  "wn243UrSections": "Ayarların düzeni: genel anahtarlar kendi bölümlerine ayrılır — bildirimler ve geri bildirim, oturum — yeniden bağlanma korumaya katılır"
+  "wn243UrSections": "Ayarların düzeni: genel anahtarlar kendi bölümlerine ayrılır — bildirimler ve geri bildirim, oturum — yeniden bağlanma korumaya katılır",
+  "wn244Pause": "Tüneli duraklatma: 15 dakika, 30 veya bir saat — bağlantı kapanır ve süre bitince kendiliğinden döner; yeniden başlatma duraklatmayı bozmaz",
+  "wn244HeadsUp": "Veri sınırının uyarısı: oturum sınırının %85'ini geçince tek bir satır haber verir — karar için hâlâ zaman var",
+  "wn244Map": "Haritada seçilen ülke yalnızca sınır çizgisiyle okunur — bayrak kaldırıldı, çizginin altında durum renginin yumuşak bir parıltısı nefes alır",
+  "wn244Arrival": "Bağlantının kendi ışığı: bekleyen söz yürüyen bir parlama taşır, onaylanan bağlantı kapsülden bir halka yayılır, ana sayfa kartları parmağın basışına yay ile yanıtlar",
+  "wn244Look": "İfadeci görünüm emekli oldu: pixel tasarımın Material You dilini taşıyordu, artık onu giyenler pixel giyiyor"
 }

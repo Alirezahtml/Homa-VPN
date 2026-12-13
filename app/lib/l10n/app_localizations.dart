@@ -3249,6 +3249,54 @@ abstract class AppLocalizations {
   /// **'Limit'**
   String get dataLimitAmount;
 
+  /// No description provided for @dataLimitClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close to the data limit'**
+  String get dataLimitClose;
+
+  /// No description provided for @dataLimitCloseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of the data limit used — the session ends itself when it is full'**
+  String dataLimitCloseHint(int percent);
+
+  /// No description provided for @pausedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The tunnel is paused'**
+  String get pausedTitle;
+
+  /// No description provided for @pausedResumeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Connects again in {duration}'**
+  String pausedResumeHint(String duration);
+
+  /// No description provided for @pauseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hangs up now and connects again when the pause ends'**
+  String get pauseHint;
+
+  /// No description provided for @pauseMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String pauseMinutes(int minutes);
+
+  /// No description provided for @pauseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause the tunnel'**
+  String get pauseTitle;
+
+  /// No description provided for @resumeNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect now'**
+  String get resumeNow;
+
   /// No description provided for @mb256.
   ///
   /// In en, this message translates to:
@@ -6381,7 +6429,6 @@ abstract class AppLocalizations {
   String get wn241Engine;
 
 
-
   /// No description provided for @profileTitle.
   ///
   /// In en, this message translates to:
@@ -6454,19 +6501,47 @@ abstract class AppLocalizations {
   /// **'Session'**
   String get urSectionSession;
 
-
   /// No description provided for @wn243Profiles.
   ///
   /// In en, this message translates to:
   /// **'The connection profiles: standard, gaming, maximum stability and the battery saver, each bundle applied in one tap from the settings'**
   String get wn243Profiles;
 
-
   /// No description provided for @wn243UrSections.
   ///
   /// In en, this message translates to:
   /// **'The settings\' own tidying: the general switches part into their sections — notifications and feedback, the session — the auto-reconnect joins protection and the diagnostics join the app'**
   String get wn243UrSections;
+
+  /// No description provided for @wn244Pause.
+  ///
+  /// In en, this message translates to:
+  /// **'The tunnel's pause: 15 minutes, 30 or an hour — the connection hangs up and comes back by itself when the window ends, and a paused phone stays paused through a restart'**
+  String get wn244Pause;
+
+  /// No description provided for @wn244HeadsUp.
+  ///
+  /// In en, this message translates to:
+  /// **'The data limit's heads-up: one soft row when the session walks past 85% of its limit, while there is still time to decide'**
+  String get wn244HeadsUp;
+
+  /// No description provided for @wn244Map.
+  ///
+  /// In en, this message translates to:
+  /// **'The map's chosen country reads by its border line alone — the flag left, and a soft glow of the state's color breathes under the line'**
+  String get wn244Map;
+
+  /// No description provided for @wn244Arrival.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection's own light: the waiting word carries a walking shimmer, the confirmed connection rings once out of the capsule, and the home cards answer the finger's press with a spring'**
+  String get wn244Arrival;
+
+  /// No description provided for @wn244Look.
+  ///
+  /// In en, this message translates to:
+  /// **'The Expressive look retired: it answered to the pixel design's own Material You, so whoever wore it wears the pixel now'**
+  String get wn244Look;
 
   /// No description provided for @allTrafficThroughVpn.
   ///

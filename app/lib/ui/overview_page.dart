@@ -26,6 +26,7 @@ import 'flag_modes.dart';
 import 'format.dart';
 import 'gazette.dart';
 import 'glass.dart';
+import 'pause.dart' show DataLimitNotice, PauseCard;
 import 'motion.dart';
 import 'port_dialog.dart';
 import 'sound.dart' show AppSounds, SoundCue;
@@ -1677,26 +1678,41 @@ class _PhoneHome extends StatelessWidget {
             Reveal(
               index: 1,
               child: Center(
-                child: StatusCapsule(
-                  dark: p.dark,
-                  dot: true,
-                  dotColor: accent,
-                  dotBreathes: confirming,
-                  child: CrossfadeText(
-                    label,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: scriptSpacing(label, 0.3),
-                      height: 1.15,
-                      // The state's word wears the display's own voice —
-                      // the face nobody would mistake for the phone's.
-                      fontFamily: typefacesOf(context).display,
-                      fontFamilyFallback: typefacesOf(context).displayFallback,
-                      // The dot carries the state's color; the word itself
-                      // stays at full contrast while nothing is confirmed
-                      // yet, so "Connecting…" reads clearly in both themes.
-                      color: confirming ? p.text : (on ? accent : p.text),
+                // The arrival's own light: the burst walks out from under
+                // the capsule once the connection stands — one pass, then
+                // the page rests.
+                child: ConnectBurst(
+                  connected: connected,
+                  color: accent,
+                  child: StatusCapsule(
+                    dark: p.dark,
+                    dot: true,
+                    dotColor: accent,
+                    dotBreathes: confirming,
+                    child: ShimmerText(
+                      // The word the light walks across while the
+                      // connection is still being made — the wait's own
+                      // life, and quiet once the state stands.
+                      color: accent,
+                      active: confirming,
+                      child: CrossfadeText(
+                        label,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: scriptSpacing(label, 0.3),
+                          height: 1.15,
+                          // The state's word wears the display's own voice —
+                          // the face nobody would mistake for the phone's.
+                          fontFamily: typefacesOf(context).display,
+                          fontFamilyFallback: typefacesOf(context)
+                              .displayFallback,
+                          // The dot carries the state's color; the word itself
+                          // stays at full contrast while nothing is confirmed
+                          // yet, so "Connecting…" reads clearly in both themes.
+                          color: confirming ? p.text : (on ? accent : p.text),
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -2111,6 +2127,35 @@ class _PhoneHome extends StatelessWidget {
               ),
             ),
           ),
+          // The tunnel's own hold, and the data limit's heads-up: the
+          // pause's windows while the tunnel runs, the countdown while it
+          // rests, and one soft row when the session walks close to its
+          // own limit. Both cards paint their own frame, so they ride the
+          // page directly — the same card on every design's home.
+          if (Platform.isAndroid && (on || core.paused)) ...[
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: PauseCard(
+                core: core,
+                card: p.card,
+                border: p.cardBorder,
+                text: p.text,
+                muted: p.muted,
+                accent: accent,
+              ),
+            ),
+            if (core.dataLimitNearly)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: DataLimitNotice(
+                  core: core,
+                  card: p.card,
+                  border: p.cardBorder,
+                  text: p.text,
+                  muted: p.muted,
+                ),
+              ),
+          ],
           // The phone's own door: which apps the tunnel takes — every
           // app, only the chosen ones, or the proxy alone. The same bar
           // every design's home carries under the connect control, the
@@ -2381,6 +2426,14 @@ class _HomeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final card = _card(context);
+    // A card that answers a tap also answers the finger's press with the
+    // light squish — the sink and the spring back, the touch's own voice.
+    if (onTap == null) return card;
+    return Pressable(child: card);
+  }
+
+  Widget _card(BuildContext context) {
     // The gazette's card wears paper instead of glass: the ruled box,
     // the near-square corners, no shadow — the rules alone hold it.
     if (AppDesign.current.key == 'gazette') {

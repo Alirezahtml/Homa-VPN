@@ -14,6 +14,7 @@ import '../l10n/app_localizations.dart';
 import 'app_mode_bar.dart';
 import 'format.dart';
 import 'motion.dart';
+import 'pause.dart' show DataLimitNotice, PauseCard;
 import 'ur_globe.dart' show UrGlobeCard;
 import 'ur_kit.dart'
     show UrEntrance, UrPalette, UrPressable, UrSwitch, UrTokens;
@@ -1266,6 +1267,10 @@ class _UrDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // The pause rides the peek's card when the tunnel runs (or rests in
+    // its hold): the deeper bottom padding keeps its own frame clear.
+    final showPause = Platform.isAndroid &&
+        (status.proxyOn || core.paused);
     return Container(
       decoration: BoxDecoration(
         color: _Ur.sheet,
@@ -1297,7 +1302,7 @@ class _UrDrawer extends StatelessWidget {
                 color: _Ur.bgTinted,
                 borderRadius: BorderRadius.circular(12),
               ),
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 2),
+              padding: EdgeInsets.fromLTRB(16, 16, 16, showPause ? 12 : 2),
               child: Column(
                 children: [
                   _LocationRow(place: place, onOpen: onOpenServers),
@@ -1307,6 +1312,20 @@ class _UrDrawer extends StatelessWidget {
                     busy: busy,
                     onPress: onPress,
                   ),
+                  // The tunnel's own hold: the pause rides under the
+                  // connect button — the windows while the tunnel runs,
+                  // the countdown while it rests.
+                  if (showPause) ...[
+                    const SizedBox(height: 10),
+                    PauseCard(
+                      core: core,
+                      card: _Ur.face,
+                      border: UrTokens.border,
+                      text: _Ur.ink,
+                      muted: _Ur.muted,
+                      accent: _Ur.blueMedium,
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -1362,6 +1381,19 @@ class _UrDrawer extends StatelessWidget {
               samples: samples,
             ),
           ),
+          // The data limit's heads-up, when the session walks close to
+          // its own stop: one soft row under the stats, while there is
+          // still time to decide.
+          if (core.dataLimitNearly) ...[
+            const SizedBox(height: 16),
+            DataLimitNotice(
+              core: core,
+              card: _Ur.face,
+              border: UrTokens.border,
+              text: _Ur.ink,
+              muted: _Ur.muted,
+            ),
+          ],
           const SizedBox(height: 16),
           // The drawer's plan card, the original's ConnectPlanCard: the
           // active account with its avatar and its email, and under it the

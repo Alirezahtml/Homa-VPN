@@ -528,6 +528,35 @@
   "dataLimit": "Sessiya data həddi",
   "dataLimitHint": "Trafik həddə çatanda sessiyanı bitirir.",
   "dataLimitAmount": "Hədd",
+  "dataLimitClose": "Veri həddinə yaxın",
+  "dataLimitCloseHint": "Veri həddinin {percent}% istifadə olunub — həddə çatanda sessiya öz-özünə bitir",
+  "@dataLimitCloseHint": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "pausedTitle": "Tunnel dayandırılıb",
+  "pausedResumeHint": "{duration} sonra yenidən qoşulur",
+  "@pausedResumeHint": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "pauseHint": "İndi kəsir və dayandırma bitəndə yenidən qoşulur",
+  "pauseMinutes": "{minutes} dəq",
+  "@pauseMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "pauseTitle": "Tunneli dayandır",
+  "resumeNow": "İndi qoşul",
   "mb256": "256 MB",
   "mb512": "512 MB",
   "mb1024": "1 QB",
@@ -1140,5 +1169,10 @@
   "urSectionNotifications": "Bildirişlər və rəy",
   "urSectionSession": "Sessiya",
   "wn243Profiles": "Bağlantı profilləri: standart, oyun, maksimum sabitlik və batareya qənaəti — hər paket bir toxunuşla tətbiq olunur",
-  "wn243UrSections": "Qurğuların düzəlişi: ümumi açarlar öz bölmələrinə ayrılır — bildirişlər və rəy, sessiya — yenidən qoşulma qoruma bölməsinə qoşulur"
+  "wn243UrSections": "Qurğuların düzəlişi: ümumi açarlar öz bölmələrinə ayrılır — bildirişlər və rəy, sessiya — yenidən qoşulma qoruma bölməsinə qoşulur",
+  "wn244Pause": "Tunnelin dayandırılması: 15 dəqiqə, 30 və ya bir saat — bağlantı kəsilir və müddət bitəndə öz-özünə qayıdır; yenidən başlatma dayandırmanı ləğv etmir",
+  "wn244HeadsUp": "Veri həddinin xəbərdarlığı: sessiya həddin 85%-i keçəndə bir sətir xəbər verir — qərar üçün hələ vaxt var",
+  "wn244Map": "Xəritədə seçilmiş ölkə yalnız sərhəd xətti ilə oxunur — bayraq götürülüb, xəttin altında durum rənginin yumşaq işığı nəfəs alır",
+  "wn244Arrival": "Bağlantının öz işığı: gözləyən söz yürüyən parlaq daşıyır, təsdiqlənən bağlantı kapsuldan bir halqa yayılır, əsas səhifənin kartları barmağın basmasına yay ilə cavab verir",
+  "wn244Look": "«İfadəli» görünüm təqaüdə çıxdı: pixel dizaynının Material You dilini daşıyırdı, indi onu geyənlər pixel geyir"
 }

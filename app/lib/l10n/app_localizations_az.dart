@@ -1823,6 +1823,36 @@ class AppLocalizationsAz extends AppLocalizations {
   String get dataLimitAmount => 'Hədd';
 
   @override
+  String get dataLimitClose => 'Veri həddinə yaxın';
+
+  @override
+  String dataLimitCloseHint(int percent) {
+    return 'Veri həddinin ${percent}% istifadə olunub — həddə çatanda sessiya öz-özünə bitir';
+  }
+
+  @override
+  String get pausedTitle => 'Tunnel dayandırılıb';
+
+  @override
+  String pausedResumeHint(String duration) {
+    return '${duration} sonra yenidən qoşulur';
+  }
+
+  @override
+  String get pauseHint => 'İndi kəsir və dayandırma bitəndə yenidən qoşulur';
+
+  @override
+  String pauseMinutes(int minutes) {
+    return '${minutes} dəq';
+  }
+
+  @override
+  String get pauseTitle => 'Tunneli dayandır';
+
+  @override
+  String get resumeNow => 'İndi qoşul';
+
+  @override
   String get mb256 => '256 MB';
 
   @override
@@ -3850,7 +3880,6 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get resetSettingsDone => 'Ayarlar sıfırlandı';
 
-
   @override
 
   @override
@@ -3900,4 +3929,20 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get wn243UrSections => 'Qurğuların düzəlişi: ümumi açarlar öz bölmələrinə ayrılır — bildirişlər və rəy, sessiya — yenidən qoşulma qoruma bölməsinə qoşulur';
+
+  @override
+  String get wn244Pause => 'Tunnelin dayandırılması: 15 dəqiqə, 30 və ya bir saat — bağlantı kəsilir və müddət bitəndə öz-özünə qayıdır; yenidən başlatma dayandırmanı ləğv etmir';
+
+  @override
+  String get wn244HeadsUp => 'Veri həddinin xəbərdarlığı: sessiya həddin 85%-i keçəndə bir sətir xəbər verir — qərar üçün hələ vaxt var';
+
+  @override
+  String get wn244Map => 'Xəritədə seçilmiş ölkə yalnız sərhəd xətti ilə oxunur — bayraq götürülüb, xəttin altında durum rənginin yumşaq işığı nəfəs alır';
+
+  @override
+  String get wn244Arrival => 'Bağlantının öz işığı: gözləyən söz yürüyən parlaq daşıyır, təsdiqlənən bağlantı kapsuldan bir halqa yayılır, əsas səhifənin kartları barmağın basmasına yay ilə cavab verir';
+
+  @override
+  String get wn244Look => '«İfadəli» görünüm təqaüdə çıxdı: pixel dizaynının Material You dilini daşıyırdı, indi onu geyənlər pixel geyir';
+
 }

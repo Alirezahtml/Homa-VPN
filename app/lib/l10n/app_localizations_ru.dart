@@ -1834,6 +1834,36 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dataLimitAmount => 'Лимит';
 
   @override
+  String get dataLimitClose => 'Близко к лимиту трафика';
+
+  @override
+  String dataLimitCloseHint(int percent) {
+    return 'Использовано ${percent}% лимита — при достижении лимита сессия завершится сама';
+  }
+
+  @override
+  String get pausedTitle => 'Туннель на паузе';
+
+  @override
+  String pausedResumeHint(String duration) {
+    return 'Соединится снова через ${duration}';
+  }
+
+  @override
+  String get pauseHint => 'Отключится сейчас и соединится снова, когда пауза закончится';
+
+  @override
+  String pauseMinutes(int minutes) {
+    return '${minutes} мин';
+  }
+
+  @override
+  String get pauseTitle => 'Пауза туннеля';
+
+  @override
+  String get resumeNow => 'Подключить сейчас';
+
+  @override
   String get mb256 => '256 МБ';
 
   @override
@@ -3866,7 +3896,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get resetSettingsDone => 'Настройки сброшены';
 
-
   @override
 
   @override
@@ -3916,4 +3945,20 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get wn243UrSections => 'Порядок в настройках: общие переключатели расходятся по разделам — уведомления и отклик, сеанс — переподключение встаёт к защите';
+
+  @override
+  String get wn244Pause => 'Пауза туннеля: 15 минут, 30 или час — соединение отключается и само возвращается, когда время истекает; перезапуск паузу не отменяет';
+
+  @override
+  String get wn244HeadsUp => 'Предупреждение о лимите: одна мягкая строка, когда сессия проходит 85% лимита — ещё есть время решить';
+
+  @override
+  String get wn244Map => 'Выбранная страна на карте читается по одной линии границы — флаг убран, под линией мягко дышит свечение цвета состояния';
+
+  @override
+  String get wn244Arrival => 'Свой свет соединения: слово ожидания несёт бегущее мерцание, подтверждённое соединение расходится кольцом из капсулы, а карточки дома отвечают нажатию пружиной';
+
+  @override
+  String get wn244Look => 'Вид «Экспрессивный» ушёл: он повторял Material You дизайна pixel, и его носители теперь носят pixel';
+
 }

@@ -451,6 +451,15 @@ class AndroidCore {
     autoConnectBoot.value = on;
   }
 
+  /// The pause's copy on the Android side (CoreService.kt keeps the
+  /// epoch-millisecond deadline): the boot's own connect reads it, so a
+  /// paused phone does not reconnect because it restarted. [null] clears.
+  static Future<void> setPauseUntil(DateTime? end) async {
+    await _channel.invokeMethod<void>('setPauseUntil', {
+      'until': end?.millisecondsSinceEpoch,
+    });
+  }
+
   /// The system's VPN page: Android's own "always-on" and its "block
   /// connections without VPN", the strongest guard there is.
   static Future<void> openVpnSettings() async {

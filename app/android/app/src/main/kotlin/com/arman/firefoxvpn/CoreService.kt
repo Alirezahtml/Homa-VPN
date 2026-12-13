@@ -715,6 +715,19 @@ class CoreService : VpnService() {
             prefs(context).edit().putBoolean(AUTO_CONNECT_BOOT, on).apply()
         }
 
+        /** The pause's deadline, in epoch milliseconds (the app's own hold:
+         * the tunnel hangs up for the window the user picked and comes
+         * back when it ends). The boot's own connect reads it, so a paused
+         * phone does not reconnect because it restarted; 0 is no pause. */
+        private const val PAUSE_UNTIL = "pause_until"
+
+        fun pauseUntilMs(context: Context): Long =
+            prefs(context).getLong(PAUSE_UNTIL, 0L)
+
+        fun setPauseUntil(context: Context, untilMs: Long?) {
+            prefs(context).edit().putLong(PAUSE_UNTIL, untilMs ?: 0L).apply()
+        }
+
         /** The kill switch: a broken path keeps the VPN up — the traffic is
          * held, nothing leaks — while the app puts the path back. */
         private const val KILL_SWITCH = "kill_switch"

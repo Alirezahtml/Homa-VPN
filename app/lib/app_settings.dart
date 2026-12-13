@@ -219,6 +219,13 @@ class AppSettings extends ChangeNotifier {
   /// The session's data limit, in whole megabytes, for [dataLimit].
   int dataLimitMb = 1024;
 
+  /// Until when the tunnel rests (the pause): an ISO-8601 timestamp, or
+  /// '' when nothing is paused. The pause hangs up the tunnel for the
+  /// window the user picked (the home page's own 15/30/60 minutes) and
+  /// puts it back when the window ends — the boot's own connect reads it
+  /// too (the service keeps its copy), so a pause survives a restart.
+  String pauseUntil = '';
+
   /// The columns the Logs page's Connections tab hides (ConnectionsView):
   /// at first all but the time, the destination, the rule, and the
   /// protocol. Kept in this file.
@@ -460,6 +467,7 @@ class AppSettings extends ChangeNotifier {
         if (j['data_limit_mb'] case final int v when v > 0) {
           s.dataLimitMb = v.clamp(16, 1024 * 1024);
         }
+        if (j['pause_until'] case final String v) s.pauseUntil = v;
         if (j['hidden_connection_columns'] case final List<Object?> v) {
           s.hiddenConnectionColumns = {...v.whereType<String>()};
         }
@@ -523,6 +531,7 @@ class AppSettings extends ChangeNotifier {
     int? idleTimeoutMin,
     bool? dataLimit,
     int? dataLimitMb,
+    String? pauseUntil,
     Set<String>? hiddenConnectionColumns,
     String? whatsNewSeen,
     bool? gamingProfile,
@@ -592,6 +601,7 @@ class AppSettings extends ChangeNotifier {
     this.idleTimeoutMin = idleTimeoutMin ?? this.idleTimeoutMin;
     this.dataLimit = dataLimit ?? this.dataLimit;
     this.dataLimitMb = dataLimitMb ?? this.dataLimitMb;
+    this.pauseUntil = pauseUntil ?? this.pauseUntil;
     this.showPublicIp = showPublicIp ?? this.showPublicIp;
     this.showAppModeSwitch = showAppModeSwitch ?? this.showAppModeSwitch;
     this.lowQuotaDismissedAt = lowQuotaDismissedAt ?? this.lowQuotaDismissedAt;
@@ -670,6 +680,7 @@ class AppSettings extends ChangeNotifier {
           'idle_timeout_min': idleTimeoutMin,
           'data_limit': dataLimit,
           'data_limit_mb': dataLimitMb,
+          'pause_until': pauseUntil,
           'hidden_connection_columns': hiddenConnectionColumns.toList(),
           'whats_new_seen': whatsNewSeen,
           'gaming_profile': gamingProfile,

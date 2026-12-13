@@ -15,6 +15,19 @@ List<({String title, List<String> lines})> whatsNewSections(
   AppLocalizations l,
   String version,
 ) => switch (version) {
+  // 2.4.4's own page: the tunnel's pause, the data limit's heads-up, the
+  // map reading by its border line alone, the connection's own light,
+  // and the look that retired into the pixel.
+  '2.4.4' => [
+    (
+      title: l.whatsNewAdded,
+      lines: [l.wn244Pause, l.wn244HeadsUp],
+    ),
+    (
+      title: l.whatsNewImproved,
+      lines: [l.wn244Map, l.wn244Arrival, l.wn244Look],
+    ),
+  ],
   // 2.4.3's own page: the ready-made profiles and the settings' own
   // tidying — the words the version really shipped with.
   '2.4.3' => [

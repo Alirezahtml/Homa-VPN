@@ -457,6 +457,12 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     final settings = widget.settings;
     final core = widget.core;
     if (!settings.connectOnOpen || settings.firstRun) return;
+    // The pause's own hold: the window ends when it ends, and the open
+    // does not put the tunnel up behind it.
+    if (core.paused) {
+      _connectOnOpenDone = true;
+      return;
+    }
     final status = core.status;
     final accounts = core.accounts?.accounts ?? const [];
     if (status == null || core.accounts == null || accounts.isEmpty) {

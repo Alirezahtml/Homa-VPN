@@ -528,6 +528,35 @@
   "dataLimit": "Limite de données de la session",
   "dataLimitHint": "Termine la session quand son trafic atteint la limite.",
   "dataLimitAmount": "Limite",
+  "dataLimitClose": "Proche de la limite de données",
+  "dataLimitCloseHint": "{percent}% de la limite de données utilisée — la session s'arrête d'elle-même à la limite",
+  "@dataLimitCloseHint": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "pausedTitle": "Le tunnel est en pause",
+  "pausedResumeHint": "Se reconnecte dans {duration}",
+  "@pausedResumeHint": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "pauseHint": "Coupe maintenant et se reconnecte à la fin de la pause",
+  "pauseMinutes": "{minutes} min",
+  "@pauseMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "pauseTitle": "Mettre le tunnel en pause",
+  "resumeNow": "Connecter maintenant",
   "mb256": "256 Mo",
   "mb512": "512 Mo",
   "mb1024": "1 Go",
@@ -1140,5 +1169,10 @@
   "urSectionNotifications": "Notifications et retour",
   "urSectionSession": "Session",
   "wn243Profiles": "Les profils de connexion : standard, jeux, stabilité maximale et économie de batterie, chaque paquet appliqué en un geste",
-  "wn243UrSections": "Le rangement des réglages : les interrupteurs généraux se répartissent en sections — notifications et retour, session — et la reconnexion rejoint la protection"
+  "wn243UrSections": "Le rangement des réglages : les interrupteurs généraux se répartissent en sections — notifications et retour, session — et la reconnexion rejoint la protection",
+  "wn244Pause": "La pause du tunnel : 15 minutes, 30 ou une heure — la connexion coupe et revient seule à la fin du délai ; redémarrer n'annule pas la pause",
+  "wn244HeadsUp": "L'avertissement de la limite de données : une ligne douce quand la session dépasse 85% de sa limite, il reste du temps pour décider",
+  "wn244Map": "Le pays choisi de la carte se lit par sa seule ligne frontalière — le drapeau est parti, et sous la ligne respire une lueur douce de la couleur de l'état",
+  "wn244Arrival": "La lumière de la connexion : le mot d'attente porte un scintillement qui marche, la connexion confirmée s'ouvre une fois en anneau depuis la capsule, et les cartes de l'accueil répondent au doigt avec un ressort",
+  "wn244Look": "Le look « Expressif » s'est retiré : il portait le Material You du design pixel, et qui le portait porte désormais le pixel"
 }

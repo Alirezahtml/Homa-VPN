@@ -528,6 +528,35 @@
   "dataLimit": "Giới hạn dữ liệu phiên",
   "dataLimitHint": "Kết thúc phiên khi lưu lượng đạt tới giới hạn.",
   "dataLimitAmount": "Giới hạn",
+  "dataLimitClose": "Gần giới hạn dữ liệu",
+  "dataLimitCloseHint": "Đã dùng {percent}% giới hạn dữ liệu — phiên sẽ tự kết thúc khi đầy",
+  "@dataLimitCloseHint": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "pausedTitle": "Đường hầm đang tạm dừng",
+  "pausedResumeHint": "Kết nối lại sau {duration}",
+  "@pausedResumeHint": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "pauseHint": "Ngắt kết nối bây giờ và kết nối lại khi hết tạm dừng",
+  "pauseMinutes": "{minutes} phút",
+  "@pauseMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "pauseTitle": "Tạm dừng đường hầm",
+  "resumeNow": "Kết nối ngay",
   "mb256": "256 MB",
   "mb512": "512 MB",
   "mb1024": "1 GB",
@@ -1140,5 +1169,10 @@
   "urSectionNotifications": "Thông báo & phản hồi",
   "urSectionSession": "Phiên",
   "wn243Profiles": "Hồ sơ kết nối: tiêu chuẩn, chơi game, ổn định tối đa và tiết kiệm pin, mỗi gói áp dụng bằng một chạm",
-  "wn243UrSections": "Dọn dẹp cài đặt: các công tắc chung chia về từng mục — thông báo & phản hồi, phiên — kết nối lại về với bảo vệ"
+  "wn243UrSections": "Dọn dẹp cài đặt: các công tắc chung chia về từng mục — thông báo & phản hồi, phiên — kết nối lại về với bảo vệ",
+  "wn244Pause": "Tạm dừng đường hầm: 15 phút, 30 phút hoặc 1 giờ — kết nối ngắt và tự trở lại khi hết giờ; khởi động lại không xóa tạm dừng",
+  "wn244HeadsUp": "Cảnh báo giới hạn dữ liệu: một dòng nhẹ nhàng khi phiên vượt 85% giới hạn — vẫn còn thời gian quyết định",
+  "wn244Map": "Quốc gia được chọn trên bản đồ chỉ hiện bằng đường biên giới — cờ đã bỏ, và dưới đường là vầng sáng mềm màu trạng thái nhẹ nhàng thở",
+  "wn244Arrival": "Ánh sáng riêng của kết nối: chữ chờ mang vệt sáng di chuyển, kết nối xác nhận lan một vòng tròn từ capsule, và các thẻ trang chính đáp ngón tay bằng độ nảy",
+  "wn244Look": "Diện mạo «Biểu cảm» đã nghỉ: nó mang ngôn ngữ Material You của thiết kế pixel, ai từng dùng nay dùng pixel"
 }

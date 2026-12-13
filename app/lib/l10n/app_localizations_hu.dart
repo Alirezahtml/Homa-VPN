@@ -1837,6 +1837,36 @@ class AppLocalizationsHu extends AppLocalizations {
   String get dataLimitAmount => 'Korlát';
 
   @override
+  String get dataLimitClose => 'Közel az adatkeret határához';
+
+  @override
+  String dataLimitCloseHint(int percent) {
+    return 'Az adatkeret ${percent}%-a elhasználódott — a keret betöltésekor a munkamenet magától befejeződik';
+  }
+
+  @override
+  String get pausedTitle => 'Az alagút szünetel';
+
+  @override
+  String pausedResumeHint(String duration) {
+    return '${duration} múlva újra kapcsolódik';
+  }
+
+  @override
+  String get pauseHint => 'Most bont, és a szünet végén újra kapcsolódik';
+
+  @override
+  String pauseMinutes(int minutes) {
+    return '${minutes} perc';
+  }
+
+  @override
+  String get pauseTitle => 'Alagút szüneteltetése';
+
+  @override
+  String get resumeNow => 'Kapcsolódás most';
+
+  @override
   String get mb256 => '256 MB';
 
   @override
@@ -3867,7 +3897,6 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get resetSettingsDone => 'A beállítások visszaálltak';
 
-
   @override
 
   @override
@@ -3917,4 +3946,20 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get wn243UrSections => 'A beállítások rendje: az általános kapcsolók saját szekciókra oszlanak — értesítések és visszajelzés, munkamenet — az újracsatlakozás a védelemhez áll';
+
+  @override
+  String get wn244Pause => 'Az alagút szünetje: 15 perc, 30 vagy egy óra — a kapcsolat bont, és az idő végén magától visszatér; az újraindítás nem törli a szünetet';
+
+  @override
+  String get wn244HeadsUp => 'Az adatkeret figyelmeztetése: egy finom sor, amikor a munkamenet a keret 85%-án túl jár — még van idő dönteni';
+
+  @override
+  String get wn244Map => 'A térkép kiválasztott országa egyedül a határvonalából olvasható — a zászló eltűnt, és a vonal alatt az állam színének finom fénye lélegzik';
+
+  @override
+  String get wn244Arrival => 'A kapcsolat saját fénye: a várakozó szó járó csillogást visel, a megerősített kapcsolat egyszer kigyúl gyűrűként a kapszulából, és a főoldal kártyái rugóval felelnek az ujjnak';
+
+  @override
+  String get wn244Look => 'Az «Expresszív» kinézet nyugdíjba ment: a pixel design saját Material You nyelvét beszélte, és aki hordta, most a pixelt hordja';
+
 }

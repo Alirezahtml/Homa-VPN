@@ -178,6 +178,10 @@ class MainActivity : FlutterActivity() {
                     CoreService.setAutoConnectOnBoot(this, call.argument<Boolean>("on") == true)
                     result.success(null)
                 }
+                "setPauseUntil" -> {
+                    CoreService.setPauseUntil(this, call.argument<Number>("until")?.toLong())
+                    result.success(null)
+                }
                 "lastError" -> result.success(mobile.Mobile.lastError())
                 // This process's Java crashes (CrashLog): the logs page
                 // shows them, so a crash report can name its line.

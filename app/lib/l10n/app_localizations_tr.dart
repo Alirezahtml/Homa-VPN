@@ -1822,6 +1822,36 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dataLimitAmount => 'Sınır';
 
   @override
+  String get dataLimitClose => 'Veri sınırına yakın';
+
+  @override
+  String dataLimitCloseHint(int percent) {
+    return 'Veri sınırının %${percent}\'i kullanıldı — sınıra ulaşınca oturum kendiliğinden biter';
+  }
+
+  @override
+  String get pausedTitle => 'Tünel duraklatıldı';
+
+  @override
+  String pausedResumeHint(String duration) {
+    return '${duration} sonra yeniden bağlanır';
+  }
+
+  @override
+  String get pauseHint => 'Şimdi kapatır, duraklatma bitince yeniden bağlanır';
+
+  @override
+  String pauseMinutes(int minutes) {
+    return '${minutes} dk';
+  }
+
+  @override
+  String get pauseTitle => 'Tüneli duraklat';
+
+  @override
+  String get resumeNow => 'Şimdi bağlan';
+
+  @override
   String get mb256 => '256 MB';
 
   @override
@@ -3848,7 +3878,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get resetSettingsDone => 'Ayarlar sıfırlandı';
 
-
   @override
 
   @override
@@ -3898,4 +3927,20 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get wn243UrSections => 'Ayarların düzeni: genel anahtarlar kendi bölümlerine ayrılır — bildirimler ve geri bildirim, oturum — yeniden bağlanma korumaya katılır';
+
+  @override
+  String get wn244Pause => 'Tüneli duraklatma: 15 dakika, 30 veya bir saat — bağlantı kapanır ve süre bitince kendiliğinden döner; yeniden başlatma duraklatmayı bozmaz';
+
+  @override
+  String get wn244HeadsUp => 'Veri sınırının uyarısı: oturum sınırının %85\'ini geçince tek bir satır haber verir — karar için hâlâ zaman var';
+
+  @override
+  String get wn244Map => 'Haritada seçilen ülke yalnızca sınır çizgisiyle okunur — bayrak kaldırıldı, çizginin altında durum renginin yumuşak bir parıltısı nefes alır';
+
+  @override
+  String get wn244Arrival => 'Bağlantının kendi ışığı: bekleyen söz yürüyen bir parlama taşır, onaylanan bağlantı kapsülden bir halka yayılır, ana sayfa kartları parmağın basışına yay ile yanıtlar';
+
+  @override
+  String get wn244Look => 'İfadeci görünüm emekli oldu: pixel tasarımın Material You dilini taşıyordu, artık onu giyenler pixel giyiyor';
+
 }

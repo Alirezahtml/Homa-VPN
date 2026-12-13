@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 
 import '../app_settings.dart';
+import 'android_core.dart';
 import 'core_api.dart';
 import 'remote_flags.dart';
 import 'models.dart';
@@ -114,11 +115,42 @@ class CoreController extends ChangeNotifier {
   /// Accounts with an action in progress.
   final Set<String> busyAccounts = {};
 
+  /// Whether the session has walked past 85% of the data limit: the
+  /// home page's own heads-up — one soft row that says the session is
+  /// close to the stop, while there is still time to decide. It clears
+  /// with the session (a new connection, the limit off, the stop itself).
+  bool dataLimitNearly = false;
+
+  /// The share of the data limit the session has carried, as a whole
+  /// percent — the heads-up row reads it while [dataLimitNearly] stands.
+  int dataLimitPercent = 0;
+
   /// Why the caretaker ended the session by itself: '' (it never did),
   /// 'idle' (no traffic moved for the idle wait) or 'data' (the session
   /// reached the data limit). The home page says it in the user's words;
   /// the user's next connect clears it.
   String autoStopReason = '';
+
+  /// The pause, the home page's own hold: the tunnel hangs up for the
+  /// window the user picked (15/30/60 minutes) and comes back when the
+  /// window ends. The window lives in the app's settings (so it survives
+  /// a restart), and its copy rides to the service (the boot's own
+  /// connect reads it, so a paused phone does not reconnect at boot).
+  /// The user's own power-off clears it — a hand that says off wins.
+  Timer? _pause;
+
+  /// The pause's deadline from the settings, or null when none stands.
+  DateTime? get pauseEnd {
+    final s = appSettings;
+    if (s == null || s.pauseUntil.isEmpty) return null;
+    return DateTime.tryParse(s.pauseUntil);
+  }
+
+  /// Whether the pause window is running now.
+  bool get paused {
+    final end = pauseEnd;
+    return end != null && end.isAfter(DateTime.now());
+  }
 
   /// Whether the last poll had the connection on (the caretaker's drop
   /// detector needs the poll before the drop).
@@ -141,6 +173,10 @@ class CoreController extends ChangeNotifier {
 
   void start() {
     _timer ??= Timer.periodic(pollInterval, (_) => refresh());
+    // A pause that outlived the app keeps its word: the window still
+    // running schedules its own resume, and one already past is over.
+    final end = pauseEnd;
+    if (end != null) _armPause(end);
     refresh();
   }
 
@@ -219,10 +255,12 @@ class CoreController extends ChangeNotifier {
     final on = next.proxyOn;
     if (turnOn != null) {
       // The phone: a connection that dropped without the user asking goes
-      // back up after a short wait, once.
+      // back up after a short wait, once — never while the pause holds
+      // the tunnel down on purpose.
       if (!on &&
           _wasOn &&
           s.autoReconnect &&
+          !paused &&
           !_recentUserOff() &&
           next.connectFailure.isEmpty) {
         _reconnect ??= Timer(const Duration(seconds: 3), () {
@@ -253,6 +291,8 @@ class CoreController extends ChangeNotifier {
     }
     if (!running) {
       _sessionKey = null;
+      dataLimitNearly = false;
+      dataLimitPercent = 0;
       return;
     }
     final t = next.traffic;
@@ -262,7 +302,14 @@ class CoreController extends ChangeNotifier {
     if ((t?.upRate ?? 0) + (t?.downRate ?? 0) > 2048) {
       _lastMove = DateTime.now();
     }
-    if (s.dataLimit && session >= s.dataLimitMb * 1024 * 1024) {
+    // The heads-up first: 85% of the limit says the stop is close — one
+    // soft row, before the stop itself comes and says the rest.
+    final limitBytes = s.dataLimitMb * 1024 * 1024;
+    dataLimitPercent = s.dataLimit
+        ? ((session * 100) ~/ limitBytes).clamp(0, 100)
+        : 0;
+    dataLimitNearly = s.dataLimit && session * 100 >= limitBytes * 85;
+    if (s.dataLimit && session >= limitBytes) {
       autoStopReason = 'data';
       unawaited(
         turnOn != null
@@ -367,6 +414,9 @@ class CoreController extends ChangeNotifier {
     if (!caretaker) {
       if (!on) _userOffAt = DateTime.now();
       autoStopReason = '';
+      // The user's own power-off ends the pause too: a hand that says
+      // off wins over a hold that was waiting to connect again.
+      if (!on) _endPause();
     }
     switchingProxy = true;
     notifyListeners();
@@ -385,6 +435,64 @@ class CoreController extends ChangeNotifier {
       switchingProxy = false;
     }
   });
+
+  /// Pauses the tunnel for [d]: hangs up now (when it runs) and puts the
+  /// connection back when the window ends. The window is kept in the app's
+  /// settings and mirrored to the service, so both the app's own resumes
+  /// and the phone's boot agree on it.
+  Future<void> pauseFor(Duration d) async {
+    final end = DateTime.now().add(d);
+    _endPause(write: false);
+    appSettings?.update(pauseUntil: end.toIso8601String());
+    unawaited(AndroidPauseMirror.write(end));
+    if (status?.proxyOn == true) {
+      await setOn(false, caretaker: true);
+    }
+    _armPause(end);
+    notifyListeners();
+  }
+
+  /// Ends the pause at once and puts the tunnel back up.
+  Future<void> resumeNow() async {
+    _endPause();
+    if (status != null && !status!.proxyOn) {
+      await setOn(true);
+    }
+    notifyListeners();
+  }
+
+  /// Schedules the auto-resume at [end]: when the window ends, the tunnel
+  /// comes back, unless the user's own hand has already said off (which
+  /// cleared the pause) or the tunnel is up again.
+  void _armPause(DateTime end) {
+    _pause?.cancel();
+    final wait = end.difference(DateTime.now());
+    if (wait <= Duration.zero) {
+      _endPause();
+      return;
+    }
+    _pause = Timer(wait, () {
+      _pause = null;
+      appSettings?.update(pauseUntil: '');
+      unawaited(AndroidPauseMirror.write(null));
+      if (!(status?.proxyOn ?? false)) {
+        unawaited(setOn(true));
+      }
+      notifyListeners();
+    });
+  }
+
+  /// Clears the pause record — settings, mirror, timer — so nothing
+  /// resumes behind the user's back. [write] keeps the settings write
+  /// off while [pauseFor] lays its own window down.
+  void _endPause({bool write = true}) {
+    _pause?.cancel();
+    _pause = null;
+    if (write && (appSettings?.pauseUntil.isNotEmpty ?? false)) {
+      appSettings?.update(pauseUntil: '');
+      unawaited(AndroidPauseMirror.write(null));
+    }
+  }
 
   /// The user is looking (the app came to the front): the core tries the
   /// next connection at once instead of waiting after a failure. At most
@@ -658,7 +766,22 @@ class CoreController extends ChangeNotifier {
     _disposed = true;
     _timer?.cancel();
     _quick?.cancel();
+    _pause?.cancel();
     _api?.close();
     super.dispose();
+  }
+}
+
+/// The pause's copy on the service side: the boot's own connect reads it
+/// (the receiver decides before it starts anything), so a paused phone
+/// does not reconnect because it restarted. The channel is the app's own
+/// Android one; a miss keeps the pause only where it was written.
+abstract final class AndroidPauseMirror {
+  static Future<void> write(DateTime? end) async {
+    try {
+      await AndroidCore.setPauseUntil(end);
+    } on Exception {
+      // The mirror is a courtesy; the settings carry the truth.
+    }
   }
 }

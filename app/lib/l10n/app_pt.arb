@@ -528,6 +528,35 @@
   "dataLimit": "Limite de dados da sessão",
   "dataLimitHint": "Encerra a sessão quando o tráfego dela atinge o limite.",
   "dataLimitAmount": "Limite",
+  "dataLimitClose": "Perto do limite de dados",
+  "dataLimitCloseHint": "{percent}% do limite de dados usado — a sessão termina sozinha ao atingir o limite",
+  "@dataLimitCloseHint": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "pausedTitle": "O túnel está em pausa",
+  "pausedResumeHint": "Reconecta em {duration}",
+  "@pausedResumeHint": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "pauseHint": "Desconecta agora e reconecta quando a pausa terminar",
+  "pauseMinutes": "{minutes} min",
+  "@pauseMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "pauseTitle": "Pausar o túnel",
+  "resumeNow": "Conectar agora",
   "mb256": "256 MB",
   "mb512": "512 MB",
   "mb1024": "1 GB",
@@ -1140,5 +1169,10 @@
   "urSectionNotifications": "Notificações e resposta",
   "urSectionSession": "Sessão",
   "wn243Profiles": "Os perfis de conexão: padrão, jogos, estabilidade máxima e poupança de bateria, cada pacote aplicado com um toque",
-  "wn243UrSections": "A arrumação dos ajustes: os interruptores gerais repartem-se por secções — notificações e resposta, sessão — e a reconexão junta-se à proteção"
+  "wn243UrSections": "A arrumação dos ajustes: os interruptores gerais repartem-se por secções — notificações e resposta, sessão — e a reconexão junta-se à proteção",
+  "wn244Pause": "A pausa do túnel: 15 minutos, 30 ou uma hora — a conexão cai e volta sozinha quando o tempo acaba; reiniciar não cancela a pausa",
+  "wn244HeadsUp": "O aviso do limite de dados: uma linha suave quando a sessão passa de 85% do limite — ainda há tempo para decidir",
+  "wn244Map": "O país escolhido do mapa lê-se apenas pela sua linha de fronteira — a bandeira saiu, e sob a linha respira um brilho suave da cor do estado",
+  "wn244Arrival": "A luz da conexão: a palavra de espera carrega um brilho que anda, a conexão confirmada se abre uma vez em anel da cápsula, e os cartões da página inicial respondem ao dedo com uma mola",
+  "wn244Look": "O visual «Expressivo» aposentou-se: falava o Material You do design pixel, e quem o usava usa agora o pixel"
 }

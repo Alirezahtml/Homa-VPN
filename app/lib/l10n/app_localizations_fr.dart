@@ -1840,6 +1840,36 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dataLimitAmount => 'Limite';
 
   @override
+  String get dataLimitClose => 'Proche de la limite de données';
+
+  @override
+  String dataLimitCloseHint(int percent) {
+    return '${percent}% de la limite de données utilisée — la session s\'arrête d\'elle-même à la limite';
+  }
+
+  @override
+  String get pausedTitle => 'Le tunnel est en pause';
+
+  @override
+  String pausedResumeHint(String duration) {
+    return 'Se reconnecte dans ${duration}';
+  }
+
+  @override
+  String get pauseHint => 'Coupe maintenant et se reconnecte à la fin de la pause';
+
+  @override
+  String pauseMinutes(int minutes) {
+    return '${minutes} min';
+  }
+
+  @override
+  String get pauseTitle => 'Mettre le tunnel en pause';
+
+  @override
+  String get resumeNow => 'Connecter maintenant';
+
+  @override
   String get mb256 => '256 Mo';
 
   @override
@@ -3881,7 +3911,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get resetSettingsDone => 'Réglages réinitialisés';
 
-
   @override
 
   @override
@@ -3931,4 +3960,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get wn243UrSections => 'Le rangement des réglages : les interrupteurs généraux se répartissent en sections — notifications et retour, session — et la reconnexion rejoint la protection';
+
+  @override
+  String get wn244Pause => 'La pause du tunnel : 15 minutes, 30 ou une heure — la connexion coupe et revient seule à la fin du délai ; redémarrer n\'annule pas la pause';
+
+  @override
+  String get wn244HeadsUp => 'L\'avertissement de la limite de données : une ligne douce quand la session dépasse 85% de sa limite, il reste du temps pour décider';
+
+  @override
+  String get wn244Map => 'Le pays choisi de la carte se lit par sa seule ligne frontalière — le drapeau est parti, et sous la ligne respire une lueur douce de la couleur de l\'état';
+
+  @override
+  String get wn244Arrival => 'La lumière de la connexion : le mot d\'attente porte un scintillement qui marche, la connexion confirmée s\'ouvre une fois en anneau depuis la capsule, et les cartes de l\'accueil répondent au doigt avec un ressort';
+
+  @override
+  String get wn244Look => 'Le look « Expressif » s\'est retiré : il portait le Material You du design pixel, et qui le portait porte désormais le pixel';
+
 }

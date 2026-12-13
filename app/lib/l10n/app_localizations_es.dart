@@ -1837,6 +1837,36 @@ class AppLocalizationsEs extends AppLocalizations {
   String get dataLimitAmount => 'Límite';
 
   @override
+  String get dataLimitClose => 'Cerca del límite de datos';
+
+  @override
+  String dataLimitCloseHint(int percent) {
+    return '${percent}% del límite de datos usado — la sesión termina sola al llegar al límite';
+  }
+
+  @override
+  String get pausedTitle => 'El túnel está en pausa';
+
+  @override
+  String pausedResumeHint(String duration) {
+    return 'Se vuelve a conectar en ${duration}';
+  }
+
+  @override
+  String get pauseHint => 'Se desconecta ahora y se vuelve a conectar cuando la pausa termine';
+
+  @override
+  String pauseMinutes(int minutes) {
+    return '${minutes} min';
+  }
+
+  @override
+  String get pauseTitle => 'Pausar el túnel';
+
+  @override
+  String get resumeNow => 'Conectar ahora';
+
+  @override
   String get mb256 => '256 MB';
 
   @override
@@ -3873,7 +3903,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get resetSettingsDone => 'Ajustes restablecidos';
 
-
   @override
 
   @override
@@ -3923,4 +3952,20 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get wn243UrSections => 'El orden de los ajustes: los interruptores generales se reparten por secciones — avisos y respuesta, sesión — y la reconexión se une a la protección';
+
+  @override
+  String get wn244Pause => 'La pausa del túnel: 15 minutos, 30 o una hora — la conexión se corta y vuelve sola cuando acaba el tiempo; reiniciar no cancela la pausa';
+
+  @override
+  String get wn244HeadsUp => 'El aviso del límite de datos: una fila suave cuando la sesión pasa el 85% de su límite, aún hay tiempo de decidir';
+
+  @override
+  String get wn244Map => 'El país elegido del mapa se lee solo con su línea fronteriza — la bandera se fue, y bajo la línea respira un brillo suave del color del estado';
+
+  @override
+  String get wn244Arrival => 'La luz de la conexión: la palabra de espera lleva un brillo que camina, la conexión confirmada se abre una vez en anillo desde la cápsula, y las tarjetas de la página principal responden al dedo con un muelle';
+
+  @override
+  String get wn244Look => 'El look «Expresivo» se retiró: hablaba el Material You del diseño pixel, y quien lo llevaba lleva ahora el pixel';
+
 }

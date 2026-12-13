@@ -1818,6 +1818,36 @@ class AppLocalizationsBn extends AppLocalizations {
   String get dataLimitAmount => 'সীমা';
 
   @override
+  String get dataLimitClose => 'ডেটা সীমার কাছাকাছি';
+
+  @override
+  String dataLimitCloseHint(int percent) {
+    return 'ডেটা সীমার ${percent}% ব্যবহৃত — সীমা পূর্ণ হলে সেশন নিজেই শেষ হবে';
+  }
+
+  @override
+  String get pausedTitle => 'টানেল বিরতিতে আছে';
+
+  @override
+  String pausedResumeHint(String duration) {
+    return '${duration} পরে আবার সংযোগ হবে';
+  }
+
+  @override
+  String get pauseHint => 'এখন বিচ্ছিন্ন হবে এবং বিরতি শেষে আবার সংযোগ হবে';
+
+  @override
+  String pauseMinutes(int minutes) {
+    return '${minutes} মিনিট';
+  }
+
+  @override
+  String get pauseTitle => 'টানেল বিরতি';
+
+  @override
+  String get resumeNow => 'এখনই সংযোগ';
+
+  @override
   String get mb256 => '২৫৬ এমবি';
 
   @override
@@ -3838,7 +3868,6 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get resetSettingsDone => 'সেটিংস রিসেট হয়েছে';
 
-
   @override
 
   @override
@@ -3888,4 +3917,20 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get wn243UrSections => 'সেটিংসের গোছানো: সাধারণ সুইচগুলো নিজেদের সেকশনে ভাগ হয় — বিজ্ঞপ্তি ও প্রতিক্রিয়া, সেশন — অটো-রিকানেক্ট প্রোটেকশনে যোগ হয়';
+
+  @override
+  String get wn244Pause => 'টানেল বিরতি: ১৫ মিনিট, ৩০ বা এক ঘণ্টা — সংযোগ বিচ্ছিন্ন হয় এবং সময় শেষে নিজেই ফিরে আসে; রিস্টার্টে বিরতি বাতিল হয় না';
+
+  @override
+  String get wn244HeadsUp => 'ডেটা সীমার সতর্কতা: সেশন সীমার ৮৫% পার হলে একটি নরম সারি জানায় — সিদ্ধান্ত নেওয়ার সময় এখনও আছে';
+
+  @override
+  String get wn244Map => 'ম্যাপে নির্বাচিত দেশ শুধু তার সীমানা রেখা দিয়ে পড়া যায় — পতাকা সরানো হয়েছে, রেখার নিচে অবস্থার রঙের নরম আভা নিঃশ্বাস নেয়';
+
+  @override
+  String get wn244Arrival => 'সংযোগের নিজস্ব আলো: অপেক্ষার শব্দ চলমান ঝিলিক বহন করে, নিশ্চিত সংযোগ ক্যাপসুল থেকে একবার বৃত্ত ছড়ায়, এবং হোম পেজের কার্ডগুলো আঙুলের চাপে স্প্রিং দিয়ে সাড়া দেয়';
+
+  @override
+  String get wn244Look => '«এক্সপ্রেসিভ» চেহারা অবসর নিয়েছে: এটি pixel ডিজাইনের নিজস্ব Material You ভাষা বলত, যারা পরত তারা এখন pixel পরে';
+
 }

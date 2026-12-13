@@ -1832,6 +1832,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dataLimitAmount => 'الحد';
 
   @override
+  String get dataLimitClose => 'قريب من حد البيانات';
+
+  @override
+  String dataLimitCloseHint(int percent) {
+    return 'تم استخدام ${percent}% من حد البيانات — تنتهي الجلسة من نفسها عند بلوغ الحد';
+  }
+
+  @override
+  String get pausedTitle => 'النفق متوقف مؤقتًا';
+
+  @override
+  String pausedResumeHint(String duration) {
+    return 'يعيد الاتصال بعد ${duration}';
+  }
+
+  @override
+  String get pauseHint => 'يُغلق الآن ويعيد الاتصال عند انتهاء الإيقاف المؤقت';
+
+  @override
+  String pauseMinutes(int minutes) {
+    return '${minutes} دقيقة';
+  }
+
+  @override
+  String get pauseTitle => 'إيقاف النفق مؤقتًا';
+
+  @override
+  String get resumeNow => 'اتصل الآن';
+
+  @override
   String get mb256 => '256 ميجابايت';
 
   @override
@@ -3848,7 +3878,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get resetSettingsDone => 'أُعيد ضبط الإعدادات';
 
-
   @override
 
   @override
@@ -3898,4 +3927,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wn243UrSections => 'ترتيب الإعدادات: توزّع المفاتيح العامة على أقسامها — الإشعارات والاستجابة، الجلسة — وينضم إعادة الاتصال إلى الحماية والفحص إلى التطبيق';
+
+  @override
+  String get wn244Pause => 'إيقاف النفق مؤقتًا: 15 دقيقة أو 30 أو ساعة — يُغلق الاتصال ويعود وحده عند انتهاء المدة، وإعادة التشغيل لا تلغي الإيقاف';
+
+  @override
+  String get wn244HeadsUp => 'تنبيه حد البيانات: سطر هادئ واحد عندما تتجاوز الجلسة 85% من حدّها — يبقى وقت للقرار';
+
+  @override
+  String get wn244Map => 'الدولة المختارة على الخريطة تُقرأ بخطّها الحدودي وحده — أُزيل العلم وتتنفس هالة ناعمة بلون الحالة تحت الخط';
+
+  @override
+  String get wn244Arrival => 'ضوء الاتصال: كلمة الانتقال تحمل بريقًا متحركًا، والاتصال المؤكد يتمدد حلقةً من الكبسولة، وبطاقات الصفحة الرئيسية ترد على الضغطة بنابض';
+
+  @override
+  String get wn244Look => 'المظهر «التعبيري» تقاعد: كان يعيد لغة Material You لتصميم pixel، ومن كان يلبسه يلبس pixel الآن';
+
 }

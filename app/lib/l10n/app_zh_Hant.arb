@@ -528,6 +528,35 @@
   "dataLimit": "工作階段流量上限",
   "dataLimitHint": "流量達到上限時結束此次工作階段。",
   "dataLimitAmount": "上限",
+  "dataLimitClose": "接近流量上限",
+  "dataLimitCloseHint": "已用{percent}%的流量上限——達到上限時工作階段會自動結束",
+  "@dataLimitCloseHint": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "pausedTitle": "隧道已暫停",
+  "pausedResumeHint": "{duration}後自動重新連線",
+  "@pausedResumeHint": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "pauseHint": "現在斷線，暫停結束後自動重新連線",
+  "pauseMinutes": "{minutes} 分鐘",
+  "@pauseMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "pauseTitle": "暫停隧道",
+  "resumeNow": "立即連線",
   "mb256": "256 MB",
   "mb512": "512 MB",
   "mb1024": "1 GB",
@@ -1140,5 +1169,10 @@
   "urSectionNotifications": "通知與回饋",
   "urSectionSession": "工作階段",
   "wn243Profiles": "連線預設集：標準、遊戲、最大穩定性與省電模式，每一組一鍵套用",
-  "wn243UrSections": "設定條理化：通用開關分流到各自分區——通知與回饋、工作階段——自動重連歸入保護"
+  "wn243UrSections": "設定條理化：通用開關分流到各自分區——通知與回饋、工作階段——自動重連歸入保護",
+  "wn244Pause": "隧道暫停：15 分鐘、30 分鐘或 1 小時——連線先斷開，時間一到自動恢復；重新啟動後暫停依然生效",
+  "wn244HeadsUp": "流量上限提醒：工作階段用量超過上限的 85% 時出現一行溫和提示——還來得及決定",
+  "wn244Map": "地圖上所選國家只以邊界線呈現——旗幟已移除，線條下方有狀態顏色的柔光輕輕呼吸",
+  "wn244Arrival": "連線的光感：等待文字帶流動微光，確認連線時從膠囊盪出一圈漣漪，主頁卡片按下有彈簧回彈",
+  "wn244Look": "「表現力」外觀已退役：它與 pixel 設計的 Material You 同源，原使用者現在使用 pixel"
 }

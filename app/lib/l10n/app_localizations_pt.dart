@@ -1830,6 +1830,36 @@ class AppLocalizationsPt extends AppLocalizations {
   String get dataLimitAmount => 'Limite';
 
   @override
+  String get dataLimitClose => 'Perto do limite de dados';
+
+  @override
+  String dataLimitCloseHint(int percent) {
+    return '${percent}% do limite de dados usado — a sessão termina sozinha ao atingir o limite';
+  }
+
+  @override
+  String get pausedTitle => 'O túnel está em pausa';
+
+  @override
+  String pausedResumeHint(String duration) {
+    return 'Reconecta em ${duration}';
+  }
+
+  @override
+  String get pauseHint => 'Desconecta agora e reconecta quando a pausa terminar';
+
+  @override
+  String pauseMinutes(int minutes) {
+    return '${minutes} min';
+  }
+
+  @override
+  String get pauseTitle => 'Pausar o túnel';
+
+  @override
+  String get resumeNow => 'Conectar agora';
+
+  @override
   String get mb256 => '256 MB';
 
   @override
@@ -3863,7 +3893,6 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get resetSettingsDone => 'Configurações redefinidas';
 
-
   @override
 
   @override
@@ -3913,4 +3942,20 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get wn243UrSections => 'A arrumação dos ajustes: os interruptores gerais repartem-se por secções — notificações e resposta, sessão — e a reconexão junta-se à proteção';
+
+  @override
+  String get wn244Pause => 'A pausa do túnel: 15 minutos, 30 ou uma hora — a conexão cai e volta sozinha quando o tempo acaba; reiniciar não cancela a pausa';
+
+  @override
+  String get wn244HeadsUp => 'O aviso do limite de dados: uma linha suave quando a sessão passa de 85% do limite — ainda há tempo para decidir';
+
+  @override
+  String get wn244Map => 'O país escolhido do mapa lê-se apenas pela sua linha de fronteira — a bandeira saiu, e sob a linha respira um brilho suave da cor do estado';
+
+  @override
+  String get wn244Arrival => 'A luz da conexão: a palavra de espera carrega um brilho que anda, a conexão confirmada se abre uma vez em anel da cápsula, e os cartões da página inicial respondem ao dedo com uma mola';
+
+  @override
+  String get wn244Look => 'O visual «Expressivo» aposentou-se: falava o Material You do design pixel, e quem o usava usa agora o pixel';
+
 }

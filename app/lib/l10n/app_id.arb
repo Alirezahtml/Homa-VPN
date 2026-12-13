@@ -528,6 +528,35 @@
   "dataLimit": "Batas data sesi",
   "dataLimitHint": "Mengakhiri sesi ketika lalu lintasnya mencapai batas.",
   "dataLimitAmount": "Batas",
+  "dataLimitClose": "Mendekati batas data",
+  "dataLimitCloseHint": "{percent}% batas data terpakai — sesi berhenti sendiri saat penuh",
+  "@dataLimitCloseHint": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "pausedTitle": "Terowongan dijeda",
+  "pausedResumeHint": "Menyambung kembali dalam {duration}",
+  "@pausedResumeHint": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "pauseHint": "Memutuskan sekarang dan menyambung kembali saat jeda berakhir",
+  "pauseMinutes": "{minutes} mnt",
+  "@pauseMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "pauseTitle": "Jeda terowongan",
+  "resumeNow": "Sambungkan sekarang",
   "mb256": "256 MB",
   "mb512": "512 MB",
   "mb1024": "1 GB",
@@ -1140,5 +1169,10 @@
   "urSectionNotifications": "Notifikasi & umpan balik",
   "urSectionSession": "Sesi",
   "wn243Profiles": "Profil koneksi: standar, game, stabilitas maksimum, dan penghemat baterai, tiap paket diterapkan sekali ketuk",
-  "wn243UrSections": "Perapian pengaturan: sakelar umum terbagi ke bagiannya — notifikasi & umpan balik, sesi — sambung-ulang bergabung ke proteksi"
+  "wn243UrSections": "Perapian pengaturan: sakelar umum terbagi ke bagiannya — notifikasi & umpan balik, sesi — sambung-ulang bergabung ke proteksi",
+  "wn244Pause": "Jeda terowongan: 15 menit, 30 atau satu jam — koneksi terputus dan kembali sendiri saat waktunya habis; mulai ulang tidak membatalkan jeda",
+  "wn244HeadsUp": "Peringatan batas data: satu baris lembut saat sesi melewati 85% batasnya — masih ada waktu untuk memutuskan",
+  "wn244Map": "Negara terpilih di peta terbaca dari garis batasnya saja — bendera dihapus, dan cahaya lembut warna status bernapas di bawah garis",
+  "wn244Arrival": "Cahaya koneksi: kata menunggu membawa kilau berjalan, koneksi yang terkonfirmasi melembarkan satu cincin dari kapsulnya, dan kartu halaman utama menjawab sentuhan dengan pegas",
+  "wn244Look": "Tampilan «Ekspresif» pensiun: ia memakai bahasa Material You milik desain pixel, dan pemakainya kini memakai pixel"
 }

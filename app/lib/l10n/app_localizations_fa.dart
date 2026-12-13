@@ -1810,6 +1810,36 @@ class AppLocalizationsFa extends AppLocalizations {
   String get dataLimitAmount => 'سقف داده';
 
   @override
+  String get dataLimitClose => 'نزدیک سقف حجم داده';
+
+  @override
+  String dataLimitCloseHint(int percent) {
+    return '${percent}٪ از سقف حجم داده مصرف شده — با رسیدن به سقف، نشست خودش قطع می‌شود';
+  }
+
+  @override
+  String get pausedTitle => 'تونل در مکث است';
+
+  @override
+  String pausedResumeHint(String duration) {
+    return '${duration} دیگر دوباره وصل می‌شود';
+  }
+
+  @override
+  String get pauseHint => 'همین حالا قطع می‌شود و با پایان مکث دوباره وصل می‌شود';
+
+  @override
+  String pauseMinutes(int minutes) {
+    return '${minutes} دقیقه';
+  }
+
+  @override
+  String get pauseTitle => 'مکث تونل';
+
+  @override
+  String get resumeNow => 'همین حالا وصل شو';
+
+  @override
   String get mb256 => '۲۵۶ مگابایت';
 
   @override
@@ -3829,7 +3859,6 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get resetSettingsDone => 'تنظیمات به حالت پیش‌فرض برگشت';
 
-
   @override
 
   @override
@@ -3879,4 +3908,20 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get wn243UrSections => 'مرتب‌سازی تنظیمات: کلیدهای عمومی به بخش‌های خودشان می‌روند — اعلان‌ها و بازخورد، نشست — اتصال خودکار به بخش محافظت می‌پیوندد و عیب‌یاب به بخش اپ';
+
+  @override
+  String get wn244Pause => 'مکث تونل: ۱۵ دقیقه، ۳۰ یا یک ساعت — اتصال قطع می‌شود و با پایان زمان خودش دوباره وصل می‌شود؛ با ری‌استارت هم مکث از یاد نمی‌رود';
+
+  @override
+  String get wn244HeadsUp => 'هشدار سقف حجم داده: با گذر نشست از ۸۵٪ سقف، یک ردیف ملایم هشدار می‌دهد — پیش از آنکه دیر شود';
+
+  @override
+  String get wn244Map => 'کشور انتخاب‌شده روی نقشه فقط با خط مرزی‌اش دیده می‌شود — پرچم حذف شد و هاله‌ای نرم از رنگ وضعیت زیر خط می‌نفسد';
+
+  @override
+  String get wn244Arrival => 'نور خود اتصال: واژه «در حال اتصال» درخششی متحرک دارد، اتصال تأییدشده یک حلقه از کپسول می‌گسترد، و کارت‌های صفحه اصلی فشار انگشت را با فنر جواب می‌دهند';
+
+  @override
+  String get wn244Look => 'ظاهر «اکسپرسیو» بازنشسته شد: همان زبان Material You طرح پیکسل را داشت؛ پس انتخاب‌کنندگانش حالا پیکسل را می‌پوشند';
+
 }

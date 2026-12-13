@@ -1821,6 +1821,36 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dataLimitAmount => 'Giới hạn';
 
   @override
+  String get dataLimitClose => 'Gần giới hạn dữ liệu';
+
+  @override
+  String dataLimitCloseHint(int percent) {
+    return 'Đã dùng ${percent}% giới hạn dữ liệu — phiên sẽ tự kết thúc khi đầy';
+  }
+
+  @override
+  String get pausedTitle => 'Đường hầm đang tạm dừng';
+
+  @override
+  String pausedResumeHint(String duration) {
+    return 'Kết nối lại sau ${duration}';
+  }
+
+  @override
+  String get pauseHint => 'Ngắt kết nối bây giờ và kết nối lại khi hết tạm dừng';
+
+  @override
+  String pauseMinutes(int minutes) {
+    return '${minutes} phút';
+  }
+
+  @override
+  String get pauseTitle => 'Tạm dừng đường hầm';
+
+  @override
+  String get resumeNow => 'Kết nối ngay';
+
+  @override
   String get mb256 => '256 MB';
 
   @override
@@ -3849,7 +3879,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get resetSettingsDone => 'Đã đặt lại cài đặt';
 
-
   @override
 
   @override
@@ -3899,4 +3928,20 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get wn243UrSections => 'Dọn dẹp cài đặt: các công tắc chung chia về từng mục — thông báo & phản hồi, phiên — kết nối lại về với bảo vệ';
+
+  @override
+  String get wn244Pause => 'Tạm dừng đường hầm: 15 phút, 30 phút hoặc 1 giờ — kết nối ngắt và tự trở lại khi hết giờ; khởi động lại không xóa tạm dừng';
+
+  @override
+  String get wn244HeadsUp => 'Cảnh báo giới hạn dữ liệu: một dòng nhẹ nhàng khi phiên vượt 85% giới hạn — vẫn còn thời gian quyết định';
+
+  @override
+  String get wn244Map => 'Quốc gia được chọn trên bản đồ chỉ hiện bằng đường biên giới — cờ đã bỏ, và dưới đường là vầng sáng mềm màu trạng thái nhẹ nhàng thở';
+
+  @override
+  String get wn244Arrival => 'Ánh sáng riêng của kết nối: chữ chờ mang vệt sáng di chuyển, kết nối xác nhận lan một vòng tròn từ capsule, và các thẻ trang chính đáp ngón tay bằng độ nảy';
+
+  @override
+  String get wn244Look => 'Diện mạo «Biểu cảm» đã nghỉ: nó mang ngôn ngữ Material You của thiết kế pixel, ai từng dùng nay dùng pixel';
+
 }

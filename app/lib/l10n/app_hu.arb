@@ -528,6 +528,35 @@
   "dataLimit": "Munkamenet adatkorlátja",
   "dataLimitHint": "Befejezi a munkamenetet, ha forgalma eléri a korlátot.",
   "dataLimitAmount": "Korlát",
+  "dataLimitClose": "Közel az adatkeret határához",
+  "dataLimitCloseHint": "Az adatkeret {percent}%-a elhasználódott — a keret betöltésekor a munkamenet magától befejeződik",
+  "@dataLimitCloseHint": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "pausedTitle": "Az alagút szünetel",
+  "pausedResumeHint": "{duration} múlva újra kapcsolódik",
+  "@pausedResumeHint": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "pauseHint": "Most bont, és a szünet végén újra kapcsolódik",
+  "pauseMinutes": "{minutes} perc",
+  "@pauseMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "pauseTitle": "Alagút szüneteltetése",
+  "resumeNow": "Kapcsolódás most",
   "mb256": "256 MB",
   "mb512": "512 MB",
   "mb1024": "1 GB",
@@ -1140,5 +1169,10 @@
   "urSectionNotifications": "Értesítések és visszajelzés",
   "urSectionSession": "Munkamenet",
   "wn243Profiles": "A kapcsolati profilok: standard, játék, maximális stabilitás és akkumulátorkímélő, mindegyik egy koppintással",
-  "wn243UrSections": "A beállítások rendje: az általános kapcsolók saját szekciókra oszlanak — értesítések és visszajelzés, munkamenet — az újracsatlakozás a védelemhez áll"
+  "wn243UrSections": "A beállítások rendje: az általános kapcsolók saját szekciókra oszlanak — értesítések és visszajelzés, munkamenet — az újracsatlakozás a védelemhez áll",
+  "wn244Pause": "Az alagút szünetje: 15 perc, 30 vagy egy óra — a kapcsolat bont, és az idő végén magától visszatér; az újraindítás nem törli a szünetet",
+  "wn244HeadsUp": "Az adatkeret figyelmeztetése: egy finom sor, amikor a munkamenet a keret 85%-án túl jár — még van idő dönteni",
+  "wn244Map": "A térkép kiválasztott országa egyedül a határvonalából olvasható — a zászló eltűnt, és a vonal alatt az állam színének finom fénye lélegzik",
+  "wn244Arrival": "A kapcsolat saját fénye: a várakozó szó járó csillogást visel, a megerősített kapcsolat egyszer kigyúl gyűrűként a kapszulából, és a főoldal kártyái rugóval felelnek az ujjnak",
+  "wn244Look": "Az «Expresszív» kinézet nyugdíjba ment: a pixel design saját Material You nyelvét beszélte, és aki hordta, most a pixelt hordja"
 }

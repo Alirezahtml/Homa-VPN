@@ -1826,6 +1826,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataLimitAmount => 'Limit';
 
   @override
+  String get dataLimitClose => 'Close to the data limit';
+
+  @override
+  String dataLimitCloseHint(int percent) {
+    return '${percent}% of the data limit used — the session ends itself when it is full';
+  }
+
+  @override
+  String get pausedTitle => 'The tunnel is paused';
+
+  @override
+  String pausedResumeHint(String duration) {
+    return 'Connects again in ${duration}';
+  }
+
+  @override
+  String get pauseHint => 'Hangs up now and connects again when the pause ends';
+
+  @override
+  String pauseMinutes(int minutes) {
+    return '${minutes} min';
+  }
+
+  @override
+  String get pauseTitle => 'Pause the tunnel';
+
+  @override
+  String get resumeNow => 'Connect now';
+
+  @override
   String get mb256 => '256 MB';
 
   @override
@@ -3858,7 +3888,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get resetSettingsDone => 'Settings reset';
 
-
   @override
 
   @override
@@ -3908,4 +3937,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wn243UrSections => 'The settings\' own tidying: the general switches part into their sections — notifications and feedback, the session — the auto-reconnect joins protection and the diagnostics join the app';
+
+  @override
+  String get wn244Pause => 'The tunnel\'s pause: 15 minutes, 30 or an hour — the connection hangs up and comes back by itself when the window ends, and a paused phone stays paused through a restart';
+
+  @override
+  String get wn244HeadsUp => 'The data limit\'s heads-up: one soft row when the session walks past 85% of its limit, while there is still time to decide';
+
+  @override
+  String get wn244Map => 'The map\'s chosen country reads by its border line alone — the flag left, and a soft glow of the state\'s color breathes under the line';
+
+  @override
+  String get wn244Arrival => 'The connection\'s own light: the waiting word carries a walking shimmer, the confirmed connection rings once out of the capsule, and the home cards answer the finger\'s press with a spring';
+
+  @override
+  String get wn244Look => 'The Expressive look retired: it answered to the pixel design\'s own Material You, so whoever wore it wears the pixel now';
+
 }

@@ -1822,6 +1822,36 @@ class AppLocalizationsId extends AppLocalizations {
   String get dataLimitAmount => 'Batas';
 
   @override
+  String get dataLimitClose => 'Mendekati batas data';
+
+  @override
+  String dataLimitCloseHint(int percent) {
+    return '${percent}% batas data terpakai — sesi berhenti sendiri saat penuh';
+  }
+
+  @override
+  String get pausedTitle => 'Terowongan dijeda';
+
+  @override
+  String pausedResumeHint(String duration) {
+    return 'Menyambung kembali dalam ${duration}';
+  }
+
+  @override
+  String get pauseHint => 'Memutuskan sekarang dan menyambung kembali saat jeda berakhir';
+
+  @override
+  String pauseMinutes(int minutes) {
+    return '${minutes} mnt';
+  }
+
+  @override
+  String get pauseTitle => 'Jeda terowongan';
+
+  @override
+  String get resumeNow => 'Sambungkan sekarang';
+
+  @override
   String get mb256 => '256 MB';
 
   @override
@@ -3850,7 +3880,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get resetSettingsDone => 'Pengaturan diatur ulang';
 
-
   @override
 
   @override
@@ -3900,4 +3929,20 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get wn243UrSections => 'Perapian pengaturan: sakelar umum terbagi ke bagiannya — notifikasi & umpan balik, sesi — sambung-ulang bergabung ke proteksi';
+
+  @override
+  String get wn244Pause => 'Jeda terowongan: 15 menit, 30 atau satu jam — koneksi terputus dan kembali sendiri saat waktunya habis; mulai ulang tidak membatalkan jeda';
+
+  @override
+  String get wn244HeadsUp => 'Peringatan batas data: satu baris lembut saat sesi melewati 85% batasnya — masih ada waktu untuk memutuskan';
+
+  @override
+  String get wn244Map => 'Negara terpilih di peta terbaca dari garis batasnya saja — bendera dihapus, dan cahaya lembut warna status bernapas di bawah garis';
+
+  @override
+  String get wn244Arrival => 'Cahaya koneksi: kata menunggu membawa kilau berjalan, koneksi yang terkonfirmasi melembarkan satu cincin dari kapsulnya, dan kartu halaman utama menjawab sentuhan dengan pegas';
+
+  @override
+  String get wn244Look => 'Tampilan «Ekspresif» pensiun: ia memakai bahasa Material You milik desain pixel, dan pemakainya kini memakai pixel';
+
 }

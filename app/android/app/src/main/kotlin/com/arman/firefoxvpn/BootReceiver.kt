@@ -18,6 +18,10 @@ class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED) return
         if (!CoreService.autoConnectOnBoot(context)) return
+        // A pause still running holds the tunnel down on purpose: the
+        // window's end puts the connection back (the app, or the service's
+        // next start), not the phone's own boot.
+        if (System.currentTimeMillis() < CoreService.pauseUntilMs(context)) return
         // Proxy mode needs no VPN permission; the VPN mode needs it granted
         // already (asking would open a dialog nobody asked for).
         if (CoreService.usesVpn(context) && VpnService.prepare(context) != null) {

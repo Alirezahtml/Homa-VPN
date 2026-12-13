@@ -1749,6 +1749,36 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dataLimitAmount => '上限';
 
   @override
+  String get dataLimitClose => '接近流量上限';
+
+  @override
+  String dataLimitCloseHint(int percent) {
+    return '已用${percent}%的流量上限——达到上限时会话将自动结束';
+  }
+
+  @override
+  String get pausedTitle => '隧道已暂停';
+
+  @override
+  String pausedResumeHint(String duration) {
+    return '${duration}后自动重新连接';
+  }
+
+  @override
+  String get pauseHint => '现在断开，暂停结束后自动重新连接';
+
+  @override
+  String pauseMinutes(int minutes) {
+    return '${minutes} 分钟';
+  }
+
+  @override
+  String get pauseTitle => '暂停隧道';
+
+  @override
+  String get resumeNow => '立即连接';
+
+  @override
   String get mb256 => '256 MB';
 
   @override
@@ -3676,6 +3706,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get wn243UrSections => '设置条理化：通用开关分流到各自分区——通知与反馈、会话——自动重连归入保护';
+
+  @override
+  String get wn244Pause => '隧道暂停：15 分钟、30 分钟或 1 小时——连接先断开，时间一到自动恢复；重启后暂停依然生效';
+
+  @override
+  String get wn244HeadsUp => '流量上限提醒：会话用量超过上限的 85% 时出现一行温和提示——还来得及决定';
+
+  @override
+  String get wn244Map => '地图上所选国家只以边界线呈现——旗帜已移除，线条下方有状态颜色的柔光轻轻呼吸';
+
+  @override
+  String get wn244Arrival => '连接的光感：等待文字带流动微光，确认连接时从胶囊荡出一圈涟漪，主页卡片按下有弹簧回弹';
+
+  @override
+  String get wn244Look => '「表现力」外观已退役：它与 pixel 设计的 Material You 同源，原使用者现在使用 pixel';
+
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
