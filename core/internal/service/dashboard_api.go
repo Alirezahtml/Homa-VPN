@@ -1027,6 +1027,11 @@ func (s *dashboardServer) handleSetLocation(w http.ResponseWriter, r *http.Reque
 }
 
 // SetLocation stores proxy.country and restarts the engine when it changed.
+// WarpLocation is the Servers page's own seat for WARP: choosing it sends
+// everything through WARP alone, for now only — nothing is saved, and a
+// location of Mozilla's or turning the proxy off ends it.
+const WarpLocation = "warp"
+
 // A given-up connect's failure (connect_failure) was about the location
 // before, so another location clears it.
 func (d *Daemon) SetLocation(country string) error {
